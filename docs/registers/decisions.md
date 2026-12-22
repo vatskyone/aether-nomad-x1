@@ -19,7 +19,7 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-13 | 2026-12-22 | Whole-aircraft parachute, 990 kg class | Proposed | Engine failure over bad ground | Final weight below 900 kg allows a lighter one |
 | D-14 | 2026-12-22 | Electronics may record and warn, never control | Proposed | Simple to check, cannot cause a crash | After a year of flying |
 | D-15 | 2026-12-22 | Wood frame, foam and fibreglass hull without moulds | Proposed | Finished by many amateurs at this size | Test panels in Phase 1 |
-| D-16 | 2026-12-22 | No engine, propeller or full-size material bought before Gate 2, and only engine and propeller before Gate 3 | Proposed | Weight is not known yet; engines age on the shelf | none |
+| D-16 | 2026-12-22 | No engine, propeller or full-size material bought before Gate 2, and only engine, propeller and test-piece material before Gate 3 | Proposed | Weight is not known yet; engines age on the shelf | none |
 | D-17 | 2026-12-22 | Name: X1 as a neutral working name | Proposed | Any name works for a private aircraft | Owner's choice |
 | D-18 | 2026-12-22 | Rugged first, not fancy: dirt tracks, bumps and wild surfaces come before speed and looks | **Decided** | Owner's choice | none |
 | D-19 | 2026-12-22 | The build must be cost-efficient: cheaper materials, methods and engines are studied for each large item | **Decided** | Owner's choice | none |
