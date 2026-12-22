@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 468" width="1040" height="468" role="img" aria-label="Two electric boosters help as much as two small jets">
+<rect x="0.0" y="0.0" width="1040.0" height="468.0" rx="0" fill="#F7F6F1" />
+<text x="32.0" y="40.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#191D21" text-anchor="start">Two electric boosters help as much as two small jets</text>
+<text x="32.0" y="62.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6369" text-anchor="start">Model results for the baseline at full load, with the weight of each aid on board.</text>
+<text x="344.0" y="94.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5B6369" text-anchor="start">Grass run at sea level, m</text>
+<text x="772.0" y="94.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5B6369" text-anchor="end">Hot mountain lake, m</text>
+<text x="850.0" y="94.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5B6369" text-anchor="end">Added kg</text>
+<text x="1008.0" y="94.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5B6369" text-anchor="end">Pushes if engine stops</text>
+<text x="32.0" y="120.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Aircraft as it is</text>
+<path d="M344.0 106.0 H640.0 Q644.0 106.0 644.0 110.0 V120.0 Q644.0 124.0 640.0 124.0 H344.0 Z" fill="#C3C6C6"/>
+<text x="652.0" y="120.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">142</text>
+<text x="772.0" y="120.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">258</text>
+<text x="850.0" y="120.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">0</text>
+<text x="1008.0" y="120.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end"></text>
+<text x="32.0" y="154.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Two small jets, 550 N each</text>
+<path d="M344.0 140.0 H567.1 Q571.1 140.0 571.1 144.0 V154.0 Q571.1 158.0 567.1 158.0 H344.0 Z" fill="#838C93"/>
+<text x="579.1" y="154.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">107</text>
+<text x="772.0" y="154.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">168</text>
+<text x="850.0" y="154.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">+32</text>
+<text x="1008.0" y="154.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">too weak to hold height</text>
+<text x="32.0" y="188.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Two solid rockets, 1100 N each, 15 s</text>
+<path d="M344.0 174.0 H516.8 Q520.8 174.0 520.8 178.0 V188.0 Q520.8 192.0 516.8 192.0 H344.0 Z" fill="#838C93"/>
+<text x="528.8" y="188.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">83</text>
+<text x="772.0" y="188.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">120</text>
+<text x="850.0" y="188.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">+42</text>
+<text x="1008.0" y="188.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">for 15 seconds</text>
+<text x="32.0" y="222.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Nitrous oxide, +30 kW for 60 s</text>
+<path d="M344.0 208.0 H597.9 Q601.9 208.0 601.9 212.0 V222.0 Q601.9 226.0 597.9 226.0 H344.0 Z" fill="#838C93"/>
+<text x="609.9" y="222.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">122</text>
+<text x="772.0" y="222.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">205</text>
+<text x="850.0" y="222.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">+14</text>
+<text x="1008.0" y="222.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">no</text>
+<text x="32.0" y="256.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Electric motor on the main propeller, +40 kW</text>
+<path d="M344.0 242.0 H598.1 Q602.1 242.0 602.1 246.0 V256.0 Q602.1 260.0 598.1 260.0 H344.0 Z" fill="#838C93"/>
+<text x="610.1" y="256.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">122</text>
+<text x="772.0" y="256.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">203</text>
+<text x="850.0" y="256.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">+38</text>
+<text x="1008.0" y="256.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">yes, if shaft turns</text>
+<text x="32.0" y="290.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="start">Two electric folding propellers, 20 kW each</text>
+<path d="M344.0 276.0 H564.4 Q568.4 276.0 568.4 280.0 V290.0 Q568.4 294.0 564.4 294.0 H344.0 Z" fill="#D83B36"/>
+<text x="576.4" y="290.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">106</text>
+<text x="772.0" y="290.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">167</text>
+<text x="850.0" y="290.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">+40</text>
+<text x="1008.0" y="290.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">yes, independent</text>
+<text x="32.0" y="324.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Slats on the wing</text>
+<path d="M344.0 310.0 H597.0 Q601.0 310.0 601.0 314.0 V324.0 Q601.0 328.0 597.0 328.0 H344.0 Z" fill="#838C93"/>
+<text x="609.0" y="324.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">121</text>
+<text x="772.0" y="324.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">230</text>
+<text x="850.0" y="324.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">+14</text>
+<text x="1008.0" y="324.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">no</text>
+<text x="32.0" y="358.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Bigger main propeller, 2.05 m</text>
+<path d="M344.0 344.0 H621.7 Q625.7 344.0 625.7 348.0 V358.0 Q625.7 362.0 621.7 362.0 H344.0 Z" fill="#838C93"/>
+<text x="633.7" y="358.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">133</text>
+<text x="772.0" y="358.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">233</text>
+<text x="850.0" y="358.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">+3</text>
+<text x="1008.0" y="358.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">no</text>
+<text x="32.0" y="392.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">10 kt headwind</text>
+<path d="M344.0 378.0 H537.0 Q541.0 378.0 541.0 382.0 V392.0 Q541.0 396.0 537.0 396.0 H344.0 Z" fill="#838C93"/>
+<text x="549.0" y="392.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">93</text>
+<text x="772.0" y="392.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">174</text>
+<text x="850.0" y="392.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">0</text>
+<text x="1008.0" y="392.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end"></text>
+<text x="32.0" y="426.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">100 kg less on board</text>
+<path d="M344.0 412.0 H575.8 Q579.8 412.0 579.8 416.0 V426.0 Q579.8 430.0 575.8 430.0 H344.0 Z" fill="#838C93"/>
+<text x="587.8" y="426.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">111</text>
+<text x="772.0" y="426.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">187</text>
+<text x="850.0" y="426.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end">−100</text>
+<text x="1008.0" y="426.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="end"></text>
+</svg>

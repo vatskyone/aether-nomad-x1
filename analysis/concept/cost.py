@@ -1,0 +1,58 @@
+"""Ownership cost. USD. Every figure is an editable assumption, listed in docs/registers/assumptions.csv."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Ownership:
+    name: str
+    value: float               # aircraft value, USD
+    lph: float                 # fuel burn at the planned cruise, L/h
+    fuel_price: float = 1.50   # USD/L, road petrol
+    engine_price: float = 59500
+    tbo_h: float = 2000
+    storage: float = 900       # USD/year: trailer kept at home; a rented hangar is about 5400
+    insurance_rate: float = 0.035  # of value per year; 0.02 seen for experienced, 0.08 for low-time pilots
+    liability: float = 1500
+    inspection: float = 2500   # annual inspection, owner-assisted
+    airframe_h: float = 26.0   # unscheduled airframe, gear and hull care, USD/h
+    prop_h: float = 3.0
+    fixed_other: float = 900   # parachute repack reserve, databases, registration
+
+    def per_hour(self, hours: float) -> dict:
+        return dict(fuel=self.lph * self.fuel_price, engine_reserve=self.engine_price / self.tbo_h + self.prop_h,
+                    maintenance=self.airframe_h + self.inspection / hours,
+                    insurance=(self.value * self.insurance_rate + self.liability) / hours,
+                    storage=(self.storage + self.fixed_other) / hours)
+
+    def total(self, hours: float) -> float:
+        return sum(self.per_hour(hours).values())
+
+
+# Private builder: own labour is free, the hull is not insured in flight, only liability is.
+def diy_owner(lph: float) -> Ownership:
+    return Ownership("Self-built, own maintenance, liability insurance only", 0, lph, insurance_rate=0.0, liability=1800,
+                     inspection=600, airframe_h=12.0)
+
+
+# Cash to build one aircraft, USD: (item, low, likely, high). Estimates, not quotes.
+BUILD = [
+    ("Engine with exhaust, cooling and wiring", 28000, 58000, 70000), ("Propeller, constant speed", 6000, 12000, 20000),
+    ("Hull, side floats and tail: glass, foam, resin", 9000, 14000, 22000), ("Wings, flaps and ailerons", 8000, 12000, 18000),
+    ("Landing gear, wheels, brakes, retraction", 5000, 8000, 14000), ("Controls, fuel system, hardware", 5000, 8000, 13000),
+    ("Windscreen, doors, seats, sleeping floor", 3000, 5000, 9000), ("Instruments, radio, transponder, sensors", 6000, 12000, 22000),
+    ("Parachute", 5500, 7000, 9000), ("Tools, moulds, jigs and test pieces", 6000, 12000, 25000),
+    ("Paint and corrosion protection", 2000, 4000, 8000), ("Scale models, mock-up", 1500, 3000, 6000),
+    ("Professional design review and load tests", 5000, 15000, 40000), ("Inspections, registration, test-flight insurance", 3000, 6000, 12000)]
+CONTINGENCY = 0.20
+
+
+def build_cost(n: int = 20000, seed: int = 3) -> dict:
+    """Sum of the items with contingency; percentiles treat the items as independent."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    total = (1 + CONTINGENCY) * sum(rng.triangular(lo, mid, hi, n) for _, lo, mid, hi in BUILD)
+    p10, p50, p90 = np.percentile(total, (10, 50, 90))
+    return dict(items=[dict(item=i, low=a, likely=m, high=c) for i, a, m, c in BUILD],
+                likely=(1 + CONTINGENCY) * sum(i[2] for i in BUILD), p10=float(p10), p50=float(p50), p90=float(p90))
