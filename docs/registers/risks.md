@@ -1,0 +1,45 @@
+# Risk register
+
+Version 1, 22 December 2026. Review it at every gate. Likelihood and effect are judgements: L low, M medium, H high.
+
+## What could stop the project
+
+| ID | Risk | Likely | Effect | First sign | What to do about it | Gate |
+|---|---|---|---|---|---|---|
+| P-01 | It takes too long and is never finished | H | H | Under 8 hours a week for three months | Small phases, honest gates, a helper or club, the proven aircraft as the other route | all |
+| P-02 | The aircraft comes out too heavy | H | H | Mass log above plan | 8 % margin, weigh every part, no added wishes | all |
+| P-03 | Money runs out half way | M | H | Two quotes above the likely price | Buy expensive parts last, fund each phase before it starts | 2, 3 |
+| P-04 | The hull bounces, sprays or will not leave the water | M | H | Model behaviour | Copy proven hull lines, model tests, adjust the step | 1 |
+| P-05 | The high engine makes pitch control poor | M | H | Model pitches when power is cut | Larger tail in the propeller wind, tilt the engine line | 1 |
+| P-06 | No engineer is willing to review an original design | M | H | Three refusals | Start asking in week 4; builders' associations know who does this | 0 |
+| P-07 | The authority refuses or changes its rules | L | H | Unclear answers | Written contact early, strictest limits | 2 |
+| P-08 | Skin contact with epoxy, dust, fumes | M | M | Rash, cough | Gloves, mask, ventilation, warm dry room | 1 |
+| P-09 | The engine or propeller maker stops or changes its product | M | M | Supplier news | Two candidates open until Gate 3 | 3 |
+| P-10 | Fuel eats the tank or hull resin | M | H | Soft or sticky samples | Soak samples in road petrol for six months | 2 |
+| P-11 | The project strains family or health | M | H | You avoid the workshop | Agree the limits before Gate 0 | all |
+| P-12 | Somebody copies unfinished drawings | L | H | Questions from strangers | "Not to build from" on every drawing | all |
+
+## What could hurt people
+
+| ID | Hazard | Why it happens | What the design does | What the pilot or builder does | Proof needed |
+|---|---|---|---|---|---|
+| H-01 | Turning over after a wheels-down water landing | Forgotten or wrong selection | Warning that knows water from land, visible wheels, goal to stay upright (R-26, R-27) | Spoken check on every approach | Model and taxi tests |
+| H-02 | Stall or spin near the ground | Slow, turning, distracted | Gentle stall, warning, angle display, large rudder | Training, minimum speeds, no steep low turns | Flight test at height |
+| H-03 | Drowning in the cabin | Upside down, dark, cold, jammed door | Two exits that open under water, handles found by touch | Vest worn, escape training, briefing | Mock-up and pool |
+| H-04 | Engine stops after take-off | Fuel, electrics, gearbox, cooling | Two fuel pumps, two power supplies, filters, parachute | Plan where to land before each take-off | Stand and ground runs |
+| H-05 | Nose rises or drops when power changes | The propeller pushes 0.9 m above the centre of gravity | Tail in the propeller wind, enough elevator | Practise it at height | Model and flight test |
+| H-06 | Hull holed far from shore | Rock, log, ice | Compartments and foam | Inspect the bottom, carry patches and a pump | Flooding test |
+| H-07 | Propeller hits a person | Rear propeller, people on the hull and dock | No start with a door open, bright blade tips, no steps near the propeller | Engine off before anyone leaves the seats | Procedure trial |
+| H-08 | Loose part goes through the propeller | Vibration, forgotten tool | Double fastening ahead of the propeller, no open pockets | Tool count, check before each flight | Inspection |
+| H-09 | Carbon monoxide or fuel vapour while sleeping | Engine heat, leaking tank | Sealed vented tank bay, two alarms | Engine cold, air vent open | Test gas |
+| H-10 | Fire in flight | Turbo, fuel, electrics behind the cabin | Fire wall, detector, fuel shut-off, camera on the engine | Practise the drill | Ground test |
+| H-11 | Capsize at rest or in a crosswind on water | High wing, high engine | Fixed side floats, low doors locked in waves | Limits for wind and waves | Model, water tests |
+| H-12 | Structure breaks | Wrong load, hidden flaw, fatigue, water in foam | Calculation with a 1.5 factor, no unproven method | Test panels, inspections, load test | Engineer's report |
+| H-13 | Flutter: the tail or wing shakes itself apart | Loose or unbalanced controls | Balanced controls, stiff cables, speed limit | Speed increased in small steps | Ground vibration test, flight test |
+| H-14 | Snow or ice hides a hazard | Water on the ice, buried stones, flat light | No design is enough | Measure, walk it first, do not land where nobody has | Operating limits |
+| H-15 | Corrosion or rot out of sight | Salt, wet foam and wood | Drains, inspection holes, sealed edges | Rinse, yearly opening | Yearly inspection |
+| H-16 | Parachute rocket fires on the ground, or fails to clear the propeller | Wrong handling, wrong position | Placed clear of the propeller, labels for rescuers | Safety pin, engine off before use | Supplier's approval |
+| H-17 | First flight goes wrong | New design, new builder | All tests before it | Experienced test pilot, alone, long runway, calm air | Gate 4 |
+| H-18 | Battery fire (only if boosters are added) | Water, damage, charging | Fireproof vented box outside the cabin | Never charge while sleeping | Burn test of one module |
+
+H-01, H-02, H-03 and H-17 matter most. They are where people in similar aircraft have died.

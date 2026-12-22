@@ -95,7 +95,7 @@ def wishes(res, path):
         else:
             s.rect(x0 - L, y, L, 18, WATER, 3)
             s.text(x0 + 8, y + 14, f"\u2212{-dm:.0f}")
-        s.text(928, y + 14, f"{100 * df:+.0f} %".replace("-", "\u2212"), anchor="end")
+        s.text(928, y + 14, f"{100 * df:+.0f} %".replace("-", "\u2212").replace("+0 %", "0 %"), anchor="end")
     s.line(x0, 100, x0, 106 + 32 * len(rows) - 10, INK, 1.2)
     s.save(path)
 
@@ -104,7 +104,7 @@ def stall_sweep(res, path):
     d = [r for r in res["stall_sweep"] if r["mtow"]]
     s = Svg(960, 380, "Slower landing gets expensive below about 38 knots",
             "Hull layout resized for each stall speed, all other requirements unchanged")
-    for x0, key, name, lo, hi, step, fmt in ((78, "mtow", "Take-off mass, kg", 800, 1050, 50, "{:.0f}"),
+    for x0, key, name, lo, hi, step, fmt in ((78, "mtow", "Take-off mass, kg", 800, 1100, 50, "{:.0f}"),
                                              (560, "wing", "Wing area, m\u00b2", 10, 30, 5, "{:.0f}")):
         W, y0, y1 = 350, 326, 112
         X = lambda v: x0 + W * (v - 32) / 16
@@ -121,7 +121,7 @@ def stall_sweep(res, path):
         p = next(r for r in d if r["vs0"] == 38)
         s.line(X(38), y0, X(38), Y(p[key]), RED, 1.2, "3 3")
         s.circle(X(38), Y(p[key]), 5.5, RED, PAPER, 2)
-        s.text(X(38) + 10, Y(p[key]) - 10, f"baseline {fmt.format(p[key])}", 12.5, weight=600)
+        s.text(X(38) + 10, Y(p[key]) - 10, f"reference {fmt.format(p[key])}", 12.5, weight=600)
     s.save(path)
 
 

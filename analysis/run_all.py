@@ -6,7 +6,7 @@ from pathlib import Path
 
 import validate
 from concept import baseline as b
-from concept import cost, figures, ideas, propeller
+from concept import assumptions, cost, figures, ideas, propeller
 from concept.benchmarks import ENGINE_CHOICE
 from concept.core import (KT, MU, RHO0, climb_rate, cruise, landing, speed_at_power, stall_speed, takeoff, thrust)
 from concept.sizing import BY_KEY, CANDIDATES, Requirements, close, drag_area
@@ -15,6 +15,7 @@ from concept.uncertainty import run as monte_carlo
 
 OUT = Path(__file__).parent / "results"
 FIG = Path(__file__).parents[1] / "docs" / "figures"
+REG = Path(__file__).parents[1] / "docs" / "registers"
 
 
 def brief(x):
@@ -67,7 +68,7 @@ def baseline_checks(res, req):
         cruise={v: cruise(ac, v * KT, req.h_cruise, 0.95 * m) for v in (80, 90, 100, 110)},
         speed_75pct_kt=speed_at_power(ac, 0.75 * ac.engine.p_mc, req.h_cruise, 0.95 * m) / KT, loadings=loads,
         neutral_point_pct=100 * b.neutral_point(), pitch=b.pitch_checks(x, z),
-        reserve_buoyancy_pct=100 * b.immersed(1.5)[0] * 1000 / m,
+        spare_buoyancy_pct=100 * (b.immersed(1.5)[0] * 1000 / m - 1),
         righting_arm_mm={h: 1000 * b.righting_arm(mm, x, z, h) for h in (2, 5, 8, 10, 15, 20)},
         righting_arm_no_sponsons_mm={h: 1000 * b.righting_arm(mm, x, z, h, False) for h in (2, 5, 8)})
     res["flooding"] = b.flood_cases()
@@ -102,6 +103,7 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     figures.write_all(res, FIG)
+    assumptions.write(REG)
     return res
 
 

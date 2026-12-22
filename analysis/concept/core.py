@@ -17,6 +17,7 @@ HUMP_BASE, HUMP_SLOPE = 0.15, 0.25  # resistance/load at load coefficient 0.35, 
 CL_PLANING = 1.35                   # wing lift coefficient while planing with takeoff flap
 PLANING_TRIM = 6.0                  # deg
 K_WETTING = 1.0                     # spray and afterbody wetting on friction
+LAND_RUN_FACTOR = 1.08              # handbook land runs are on average this much longer than the ideal run
 KT = 0.514444  # m/s per knot
 FT = 0.3048
 
@@ -273,6 +274,7 @@ def takeoff(ac: Aircraft, surface: str = "short grass", m: float | None = None, 
         s += vg * dt
         t += dt
     s += 0.7 * (v_lof - headwind)  # rotation
+    s *= 1.0 if surface == "water" else LAND_RUN_FACTOR
     v2 = v_lof * 1.10
     gamma = math.asin(min(0.5, (thrust(p, v2, rho, ac.prop) + assist(v2, t) - drag(ac, v2, rho, m, f_flap, 6.0)) / (m * G)))
     if gamma <= 0.01:

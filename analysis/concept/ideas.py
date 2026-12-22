@@ -103,7 +103,8 @@ def equipment_archs() -> list[tuple]:
     """Hull layout with each idea built in, ready to be re-sized for the same mission."""
     a = HULL_ARCH
     add = lambda kg, f: replace(a, extra_m=a.extra_m + kg, extra_f=a.extra_f + f)
-    return [("Sliding shoe under the hull", add(8, 0.0)), ("Retractable wide skis beside the wheels", add(42, 0.025)),
+    return [("Wings with struts and fabric, instead of clean metal", replace(a, wing_density=5.6, wing_cd=0.0092, strut_f=0.040)),
+            ("Sliding shoe under the hull", add(8, 0.0)), ("Retractable wide skis beside the wheels", add(42, 0.025)),
             ("Side floats that retract, instead of fixed ones", add(20, -0.030)),
             ("Two electric boosters and their battery", add(AIDS[4][1], AIDS[4][2])),
             ("Full hybrid: generator, battery, four propellers", BY_KEY["H"])]

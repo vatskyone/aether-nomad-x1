@@ -10,14 +10,14 @@ from .core import KT, climb_rate, cruise, speed_at_power, stall_speed, takeoff
 from .sizing import Requirements
 
 SPREAD = dict(drag=(0.85, 1.00, 1.20), empty=(0.95, 1.00, 1.12), lift=(0.92, 1.00, 1.05), prop=(0.94, 1.00, 1.04),
-              sfc=(0.95, 1.00, 1.08), hump=(0.90, 1.00, 1.30), span_eff=(0.92, 1.00, 1.05),
-              land_model=(0.95, 1.05, 1.20), water_model=(0.85, 1.00, 1.20), climb_model=(0.80, 0.90, 1.05))
+              sfc=(0.95, 1.00, 1.08), hump=(0.85, 1.00, 1.20), span_eff=(0.92, 1.00, 1.05),
+              land_model=(0.90, 1.00, 1.12), water_model=(0.85, 1.00, 1.20), climb_model=(0.80, 0.90, 1.05))
 # metric: (which way is better, must, goal). Reasons are in docs/registers/requirements.md.
 TARGETS = dict(stall_kt=("low", 45, 38), land_run=("low", 200, 150), land_15m=("low", 330, 280),
                water_run=("low", 300, 250), climb=("high", 3.0, 4.0), range_nm=("high", 300, 400),
                useful=("high", 280, 310), l_100km=("low", 14, 12))
-# The *_model entries carry the scatter seen in validate.py: the model is slightly optimistic on land
-# runs and climb, and spreads about +/-15 % on water runs.
+# The *_model entries carry the scatter seen in validate.py: about +/-10 % on land runs and +/-15 % on water
+# runs, and a climb rate that the model puts slightly too high.
 
 
 def run(n: int = 1500, seed: int = 7) -> dict:

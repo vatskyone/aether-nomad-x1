@@ -4,78 +4,72 @@ Research note, 22 December 2026. This is research, not legal advice.
 
 **Aircraft assumed:** a personal, non-commercial, amateur-built amphibian of original design, with one 119 kW piston engine, 2 seats, 920 kg maximum take-off mass, and a stall at 38 kt with flaps or 46 kt without.
 
-Each statement carries a mark and its source:
-
-- **C, confirmed:** a regulator, law text or official body.
-- **R, reported:** an association, magazine or other secondary source.
-
-Nothing here rests on general knowledge alone. Where no source was found, the text says so. Web pages could not be opened for this study, so even the C statements come from search summaries. Read the linked page before relying on a number.
+Each statement carries its source and a mark: **C** (confirmed) means a regulator, law text or official body, **R** (reported) an association, magazine or other secondary source. Even the C statements come from search summaries, because the pages themselves were not opened. Read the page before relying on a number.
 
 ## The answer
 
-**Register the X1 as an amateur-built aircraft in the builder's home country.** The United States, France, Germany, the United Kingdom and Canada all accept an original design by a private person. The X1 fits every limit found there, apart from a wing-loading check still to do for Canada.
+**Register the X1 as an amateur-built aircraft in the builder's home country.** The United States, France, Germany, the United Kingdom and Canada all accept an original design by a private person, and the X1 fits every limit found there.
 
 **Until the country is known, design to the strictest limits found:**
 
-- 2 seats, piston engine only, day visual flying, as assumed by Germany's simplified procedure (C: [LBA][lba-240-1])
+- 2 seats, piston engine only, day visual flying, as Germany's simplified procedure assumes (C: [LBA][lba-240-1])
 - at most 150 kW, the French limit (C: [Légifrance][fr-cnra])
 - a strength file based on CS-23, the European light-aeroplane code used as a yardstick in Germany and the UK (C: [LBA][lba-240-1], [CAA][uk-1823]).
 
-**The United States asks for the least,** because the FAA does not approve the design (C: [AC 20-27G][ac20-27g]). That leaves safety to the builder, so an independent check by an aeronautical engineer is worth paying for in any country.
+**The United States asks for the least,** because the FAA does not approve the design (C: [AC 20-27G][ac20-27g]). That leaves safety to the builder, so pay an aeronautical engineer for an independent check in any country.
 
 **Keep take-off rockets and small jets out of the basic design.** They bring extra restrictions in the United States, France and Germany.
 
 ## United States: Experimental Amateur-Built
 
-- **Who builds.** Amateurs must do more than half of the fabrication and assembly, for education or recreation. Paid help cannot bring their share below that (C: [FAA][us-ab]).
-- **Inspection.** An FAA inspector or a paid designee (a "DAR") checks the finished aircraft for general airworthiness, using the builder's log and photos (C: [AC 20-27G][ac20-27g]). Since mid-2026, applications reportedly go first to an FAA office, not a local DAR (R: [Kitplanes][kitplanes-2m]).
+- **Who builds.** Amateurs must do more than half of the fabrication and assembly. Paid help cannot bring their share below that (C: [FAA][us-ab]).
+- **Inspection.** An FAA inspector or a paid designee (a "DAR") checks the finished aircraft, using the builder's log and photos (C: [AC 20-27G][ac20-27g]).
 - **Test period ("Phase I").** 25 hours with a certified engine and propeller combination, 40 with any other, so a home-made propeller means 40. A task-based programme can replace the fixed hours (C: [AC 90-89C][ac90-89c]).
-- **Upkeep.** Federal maintenance rules do not cover experimental aircraft (C: [eCFR][43-1]), so anyone may do the work (R: [EAA][eaa-maint]). A yearly inspection must be signed by a licensed mechanic, a trained light-sport repairman, or the builder with a repairman certificate (C: [FAA][us-repairmen]).
-- **Nationality.** The builder's repairman certificate requires US citizenship or permanent residence (C: [FAA][us-repair]). Aircraft registration has similar limits (C: [eCFR][us-reg]).
-- **Sport pilots.** They may now fly aeroplanes that stall at 59 kt or less without flaps, with one passenger (C: [FAA][mosaic-fs]). Homebuilts are reported to be included (R: [Kitplanes][kitplanes-mosaic]). Retractable gear needs an instructor's endorsement; an automatic constant-speed propeller does not (C: [Federal Register][mosaic-fr]).
+- **Upkeep.** The federal maintenance rule does not cover experimental aircraft (C: [eCFR][43-1]), so anyone may do the work (R: [EAA][eaa-maint]). A yearly inspection must be signed by a licensed mechanic, a trained light-sport repairman, or the builder with a repairman certificate (C: [FAA][us-repairmen]).
+- **Nationality.** The builder's repairman certificate requires US citizenship or permanent residence (C: [FAA][us-repair]), and registration has similar limits (C: [eCFR][us-reg]).
+- **Sport pilots** may fly aeroplanes that stall at 59 kt or less without flaps, with one passenger (C: [FAA][mosaic-fs]). Homebuilts are reported to be included (R: [Kitplanes][kitplanes-mosaic]). Retractable gear needs an instructor's endorsement; an automatic constant-speed propeller does not (C: [Federal Register][mosaic-fr]).
 
 ## Europe
 
-EU law leaves amateur-built aircraft to each country. Amateurs must do at least 51% of the work, for their own use and without commercial aim (C: [Irish authority][iaa], [LBA][lba-240-1]).
+EU law leaves amateur-built aircraft to each country, provided amateurs do at least 51% of the work for their own, non-commercial use (C: [Irish authority][iaa], [LBA][lba-240-1]).
 
 **France (certificate "CNRA").** The other homebuilt certificate, CNSK, is for approved commercial kits (C: [ministry][fr-cnsk]).
 
-- A new design needs proof that the wing spar is strong enough. Jets, aerobatic aircraft and those above 150 kW must also justify the wing, tail and engine mount at ultimate load (C: [Légifrance][fr-cnra]). No text found makes a static load test compulsory.
+- A new design needs proof that the wing spar, the wing's main beam, is strong enough. Jets, aerobatic aircraft and those above 150 kW must also justify the wing, tail and engine mount (C: [Légifrance][fr-cnra]). No text found makes a static load test compulsory.
 - The builders' association RSA says an own design is declared as a "prototype", with its calculation file (R: [RSA][rsa-plans]).
-- Test flights stay within 40 km of the airfield (C: [Légifrance][fr-cnra]).
 
-**Germany (one-off approval).** An expert accepted by the aviation authority (LBA) reports at project start, before first flight and before final approval, and may attend load tests. The builder may be the test pilot if the LBA agrees (C: [LBA][lba-240-1]). The builders' association OUV offers inspectors and test help (R: [OUV][ouv]).
+**Germany (one-off approval).** An expert accepted by the aviation authority (LBA) writes three reports, from project start to final approval, and may attend load tests. The builder may be the test pilot if the LBA agrees. Approval normally covers 20 years or 3,000 flight hours and can be extended (C: [LBA][lba-240-1]). The builders' association OUV helps along the way (R: [OUV][ouv]).
 
-**United Kingdom.** The Light Aircraft Association (LAA) reviews designs, but says only the most promising or developed ones go through (R: [LAA][laa-build]). "E Conditions" are for test flying only: a prototype of up to 2,000 kg, for up to 12 months, on a declaration signed by a "competent person" (C: [Air Navigation Order][uk-econd]).
+**United Kingdom.** The Light Aircraft Association (LAA) reviews designs, but says only the most promising or developed ones go through (R: [LAA][laa-build]). "E Conditions" cover test flying only: a prototype of up to 2,000 kg, for up to 12 months, on a declaration signed by a "competent person" (C: [Air Navigation Order][uk-econd]).
 
-**Others, not studied in depth:**
+**Others, not studied in depth** (mass limits and test hours not found):
 
-- **Switzerland:** no type approval if built under the supervision of the association EAS and the authority (C: [FOCA][ch-special]).
-- **Italy:** circular NAV-15F applies (C: [ENAC][it]). Contents not seen.
-- **Spain:** a 1982 order requires a special airworthiness certificate (C: [BOE][es]). Limits not found.
-- **Belgium:** circular AIRW-03 applies (C: [FPS Mobility][be]). Contents not seen.
-- **Netherlands:** changes of mass, engine or propeller must be reported (C: [government][nl]). Build and test rules not found.
+- **Switzerland:** no type approval if supervised by the association EAS and the authority (C: [FOCA][ch-special]).
+- **Italy:** circular NAV-15F applies (C: [ENAC][it]).
+- **Spain:** a 1982 order requires a special airworthiness certificate (C: [BOE][es]).
+- **Belgium:** circular AIRW-03 applies (C: [FPS Mobility][be]).
+- **Netherlands:** changes of mass, engine or propeller must be reported (C: [government][nl]).
 
 ## Canada
 
-The builder is responsible for the design and shows that it meets the Canadian amateur-built standards (C: [Transport Canada][ca-appa]). Wing loading is limited to 65 kg/m² without flaps, and to a formula value of at most 100 kg/m² with flaps (C: [Transport Canada][ca-549b]). At 920 kg, a wing of 14.2 m² or more always passes. One under 9.2 m² never does.
+The builder is responsible for accepting an original design. A standing exemption also allows hired professional help if the builder keeps control (C: [Transport Canada][ca-exempt], [2006 version][ca-std507]). Wing loading, mass divided by wing area, is limited to 65 kg/m² without flaps and to a formula value of at most 100 kg/m² with flaps (C: [Transport Canada][ca-549b]). At 920 kg, any wing of 14.2 m² or more passes. The current concept drawing shows 16.7 m².
 
 ## Flying abroad
 
-- A 1980 European (ECAC) recommendation asks states to accept each other's homebuilts. It is not binding, and many states do not follow it (C: [ECAC][ecac]). In a 2012 survey, Germany and Italy applied it fully and France partly (C, but old: [ECAC][ecac-survey]).
+- A 1980 European (ECAC) recommendation asks states to accept each other's homebuilts, but it is not binding and many do not follow it (C: [ECAC][ecac]). In a 2012 survey, Germany and Italy applied it fully and France partly (C, but old: [ECAC][ecac-survey]).
 - Switzerland needs no permit for homebuilts from ECAC states (C: [FOCA][ch-foreign]). The UK allows short visits (C: [CAA][uk-foreign]). Belgium requires permission and allows 30 days a year (C: [form][be-foreign]).
-- A US homebuilt needs permission from each foreign country (C: [Order 8130.2M][8130-2m]). The US and Canada have standing arrangements for each other's homebuilts (C: [FAA][us-sfa], [Transport Canada][ca-us-val]).
+- The US and Canada have standing arrangements for each other's homebuilts (C: [FAA][us-sfa], [Transport Canada][ca-us-val]).
 
 ## Landing on water, and the pilot rating
 
-- **France:** use outside a seaplane base must be occasional. The department prefect authorises public inland waters, and the maritime prefect the sea. The pilot also needs a personal authorisation (C: [Légifrance][fr-1986]).
+- **France:** use outside a seaplane base must be occasional. The department prefect authorises public inland waters, the maritime prefect the sea. The pilot also needs a personal authorisation (C: [Légifrance][fr-1986]).
 - **Germany:** landing outside an approved airfield needs the owner's consent and an official permit (C: [aviation act][luftvg25]).
 - **United States:** state, local and land-management bodies decide, so rules change from lake to lake (C: [FAA handbook][us-seaplane-hb]).
 - **Ratings:** US pilots take a practical test, with no minimum hours found (C: [private][61-63], [sport][61-321]). The EU light aircraft licence can include seaplanes up to 2,000 kg (C: [EUR-Lex][lapl]). The UK requires differences training and a seamanship exam (C: [Air Navigation Order][uk-ano]). Canada requires 7 hours of training (C: [Transport Canada][ca-421]).
 
 ## Design evidence, and who signs
 
-No rule found requires a licensed engineer's signature. What differs is who must be convinced: nobody in the United States, the inspection body OSAC in France, an accepted expert in Germany, LAA engineers in the UK. In Canada the builder answers for the design.
+No rule found requires a licensed engineer's signature. What differs is who must be convinced: the inspection body OSAC in France, an accepted expert in Germany, LAA engineers in the UK. In the United States and Canada the builder answers for the design.
 
 One recommended file would serve everywhere:
 
@@ -86,45 +80,44 @@ One recommended file would serve everywhere:
 
 ## Parachutes, rockets and jets
 
-- **Ballistic parachutes** are accepted. The French note asks for a parachute matched to maximum mass and speed, attachments with a 1.5 safety factor, a red handle and an outside plate marking the rocket (C: [OSAC][osac-chute]). US guidance asks for danger labels for rescuers (C: [AC 45-4][ac45-4]).
-- **Take-off rockets.** No approval path was found in any country. The FAA lists rocket-powered aircraft as high-risk and calls for operating limits, such as no passengers (C: [Order 8130.2L][8130-2l]; still listed in [8130.2M][8130-2m]).
-- **Small jets.** France asks for extra strength proof (C: [Légifrance][fr-cnra]), and Germany's simplified procedure excludes them (C: [LBA][lba-240-1]). A US pilot needs a type rating for a turbojet-powered aeroplane, and the exemption for experimental aircraft ends when a passenger is aboard (C: [eCFR][61-31]).
+- **Ballistic parachutes** are accepted in France if the parachute matches the maximum mass and speed and its attachments carry a 1.5 safety factor (C: [OSAC][osac-chute]). US guidance asks for danger labels for rescuers (C: [AC 45-4][ac45-4]).
+- **Take-off rockets.** No approval path was found in any country. The FAA lists rocket-powered aircraft as high-risk and calls for operating limits, such as no passengers (C: [Order 8130.2L][8130-2l]; still listed in [8130.2M][8130-2m]). Whether small boosters count was not found.
+- **Small jets.** France asks for extra strength proof (C: [Légifrance][fr-cnra]). Germany's simplified procedure excludes them (C: [LBA][lba-240-1]). In the US, the pilot of an experimental turbojet needs a type rating to carry a passenger (C: [eCFR][61-31]).
 
 ## If it is ever sold
 
-Selling factory-built X1s would mean leaving the amateur-built route.
+Selling ends the amateur-built route. In the US, even a prototype built to prove a kit does not qualify (C: [AC 20-27G][ac20-27g]).
 
 - **United States:** since 24 July 2026 the light-sport category allows 4 seats, a 61 kt stall with flaps, and any mass (C: [eCFR][22-100]). The X1 fits. So would a 1,500 kg 4-seater within that stall speed.
-- **EU:** a manufacturer can declare the design of a non-jet aeroplane of up to 1,200 kg and 2 seats. A 4-seater of up to 2,000 kg needs a type certificate, a full design approval (C: [Regulation 2022/1358][eu-21l]).
-- **Microlight classes** are too light: 600 kg, or 650 kg on water, in the UK (C: [CAA][uk-microlight]) and the EU countries that use this option (C: [EASA][eu-optout]). France stays at 500 kg, plus 25 kg with a parachute and 45 kg on water (C: [Légifrance][fr-ulm]). Its heavier "ULM-S" class is for turbine aircraft (C: [Légifrance][fr-ulms]).
+- **EU:** a manufacturer can declare the design of a non-jet aeroplane of up to 1,200 kg and 2 seats. A 4-seater of up to 2,000 kg needs full design approval, a type certificate (C: [Regulation 2022/1358][eu-21l]).
+- **Microlight classes** are too light: 600 kg, or 650 kg on water, in the UK and some EU countries (C: [CAA][uk-microlight], [EASA][eu-optout]). France stays at 500 kg, plus 25 kg with a parachute and 45 kg on water (C: [Légifrance][fr-ulm]).
 
 ## Confirm with the authority
 
-1. **Home country:** who may register, and the current national rules.
-2. **France:** whether a spar calculation is enough. A July 2026 order reportedly changed the restricted-certificate rules (R: [law firm][fr-2026]).
-3. **Germany:** test hours, and whether a retractable-gear amphibian stays in the simplified procedure. Sources conflict on the test permit's length, 6 or 12 months.
-4. **UK:** whether the LAA would take on this design, and any mass limit.
-5. **Canada:** which mass limit applies. Sources give 1,800 kg, an older 2,272 kg, and an exemption that lifts the limit (C: [Transport Canada][ca-exempt]).
-6. **FAA:** whether boost rockets or jets change the aircraft's class or the pilot rating.
-7. **Any country:** explosives rules for take-off rockets. Nothing usable was found.
+1. **France:** whether a spar calculation is enough. A July 2026 order reportedly changed the restricted-certificate rules (R: [law firm][fr-2026]).
+2. **Germany:** test hours, upkeep rules, and whether a retractable-gear amphibian stays in the simplified procedure. Sources conflict on the test permit: 6 months (C: [LBA][lba-240-1]), or 12 in a legal text the LBA quotes.
+3. **UK:** whether the LAA would take on this design, any mass limit, and access to water.
+4. **Canada:** which limits apply, the standard's or the exemption's.
+5. **United States:** whether boosters change the aircraft's class or the pilot rating.
+6. **Any country:** explosives rules for take-off rockets. Nothing usable was found.
 
 ## Comparison table
 
-Switzerland, Italy, Spain, Belgium and the Netherlands are left out because too little was found to fill a row.
+The five smaller European countries are missing because too little was found.
 
 | Country | Max mass and seats | Original design allowed? | Design evidence | Inspections | Test hours | Who maintains | Flying abroad |
 |---|---|---|---|---|---|---|---|
-| **USA** | None found on FAA pages | Yes, not approved by the FAA (C: [AC 20-27G][ac20-27g]) | None required by the FAA | One, when finished (C: [AC 20-27G][ac20-27g]) | 25, 40 or task-based (C: [AC 90-89C][ac90-89c]) | Anyone (R: [EAA][eaa-maint]); yearly inspection by qualified signer (C: [FAA][us-repairmen]) | Permission per country (C: [8130.2M][8130-2m]) |
-| **France** | 4 seats, 150 kW; no mass limit found (C: [Légifrance][fr-cnra]) | Yes (C: [ministry][fr-cnra-min]) | Wing-spar strength; more for jets or above 150 kW (C: [Légifrance][fr-cnra]) | Two: before covering, before first flight (C: [ministry][fr-cnra-min]) | 15 hours and 50 landings (C: [Légifrance][fr-cnra]) | Builder, owner or approved shop (C: [ministry][fr-cnra-min]) | France, or states with an agreement (C: [ministry][fr-cnra-min]) |
+| **USA** | No limit found on FAA pages | Yes, not approved by the FAA (C: [AC 20-27G][ac20-27g]) | Build log and photos; no strength proof found (C: [AC 20-27G][ac20-27g]) | One, when finished (C: [AC 20-27G][ac20-27g]) | 25, 40 or task-based (C: [AC 90-89C][ac90-89c]) | Anyone (R: [EAA][eaa-maint]); yearly inspection by a qualified signer (C: [FAA][us-repairmen]) | Permission per country (C: [8130.2M][8130-2m]) |
+| **France** | 4 seats, 150 kW; no mass or wing-loading limit found (C: [Légifrance][fr-cnra]) | Yes (C: [Légifrance][fr-cnra]) | Wing-spar strength; more for jets or above 150 kW (C: [Légifrance][fr-cnra]) | Two: before covering, before first flight (C: [OSAC][osac-cnra]) | 15 hours and 50 landings, within 40 km of the airfield (C: [Légifrance][fr-cnra]) | Builder, owner or approved shop (C: [ministry][fr-cnra-min]) | France, or states with an agreement (C: [ministry][fr-cnra-min]) |
 | **Germany** | 2 seats in the simplified procedure; no mass limit found (C: [LBA][lba-240-1]) | Yes (C: [LBA][lba-240-1]) | Strength file to CS-23, reviewed in three expert reports (C: [LBA][lba-240-1]) | Accepted inspector during the build, plus expert visits (C: [LBA][lba-240-1]) | Set per project; no fixed number found | Not found | Test flights in Germany only (C: [LBA][lba-240-1]); then per country |
-| **UK** | 4 seats; no mass limit found (C: [CAP 659][uk-659]). E Conditions: 2,000 kg (C: [Order][uk-econd]) | Yes, but the LAA takes few (R: [LAA][laa-build]) | Strength calculations, part tests and flight tests (C: [CAA][uk-1823]) | LAA inspector (R: [LAA][laa-build]) | 25 or 40, as in the US (C: [CAP 659][uk-659]) | Owner, with an LAA inspector (R: [LAA][laa-maint]) | Per country; ECAC recommendation helps |
-| **Canada** | 1,800 kg and 3 seats plus pilot, unless exempted (C: [Transport Canada][ca-exempt]) | Yes, builder responsible (C: [Transport Canada][ca-appa]) | Compliance with Canadian standards; climb test (C: [Transport Canada][ca-appa], [MD-RA][ca-mdra]) | Two: before closing, before first flight (C: [MD-RA][ca-mdra]) | 25, without passengers (R: [EAA][ca-eaa]) | Owner may do and sign the work (C: [Justice Laws][ca-571]) | US: standing FAA authorisation (C: [FAA][us-sfa]) |
+| **UK** | 4 seats; no mass limit found (C: [CAP 659][uk-659]). E Conditions: 2,000 kg (C: [Order][uk-econd]) | Yes, but the LAA takes few (R: [LAA][laa-build]) | Strength calculations, part tests and flight tests (C: [CAA][uk-1823]) | LAA inspector during the build; LAA sign-off before first flight (R: [LAA][laa-tl103]) | 25 or 40, as in the US (C: [CAP 659][uk-659]) | Owner, with an LAA inspector (R: [LAA][laa-maint]) | Per country, helped by the ECAC recommendation (C: [ECAC][ecac]) |
+| **Canada** | 1,800 kg and 3 seats plus pilot in the standard (C: [Chapter 549][ca-549b]); 2,272 kg under the exemption (C: [Appendix A][ca-appa]) | Yes, builder responsible (C: [2006 version][ca-std507]) | Compliance with the Canadian standards (C: [Appendix A][ca-appa]); climb test (C: [MD-RA][ca-mdra]) | Two: before closing, before first flight (C: [MD-RA][ca-mdra]) | 25, without passengers (R: [EAA][ca-eaa]) | Owner may do and sign the work (C: [Justice Laws][ca-571]) | US: standing FAA authorisation (C: [FAA][us-sfa]) |
 
 [22-100]: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-22/subpart-B/section-22.100
 [43-1]: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/section-43.1
 [61-31]: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-A/section-61.31
-[61-63]: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-B/section-61.63
 [61-321]: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-J/section-61.321
+[61-63]: https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61/subpart-B/section-61.63
 [8130-2l]: https://www.faa.gov/documentLibrary/media/Order/Order_8130.2L.pdf
 [8130-2m]: https://www.faa.gov/documentLibrary/media/Order/Order_8130.2M.pdf
 [ac20-27g]: https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-27G.pdf
@@ -139,6 +132,7 @@ Switzerland, Italy, Spain, Belgium and the Netherlands are left out because too 
 [ca-eaa]: https://www.eaa.org/eaa/news-and-publications/eaa-news-and-aviation-news/bits-and-pieces-newsletter/05-12-2021-amateur-built-flight-testing
 [ca-exempt]: https://tc.canada.ca/en/aviation/reference-centre/exemptions-canadian-aviation-regulations-cars/exemption-section-54901-canadian-aviation-regulations-chapter-549-airworthiness-manual-airworthiness-standards-amateur-built-aircraft-1
 [ca-mdra]: https://www.md-ra.com/en/construction_procedure.html
+[ca-std507]: https://www.md-ra.com/pdfs/STD_507_AUG_06.pdf
 [ca-us-val]: https://tc.canada.ca/en/aviation/aircraft-airworthiness/recreational-aircraft-airworthiness/standardised-validation-special-airworthiness-certificate-experimental-purpose-operating-united-states-registered-amateur-built-aircraft-canadian-airspace
 [ch-foreign]: https://www.bazl.admin.ch/en/foreign-aircraft-that-belong-to-special-categories
 [ch-special]: https://www.bazl.admin.ch/bazl/en/home/luftfahrzeuge/entwicklung--herstellung---baumuster/luftfahrzeuge-der-sonderkategorie.html
@@ -148,7 +142,7 @@ Switzerland, Italy, Spain, Belgium and the Netherlands are left out because too 
 [ecac]: https://ecac-ceac.org/activities/safety/ecac-recommendations-on-home-built-1980-and-historical-2016-aircraft
 [ecac-survey]: https://www.ecac-ceac.org/images/activities/safety/Survey_Results_Implementation_status_of_ECAC_Recommendation_on_home-built_aircraft_1980.pdf
 [es]: https://www.boe.es/buscar/pdf/1982/BOE-A-1982-13477-consolidado.pdf
-[eu-21l]: https://eur-lex.europa.eu/eli/reg_del/2022/1358/oj/eng/pdf
+[eu-21l]: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R1358&from=EN
 [eu-optout]: https://www.easa.europa.eu/en/node/101982
 [far23-755]: https://www.govinfo.gov/content/pkg/CFR-2013-title14-vol1/pdf/CFR-2013-title14-vol1-sec23-751.pdf
 [fr-1986]: https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000663970/2024-07-08
@@ -157,13 +151,12 @@ Switzerland, Italy, Spain, Belgium and the Netherlands are left out because too 
 [fr-cnra-min]: https://www.ecologie.gouv.fr/politiques-publiques/aeronefs-construction-amateur-cnra
 [fr-cnsk]: https://www.ecologie.gouv.fr/politiques-publiques/aeronefs-kit-cnsk
 [fr-ulm]: https://www.legifrance.gouv.fr/loda/id/LEGITEXT000005626846
-[fr-ulms]: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050187627
 [iaa]: <https://www.iaa.ie/general-aviation/aircraft-categories/helicopters/aircraft-(incl-helicopters)-not-affected-by-easa-regulations>
 [it]: https://www.enac.gov.it/la-normativa/normativa-enac/circolari/serie-nav/nav-15f
-[kitplanes-2m]: https://www.kitplanes.com/faa-order-8130-2m-homebuilders/
 [kitplanes-mosaic]: https://www.kitplanes.com/mosaic-is-here-what-it-means-for-homebuilts/
 [laa-build]: https://www.lightaircraftassociation.co.uk/building-aircraft
 [laa-maint]: http://mar2013.lightaircraftassociation.co.uk/2017/Magazine/Jan/article%20FD.pdf
+[laa-tl103]: http://mar2013.lightaircraftassociation.co.uk/engineering/TechnicalLeaflets/Building,%20Buying%20or%20Importing/TL%201.03%20Docs%20to%20be%20submitted%20on%20completion%20of%20project.pdf
 [lapl]: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02011R1178-20260430
 [lba-240-1]: https://www.lba.de/SharedDocs/Downloads/DE/T/T3/Einzelstuecken/OUV_Merkblatt_240-1.pdf?__blob=publicationFile&v=6
 [luftvg25]: https://www.gesetze-im-internet.de/luftvg/__25.html
@@ -171,6 +164,7 @@ Switzerland, Italy, Spain, Belgium and the Netherlands are left out because too 
 [mosaic-fs]: https://www.faa.gov/newsroom/fact_sheets/MOSAIC_Fact_Sheet.pdf
 [nl]: https://government.nl/topics/aviation/recreational-flying/notification-of-modification-of-self-built-aircraft
 [osac-chute]: https://osac.aero/sites/default/files/2021-10/Note_technique_Parachute_CNRA.pdf
+[osac-cnra]: https://osac.aero/clients/usagers-de-laviation-generale/aeronefs-de-construction-amateur
 [ouv]: https://ouv.de/ueber-die-ouv-flugzeuge-selber-bauen-und-zulassen/
 [rsa-plans]: https://www.rsafrance.com/index.php/component/k2/item/18-construire-sur-plans
 [uk-1823]: https://consultations.caa.co.uk/ga/training-uk-national-permit-aeroplanes/user_uploads/cap1823trainingaeroplaneconsultation.pdf

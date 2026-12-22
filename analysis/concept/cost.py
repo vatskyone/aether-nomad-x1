@@ -38,11 +38,11 @@ def diy_owner(lph: float) -> Ownership:
 
 # Cash to build one aircraft, USD: (item, low, likely, high). Estimates, not quotes.
 BUILD = [
-    ("Engine with exhaust, cooling and wiring", 28000, 58000, 70000), ("Propeller, constant speed", 6000, 12000, 20000),
+    ("Engine with exhaust, cooling and wiring", 38000, 65000, 78000), ("Propeller, constant speed", 6000, 12000, 20000),
     ("Hull, side floats and tail: glass, foam, resin", 9000, 14000, 22000), ("Wings, flaps and ailerons", 8000, 12000, 18000),
     ("Landing gear, wheels, brakes, retraction", 5000, 8000, 14000), ("Controls, fuel system, hardware", 5000, 8000, 13000),
     ("Windscreen, doors, seats, sleeping floor", 3000, 5000, 9000), ("Instruments, radio, transponder, sensors", 6000, 12000, 22000),
-    ("Parachute", 5500, 7000, 9000), ("Tools, moulds, jigs and test pieces", 6000, 12000, 25000),
+    ("Parachute", 10000, 13000, 19000), ("Tools, moulds, jigs and test pieces", 6000, 12000, 25000),
     ("Paint and corrosion protection", 2000, 4000, 8000), ("Scale models, mock-up", 1500, 3000, 6000),
     ("Professional design review and load tests", 5000, 15000, 40000), ("Inspections, registration, test-flight insurance", 3000, 6000, 12000)]
 CONTINGENCY = 0.20
