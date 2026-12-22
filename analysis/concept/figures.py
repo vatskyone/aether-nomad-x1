@@ -248,6 +248,28 @@ def sleeping(res, path):
     s.save(path)
 
 
+def cabin_frames(res, path):
+    """Inside outline of each mock-up frame, seen from the front."""
+    rows = res["workshop"]["cabin"]
+    s = Svg(1000, 664, "Six frames for the cabin mock-up",
+            "Inside shape seen from the front, all at one scale. Dimensions in millimetres, heights from the floor.")
+    k = 165.0
+    for i, r in enumerate(rows):
+        cx, y0 = 190 + 310 * (i % 3), 340 + 262 * (i // 3)
+        P = lambda y, z: (cx + k * y, y0 - k * z)
+        fw, dw, rw, dh, rh = (r[n] for n in ("floor_width", "width_at_side_height", "roof_width", "side_height", "roof_height"))
+        s.path([P(-fw / 2, 0), P(-dw / 2, dh), P(-rw / 2, rh), P(rw / 2, rh), P(dw / 2, dh), P(fw / 2, 0)], INK, 2.0, "#FFFFFF", True)
+        s.line(*P(-dw / 2, dh), *P(dw / 2, dh), GRID, 1)
+        s.text(cx, P(0, rh)[1] - 8, f"roof {1000 * rw:.0f} wide, {1000 * rh:.0f} high", 11.5, INK, "middle")
+        words = f"{1000 * dw:.0f} wide at {1000 * dh:.0f} high"
+        for n, line in enumerate([words] if dw > 0.9 else words.split(" at ")):
+            s.text(cx, P(0, dh)[1] + 15 + 15 * n, line if n == 0 else "at " + line, 11.5, INK, "middle")
+        s.text(cx, y0 - 8, f"floor {1000 * fw:.0f}", 11.5, INK, "middle")
+        s.text(cx, y0 + 20, f'Frame {r["frame"]}', 13, INK, "middle", 600)
+        s.text(cx, y0 + 36, "front of the cabin" if i == 0 else f'{1000 * r["from_first_frame"]:.0f} mm behind frame 1', 11.5, MUTED, "middle")
+    s.save(path)
+
+
 def three_view(res, path):
     """Side, top and front views generated from the same numbers the analysis uses."""
     s = Svg(1200, 950, "X1 baseline B0: layout sketch",
@@ -333,5 +355,5 @@ def three_view(res, path):
 def write_all(res, out: Path):
     for name, draw in {"layout-comparison": candidates, "wish-price": wishes, "stall-speed": stall_sweep, "cost-per-hour": cost,
                        "baseline-three-view": three_view, "takeoff-aids": takeoff_aids, "propeller-choice": propeller,
-                       "sleeping-space": sleeping}.items():
+                       "sleeping-space": sleeping, "cabin-frames": cabin_frames}.items():
         draw(res, out / f"{name}.svg")

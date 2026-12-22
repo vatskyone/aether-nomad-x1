@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 664" width="1000" height="664" role="img" aria-label="Six frames for the cabin mock-up">
+<rect x="0.0" y="0.0" width="1000.0" height="664.0" rx="0" fill="#F7F6F1" />
+<text x="32.0" y="40.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#191D21" text-anchor="start">Six frames for the cabin mock-up</text>
+<text x="32.0" y="62.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6369" text-anchor="start">Inside shape seen from the front, all at one scale. Dimensions in millimetres, heights from the floor.</text>
+<path d="M116.5 340.0 L95.9 232.8 L124.0 232.8 L256.0 232.8 L284.1 232.8 L263.5 340.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="95.9" y1="232.8" x2="284.1" y2="232.8" stroke="#DAD8CE" stroke-width="1"/>
+<text x="190.0" y="224.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">roof 800 wide, 650 high</text>
+<text x="190.0" y="247.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">1140 wide at 650 high</text>
+<text x="190.0" y="332.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">floor 891</text>
+<text x="190.0" y="360.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="middle">Frame 1</text>
+<text x="190.0" y="376.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">front of the cabin</text>
+<path d="M409.3 340.0 L399.9 227.8 L434.0 193.0 L566.0 193.0 L600.1 227.8 L590.7 340.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="399.9" y1="227.8" x2="600.1" y2="227.8" stroke="#DAD8CE" stroke-width="1"/>
+<text x="500.0" y="185.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">roof 800 wide, 891 high</text>
+<text x="500.0" y="242.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">1213 wide at 680 high</text>
+<text x="500.0" y="332.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">floor 1099</text>
+<text x="500.0" y="360.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="middle">Frame 2</text>
+<text x="500.0" y="376.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">500 mm behind frame 1</text>
+<path d="M718.1 340.0 L709.4 227.8 L744.0 145.3 L876.0 145.3 L910.6 227.8 L901.9 340.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="709.4" y1="227.8" x2="910.6" y2="227.8" stroke="#DAD8CE" stroke-width="1"/>
+<text x="810.0" y="137.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">roof 800 wide, 1180 high</text>
+<text x="810.0" y="242.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">1220 wide at 680 high</text>
+<text x="810.0" y="332.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">floor 1114</text>
+<text x="810.0" y="360.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="middle">Frame 3</text>
+<text x="810.0" y="376.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">1100 mm behind frame 1</text>
+<path d="M98.2 602.0 L91.4 489.8 L124.0 407.3 L256.0 407.3 L288.6 489.8 L281.8 602.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="91.4" y1="489.8" x2="288.6" y2="489.8" stroke="#DAD8CE" stroke-width="1"/>
+<text x="190.0" y="399.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">roof 800 wide, 1180 high</text>
+<text x="190.0" y="504.8" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">1195 wide at 680 high</text>
+<text x="190.0" y="594.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">floor 1112</text>
+<text x="190.0" y="622.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="middle">Frame 4</text>
+<text x="190.0" y="638.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">1850 mm behind frame 1</text>
+<path d="M426.6 602.0 L419.8 505.3 L434.0 445.2 L566.0 445.2 L580.2 505.3 L573.4 602.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="419.8" y1="505.3" x2="580.2" y2="505.3" stroke="#DAD8CE" stroke-width="1"/>
+<text x="500.0" y="437.2" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">roof 800 wide, 950 high</text>
+<text x="500.0" y="520.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">972 wide at 586 high</text>
+<text x="500.0" y="594.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">floor 889</text>
+<text x="500.0" y="622.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="middle">Frame 5</text>
+<text x="500.0" y="638.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">2500 mm behind frame 1</text>
+<path d="M775.7 602.0 L750.6 517.4 L750.6 501.4 L869.4 501.4 L869.4 517.4 L844.3 602.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="750.6" y1="517.4" x2="869.4" y2="517.4" stroke="#DAD8CE" stroke-width="1"/>
+<text x="810.0" y="493.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">roof 720 wide, 610 high</text>
+<text x="810.0" y="532.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">720 wide</text>
+<text x="810.0" y="547.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">at 512 high</text>
+<text x="810.0" y="594.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#191D21" text-anchor="middle">floor 415</text>
+<text x="810.0" y="622.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="middle">Frame 6</text>
+<text x="810.0" y="638.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">3100 mm behind frame 1</text>
+</svg>

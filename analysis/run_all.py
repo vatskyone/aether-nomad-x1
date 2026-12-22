@@ -6,7 +6,7 @@ from pathlib import Path
 
 import validate
 from concept import baseline as b
-from concept import assumptions, cost, figures, ideas, propeller
+from concept import assumptions, cost, figures, ideas, propeller, workshop
 from concept.benchmarks import ENGINE_CHOICE
 from concept.core import (KT, MU, RHO0, climb_rate, cruise, landing, speed_at_power, stall_speed, takeoff, thrust)
 from concept.sizing import BY_KEY, CANDIDATES, Requirements, close, drag_area
@@ -16,6 +16,7 @@ from concept.uncertainty import run as monte_carlo
 OUT = Path(__file__).parent / "results"
 FIG = Path(__file__).parents[1] / "docs" / "figures"
 REG = Path(__file__).parents[1] / "docs" / "registers"
+GUIDES = Path(__file__).parents[1] / "docs" / "guides"
 
 
 def brief(x):
@@ -73,9 +74,6 @@ def baseline_checks(res, req):
         righting_arm_no_sponsons_mm={h: 1000 * b.righting_arm(mm, x, z, h, False) for h in (2, 5, 8)})
     res["flooding"] = b.flood_cases()
     res["cabin"] = b.cabin_space()
-    k = 4.0  # Froude scaling for the first free-flying model
-    res["quarter_scale"] = dict(mass=m / k**3, span=b.SPAN / k, length=8.5 / k, stall_kt=res["baseline"]["stall_kt"] / k**0.5,
-                                static_thrust_n=thrust(1000 * ac.engine.p_to, 0.5, RHO0, ac.prop) / k**3, prop_d=b.PROP_D / k)
 
 
 def money(res):
@@ -99,11 +97,13 @@ def main():
                         takeoff_aids=ideas.takeoff_aids(), batteries=ideas.batteries(), snow=ideas.snow(), kilo=ideas.kilo_prices(),
                         propeller=propeller.study())
     money(res)
+    res["workshop"] = dict(cabin=workshop.cabin_frames(), tenth_scale=workshop.model_targets(10.0), quarter_scale=workshop.model_targets(4.0))
     OUT.mkdir(exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     figures.write_all(res, FIG)
     assumptions.write(REG)
+    workshop.write(GUIDES)
     return res
 
 

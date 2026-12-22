@@ -1,0 +1,7 @@
+frame,from_first_frame_mm,floor_width_mm,side_height_mm,width_at_side_height_mm,roof_height_mm,roof_width_mm
+1,0,891,650,1140,650,800
+2,500,1099,680,1213,891,800
+3,1100,1114,680,1220,1180,800
+4,1850,1112,680,1195,1180,800
+5,2500,889,586,972,950,800
+6,3100,415,512,720,610,720

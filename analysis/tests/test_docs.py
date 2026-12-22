@@ -40,7 +40,7 @@ def quotes(r):
     yield "PLAN.md", f"about USD {own[100]:.0f} per hour"
     yield "PLAN.md", f"it is about {own[50]:.0f}."
     yield "PLAN.md", f"to about {five(aid['100 kg less on board']['grass'])} m, and a 10-knot headwind to {five(aid['10 kt headwind']['grass'])} m"
-    yield "PLAN.md", f"model** of {r['quarter_scale']['mass']:.1f} kg"
+    yield "PLAN.md", f"model** of {r['workshop']['quarter_scale']['mass']:.1f} kg"
     for v in ("80", "90", "100", "110"):
         yield "PLAN.md", f"{b['cruise'][v]['l_100km']:.1f} "
 
