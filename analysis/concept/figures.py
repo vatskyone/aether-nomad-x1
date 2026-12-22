@@ -126,7 +126,7 @@ def stall_sweep(res, path):
 
 
 def cost(res, path):
-    rows = [r for r in res["cost"] if r["case"] == "Self-built"] + [r for r in res["cost"] if r["case"] == "Fully insured, paid work" and r["hours"] == 100]
+    rows = [r for r in res["cost"] if r["case"].startswith("Self-built") and (r["hours"] == 100 or r["case"] == "Self-built")] + [r for r in res["cost"] if r["case"] == "Fully insured, paid work" and r["hours"] == 100]
     parts = [("insurance", "Insurance", RED), ("maintenance", "Maintenance", BAR), ("engine_reserve", "Engine and propeller reserve", SOFT),
              ("fuel", "Fuel", WATER), ("storage", "Storage and other", "#A9A493")]
     s = Svg(960, 352, "Doing the work yourself halves the hourly cost",
@@ -151,9 +151,87 @@ def cost(res, path):
     s.save(path)
 
 
+def wheels(res, path):
+    """Take-off run on each surface for three tyre sizes: one dot per size."""
+    rows, order = res["ideas"]["wheels"], ("short grass", "rough dirt track", "gravel", "firm sand", "long grass", "soft wet ground", "soft sand")
+    s = Svg(960, 470, "Big soft wheels change little on firm ground and a lot on soft ground",
+            f"Take-off run at full load ({b.MTOW:.0f} kg), sea level, no wind. Same aircraft, three tyre sizes, with their pressure on the ground.")
+    x0, W, top, cols = 172, 700, 400, (BAR, RED, WATER)
+    X = lambda v: x0 + W * v / top
+    x = x0
+    for r, c in zip(rows, cols):
+        s.circle(x + 5, 90, 5.5, c, PAPER, 1.5)
+        label = f'{r["name"]}, {r["pressure_kpa"]} kPa'
+        s.text(x + 16, 94, label, 12.5, weight=600 if r["chosen"] else 400)
+        x += 34 + 6.6 * len(label)
+    y0 = 128
+    for g in range(0, top + 1, 100):
+        s.line(X(g), y0 - 12, X(g), y0 + 40 * len(order) - 14)
+        s.text(X(g), y0 + 40 * len(order) + 4, f"{g} m", 11.5, MUTED, "middle")
+    for i, k in enumerate(order):
+        y, v = y0 + 6 + 40 * i, [r["run"][k] for r in rows]
+        s.text(32, y + 4, k[0].upper() + k[1:], 12.5)
+        s.line(X(min(v)), y, X(max(v)), y, SOFT, 3)
+        for q, c in list(zip(v, cols))[::-1]:
+            s.circle(X(q), y, 6, c, PAPER, 1.8)
+        if max(v) - min(v) > 45:
+            s.text(X(v[0]) + 12, y + 4, f"{v[0]:.0f}", 12.5)
+            s.text(X(v[1]), y - 11, f"{v[1]:.0f}", 12.5, anchor="middle", weight=600)
+            s.text(X(v[2]) - 12, y + 4, f"{v[2]:.0f}", 12.5, anchor="end")
+        else:
+            s.text(X(max(v)) + 12, y + 4, f"{min(v):.0f}" if max(v) - min(v) < 4 else f"{min(v):.0f} to {max(v):.0f}", 12.5)
+    s.text(32, 452, "Soft ground varies from one step to the next: treat these as comparisons, not as promises.", 12, MUTED)
+    s.save(path)
+
+
+def build_money(res, path):
+    """What each part of the build costs: comfortable version as a bar, thrifty version as a second bar."""
+    rows, c = sorted(res["build_cost"]["items"], key=lambda r: -r["likely"]), res["build_cost"]
+    s = Svg(960, 152 + 34 * len(rows), "The engine costs more than all the raw materials together",
+            "Cost to build one aircraft, USD, before 20 % for surprises. Own estimates, no quotes yet.")
+    x0, W, top = 372, 380, max(r["likely"] for r in rows)
+    for x, col, t in ((x0, BAR, "Comfortable version"), (x0 + 170, RED, "Thrifty version")):
+        s.rect(x, 82, 12, 12, col, 2)
+        s.text(x + 18, 93, t, 12.5)
+    for i, r in enumerate(rows):
+        y = 112 + 34 * i
+        s.text(32, y + 14, r["item"], 12.5)
+        s.bar(x0, y, W * r["likely"] / top, 9, BAR)
+        s.bar(x0, y + 11, W * r["thrifty"] / top, 9, RED)
+        s.text(x0 + W * r["likely"] / top + 10, y + 14, f'{r["likely"]:,.0f}  \u2192  {r["thrifty"]:,.0f}', 12.5)
+    y = 112 + 34 * len(rows) + 14
+    s.text(32, y, f'Total with 20 % for surprises: about {1000 * round(c["likely"] / 1000):,.0f} against {1000 * round(c["thrifty"] / 1000):,.0f}', 13, weight=600)
+    s.save(path)
+
+
+def snow_lean(res, path):
+    """Front view on hard snow: keel alone, and with side supports level with the keel."""
+    snow, q = res["ideas"]["snow"], b.SPONSON
+    lean = snow["lean_deg"][snow["first_contact"]]
+    s = Svg(1000, 372, "On hard snow the belly alone is not enough",
+            "Front view, sliding on the keel. Without side supports the aircraft tips over until a wing touches the snow.")
+    k, gz = 34.0, 268
+    for cx, a, name in ((262, lean, f"Keel only: leans {lean:.0f} degrees, wing tip down"), (742, 0.0, "Supports level with the keel: stands straight")):
+        t = math.radians(a)
+        F = lambda y, z: (cx + k * (y * math.cos(t) + z * math.sin(t)), gz - k * (-y * math.sin(t) + z * math.cos(t)))
+        s.line(cx - 226, gz, cx + 226, gz, WATER, 2)
+        for g in (1, -1):
+            s.path([F(0, 1.58), F(g * 6, 1.79), F(g * 6, 1.93), F(0, 1.78)], INK, 1.3, "#2B3136", True)
+            s.line(*F(g * b.STRUT[0][1], b.STRUT[0][2]), *F(g * b.STRUT[1][1], b.STRUT[1][2]), INK, 2.4)
+            s.path([F(g * q["y0"], q["z_in"]), F(g * q["y1"], q["z_out"]), F(g * q["y1"], q["z_top"]), F(g * q["y0"], q["z_top"])], INK, 1.2, "#E4E2D8", True)
+            if not a:
+                s.path([F(g * 0.80, 0.0), F(g * 1.24, 0.0), F(g * 1.24, 0.10), F(g * 0.80, 0.10)], RED, 1.2, RED, True)
+                s.line(*F(g * 1.02, 0.10), *F(g * 1.02, 0.40), RED, 3)
+        s.path([F(*p) for p in [(0, 0), (0.6, 0.22), (0.66, 1.0), (0.56, 1.5), (0, 1.6), (-0.56, 1.5), (-0.66, 1.0), (-0.6, 0.22)]], INK, 1.5, "#FFFFFF", True)
+        s.circle(*F(0, b.PROP_Z), k * b.PROP_D / 2, "none", MUTED, 1.2, "4 4")
+        s.text(cx, gz + 34, name, 13, INK, "middle", 600)
+    s.text(500, 346, "Red: tyre held at keel height, or a side ski. In soft snow the hull sinks in and the side floats steady it.", 12, MUTED, "middle")
+    s.save(path)
+
+
 def takeoff_aids(res, path):
     rows = res["ideas"]["takeoff_aids"]
-    s = Svg(1040, 128 + 34 * len(rows), "Two electric boosters help as much as two small jets",
+    s = Svg(1040, 128 + 34 * len(rows), "Flying lighter or into wind beats most take-off aids",
             "Model results for the baseline at full load, with the weight of each aid on board.")
     x0, w = 344, 300
     top = max(r["grass"] for r in rows)
@@ -162,7 +240,7 @@ def takeoff_aids(res, path):
     s.text(850, 94, "Added kg", 12.5, MUTED, "end", 600)
     s.text(1008, 94, "Pushes if engine stops", 12.5, MUTED, "end", 600)
     for i, r in enumerate(rows):
-        y, pick = 106 + 34 * i, "electric folding" in r["name"]
+        y, pick = 106 + 34 * i, r["name"].startswith(("10 kt", "100 kg"))
         s.text(32, y + 14, r["name"], 12.5, weight=600 if pick else 400)
         L = w * r["grass"] / top
         s.bar(x0, y, L, 18, RED if pick else SOFT if i == 0 else BAR)
@@ -212,7 +290,7 @@ def sleeping(res, path):
     k, ox = 150.0, 40
     hx, fx = c["head_x"], c["feet_x"]
     P = lambda x, z: (ox + k * x, 372 - k * z)
-    s.path([P(r[0], r[1]) for r in H] + [P(5.95, 0.93), P(5.0, 0.95)] + [P(*r) for r in b.ROOF[::-1]] + [P(0.6, 0.92), P(0.2, 0.82), P(0, 0.74)],
+    s.path([P(r[0], r[1]) for r in H] + [P(5.95, 0.97)] + [P(*r) for r in b.ROOF[::-1]] + [P(0.6, 0.92), P(0.2, 0.82), P(0, 0.74)],
            INK, 1.8, "#FFFFFF", True)
     s.path([P(1.42, 1.06), P(2.36, 1.49), P(3.0, 1.49), P(3.0, 1.02)], INK, 1.1, "#E3E8E9", True)
     s.path([P(1.05, b.FLOOR_Z), P(4.4, b.FLOOR_Z)], INK, 1.6)
@@ -272,8 +350,8 @@ def cabin_frames(res, path):
 
 def three_view(res, path):
     """Side, top and front views generated from the same numbers the analysis uses."""
-    s = Svg(1200, 950, "X1 baseline B0: layout sketch",
-            "Generated from the sizing model, all views at one scale. Concept only: not a drawing to build from.")
+    s = Svg(1200, 950, "X1 baseline B1: rugged first",
+            "Layout sketch generated from the sizing model, all views at one scale. Concept only: not a drawing to build from.")
     k, H = 48.0, b.HULL
     L = b.TAIL_X + 0.55
     # ---- side view
@@ -287,8 +365,10 @@ def three_view(res, path):
     s.path([P(r[0], r[2]) for r in H], BAR, 1.1)
     s.path([P(*q) for q in [(1.42, 1.04), (2.36, 1.48), (2.95, 1.48), (2.95, 1.0)]], INK, 1.2, "#CBD3D6", True)
     q = b.SPONSON
-    s.path([P(*p) for p in [(q["x0"], 0.62), (2.75, q["z_out"]), (4.2, q["z_out"]), (q["x1"], 0.66), (4.25, q["z_top"]), (2.6, q["z_top"])]],
+    s.path([P(*p) for p in [(3.05, 1.52), (3.15, 1.62), (4.12, 1.62), (3.86, 1.24)]], INK, 1.2, "#E4E2D8", True)        # wing and engine mount
+    s.path([P(*p) for p in [(q["x0"], 0.62), (2.68, q["z_out"]), (4.2, q["z_out"]), (q["x1"], 0.66), (4.25, q["z_top"]), (2.52, q["z_top"])]],
            INK, 1.5, "#E4E2D8", True)
+    s.line(*P(b.STRUT[0][0], b.STRUT[0][2]), *P(b.STRUT[1][0], b.STRUT[1][2]), INK, 4)
     le, c, z = b.WING_LE, b.CHORD, b.WING_Z
     foil = [(0, 0.03), (0.02, 0.07), (0.1, 0.115), (0.3, 0.14), (0.6, 0.10), (1, 0.015), (0.6, -0.02), (0.2, -0.03), (0.03, -0.015)]
     s.path([P(3.45, 1.66), P(3.6, 2.08), P(4.3, 2.08), P(4.5, 1.98), P(4.5, 1.82), P(4.2, 1.66)], INK, 1.5, "#E4E2D8", True)
@@ -298,9 +378,17 @@ def three_view(res, path):
     s.path([P(*p) for p in [(8.0, 1.22), (8.15, 2.62)]], RED, 1.4)
     ch = math.sqrt(b.S_H / 3.6)
     s.path([P(b.TAIL_X - 0.25 * ch, b.TAIL_Z), P(b.TAIL_X + 0.1, b.TAIL_Z + 0.05), P(b.TAIL_X + 0.75 * ch, b.TAIL_Z)], INK, 3.4)
-    for x, r in ((b.MAIN_X, 0.25), (b.NOSE_X, 0.21)):
+    rm, rn = b.MAIN_TYRE[0] / 2, b.NOSE_TYRE[0] / 2
+    s.line(*P(1.05, 0.30), *P(b.NOSE_X, b.GROUND_Z + rn), INK, 4)
+    s.line(*P(*b.SHOCK[0]), *P(*b.SHOCK[1]), RED, 4)
+    s.line(*P(*b.ARM_HINGE), *P(*b.WHEEL_DOWN), INK, 5)
+    s.circle(*P(*b.ARM_HINGE), 4, PAPER, INK, 1.5)
+    s.circle(*P(*b.WHEEL_UP), k * rm, "none", INK, 1.3, "4 3")
+    for x, r in ((b.MAIN_X, rm), (b.NOSE_X, rn)):
         s.circle(*P(x, b.GROUND_Z + r), k * r, "#3A4046", INK, 1.5)
         s.circle(*P(x, b.GROUND_Z + r), k * r * 0.4, PAPER, INK, 1)
+    s.text(P(4.62, 0)[0], P(0, 0.52)[1], "wheel folded", 11.5, MUTED)
+    s.text(P(4.22, 0)[0], P(0, -0.14)[1], "arm (black), spring and damper (red)", 11.5, MUTED)
     x, zc = b.centre_of_mass()[1:]
     s.circle(*P(x, zc), 6, RED, PAPER, 2)
     s.text(P(x, zc)[0] + 11, P(x, zc)[1] + 5, "CG", 12, INK, weight=600)
@@ -316,8 +404,9 @@ def three_view(res, path):
     for g in (1, -1):
         dih = 6.0 * math.tan(math.radians(2))
         s.path([F(0, z), F(g * 6, z + dih), F(g * 6, z + dih + 0.14), F(0, z + 0.2)], INK, 1.5, "#2B3136", True)
+        s.line(*F(g * b.STRUT[0][1], b.STRUT[0][2]), *F(g * b.STRUT[1][1], b.STRUT[1][2]), INK, 3)
         s.path([F(g * q["y0"], q["z_in"]), F(g * q["y1"], q["z_out"]), F(g * q["y1"], q["z_top"]), F(g * q["y0"], q["z_top"])], INK, 1.4, "#E4E2D8", True)
-        s.rect(F(g * b.TRACK / 2 - 0.105, 0)[0], F(0, b.GROUND_Z + 0.5)[1], k * 0.21, k * 0.5, "#3A4046", 3)
+        s.rect(F(g * b.TRACK / 2 - b.MAIN_TYRE[1] / 2, 0)[0], F(0, b.GROUND_Z + 2 * rm)[1], k * b.MAIN_TYRE[1], k * 2 * rm, "#3A4046", 4)
     s.path([F(*p) for p in [(0, 0), (0.6, 0.22), (0.66, 1.0), (0.56, 1.5), (0, 1.6), (-0.56, 1.5), (-0.66, 1.0), (-0.6, 0.22)]], INK, 1.7, "#FFFFFF", True)
     s.path([F(*p) for p in [(0.55, 1.02), (0.46, 1.44), (-0.46, 1.44), (-0.55, 1.02)]], INK, 1.2, "#CBD3D6", True)
     # ---- top view
@@ -328,7 +417,9 @@ def three_view(res, path):
     s.path([T(x, y) for x, y in out] + [T(x, -y) for x, y in reversed(out)], INK, 1.8, "#FFFFFF", True)
     span_t = 3.6 * ch
     for g in (1, -1):
-        s.path([T(q["x0"], g * 0.62), T(2.9, g * q["y1"]), T(3.9, g * q["y1"]), T(q["x1"], g * 0.5)], INK, 1.4, "#E4E2D8", True)
+        s.path([T(q["x0"], g * 0.66), T(2.9, g * q["y1"]), T(3.8, g * q["y1"]), T(q["x1"], g * 0.66)], INK, 1.4, "#E4E2D8", True)
+        xw, yw = b.WHEEL_UP[0], g * b.TRACK / 2
+        s.path([T(xw + sx * rm, yw + sy * b.MAIN_TYRE[1] / 2) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))], INK, 1.2, "#3A4046", True)
         s.path([T(le, 0), T(le, g * 5.8), T(le + 0.25, g * 6), T(le + c, g * 6), T(le + c, 0)], INK, 1.6, "#FFFFFF", True, opacity=0.86)
         s.path([T(le + 0.70 * c, g * 1.0), T(le + 0.70 * c, g * 5.8)], BAR, 1.1)
         s.path([T(le, g * 1.15), T(le + c, g * 1.15)], RED, 1.3, dash="5 4")
@@ -339,21 +430,23 @@ def three_view(res, path):
     s.text(T(le, 0)[0] - 8, T(0, 1.15)[1] + 4, "wing fold", 11.5, MUTED, "end")
     # ---- facts
     base = res["baseline"]
-    facts = [("Span / length", f"{b.SPAN:.1f} m / {L:.1f} m"), ("Wing area / chord", f"{b.S:.1f} m\u00b2 / {b.CHORD:.2f} m constant"),
-             ("Width without outer wings", f"{2 * q['y1']:.2f} m"), ("Take-off mass", f"{b.MTOW:.0f} kg"), ("Empty mass, with 8 % margin", f"{b.EMPTY:.0f} kg"),
-             ("Engine class", "117 kW take-off, 101 kW continuous"), ("Propeller", f"{b.PROP_D:.2f} m, constant speed"),
-             ("Stall, landing flap", f"{base['stall_kt']:.0f} kt"), ("Draft at rest", f"{d:.2f} m"),
-             ("Propeller to water at rest", f"{base['loadings']['two people, bags, full fuel']['prop_clearance']:.2f} m")]
+    facts = [("Span / length", f"{b.SPAN:.1f} m / {b.LENGTH:.1f} m"), ("Wing area / chord", f"{b.S:.1f} m\u00b2 / {b.CHORD:.2f} m constant"),
+             ("Width without wings and tailplane", f"{2 * q['y1']:.2f} m"), ("Take-off mass", f"{b.MTOW:.0f} kg"), ("Empty mass, with 8 % margin", f"{b.EMPTY:.0f} kg"),
+             ("Engine class", "117 kW take-off, 101 kW continuous"), ("Main tyres", f"{b.MAIN_TYRE[0]:.2f} x {b.MAIN_TYRE[1]:.2f} m, soft"),
+             ("Wheel travel", "about 0.22 m"), ("Belly above the ground", f"{-b.GROUND_Z:.2f} m"),
+             ("Propeller tip above the ground", f"{b.PROP_Z - b.PROP_D / 2 - b.GROUND_Z:.2f} m"),
+             ("Stall, landing flap", f"{base['stall_kt']:.0f} kt"), ("Depth in the water at rest", f"{d:.2f} m")]
     for i, (a, v) in enumerate(facts):
         s.text(620, 420 + 30 * i, a, 13, MUTED)
         s.text(850, 420 + 30 * i, v, 13, INK, mono=True)
-    s.line(620, 760, 620 + 2 * k, 760, INK, 2)
-    s.text(620 + 2 * k + 10, 764, "2 m, all views", 11.5, MUTED)
+    s.line(620, 800, 620 + 2 * k, 800, INK, 2)
+    s.text(620 + 2 * k + 10, 804, "2 m, all views", 11.5, MUTED)
     s.save(path)
 
 
 def write_all(res, out: Path):
     for name, draw in {"layout-comparison": candidates, "wish-price": wishes, "stall-speed": stall_sweep, "cost-per-hour": cost,
                        "baseline-three-view": three_view, "takeoff-aids": takeoff_aids, "propeller-choice": propeller,
-                       "sleeping-space": sleeping, "cabin-frames": cabin_frames}.items():
+                       "sleeping-space": sleeping, "cabin-frames": cabin_frames, "wheels": wheels, "build-cost": build_money,
+                       "snow-support": snow_lean}.items():
         draw(res, out / f"{name}.svg")

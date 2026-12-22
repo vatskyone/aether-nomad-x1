@@ -10,79 +10,100 @@ A-008,Mission used for sizing,water take-off run,250.0,m,design choice,to confir
 A-009,Mission used for sizing,climb at sea level,4.0,m/s,design choice,to confirm,builder's decision at gate 0
 A-010,Aircraft,body and engine-pod drag area at 800 kg,0.33,m2,fitted to published aircraft,medium,"flight test, or wind tunnel on the model"
 A-011,Aircraft,hull structure at 800 kg,80,kg,fitted to published aircraft,low,weigh the hull test section
-A-012,Aircraft,wing mass per area,7.0,kg/m2,fitted to published aircraft,medium,weigh real parts
-A-013,Aircraft,wing profile drag coefficient,0.0085,-,own estimate,medium,flight test
-A-014,Aircraft,"landing gear, share of take-off mass",0.058,-,own estimate,low,weigh real parts
-A-015,Aircraft,"side floats, extra mass",14,kg,own estimate,low,weigh real parts
-A-016,Aircraft,"side floats, extra drag area",0.045,m2,own estimate,low,wind tunnel on the model
-A-017,Aircraft,propeller loss behind the cabin,0.08,-,own estimate,low,engine test stand and flight test
-A-018,Aircraft,"lift coefficient, take-off flap",1.95,-,fitted to published aircraft,medium,tufts and stall tests
-A-019,Aircraft,"lift coefficient, landing flap",2.3,-,fitted to published aircraft,medium,tufts and stall tests
-A-020,Aircraft,growth margin on empty mass,0.08,-,practice; two finished amphibians came out 14 % heavy,medium,weekly mass log
-A-021,Aircraft,"hull hump resistance, 1 = normal stepped hull",1.0,-,fitted to published aircraft,low,tow and flight test of the quarter-scale model
-A-022,Aircraft,planing trim,6.0,deg,own estimate,medium,tow and flight test of the quarter-scale model
-A-023,Aircraft,correction on land runs,1.08,-,fitted to published aircraft,medium,measured runs
-A-024,Rolling or sliding friction,paved,0.03,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
-A-025,Rolling or sliding friction,short grass,0.05,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
-A-026,Rolling or sliding friction,long grass,0.1,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
-A-027,Rolling or sliding friction,gravel,0.06,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
-A-028,Rolling or sliding friction,firm sand,0.08,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
-A-029,Rolling or sliding friction,soft sand,0.22,-,textbook values,low,drag a loaded wheel or shoe with a spring scale
-A-030,Rolling or sliding friction,wet snow on hull,0.14,-,own estimate,low,drag a loaded wheel or shoe with a spring scale
-A-031,Rolling or sliding friction,dry snow on hull,0.08,-,own estimate,low,drag a loaded wheel or shoe with a spring scale
-A-032,Engines,Rotax 912 iS,73.5 / 72 kW; 95 kg installed; 0.262 kg/kWh; USD 34000,,research files,medium,written quote
-A-033,Engines,Rotax 914 UL,84.5 / 73.5 kW; 100 kg installed; 0.285 kg/kWh; USD 38000,,research files,medium,written quote
-A-034,Engines,Rotax 915 iS,105 / 101 kW; 120 kg installed; 0.28 kg/kWh; USD 50000,,research files,medium,written quote
-A-035,Engines,Rotax 916 iS,117 / 101 kW; 120 kg installed; 0.27 kg/kWh; USD 59500,,research files,medium,written quote
-A-036,Engines,UL Power 520i,127 / 115 kW; 135 kg installed; 0.28 kg/kWh; USD 35000,,research files,medium,written quote
-A-037,Engines,Lycoming O/IO-360 180 hp,134 / 134 kW; 165 kg installed; 0.275 kg/kWh; USD 60000,,research files,medium,written quote
-A-038,Engines,Continental CD-155 (diesel),114 / 107 kW; 185 kg installed; 0.215 kg/kWh; USD 75000,,research files,medium,written quote
-A-039,Spread used for honest ranges,drag,0.85 / 1 / 1.2,low / likely / high,own estimate,medium,each gate narrows it
-A-040,Spread used for honest ranges,empty,0.95 / 1 / 1.12,low / likely / high,own estimate,medium,each gate narrows it
-A-041,Spread used for honest ranges,lift,0.92 / 1 / 1.05,low / likely / high,own estimate,medium,each gate narrows it
-A-042,Spread used for honest ranges,prop,0.94 / 1 / 1.04,low / likely / high,own estimate,medium,each gate narrows it
-A-043,Spread used for honest ranges,sfc,0.95 / 1 / 1.08,low / likely / high,own estimate,medium,each gate narrows it
-A-044,Spread used for honest ranges,hump,0.85 / 1 / 1.2,low / likely / high,own estimate,medium,each gate narrows it
-A-045,Spread used for honest ranges,span eff,0.92 / 1 / 1.05,low / likely / high,own estimate,medium,each gate narrows it
-A-046,Spread used for honest ranges,land model,0.9 / 1 / 1.12,low / likely / high,errors found in validate.py,medium,each gate narrows it
-A-047,Spread used for honest ranges,water model,0.85 / 1 / 1.2,low / likely / high,errors found in validate.py,medium,each gate narrows it
-A-048,Spread used for honest ranges,climb model,0.8 / 0.9 / 1.05,low / likely / high,errors found in validate.py,medium,each gate narrows it
-A-049,Take-off aids,"Two small jets, 550 N each",32 kg; 0.01 m2 drag; 0 kW on the main propeller,,own estimate,low,written quote
-A-050,Take-off aids,"Two solid rockets, 1100 N each, 15 s",42 kg; 0.01 m2 drag; 0 kW on the main propeller,,own estimate,low,written quote
-A-051,Take-off aids,"Nitrous oxide, +30 kW for 60 s",14 kg; 0 m2 drag; 30 kW on the main propeller,,own estimate,low,written quote
-A-052,Take-off aids,"Electric motor on the main propeller, +40 kW",38 kg; 0 m2 drag; 40 kW on the main propeller,,own estimate,low,written quote
-A-053,Take-off aids,"Two electric folding propellers, 20 kW each",40 kg; 0.006 m2 drag; 0 kW on the main propeller,,own estimate,low,written quote
-A-054,Take-off aids,Slats on the wing,14 kg; 0.035 m2 drag; 0 kW on the main propeller; cl_to 2.3; cl_ld 2.65,,own estimate,low,written quote
-A-055,Take-off aids,"Bigger main propeller, 2.05 m",3 kg; 0 m2 drag; 0 kW on the main propeller; diameter 2.05,,own estimate,low,written quote
-A-056,Batteries,energy per kilogram of finished pack,0.17,kWh/kg,research files,medium,supplier data sheet
-A-057,Batteries,usable share of the pack,0.85,-,own estimate,medium,bench test
-A-058,Batteries,"electric car pack, for comparison",75 kWh; 480 kg,,own estimate,medium,data sheet
-A-059,Equipment options,"Wings with struts and fabric, instead of clean metal",+0 kg; +0.040 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
-A-060,Equipment options,Sliding shoe under the hull,+8 kg; +0.000 m2 drag; wing 7 kg/m2,,own estimate,low,drawing and weighed parts
-A-061,Equipment options,Retractable wide skis beside the wheels,+42 kg; +0.025 m2 drag; wing 7 kg/m2,,own estimate,low,drawing and weighed parts
-A-062,Equipment options,"Side floats that retract, instead of fixed ones",+20 kg; -0.030 m2 drag; wing 7 kg/m2,,own estimate,low,drawing and weighed parts
-A-063,Equipment options,Two electric boosters and their battery,+40 kg; +0.006 m2 drag; wing 7 kg/m2,,own estimate,low,drawing and weighed parts
-A-064,Cost of flying,road petrol,1.5,USD/L,own estimate,low,written quote
-A-065,Cost of flying,new engine,59500,USD,own estimate,low,written quote
-A-066,Cost of flying,engine overhaul interval,2000,h,own estimate,low,written quote
-A-067,Cost of flying,trailer storage at home,900,USD/year,own estimate,low,written quote
-A-068,Cost of flying,liability insurance,1800,USD/year,own estimate,low,written quote
-A-069,Cost of flying,"yearly inspection, own work",600,USD/year,own estimate,low,written quote
-A-070,Cost of flying,"airframe parts and care, own work",12.0,USD/h,own estimate,low,written quote
-A-071,Cost of flying,propeller reserve,3.0,USD/h,own estimate,low,written quote
-A-072,Cost of flying,"parachute, databases, registration",900,USD/year,own estimate,low,written quote
-A-073,Cost of building,"Engine with exhaust, cooling and wiring",38000 / 65000 / 78000,USD low / likely / high,own estimate,low,written quote
-A-074,Cost of building,"Propeller, constant speed",6000 / 12000 / 20000,USD low / likely / high,own estimate,low,written quote
-A-075,Cost of building,"Hull, side floats and tail: glass, foam, resin",9000 / 14000 / 22000,USD low / likely / high,own estimate,low,written quote
-A-076,Cost of building,"Wings, flaps and ailerons",8000 / 12000 / 18000,USD low / likely / high,own estimate,low,written quote
-A-077,Cost of building,"Landing gear, wheels, brakes, retraction",5000 / 8000 / 14000,USD low / likely / high,own estimate,low,written quote
-A-078,Cost of building,"Controls, fuel system, hardware",5000 / 8000 / 13000,USD low / likely / high,own estimate,low,written quote
-A-079,Cost of building,"Windscreen, doors, seats, sleeping floor",3000 / 5000 / 9000,USD low / likely / high,own estimate,low,written quote
-A-080,Cost of building,"Instruments, radio, transponder, sensors",6000 / 12000 / 22000,USD low / likely / high,own estimate,low,written quote
-A-081,Cost of building,Parachute,10000 / 13000 / 19000,USD low / likely / high,own estimate,low,written quote
-A-082,Cost of building,"Tools, moulds, jigs and test pieces",6000 / 12000 / 25000,USD low / likely / high,own estimate,low,written quote
-A-083,Cost of building,Paint and corrosion protection,2000 / 4000 / 8000,USD low / likely / high,own estimate,low,written quote
-A-084,Cost of building,"Scale models, mock-up",1500 / 3000 / 6000,USD low / likely / high,own estimate,low,written quote
-A-085,Cost of building,Professional design review and load tests,5000 / 15000 / 40000,USD low / likely / high,own estimate,low,written quote
-A-086,Cost of building,"Inspections, registration, test-flight insurance",3000 / 6000 / 12000,USD low / likely / high,own estimate,low,written quote
-A-087,Cost of building,contingency on top,0.2,-,practice,medium,quotes
+A-012,Aircraft,wing mass per area,5.6,kg/m2,fitted to published aircraft,medium,weigh real parts
+A-013,Aircraft,wing profile drag coefficient,0.0092,-,own estimate,medium,flight test
+A-014,Aircraft,"wing struts, drag area",0.04,m2,own estimate,medium,flight test
+A-015,Aircraft,"basic landing gear, share of take-off mass",0.058,-,own estimate,low,weigh real parts
+A-016,Aircraft,"side floats, extra mass",14.0,kg,own estimate,low,weigh real parts
+A-017,Aircraft,"side floats, extra drag area",0.045,m2,own estimate,low,wind tunnel on the model
+A-018,Aircraft,"tail foam, seals and water sensors",5.0,kg,0.22 m3 of closed-cell foam at 24 kg/m3,medium,weigh real parts
+A-019,Aircraft,"big wheels, arms and springs, extra mass",30.0,kg,"tyre masses from dealers, rest own estimate",low,weigh real parts
+A-020,Aircraft,"open wheel arches in flight, extra drag area",0.03,m2,speed loss reported for exposed big tyres,low,wind tunnel on the model
+A-021,Aircraft,mass the structure is sized for,980.0,kg,design choice,to confirm,engineer's review
+A-022,Aircraft,propeller loss behind the cabin,0.08,-,own estimate,low,engine test stand and flight test
+A-023,Aircraft,"lift coefficient, take-off flap",1.95,-,fitted to published aircraft,medium,tufts and stall tests
+A-024,Aircraft,"lift coefficient, landing flap",2.3,-,fitted to published aircraft,medium,tufts and stall tests
+A-025,Aircraft,growth margin on empty mass,0.08,-,practice; two finished amphibians came out 14 % heavy,medium,weekly mass log
+A-026,Aircraft,"hull hump resistance, 1 = normal stepped hull",1.0,-,fitted to published aircraft,low,tow and flight test of the quarter-scale model
+A-027,Aircraft,planing trim,6.0,deg,own estimate,medium,tow and flight test of the quarter-scale model
+A-028,Aircraft,correction on land runs,1.08,-,fitted to published aircraft,medium,measured runs
+A-029,Rolling or sliding friction,paved,0.03,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
+A-030,Rolling or sliding friction,short grass,0.05,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
+A-031,Rolling or sliding friction,long grass,0.1,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
+A-032,Rolling or sliding friction,gravel,0.06,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
+A-033,Rolling or sliding friction,rough dirt track,0.06,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
+A-034,Rolling or sliding friction,firm sand,0.08,-,textbook values,medium,drag a loaded wheel or shoe with a spring scale
+A-035,Rolling or sliding friction,soft wet ground,0.18,-,textbook values,low,drag a loaded wheel or shoe with a spring scale
+A-036,Rolling or sliding friction,soft sand,0.22,-,textbook values,low,drag a loaded wheel or shoe with a spring scale
+A-037,Rolling or sliding friction,wet snow on hull,0.14,-,own estimate,low,drag a loaded wheel or shoe with a spring scale
+A-038,Rolling or sliding friction,dry snow on hull,0.08,-,own estimate,low,drag a loaded wheel or shoe with a spring scale
+A-039,Rolling or sliding friction,tyre size effect on soft ground,0.04 + (value - 0.04) x load / tyre area,,"Wismer and Luth 1973, off-road wheels",medium,drag test with both tyre sizes on the same sand
+A-040,Tyres,"Small wheels, 20 inch",0.5 x 0.2 m; 140 kPa; +0 kg; +0 m2 drag folded; squashes 5 cm in a hard landing,,dealers' lists and own estimate,low,weigh one tyre and squash it with a jack and a scale
+A-041,Tyres,"Big wheels, 26 inch",0.66 x 0.25 m; 70 kPa; +30 kg; +0.03 m2 drag folded; squashes 10 cm in a hard landing,,dealers' lists and own estimate,low,weigh one tyre and squash it with a jack and a scale
+A-042,Tyres,"Very big wheels, 31 inch",0.79 x 0.33 m; 40 kPa; +44 kg; +0.06 m2 drag folded; squashes 13 cm in a hard landing,,dealers' lists and own estimate,low,weigh one tyre and squash it with a jack and a scale
+A-043,Engines,Rotax 912 iS,73.5 / 72 kW; 95 kg installed; 0.262 kg/kWh; USD 34000,,research files,medium,written quote
+A-044,Engines,Rotax 914 UL,84.5 / 73.5 kW; 100 kg installed; 0.285 kg/kWh; USD 38000,,research files,medium,written quote
+A-045,Engines,Rotax 915 iS,105 / 101 kW; 120 kg installed; 0.28 kg/kWh; USD 50000,,research files,medium,written quote
+A-046,Engines,Rotax 916 iS,117 / 101 kW; 120 kg installed; 0.27 kg/kWh; USD 59500,,research files,medium,written quote
+A-047,Engines,UL Power 520i,127 / 115 kW; 135 kg installed; 0.28 kg/kWh; USD 35000,,research files,medium,written quote
+A-048,Engines,Lycoming O/IO-360 180 hp,134 / 134 kW; 165 kg installed; 0.275 kg/kWh; USD 60000,,research files,medium,written quote
+A-049,Engines,Continental CD-155 (diesel),114 / 107 kW; 185 kg installed; 0.215 kg/kWh; USD 75000,,research files,medium,written quote
+A-050,Spread used for honest ranges,drag,0.85 / 1 / 1.2,low / likely / high,own estimate,medium,each gate narrows it
+A-051,Spread used for honest ranges,empty,0.95 / 1 / 1.12,low / likely / high,own estimate,medium,each gate narrows it
+A-052,Spread used for honest ranges,lift,0.92 / 1 / 1.05,low / likely / high,own estimate,medium,each gate narrows it
+A-053,Spread used for honest ranges,prop,0.94 / 1 / 1.04,low / likely / high,own estimate,medium,each gate narrows it
+A-054,Spread used for honest ranges,sfc,0.95 / 1 / 1.08,low / likely / high,own estimate,medium,each gate narrows it
+A-055,Spread used for honest ranges,hump,0.85 / 1 / 1.2,low / likely / high,own estimate,medium,each gate narrows it
+A-056,Spread used for honest ranges,span eff,0.92 / 1 / 1.05,low / likely / high,own estimate,medium,each gate narrows it
+A-057,Spread used for honest ranges,land model,0.9 / 1 / 1.12,low / likely / high,errors found in validate.py,medium,each gate narrows it
+A-058,Spread used for honest ranges,ground,0.8 / 1 / 1.4,low / likely / high,own estimate,medium,each gate narrows it
+A-059,Spread used for honest ranges,water model,0.85 / 1 / 1.2,low / likely / high,errors found in validate.py,medium,each gate narrows it
+A-060,Spread used for honest ranges,climb model,0.8 / 0.9 / 1.05,low / likely / high,errors found in validate.py,medium,each gate narrows it
+A-061,Take-off aids,"Two small jets, 550 N each",32 kg; 0.01 m2 drag; 0 kW on the main propeller,,own estimate,low,written quote
+A-062,Take-off aids,"Two solid rockets, 1100 N each, 12 s",47 kg; 0.01 m2 drag; 0 kW on the main propeller,,own estimate,low,written quote
+A-063,Take-off aids,"Nitrous oxide, +30 kW for 60 s",14 kg; 0 m2 drag; 30 kW on the main propeller,,own estimate,low,written quote
+A-064,Take-off aids,"Electric motor on the main propeller, +40 kW",95 kg; 0 m2 drag; 40 kW on the main propeller,,own estimate,low,written quote
+A-065,Take-off aids,"Two electric folding propellers, 20 kW each",100 kg; 0.006 m2 drag; 0 kW on the main propeller,,own estimate,low,written quote
+A-066,Take-off aids,Slats that open by themselves,14 kg; 0.035 m2 drag; 0 kW on the main propeller; cl_to 2.3; cl_ld 2.65,,own estimate,low,written quote
+A-067,Take-off aids,"Bigger main propeller, 2.05 m",3 kg; 0 m2 drag; 0 kW on the main propeller; diameter 2.05,,own estimate,low,written quote
+A-068,Batteries,energy per kilogram of finished pack,0.17,kWh/kg,research files,medium,supplier data sheet
+A-069,Batteries,usable share of the pack,0.85,-,own estimate,medium,bench test
+A-070,Batteries,"electric car pack, for comparison",75 kWh; 480 kg,,own estimate,medium,data sheet
+A-071,Equipment options,Small wheels instead of big ones,-30 kg; -0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-072,Equipment options,"Even bigger wheels, 31 inch",+14 kg; +0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-073,Equipment options,Clean metal wings without struts,+0 kg; -0.040 m2 drag; wing 7 kg/m2,,own estimate,low,drawing and weighed parts
+A-074,Equipment options,"Wings of Super Cub size, 10.8 m span",+0 kg; -0.000 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-075,Equipment options,Sliding shoe under the hull,+8 kg; -0.000 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-076,Equipment options,Side floats that lower to become skis,+30 kg; +0.005 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-077,Equipment options,Separate retractable skis beside the wheels,+50 kg; +0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-078,Equipment options,Side floats that fold away in flight,+20 kg; -0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-079,Equipment options,Two electric boosters and their battery,+100 kg; +0.006 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-080,Cost of flying,road petrol,1.5,USD/L,own estimate,low,written quote
+A-081,Cost of flying,new engine,59500,USD,own estimate,low,written quote
+A-082,Cost of flying,engine overhaul interval,2000,h,own estimate,low,written quote
+A-083,Cost of flying,trailer storage at home,900,USD/year,own estimate,low,written quote
+A-084,Cost of flying,liability insurance,1800,USD/year,own estimate,low,written quote
+A-085,Cost of flying,"yearly inspection, own work",600,USD/year,own estimate,low,written quote
+A-086,Cost of flying,"airframe parts and care, own work",12.0,USD/h,own estimate,low,written quote
+A-087,Cost of flying,propeller reserve,3.0,USD/h,own estimate,low,written quote
+A-088,Cost of flying,"parachute, databases, registration",900,USD/year,own estimate,low,written quote
+A-089,Cost of building,"Engine with exhaust, cooling and wiring",38000 / 65000 / 78000 / 30000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-090,Cost of building,Independent engineering review and load tests,5000 / 15000 / 40000 / 12000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-091,Cost of building,"Hull, side floats and tail: wood, foam, glass, resin",9000 / 14000 / 22000 / 12000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-092,Cost of building,Parachute,10000 / 13000 / 19000 / 13000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-093,Cost of building,Propeller,6000 / 12000 / 20000 / 8000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-094,Cost of building,"Instruments, radio, transponder, sensors",6000 / 12000 / 22000 / 5000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-095,Cost of building,"Landing gear, big tyres, brakes, retraction",8000 / 12000 / 18000 / 9000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-096,Cost of building,"Tools, jigs and test pieces",6000 / 12000 / 25000 / 6000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-097,Cost of building,"Wings, struts, flaps and ailerons",7000 / 10000 / 17000 / 8500,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-098,Cost of building,"Controls, fuel system, hardware",5000 / 8000 / 13000 / 6500,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-099,Cost of building,"Inspections, registration, test-flight insurance",3000 / 6000 / 12000 / 5000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-100,Cost of building,"Windscreen, doors, seats, sleeping floor",3000 / 5000 / 9000 / 4000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-101,Cost of building,Paint and corrosion protection,2000 / 4000 / 8000 / 2500,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-102,Cost of building,"Scale models, mock-up",1500 / 3000 / 6000 / 2000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-103,Cheaper engines,"New Rotax 916 iS, automatic propeller",engine 57000; fitting out 8000; propeller 12000; 2000 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-104,Cheaper engines,"New UL Power 520i, hand-set propeller",engine 35000; fitting out 8000; propeller 4500; 2000 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-105,Cheaper engines,"Used Lycoming O-360, used automatic propeller",engine 22000; fitting out 8000; propeller 8000; 1000 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-106,Cheaper engines,"Used Lycoming O-360, hand-set propeller",engine 22000; fitting out 8000; propeller 4500; 1000 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-107,Cheaper engines,"New converted car engine, hand-set propeller",engine 17000; fitting out 8000; propeller 4500; 1500 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-108,Cost of building,contingency on top,0.2,-,practice,medium,quotes

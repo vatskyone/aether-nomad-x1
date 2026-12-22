@@ -11,30 +11,34 @@ from .sizing import Requirements
 
 SPREAD = dict(drag=(0.85, 1.00, 1.20), empty=(0.95, 1.00, 1.12), lift=(0.92, 1.00, 1.05), prop=(0.94, 1.00, 1.04),
               sfc=(0.95, 1.00, 1.08), hump=(0.85, 1.00, 1.20), span_eff=(0.92, 1.00, 1.05),
-              land_model=(0.90, 1.00, 1.12), water_model=(0.85, 1.00, 1.20), climb_model=(0.80, 0.90, 1.05))
+              land_model=(0.90, 1.00, 1.12), ground=(0.80, 1.00, 1.40), water_model=(0.85, 1.00, 1.20), climb_model=(0.80, 0.90, 1.05))
 # metric: (which way is better, must, goal). Reasons are in docs/registers/requirements.md.
-TARGETS = dict(stall_kt=("low", 45, 38), land_run=("low", 200, 150), land_15m=("low", 330, 280),
-               water_run=("low", 300, 250), climb=("high", 3.0, 4.0), range_nm=("high", 300, 400),
-               useful=("high", 280, 310), l_100km=("low", 14, 12))
+# Fuel was 14 / 12 for the sleeker B0; the owner has since put ruggedness before speed and fuel.
+TARGETS = dict(stall_kt=("low", 45, 38), land_run=("low", 200, 150), dirt_run=("low", 200, 150), soft_sand=("low", 300, 250),
+               land_15m=("low", 330, 280), water_run=("low", 300, 250), climb=("high", 3.0, 4.0), range_nm=("high", 300, 400),
+               useful=("high", 280, 310), l_100km=("low", 15, 13))
 # The *_model entries carry the scatter seen in validate.py: about +/-10 % on land runs and +/-15 % on water
 # runs, and a climb rate that the model puts slightly too high.
 
 
-def run(n: int = 1500, seed: int = 7) -> dict:
+def run(n: int = 1500, seed: int = 7, lighter: float = 0.0, prop_d: float | None = None) -> dict:
+    """lighter: kilograms taken out of the empty mass; prop_d: another propeller diameter (m)."""
     rng = np.random.default_rng(seed)
     r, out = Requirements(), {}
     for _ in range(n):
         k = {name: rng.triangular(*t) for name, t in SPREAD.items()}
-        a = b.AIRCRAFT
+        a = b.AIRCRAFT if prop_d is None else replace(b.AIRCRAFT, prop=replace(b.AIRCRAFT.prop, diameter=prop_d))
         ac = replace(a, f0=a.f0 * k["drag"], cl_to=a.cl_to * k["lift"], cl_ld=a.cl_ld * k["lift"], e=a.e * k["span_eff"],
                      prop=replace(a.prop, install=a.prop.install * k["prop"]), hull=replace(a.hull, hump_factor=k["hump"]),
                      engine=replace(a.engine, bsfc=a.engine.bsfc * k["sfc"]))
         land = takeoff(ac)
         c = cruise(ac, r.v_cruise_kt * KT, r.h_cruise, 0.95 * b.MTOW)
-        useful = b.MTOW - b.EMPTY * k["empty"]
+        useful = b.MTOW - (b.EMPTY - lighter) * k["empty"]
         fuel = min(b.FUEL_CAPACITY_L, max(0.0, useful - r.payload) / a.engine.fuel_density)
         rng_nm = max(0.0, (fuel - 5) / c["lph"] - r.reserve_h) * r.v_cruise_kt
         row = dict(stall_kt=stall_speed(ac, ac.cl_ld) / KT, land_run=land["run"] * k["land_model"],
+                   dirt_run=takeoff(ac, "rough dirt track", mu_factor=k["ground"])["run"] * k["land_model"],
+                   soft_sand=takeoff(ac, "soft sand", mu_factor=k["ground"])["run"] * k["land_model"],
                    land_15m=land["obstacle"] * k["land_model"],
                    water_run=takeoff(ac, "water")["run"] * k["water_model"],
                    climb=climb_rate(ac, 0, b.MTOW) * k["climb_model"], l_100km=c["l_100km"], lph=c["lph"],

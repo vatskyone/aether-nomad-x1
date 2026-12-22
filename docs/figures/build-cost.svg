@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 628" width="960" height="628" role="img" aria-label="The engine costs more than all the raw materials together">
+<rect x="0.0" y="0.0" width="960.0" height="628.0" rx="0" fill="#F7F6F1" />
+<text x="32.0" y="40.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#191D21" text-anchor="start">The engine costs more than all the raw materials together</text>
+<text x="32.0" y="62.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6369" text-anchor="start">Cost to build one aircraft, USD, before 20 % for surprises. Own estimates, no quotes yet.</text>
+<rect x="372.0" y="82.0" width="12.0" height="12.0" rx="2" fill="#838C93" />
+<text x="390.0" y="93.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Comfortable version</text>
+<rect x="542.0" y="82.0" width="12.0" height="12.0" rx="2" fill="#D83B36" />
+<text x="560.0" y="93.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Thrifty version</text>
+<text x="32.0" y="126.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Engine with exhaust, cooling and wiring</text>
+<path d="M372.0 112.0 H748.0 Q752.0 112.0 752.0 116.0 V117.0 Q752.0 121.0 748.0 121.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 123.0 H543.4 Q547.4 123.0 547.4 127.0 V128.0 Q547.4 132.0 543.4 132.0 H372.0 Z" fill="#D83B36"/>
+<text x="762.0" y="126.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">65,000  →  30,000</text>
+<text x="32.0" y="160.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Independent engineering review and load tests</text>
+<path d="M372.0 146.0 H455.7 Q459.7 146.0 459.7 150.0 V151.0 Q459.7 155.0 455.7 155.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 157.0 H438.2 Q442.2 157.0 442.2 161.0 V162.0 Q442.2 166.0 438.2 166.0 H372.0 Z" fill="#D83B36"/>
+<text x="469.7" y="160.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">15,000  →  12,000</text>
+<text x="32.0" y="194.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Hull, side floats and tail: wood, foam, glass, resin</text>
+<path d="M372.0 180.0 H449.8 Q453.8 180.0 453.8 184.0 V185.0 Q453.8 189.0 449.8 189.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 191.0 H438.2 Q442.2 191.0 442.2 195.0 V196.0 Q442.2 200.0 438.2 200.0 H372.0 Z" fill="#D83B36"/>
+<text x="463.8" y="194.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">14,000  →  12,000</text>
+<text x="32.0" y="228.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Parachute</text>
+<path d="M372.0 214.0 H444.0 Q448.0 214.0 448.0 218.0 V219.0 Q448.0 223.0 444.0 223.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 225.0 H444.0 Q448.0 225.0 448.0 229.0 V230.0 Q448.0 234.0 444.0 234.0 H372.0 Z" fill="#D83B36"/>
+<text x="458.0" y="228.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">13,000  →  13,000</text>
+<text x="32.0" y="262.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Propeller</text>
+<path d="M372.0 248.0 H438.2 Q442.2 248.0 442.2 252.0 V253.0 Q442.2 257.0 438.2 257.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 259.0 H414.8 Q418.8 259.0 418.8 263.0 V264.0 Q418.8 268.0 414.8 268.0 H372.0 Z" fill="#D83B36"/>
+<text x="452.2" y="262.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">12,000  →  8,000</text>
+<text x="32.0" y="296.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Instruments, radio, transponder, sensors</text>
+<path d="M372.0 282.0 H438.2 Q442.2 282.0 442.2 286.0 V287.0 Q442.2 291.0 438.2 291.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 293.0 H397.2 Q401.2 293.0 401.2 297.0 V298.0 Q401.2 302.0 397.2 302.0 H372.0 Z" fill="#D83B36"/>
+<text x="452.2" y="296.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">12,000  →  5,000</text>
+<text x="32.0" y="330.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Landing gear, big tyres, brakes, retraction</text>
+<path d="M372.0 316.0 H438.2 Q442.2 316.0 442.2 320.0 V321.0 Q442.2 325.0 438.2 325.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 327.0 H420.6 Q424.6 327.0 424.6 331.0 V332.0 Q424.6 336.0 420.6 336.0 H372.0 Z" fill="#D83B36"/>
+<text x="452.2" y="330.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">12,000  →  9,000</text>
+<text x="32.0" y="364.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Tools, jigs and test pieces</text>
+<path d="M372.0 350.0 H438.2 Q442.2 350.0 442.2 354.0 V355.0 Q442.2 359.0 438.2 359.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 361.0 H403.1 Q407.1 361.0 407.1 365.0 V366.0 Q407.1 370.0 403.1 370.0 H372.0 Z" fill="#D83B36"/>
+<text x="452.2" y="364.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">12,000  →  6,000</text>
+<text x="32.0" y="398.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Wings, struts, flaps and ailerons</text>
+<path d="M372.0 384.0 H426.5 Q430.5 384.0 430.5 388.0 V389.0 Q430.5 393.0 426.5 393.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 395.0 H417.7 Q421.7 395.0 421.7 399.0 V400.0 Q421.7 404.0 417.7 404.0 H372.0 Z" fill="#D83B36"/>
+<text x="440.5" y="398.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">10,000  →  8,500</text>
+<text x="32.0" y="432.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Controls, fuel system, hardware</text>
+<path d="M372.0 418.0 H414.8 Q418.8 418.0 418.8 422.0 V423.0 Q418.8 427.0 414.8 427.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 429.0 H406.0 Q410.0 429.0 410.0 433.0 V434.0 Q410.0 438.0 406.0 438.0 H372.0 Z" fill="#D83B36"/>
+<text x="428.8" y="432.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">8,000  →  6,500</text>
+<text x="32.0" y="466.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Inspections, registration, test-flight insurance</text>
+<path d="M372.0 452.0 H403.1 Q407.1 452.0 407.1 456.0 V457.0 Q407.1 461.0 403.1 461.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 463.0 H397.2 Q401.2 463.0 401.2 467.0 V468.0 Q401.2 472.0 397.2 472.0 H372.0 Z" fill="#D83B36"/>
+<text x="417.1" y="466.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">6,000  →  5,000</text>
+<text x="32.0" y="500.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Windscreen, doors, seats, sleeping floor</text>
+<path d="M372.0 486.0 H397.2 Q401.2 486.0 401.2 490.0 V491.0 Q401.2 495.0 397.2 495.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 497.0 H391.4 Q395.4 497.0 395.4 501.0 V502.0 Q395.4 506.0 391.4 506.0 H372.0 Z" fill="#D83B36"/>
+<text x="411.2" y="500.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">5,000  →  4,000</text>
+<text x="32.0" y="534.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Paint and corrosion protection</text>
+<path d="M372.0 520.0 H391.4 Q395.4 520.0 395.4 524.0 V525.0 Q395.4 529.0 391.4 529.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 531.0 H382.6 Q386.6 531.0 386.6 535.0 V536.0 Q386.6 540.0 382.6 540.0 H372.0 Z" fill="#D83B36"/>
+<text x="405.4" y="534.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">4,000  →  2,500</text>
+<text x="32.0" y="568.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Scale models, mock-up</text>
+<path d="M372.0 554.0 H385.5 Q389.5 554.0 389.5 558.0 V559.0 Q389.5 563.0 385.5 563.0 H372.0 Z" fill="#838C93"/>
+<path d="M372.0 565.0 H379.7 Q383.7 565.0 383.7 569.0 V570.0 Q383.7 574.0 379.7 574.0 H372.0 Z" fill="#D83B36"/>
+<text x="399.5" y="568.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">3,000  →  2,000</text>
+<text x="32.0" y="602.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="start">Total with 20 % for surprises: about 229,000 against 148,000</text>
+</svg>

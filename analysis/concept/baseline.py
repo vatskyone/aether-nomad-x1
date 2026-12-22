@@ -1,7 +1,8 @@
-"""Baseline B0: geometry, mass and balance, hydrostatics and pitch checks.
+"""Baseline B1: geometry, mass and balance, hydrostatics and pitch checks.
 
 Axes: x aft from the bow, y right, z up from the keel at the step. Metres and kilograms.
-B0 is a starting point for design work. Nothing here is a drawing to build from.
+B1 follows the rule "rugged first": big soft tyres on long-travel arms, a strut-braced fabric wing, a belly clear of
+the ground. It is a starting point for design work. Nothing here is a drawing to build from.
 """
 from __future__ import annotations
 
@@ -14,14 +15,26 @@ from .core import G, KT, RHO0, Aircraft, Hull, Propeller, stall_speed, thrust
 from .sizing import BY_KEY, drag_area, empty_mass
 
 ARCH = BY_KEY["C"]
-MTOW, S, SPAN, CHORD = 920.0, 16.68, 12.0, 1.39
+MTOW, S, SPAN, CHORD = 940.0, 16.68, 12.0, 1.39
+DESIGN_MASS = 980.0  # the structure is sized for this, so that a cheaper and heavier engine still fits
 WING_LE, WING_Z = 2.86, 1.58
 STEP_X, STEP_H = 3.45, 0.085
 PROP_X, PROP_Z, PROP_D = 4.55, 1.90, 1.78  # largest pusher size found in a catalogue for this engine
 S_H, S_V, TAIL_X, TAIL_Z = 3.5, 2.0, 7.95, 1.90
-MAIN_X, NOSE_X, GROUND_Z, TRACK = 3.75, 0.80, -0.30, 2.10
+LENGTH = 8.7  # bow to the back edge of the tailplane
+MAIN_X, NOSE_X, GROUND_Z, TRACK = 3.75, 0.80, -0.36, 2.10
+MAIN_TYRE, NOSE_TYRE = ARCH.tyre, (0.50, 0.20)   # diameter, width
+# Main wheels sit on trailing arms, like the rear wheels of a 4x4. The same arm swings on, up into a wheel arch in the side float.
+ARM_HINGE = (3.02, 0.46)                         # x, z; carried by the ring frame that also takes the wing and its struts
+WHEEL_DOWN = (MAIN_X, GROUND_Z + MAIN_TYRE[0] / 2)
+ARM = math.dist(ARM_HINGE, WHEEL_DOWN)
+WHEEL_UP = (ARM_HINGE[0] + math.sqrt(ARM**2 - 0.27**2), ARM_HINGE[1] + 0.27)
+WHEEL_KEEL = (ARM_HINGE[0] + math.sqrt(ARM**2 - (ARM_HINGE[1] - MAIN_TYRE[0] / 2) ** 2), MAIN_TYRE[0] / 2)  # tyre level with the keel
+SHOCK = ((3.38, 0.22), (3.05, 0.76))             # x, z: on the arm 0.45 m behind its hinge, and on the ring frame
+STRUT = ((3.15, 0.66, 0.80), (3.30, 2.95, 1.645))  # x, y, z at the hull and at the wing
 SEAT_X, FUEL_CAPACITY_L = 2.25, 120.0
-SPONSON = dict(x0=2.50, x1=4.40, y0=0.58, y1=1.24, z_in=0.36, z_out=0.42, z_top=0.70)
+SPONSON = dict(x0=2.40, x1=4.45, y0=0.64, y1=1.26, z_in=0.36, z_out=0.42, z_top=0.70)  # side floats
+WHEEL_SLOTS = ((3.02, 3.50, 0.11), (3.50, 4.25, 0.18))  # x from, x to, width of float lost to the arm and around the folded tyre
 SILL_Z = 0.82  # lowest opening; buoyancy above this is not counted
 
 # x, keel z, chine z, chine half-beam, deck z, deck half-beam
@@ -31,22 +44,23 @@ HULL = np.array([
     [3.449, 0.00, 0.218, 0.60, 1.00, 0.64], [3.451, 0.085, 0.303, 0.58, 0.95, 0.60], [4.20, 0.190, 0.385, 0.46, 0.84, 0.44],
     [5.00, 0.296, 0.44, 0.30, 0.80, 0.28], [5.95, 0.421, 0.48, 0.12, 0.80, 0.14]])
 
-ROOF = np.array([[1.25, 1.02], [2.35, 1.55], [3.10, 1.55], [3.75, 1.32], [4.35, 0.98], [5.00, 0.95]])  # x, z of the cabin top
+ROOF = np.array([[1.25, 1.02], [2.35, 1.55], [3.10, 1.55], [3.75, 1.32], [4.35, 0.98], [4.55, 0.90], [5.00, 0.86]])  # x, z of the cabin top
 FLOOR_Z, WALL = 0.32, 0.05                       # top of the flat floor, structure and lining thickness
 BULKHEADS = (1.0, 2.3, 3.45, 4.4)                # watertight below the floor; the last one is a full wall
+FOAM_SHARE = 0.6                                 # closed-cell foam behind the last bulkhead: this share still floats when holed
 
-AIRCRAFT = Aircraft("X1 baseline B0", MTOW, S, SPAN, sum(drag_area(ARCH, S, MTOW).values()), R916IS,
+AIRCRAFT = Aircraft("X1 baseline B1", MTOW, S, SPAN, sum(drag_area(ARCH, S, MTOW).values()), R916IS,
                     Propeller(PROP_D, True, ARCH.prop_install), 1.55, ARCH.cl_to, ARCH.cl_ld, 0.80, 0.025, 0.070,
-                    ARCH.f_gear_down, 0.70, TAIL_X - 3.2, Hull(1.20, 20))
+                    ARCH.f_gear_down, 0.70, TAIL_X - 3.2, Hull(1.20, 20), ARCH.tyre)
 GROWTH = 1.08
-PARTS = empty_mass(ARCH, S, MTOW, R916IS.p_to, 2, FUEL_CAPACITY_L, R916IS.m_inst)
+PARTS = empty_mass(ARCH, S, DESIGN_MASS, R916IS.p_to, 2, FUEL_CAPACITY_L, R916IS.m_inst)
 EMPTY = GROWTH * sum(PARTS.values())
 
 # component: (x, z) of its centre of mass
 POSITIONS = dict(wing=(WING_LE + 0.40 * CHORD, WING_Z), tail=(TAIL_X + 0.1, 1.60), body=(3.45, 0.62),
                  gear=(2.93, 0.38), propulsion=(4.00, 1.78), propeller=(PROP_X, PROP_Z), fuel_system=(3.1, 0.5),
                  controls=(3.8, 1.0), electrical_avionics=(0.95, 0.75), cabin=(2.3, 0.85), parachute=(2.9, 1.45),
-                 finish_and_marine=(2.8, 0.6), layout_specific=(3.45, 0.55))
+                 finish_and_marine=(2.8, 0.6), layout_specific=(3.68, 0.33))  # side floats 14 kg, big wheels and arms 30 kg, tail foam and seals 5 kg
 
 
 def centre_of_mass(crew=180.0, bags=40.0, fuel=89.0, bow=0.0, asleep=0.0) -> tuple[float, float, float]:
@@ -110,7 +124,8 @@ def _sections(x, sponsons=True, top=SILL_Z):
         u = (x - sp["x0"]) / (sp["x1"] - sp["x0"])
         k = min(1.0, 4.0 * u, 3.0 * (1 - u))          # rounded nose, tapered tail
         lift = 0.10 * (1 - min(1.0, 2.5 * u))         # nose raised to plane over spray
-        y1 = sp["y0"] + k * (sp["y1"] - sp["y0"])
+        y1 = sp["y0"] + k * (sp["y1"] - sp["y0"]) - sum(w for a, b, w in WHEEL_SLOTS if a < x < b)
+        y1 = max(y1, sp["y0"] + 0.02)
         for sgn in (1, -1):
             polys.append([(sgn * sp["y0"], sp["z_in"] + lift), (sgn * y1, sp["z_out"] + lift), (sgn * y1, sp["z_top"]),
                           (sgn * sp["y0"], sp["z_top"])])
@@ -120,15 +135,17 @@ def _sections(x, sponsons=True, top=SILL_Z):
 def immersed(draft, trim=0.0, heel=0.0, sponsons=True, x_ref=3.2, n=140, flooded=()):
     """Displaced volume (m3) and its centroid for a waterplane at z=draft at x_ref.
 
-    flooded: (x0, x1) lengths of hull open to the sea; they give no buoyancy, the sponsons beside them do."""
+    flooded: (x0, x1) lengths of hull open to the sea; they give no buoyancy, but the side floats and the foam in the tail do."""
     xs = np.linspace(0.0, 5.95, n)
     vol, mx, my, mz = 0.0, 0.0, 0.0, 0.0
     dx = xs[1] - xs[0]
     for x in xs:
         d = draft + (x - x_ref) * math.tan(trim)
         polys = _sections(x, sponsons)
-        for poly in polys[1:] if any(x0 <= x <= x1 for x0, x1 in flooded) else polys:
+        holed = any(x0 <= x <= x1 for x0, x1 in flooded)
+        for i, poly in enumerate(polys):
             a, y, z = _area(_clip(poly, -math.sin(heel), math.cos(heel), d * math.cos(heel)))
+            a *= (FOAM_SHARE if x > BULKHEADS[-1] else 0.0) if holed and i == 0 else 1.0
             vol, mx, my, mz = vol + a * dx, mx + a * dx * x, my + a * dx * y, mz + a * dx * z
     return vol, mx / max(vol, 1e-9), my / max(vol, 1e-9), mz / max(vol, 1e-9)
 
@@ -165,7 +182,8 @@ def flood_cases():
     end = HULL[-1, 0]
     cases = {"intact": (), "bow": ((0, b1),), "whole cabin": ((b1, b3),), "rear hull, front part": ((b3, b4),),
              "rear hull, last part": ((b4, end),), "bow and front cabin": ((0, b2),),
-             "whole cabin and rear hull front part": ((b1, b4),), "rear hull, both parts": ((b3, end),),
+             "rear cabin and rear hull front part": ((b2, b4),), "whole cabin and rear hull front part": ((b1, b4),),
+             "rear hull, both parts": ((b3, end),),
              "without the bulkhead at 4.4 m: rear cabin and rear hull": ((b2, end),)}
     m, x, _ = centre_of_mass()
     out = {}
@@ -175,6 +193,19 @@ def flood_cases():
         sill = min(SILL_Z - (d + (q - 3.2) * math.tan(t)) for q in (1.3, 3.4))
         out[name] = dict(floats=floats, draft=d, trim_deg=math.degrees(t), sill_above_water=sill) if floats else dict(floats=False)
     return out
+
+
+def trapped_water(litres, loading="solo 60 kg, reserve fuel", x=5.0):
+    """What unnoticed water behind the last bulkhead does to the balance."""
+    m, x_cg, _ = centre_of_mass(*LOADINGS[loading])
+    wet = (m * x_cg + litres * x) / (m + litres)
+    return dict(litres=litres, loading=loading, shift_cm=100 * (wet - x_cg), margin_dry=static_margin(x_cg), margin_wet=static_margin(wet))
+
+
+def tail_volume():
+    """Volume (m3) of the closed bay behind the last bulkhead, up to deck level."""
+    xs = np.linspace(BULKHEADS[-1], HULL[-1, 0], 60)
+    return float(sum(_area(_sections(x, False, top=2.0)[0])[0] for x in xs) * (xs[1] - xs[0]))
 
 
 # ------------------------------------------------------------------ cabin

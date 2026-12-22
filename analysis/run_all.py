@@ -6,11 +6,11 @@ from pathlib import Path
 
 import validate
 from concept import baseline as b
-from concept import assumptions, cost, figures, ideas, propeller, workshop
+from concept import assumptions, cost, figures, ideas, propeller, wheels, workshop
 from concept.benchmarks import ENGINE_CHOICE
 from concept.core import (KT, MU, RHO0, climb_rate, cruise, landing, speed_at_power, stall_speed, takeoff, thrust)
 from concept.sizing import BY_KEY, CANDIDATES, Requirements, close, drag_area
-from concept.trade import CRITERIA, DIY_WEIGHTS, JUDGEMENT, WEIGHTS, ranking_robustness, score_table
+from concept.trade import CRITERIA, DIY_WEIGHTS, JUDGEMENT, OWNER_WEIGHTS, WEIGHTS, ranking_robustness, score_table
 from concept.uncertainty import run as monte_carlo
 
 OUT = Path(__file__).parent / "results"
@@ -28,7 +28,7 @@ def brief(x):
 def trade_and_wishes(res, req, hull):
     sized = {a.key: close(a, req) for a in CANDIDATES}
     res["candidates"] = {k: dict(label=v["arch"].label, **brief(v)) for k, v in sized.items()}
-    for name, diy, w in (("dossier_weights", False, WEIGHTS), ("first_time_builder", True, DIY_WEIGHTS)):
+    for name, diy, w in (("owner_rugged", True, OWNER_WEIGHTS), ("first_time_builder", True, DIY_WEIGHTS), ("dossier_weights", False, WEIGHTS)):
         s = score_table(sized, diy)
         share = ranking_robustness(s, w)
         res.setdefault("trade", {})[name] = {
@@ -73,13 +73,17 @@ def baseline_checks(res, req):
         righting_arm_mm={h: 1000 * b.righting_arm(mm, x, z, h) for h in (2, 5, 8, 10, 15, 20)},
         righting_arm_no_sponsons_mm={h: 1000 * b.righting_arm(mm, x, z, h, False) for h in (2, 5, 8)})
     res["flooding"] = b.flood_cases()
+    res["water_inside"] = [b.trapped_water(w, n) for n in ("solo 60 kg, reserve fuel", "two people, bags, full fuel") for w in (20, 40, 60)]
     res["cabin"] = b.cabin_space()
 
 
 def money(res):
     lph = res["baseline"]["cruise"][90]["lph"]
     full = cost.Ownership("Fully insured, paid work", 220000, lph)
-    owners = [replace(cost.diy_owner(lph), name="Self-built"), full, replace(full, name="Fully insured, hangar, aviation fuel", fuel_price=2.2, storage=5400),
+    cheap = next(e for e in res["ideas"]["engine_budget"] if e["name"].startswith("Used Lycoming O-360, used auto"))
+    thrifty = replace(cost.diy_owner(cheap["lph"]), name="Self-built, thrifty version", engine_price=30000, tbo_h=1000)
+    owners = [replace(cost.diy_owner(lph), name="Self-built"), thrifty,
+              replace(thrifty, name="Self-built, thrifty, aviation fuel", fuel_price=2.2), full, replace(full, name="Fully insured, hangar, aviation fuel", fuel_price=2.2, storage=5400),
               cost.Ownership("Kit aircraft on bought floats, self-built", 0, 34, 2.2, 60000, insurance_rate=0.0, liability=1800, inspection=600, airframe_h=12.0)]
     res["cost"] = [dict(case=o.name, hours=h, total=o.total(h), **o.per_hour(h)) for o in owners for h in (50, 100, 200)]
     res["build_cost"] = cost.build_cost()
@@ -91,13 +95,17 @@ def main():
     trade_and_wishes(res, req, hull)
     baseline_checks(res, req)
     res["uncertainty"] = monte_carlo()
+    res["levers"] = {name: monte_carlo(400, **change)["all_musts"] for name, change in
+                     {"as it is": {}, "30 kg lighter": dict(lighter=30), "50 kg lighter": dict(lighter=50), "propeller of 1.90 m": dict(prop_d=1.90)}.items()}
     must = replace(req, range_nm=300)
     res["ideas"] = dict(engines=[ideas.with_engine(e, must) for e in ENGINE_CHOICE],
                         engines_with_boosters=[ideas.with_engine(e, must, boosters=True) for e in ENGINE_CHOICE],
-                        takeoff_aids=ideas.takeoff_aids(), batteries=ideas.batteries(), snow=ideas.snow(), kilo=ideas.kilo_prices(),
+                        takeoff_aids=ideas.takeoff_aids(), batteries=ideas.batteries(), snow=wheels.snow_support(), kilo=ideas.kilo_prices(),
+                        wheels=wheels.comparison(), engine_budget=ideas.engine_budget(),
                         propeller=propeller.study())
     money(res)
-    res["workshop"] = dict(cabin=workshop.cabin_frames(), tenth_scale=workshop.model_targets(10.0), quarter_scale=workshop.model_targets(4.0))
+    res["workshop"] = dict(cabin=workshop.cabin_frames(), tenth_scale=workshop.model_targets(10.0), quarter_scale=workshop.model_targets(4.0),
+                           panel=workshop.panel_test(), pulls=workshop.pull_tests())
     OUT.mkdir(exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=1, default=float) + "\n")

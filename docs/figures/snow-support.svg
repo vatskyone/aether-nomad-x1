@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 372" width="1000" height="372" role="img" aria-label="On hard snow the belly alone is not enough">
+<rect x="0.0" y="0.0" width="1000.0" height="372.0" rx="0" fill="#F7F6F1" />
+<text x="32.0" y="40.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#191D21" text-anchor="start">On hard snow the belly alone is not enough</text>
+<text x="32.0" y="62.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6369" text-anchor="start">Front view, sliding on the keel. Without side supports the aircraft tips over until a wing touches the snow.</text>
+<line x1="36.0" y1="268.0" x2="488.0" y2="268.0" stroke="#4C6A78" stroke-width="2"/>
+<path d="M277.4 216.5 L474.9 268.0 L476.2 263.4 L279.3 210.0 Z" fill="#2B3136" fill-opacity="1.0" stroke="#191D21" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="291.3" y1="248.3" x2="374.1" y2="243.1" stroke="#191D21" stroke-width="2.4"/>
+<path d="M286.4 262.5 L307.1 266.6 L309.9 257.4 L289.7 251.4 Z" fill="#E4E2D8" fill-opacity="1.0" stroke="#191D21" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M277.4 216.5 L83.9 151.4 L85.3 146.8 L279.3 210.0 Z" fill="#2B3136" fill-opacity="1.0" stroke="#191D21" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="248.3" y1="235.5" x2="181.9" y2="185.7" stroke="#191D21" stroke-width="2.4"/>
+<path d="M244.6 250.1 L225.0 242.1 L227.7 232.9 L248.0 239.0 Z" fill="#E4E2D8" fill-opacity="1.0" stroke="#191D21" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M262.0 268.0 L283.7 266.7 L293.2 241.8 L294.8 224.6 L277.5 215.9 L258.3 213.7 L250.2 229.0 L244.6 255.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="280.5" cy="206.1" r="30.3" fill="none" stroke="#5B6369" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="262.0" y="302.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="middle">Keel only: leans 17 degrees, wing tip down</text>
+<line x1="516.0" y1="268.0" x2="968.0" y2="268.0" stroke="#4C6A78" stroke-width="2"/>
+<path d="M742.0 214.3 L946.0 207.1 L946.0 202.4 L742.0 207.5 Z" fill="#2B3136" fill-opacity="1.0" stroke="#191D21" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="764.4" y1="240.8" x2="842.3" y2="212.1" stroke="#191D21" stroke-width="2.4"/>
+<path d="M763.8 255.8 L784.8 253.7 L784.8 244.2 L763.8 244.2 Z" fill="#E4E2D8" fill-opacity="1.0" stroke="#191D21" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M769.2 268.0 L784.2 268.0 L784.2 264.6 L769.2 264.6 Z" fill="#D83B36" fill-opacity="1.0" stroke="#D83B36" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="776.7" y1="264.6" x2="776.7" y2="254.4" stroke="#D83B36" stroke-width="3"/>
+<path d="M742.0 214.3 L538.0 207.1 L538.0 202.4 L742.0 207.5 Z" fill="#2B3136" fill-opacity="1.0" stroke="#191D21" stroke-width="1.3" stroke-linejoin="round"/>
+<line x1="719.6" y1="240.8" x2="641.7" y2="212.1" stroke="#191D21" stroke-width="2.4"/>
+<path d="M720.2 255.8 L699.2 253.7 L699.2 244.2 L720.2 244.2 Z" fill="#E4E2D8" fill-opacity="1.0" stroke="#191D21" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M714.8 268.0 L699.8 268.0 L699.8 264.6 L714.8 264.6 Z" fill="#D83B36" fill-opacity="1.0" stroke="#D83B36" stroke-width="1.2" stroke-linejoin="round"/>
+<line x1="707.3" y1="264.6" x2="707.3" y2="254.4" stroke="#D83B36" stroke-width="3"/>
+<path d="M742.0 268.0 L762.4 260.5 L764.4 234.0 L761.0 217.0 L742.0 213.6 L723.0 217.0 L719.6 234.0 L721.6 260.5 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="742.0" cy="203.4" r="30.3" fill="none" stroke="#5B6369" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="742.0" y="302.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="middle">Supports level with the keel: stands straight</text>
+<text x="500.0" y="346.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6369" text-anchor="middle">Red: tyre held at keel height, or a side ski. In soft snow the hull sinks in and the side floats steady it.</text>
+</svg>

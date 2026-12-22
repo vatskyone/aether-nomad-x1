@@ -2,7 +2,7 @@
 <rect x="0.0" y="0.0" width="1000.0" height="660.0" rx="0" fill="#F7F6F1" />
 <text x="32.0" y="40.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#191D21" text-anchor="start">Room for two to sleep behind the seats</text>
 <text x="32.0" y="62.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6369" text-anchor="start">Seats slid forward and folded. Floor 1.95 m long, 1.14 m wide at the shoulders, 0.85 m at the feet.</text>
-<path d="M40.0 285.0 L85.0 322.5 L145.0 346.5 L220.0 363.0 L310.0 370.5 L415.0 372.0 L557.4 372.0 L557.6 359.2 L670.0 343.5 L790.0 327.6 L932.5 308.9 L932.5 232.5 L790.0 229.5 L790.0 229.5 L692.5 225.0 L602.5 174.0 L505.0 139.5 L392.5 139.5 L227.5 219.0 L130.0 234.0 L70.0 249.0 L40.0 261.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M40.0 285.0 L85.0 322.5 L145.0 346.5 L220.0 363.0 L310.0 370.5 L415.0 372.0 L557.4 372.0 L557.6 359.2 L670.0 343.5 L790.0 327.6 L932.5 308.9 L932.5 226.5 L790.0 243.0 L722.5 237.0 L692.5 225.0 L602.5 174.0 L505.0 139.5 L392.5 139.5 L227.5 219.0 L130.0 234.0 L70.0 249.0 L40.0 261.0 Z" fill="#FFFFFF" fill-opacity="1.0" stroke="#191D21" stroke-width="1.8" stroke-linejoin="round"/>
 <path d="M253.0 213.0 L394.0 148.5 L490.0 148.5 L490.0 219.0 Z" fill="#E3E8E9" fill-opacity="1.0" stroke="#191D21" stroke-width="1.1" stroke-linejoin="round"/>
 <path d="M197.5 324.0 L700.0 324.0" fill="none" fill-opacity="1.0" stroke="#191D21" stroke-width="1.6" stroke-linejoin="round"/>
 <line x1="190.0" y1="356.4" x2="190.0" y2="324.0" stroke="#D83B36" stroke-width="1.8"/>

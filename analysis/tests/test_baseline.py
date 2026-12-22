@@ -1,6 +1,7 @@
-"""Balance, flotation, pitch and cabin checks of baseline B0."""
+"""Balance, flotation, pitch and cabin checks of baseline B1."""
 import math
 
+import numpy as np
 import pytest
 
 from concept import baseline as b
@@ -48,9 +49,32 @@ def test_side_floats_are_what_keeps_it_upright():
 def test_any_two_neighbouring_compartments_may_flood():
     for name, case in b.flood_cases().items():
         if name.startswith("without"):
-            assert not case["floats"]
+            assert case["sill_above_water"] < 0.10          # why the last bulkhead is there
         else:
-            assert case["floats"] and case["sill_above_water"] > 0.15, name
+            three = name == "whole cabin and rear hull front part"
+            assert case["floats"] and case["sill_above_water"] > (0.10 if three else 0.15), name
+
+
+def test_trapped_water_in_the_tail_is_a_balance_hazard():
+    """Why the tail bay is filled with foam, has a drain and a sensor, and is checked before every flight."""
+    w = b.trapped_water(60)
+    assert w["margin_dry"] > 0.05 and w["margin_wet"] < 0.03
+    assert b.tail_volume() * (1 - b.FOAM_SHARE) < 0.16      # what is left for water once the foam is in
+
+
+def test_wheels_stay_clear_of_the_propeller_and_the_road_width():
+    inner = b.TRACK / 2 - b.MAIN_TYRE[1] / 2
+    assert inner > b.PROP_D / 2                                     # stones thrown straight back pass beside the propeller
+    assert 2 * b.SPONSON["y1"] <= 2.55
+    top = np.interp(b.PROP_X, b.ROOF[:, 0], b.ROOF[:, 1])
+    assert b.PROP_Z - b.PROP_D / 2 - top > 0.08                     # propeller tip to tail boom
+
+
+def test_wheel_arm_reaches_all_three_positions():
+    for x, z in (b.WHEEL_DOWN, b.WHEEL_KEEL, b.WHEEL_UP):
+        assert math.dist(b.ARM_HINGE, (x, z)) == pytest.approx(b.ARM)
+    assert b.WHEEL_KEEL[1] - b.MAIN_TYRE[0] / 2 == pytest.approx(0)  # tyre level with the keel
+    assert b.WHEEL_UP[1] - b.MAIN_TYRE[0] / 2 > 0.35                 # folded: about level with the float sole
 
 
 def test_nose_can_be_raised_against_the_high_thrust_line():

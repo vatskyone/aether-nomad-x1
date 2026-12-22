@@ -6,48 +6,48 @@
 <text x="672.0" y="90.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5B6369" text-anchor="start">Take-off mass, kg</text>
 <text x="32.0" y="119.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">A  Tundra-tyre landplane (dossier render)</text>
 <text x="32.0" y="133.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#5B6369" text-anchor="start">    cannot use water: shown for reference only</text>
-<path d="M340.0 104.0 H448.8 Q452.8 104.0 452.8 108.0 V120.0 Q452.8 124.0 448.8 124.0 H340.0 Z" fill="#C3C6C6"/>
-<text x="460.8" y="119.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">9.5</text>
-<path d="M672.0 104.0 H790.8 Q794.8 104.0 794.8 108.0 V120.0 Q794.8 124.0 790.8 124.0 H672.0 Z" fill="#C3C6C6"/>
-<text x="802.8" y="119.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">738</text>
+<path d="M340.0 104.0 H447.8 Q451.8 104.0 451.8 108.0 V120.0 Q451.8 124.0 447.8 124.0 H340.0 Z" fill="#C3C6C6"/>
+<text x="459.8" y="119.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">9.5</text>
+<path d="M672.0 104.0 H789.6 Q793.6 104.0 793.6 108.0 V120.0 Q793.6 124.0 789.6 124.0 H672.0 Z" fill="#C3C6C6"/>
+<text x="801.6" y="119.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">738</text>
 <text x="32.0" y="159.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">G  Air-cushion landing gear</text>
-<path d="M340.0 144.0 H452.6 Q456.6 144.0 456.6 148.0 V160.0 Q456.6 164.0 452.6 164.0 H340.0 Z" fill="#838C93"/>
-<text x="464.6" y="159.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">9.8</text>
-<path d="M672.0 144.0 H816.5 Q820.5 144.0 820.5 148.0 V160.0 Q820.5 164.0 816.5 164.0 H672.0 Z" fill="#838C93"/>
-<text x="828.5" y="159.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">892</text>
+<path d="M340.0 144.0 H453.2 Q457.2 144.0 457.2 148.0 V160.0 Q457.2 164.0 453.2 164.0 H340.0 Z" fill="#838C93"/>
+<text x="465.2" y="159.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">9.9</text>
+<path d="M672.0 144.0 H817.1 Q821.1 144.0 821.1 148.0 V160.0 Q821.1 164.0 817.1 164.0 H672.0 Z" fill="#838C93"/>
+<text x="829.1" y="159.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">905</text>
 <text x="32.0" y="199.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">F  Slim hull with hydrofoils and wheel-skis</text>
-<path d="M340.0 184.0 H468.7 Q472.7 184.0 472.7 188.0 V200.0 Q472.7 204.0 468.7 204.0 H340.0 Z" fill="#838C93"/>
-<text x="480.7" y="199.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">11.1</text>
-<path d="M672.0 184.0 H820.9 Q824.9 184.0 824.9 188.0 V200.0 Q824.9 204.0 820.9 204.0 H672.0 Z" fill="#838C93"/>
-<text x="832.9" y="199.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">919</text>
-<text x="32.0" y="239.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">D  Hull, tractor engine on pylon</text>
-<path d="M340.0 224.0 H471.8 Q475.8 224.0 475.8 228.0 V240.0 Q475.8 244.0 471.8 244.0 H340.0 Z" fill="#838C93"/>
-<text x="483.8" y="239.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">11.4</text>
-<path d="M672.0 224.0 H816.5 Q820.5 224.0 820.5 228.0 V240.0 Q820.5 244.0 816.5 244.0 H672.0 Z" fill="#838C93"/>
-<text x="828.5" y="239.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">892</text>
-<text x="32.0" y="279.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="start">C  Hull, pusher behind cabin, sponsons</text>
-<path d="M340.0 264.0 H474.8 Q478.8 264.0 478.8 268.0 V280.0 Q478.8 284.0 474.8 284.0 H340.0 Z" fill="#D83B36"/>
-<text x="486.8" y="279.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">11.6</text>
-<path d="M672.0 264.0 H815.3 Q819.3 264.0 819.3 268.0 V280.0 Q819.3 284.0 815.3 284.0 H672.0 Z" fill="#D83B36"/>
-<text x="827.3" y="279.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">886</text>
+<path d="M340.0 184.0 H469.8 Q473.8 184.0 473.8 188.0 V200.0 Q473.8 204.0 469.8 204.0 H340.0 Z" fill="#838C93"/>
+<text x="481.8" y="199.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">11.3</text>
+<path d="M672.0 184.0 H822.0 Q826.0 184.0 826.0 188.0 V200.0 Q826.0 204.0 822.0 204.0 H672.0 Z" fill="#838C93"/>
+<text x="834.0" y="199.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">934</text>
+<text x="32.0" y="239.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">B  The same landplane on amphibious floats</text>
+<path d="M340.0 224.0 H487.9 Q491.9 224.0 491.9 228.0 V240.0 Q491.9 244.0 487.9 244.0 H340.0 Z" fill="#838C93"/>
+<text x="499.9" y="239.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">12.8</text>
+<path d="M672.0 224.0 H834.3 Q838.3 224.0 838.3 228.0 V240.0 Q838.3 244.0 834.3 244.0 H672.0 Z" fill="#838C93"/>
+<text x="846.3" y="239.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">1009</text>
+<text x="32.0" y="279.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">D  Hull, tractor engine on pylon</text>
+<path d="M340.0 264.0 H490.3 Q494.3 264.0 494.3 268.0 V280.0 Q494.3 284.0 490.3 284.0 H340.0 Z" fill="#838C93"/>
+<text x="502.3" y="279.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">13.0</text>
+<path d="M672.0 264.0 H823.5 Q827.5 264.0 827.5 268.0 V280.0 Q827.5 284.0 823.5 284.0 H672.0 Z" fill="#838C93"/>
+<text x="835.5" y="279.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">943</text>
 <text x="32.0" y="319.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">E  Hull, tail propeller on long shaft</text>
-<path d="M340.0 304.0 H475.1 Q479.1 304.0 479.1 308.0 V320.0 Q479.1 324.0 475.1 324.0 H340.0 Z" fill="#838C93"/>
-<text x="487.1" y="319.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">11.7</text>
-<path d="M672.0 304.0 H828.7 Q832.7 304.0 832.7 308.0 V320.0 Q832.7 324.0 828.7 324.0 H672.0 Z" fill="#838C93"/>
-<text x="840.7" y="319.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">966</text>
-<text x="32.0" y="359.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">B  The same landplane on amphibious floats</text>
-<path d="M340.0 344.0 H489.2 Q493.2 344.0 493.2 348.0 V360.0 Q493.2 364.0 489.2 364.0 H340.0 Z" fill="#838C93"/>
-<text x="501.2" y="359.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">12.8</text>
-<path d="M672.0 344.0 H835.9 Q839.9 344.0 839.9 348.0 V360.0 Q839.9 364.0 835.9 364.0 H672.0 Z" fill="#838C93"/>
-<text x="847.9" y="359.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">1009</text>
+<path d="M340.0 304.0 H493.2 Q497.2 304.0 497.2 308.0 V320.0 Q497.2 324.0 493.2 324.0 H340.0 Z" fill="#838C93"/>
+<text x="505.2" y="319.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">13.3</text>
+<path d="M672.0 304.0 H834.9 Q838.9 304.0 838.9 308.0 V320.0 Q838.9 324.0 834.9 324.0 H672.0 Z" fill="#838C93"/>
+<text x="846.9" y="319.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">1012</text>
+<text x="32.0" y="359.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="start">C  Hull, pusher behind cabin, side floats</text>
+<path d="M340.0 344.0 H494.1 Q498.1 344.0 498.1 348.0 V360.0 Q498.1 364.0 494.1 364.0 H340.0 Z" fill="#D83B36"/>
+<text x="506.1" y="359.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">13.4</text>
+<path d="M672.0 344.0 H822.6 Q826.6 344.0 826.6 348.0 V360.0 Q826.6 364.0 822.6 364.0 H672.0 Z" fill="#D83B36"/>
+<text x="834.6" y="359.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">938</text>
 <text x="32.0" y="399.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">I  Hull, twin engine</text>
-<path d="M340.0 384.0 H490.3 Q494.3 384.0 494.3 388.0 V400.0 Q494.3 404.0 490.3 404.0 H340.0 Z" fill="#838C93"/>
-<text x="502.3" y="399.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">12.9</text>
-<path d="M672.0 384.0 H841.2 Q845.2 384.0 845.2 388.0 V400.0 Q845.2 404.0 841.2 404.0 H672.0 Z" fill="#838C93"/>
-<text x="853.2" y="399.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">1041</text>
+<path d="M340.0 384.0 H507.0 Q511.0 384.0 511.0 388.0 V400.0 Q511.0 404.0 507.0 404.0 H340.0 Z" fill="#838C93"/>
+<text x="519.0" y="399.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">14.5</text>
+<path d="M672.0 384.0 H845.7 Q849.7 384.0 849.7 388.0 V400.0 Q849.7 404.0 845.7 404.0 H672.0 Z" fill="#838C93"/>
+<text x="857.7" y="399.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">1078</text>
 <text x="32.0" y="439.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">H  Hull, hybrid-electric blown wing</text>
 <path d="M340.0 424.0 H546.0 Q550.0 424.0 550.0 428.0 V440.0 Q550.0 444.0 546.0 444.0 H340.0 Z" fill="#838C93"/>
-<text x="558.0" y="439.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">17.6</text>
+<text x="558.0" y="439.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">17.7</text>
 <path d="M672.0 424.0 H878.0 Q882.0 424.0 882.0 428.0 V440.0 Q882.0 444.0 878.0 444.0 H672.0 Z" fill="#838C93"/>
-<text x="890.0" y="439.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">1262</text>
+<text x="890.0" y="439.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">1274</text>
 </svg>

@@ -51,6 +51,7 @@ class Arch:
     power_tax: float = 0.0      # kW taken from the propeller during takeoff
     n_props: int = 1
     aspect: float = 8.5
+    tyre: tuple = (0.50, 0.20)  # main tyre: diameter, width, m
 
 
 def drag_area(a: Arch, s: float, m: float) -> dict:
@@ -92,7 +93,7 @@ def build(a: Arch, r: Requirements, m: float, p_kw: float, engine: Engine | None
     eng = engine or rubber_engine(p_kw - a.power_tax, a.sfc_factor)
     return Aircraft(a.label, m, s, math.sqrt(a.aspect * s), sum(drag_area(a, s, m).values()), eng,
                     Propeller(d, True, a.prop_install), 1.55, a.cl_to, a.cl_ld, 0.80, 0.025, 0.070,
-                    a.f_gear_down, a.h_thrust, 4.6, hull)
+                    a.f_gear_down, a.h_thrust, 4.6, hull, a.tyre)
 
 
 def fuel_mass(ac: Aircraft, r: Requirements, m: float) -> float:
@@ -146,24 +147,32 @@ def close(a: Arch, r: Requirements, growth: float = 1.08) -> dict:
 #   pusher hulls C  : Seamax M-22 (0.31) and ICON A5 (0.36)                -> 0.330
 #   pylon hulls D   : Lake LA-4 (0.31) and SeaRey (0.41)                   -> 0.350
 # E-I have no well-documented flying example; their values are estimates and are scored as such.
+# Hull layouts with a normal wing share the same rugged equipment: 26-inch soft tyres on long-travel trailing arms that fold
+# into wheel arches in the side floats (WHEELS_KG and WHEELS_F on top of small wheels), and a strut-braced, fabric-covered
+# wing of the Piper Cub kind. Flight tests of tyres in the open show about +0.03 m2 for 25.5-inch and +0.06 m2 for 31-inch;
+# the same is assumed for the wheel arches.
+# Every hull also carries DRY_KG: removable foam blocks in the tail, seals and water sensors.
+WHEELS_KG, WHEELS_F, DRY_KG = 30.0, 0.030, 5.0
+RUGGED = dict(tyre=(0.66, 0.25), f_gear_down=0.11, wing_density=5.6, wing_cd=0.0092, strut_f=0.040)
 CANDIDATES = [
-    Arch("A", "Tundra-tyre landplane (dossier render)", False, 0.150, 62, 0.0095, 0.040, 0.200, wing_density=6.2,
+    Arch("A", "Tundra-tyre landplane (dossier render)", False, 0.150, 62, 0.0095, 0.040, 0.200, wing_density=6.2, tyre=(0.79, 0.33),
          gear_frac=0.060, f_gear_down=0.0, prop_install=0.97, prop_d=2.0, h_thrust=0.10),
     Arch("B", "The same landplane on amphibious floats", True, 0.150, 62, 0.0095, 0.040, 0.230, extra_m_frac=0.165,
          wing_density=6.2, gear_frac=0.0, f_gear_down=0.02, prop_install=0.97, prop_d=2.0, h_thrust=0.35,
-         hump_factor=1.05),
-    Arch("C", "Hull, pusher behind cabin, sponsons", True, 0.330, 80, extra_f=0.045, extra_m=14, prop_d=1.78),
-    Arch("D", "Hull, tractor engine on pylon", True, 0.350, 80, extra_f=0.045, extra_m=24, prop_install=0.96,
-         h_thrust=1.40, cl_to=2.05),
-    Arch("E", "Hull, tail propeller on long shaft", True, 0.270, 84, extra_f=0.045, extra_m=44, prop_install=0.94,
-         prop_d=1.70, h_thrust=0.45),
-    Arch("F", "Slim hull with hydrofoils and wheel-skis", True, 0.240, 76, extra_f=0.075, extra_m=36,
+         hump_factor=1.05, tyre=(0.44, 0.16)),
+    Arch("C", "Hull, pusher behind cabin, side floats", True, 0.330, 80, extra_f=0.045 + WHEELS_F, extra_m=14 + WHEELS_KG + DRY_KG,
+         prop_d=1.78, **RUGGED),
+    Arch("D", "Hull, tractor engine on pylon", True, 0.350, 80, extra_f=0.045 + WHEELS_F, extra_m=24 + WHEELS_KG + DRY_KG,
+         prop_install=0.96, h_thrust=1.40, cl_to=2.05, **RUGGED),
+    Arch("E", "Hull, tail propeller on long shaft", True, 0.270, 84, extra_f=0.045 + WHEELS_F, extra_m=44 + WHEELS_KG + DRY_KG,
+         prop_install=0.94, prop_d=1.70, h_thrust=0.45, **RUGGED),
+    Arch("F", "Slim hull with hydrofoils and wheel-skis", True, 0.240, 76, extra_f=0.075, extra_m=36 + DRY_KG,
          prop_install=0.94, prop_d=1.70, h_thrust=0.60, hump_factor=1.05),
-    Arch("G", "Air-cushion landing gear", True, 0.190, 74, extra_f=0.070, extra_m=62, gear_frac=0.012,
+    Arch("G", "Air-cushion landing gear", True, 0.190, 74, extra_f=0.070, extra_m=62 + DRY_KG, gear_frac=0.012,
          prop_install=0.95, h_thrust=0.35, hump_factor=0.60, power_tax=32),
-    Arch("H", "Hull, hybrid-electric blown wing", True, 0.270, 82, extra_f=0.075, extra_m=175, prop_install=0.92,
+    Arch("H", "Hull, hybrid-electric blown wing", True, 0.270, 82, extra_f=0.075, extra_m=175 + DRY_KG, prop_install=0.92,
          prop_d=1.15, n_props=4, h_thrust=0.35, cl_to=3.2, cl_ld=3.6, sfc_factor=1.12),
-    Arch("I", "Hull, twin engine", True, 0.350, 86, extra_f=0.045, extra_m=62, prop_install=0.93, prop_d=1.70,
-         n_props=2, h_thrust=0.95),
+    Arch("I", "Hull, twin engine", True, 0.350, 86, extra_f=0.045 + WHEELS_F, extra_m=62 + WHEELS_KG + DRY_KG, prop_install=0.93,
+         prop_d=1.70, n_props=2, h_thrust=0.95, **RUGGED),
 ]
 BY_KEY = {a.key: a for a in CANDIDATES}

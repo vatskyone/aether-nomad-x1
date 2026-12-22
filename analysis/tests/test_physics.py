@@ -4,7 +4,8 @@ import math
 import pytest
 
 from concept import baseline as b
-from concept.core import (KT, RHO0, Hull, Propeller, isa_density, landing, planing_resistance, stall_speed, takeoff, thrust)
+from concept.core import (KT, RHO0, Hull, Propeller, isa_density, landing, planing_resistance, rolling_friction, stall_speed, takeoff, thrust)
+from concept.wheels import hole_drop, travel
 
 
 def test_standard_atmosphere():
@@ -29,7 +30,7 @@ def test_thrust_falls_with_speed_and_never_beats_power():
 def test_stall_speed_scales_with_square_root_of_mass():
     ac = b.AIRCRAFT
     assert stall_speed(ac, 2.3, 900) / stall_speed(ac, 2.3, 450) == pytest.approx(math.sqrt(2))
-    assert stall_speed(ac, ac.cl_ld) / KT == pytest.approx(38, abs=0.5)
+    assert stall_speed(ac, ac.cl_ld) / KT == pytest.approx(38.5, abs=0.5)
 
 
 def test_planing_resistance_is_a_plausible_share_of_load():
@@ -44,6 +45,19 @@ def test_worse_surfaces_need_longer_runs():
     assert takeoff(ac, h=1500, d_temp=20)["run"] > takeoff(ac)["run"]
     assert takeoff(ac, headwind=5)["run"] < takeoff(ac)["run"]
     assert takeoff(ac, assist=lambda v, t: 1000)["run"] < takeoff(ac)["run"]
+
+
+def test_big_soft_tyres_help_only_where_the_ground_gives_way():
+    small, big = (0.50, 0.20), (0.66, 0.25)
+    assert rolling_friction("paved", big) == rolling_friction("paved", small)
+    assert rolling_friction("soft sand", big) < 0.75 * rolling_friction("soft sand", small)
+    assert rolling_friction("soft sand", big, 1200) > rolling_friction("soft sand", big, 900)
+
+
+def test_harder_landings_need_more_wheel_travel():
+    assert travel(3.5, 0.10) > travel(2.5, 0.10) > 0
+    assert travel(3.5, 0.05) > travel(3.5, 0.10)
+    assert hole_drop(0.50) > hole_drop(0.66)
 
 
 def test_reverse_thrust_matters_most_on_ice():

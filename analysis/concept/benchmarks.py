@@ -15,6 +15,7 @@ R916IS = Engine("Rotax 916 iS", 117.0, 101.0, 0.270, 120, 4570, 0.745, 2000, 595
 UL520I = Engine("UL Power 520i", 127.0, 115.0, 0.280, 135, 0, 0.745, 2000, 35000)
 CD155 = Engine("Continental CD-155 (diesel)", 114.0, 107.0, 0.215, 185, 2400, 0.80, 2100, 75000)
 IO360_180 = Engine("Lycoming O/IO-360 180 hp", 134.0, 134.0, 0.275, 165, 0, 0.72, 2000, 60000)
+AM15T = Engine("AeroMomentum AM15T (car engine)", 119.0, 100.0, 0.290, 130, 2400, 0.745, 1500, 17000)  # maker's power, own estimates for the rest
 
 ENGINE_CHOICE = (R912IS, R914, R915IS, R916IS, UL520I, IO360_180, CD155)
 

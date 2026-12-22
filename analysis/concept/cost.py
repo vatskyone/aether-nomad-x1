@@ -36,15 +36,22 @@ def diy_owner(lph: float) -> Ownership:
                      inspection=600, airframe_h=12.0)
 
 
-# Cash to build one aircraft, USD: (item, low, likely, high). Estimates, not quotes.
+# Cash to build one aircraft, USD: (item, low, likely, high, thrifty, how the thrifty version does it). Estimates, not quotes.
 BUILD = [
-    ("Engine with exhaust, cooling and wiring", 38000, 65000, 78000), ("Propeller, constant speed", 6000, 12000, 20000),
-    ("Hull, side floats and tail: glass, foam, resin", 9000, 14000, 22000), ("Wings, flaps and ailerons", 8000, 12000, 18000),
-    ("Landing gear, wheels, brakes, retraction", 5000, 8000, 14000), ("Controls, fuel system, hardware", 5000, 8000, 13000),
-    ("Windscreen, doors, seats, sleeping floor", 3000, 5000, 9000), ("Instruments, radio, transponder, sensors", 6000, 12000, 22000),
-    ("Parachute", 10000, 13000, 19000), ("Tools, moulds, jigs and test pieces", 6000, 12000, 25000),
-    ("Paint and corrosion protection", 2000, 4000, 8000), ("Scale models, mock-up", 1500, 3000, 6000),
-    ("Professional design review and load tests", 5000, 15000, 40000), ("Inspections, registration, test-flight insurance", 3000, 6000, 12000)]
+    ("Engine with exhaust, cooling and wiring", 38000, 65000, 78000, 30000, "used 180 hp Lycoming with full logbooks, inspected"),
+    ("Independent engineering review and load tests", 5000, 15000, 40000, 12000, "same review; you prepare the files yourself"),
+    ("Hull, side floats and tail: wood, foam, glass, resin", 9000, 14000, 22000, 12000, "same method, bought in one order"),
+    ("Parachute", 10000, 13000, 19000, 13000, "kept"),
+    ("Propeller", 6000, 12000, 20000, 8000, "used automatic one, overhauled"),
+    ("Instruments, radio, transponder, sensors", 6000, 12000, 22000, 5000, "daylight basics, partly used"),
+    ("Landing gear, big tyres, brakes, retraction", 8000, 12000, 18000, 9000, "used wheels and brakes, new tyres"),
+    ("Tools, jigs and test pieces", 6000, 12000, 25000, 6000, "shared or club workshop, borrowed tools"),
+    ("Wings, struts, flaps and ailerons", 7000, 10000, 17000, 8500, "same method, second-hand fittings"),
+    ("Controls, fuel system, hardware", 5000, 8000, 13000, 6500, "parts from a scrapped aircraft"),
+    ("Inspections, registration, test-flight insurance", 3000, 6000, 12000, 5000, "association inspectors"),
+    ("Windscreen, doors, seats, sleeping floor", 3000, 5000, 9000, 4000, "flat or single-curve windows"),
+    ("Paint and corrosion protection", 2000, 4000, 8000, 2500, "one plain colour"),
+    ("Scale models, mock-up", 1500, 3000, 6000, 2000, "second-hand radio gear")]
 CONTINGENCY = 0.20
 
 
@@ -52,7 +59,8 @@ def build_cost(n: int = 20000, seed: int = 3) -> dict:
     """Sum of the items with contingency; percentiles treat the items as independent."""
     import numpy as np
     rng = np.random.default_rng(seed)
-    total = (1 + CONTINGENCY) * sum(rng.triangular(lo, mid, hi, n) for _, lo, mid, hi in BUILD)
+    total = (1 + CONTINGENCY) * sum(rng.triangular(lo, mid, hi, n) for _, lo, mid, hi, _, _ in BUILD)
     p10, p50, p90 = np.percentile(total, (10, 50, 90))
-    return dict(items=[dict(item=i, low=a, likely=m, high=c) for i, a, m, c in BUILD],
-                likely=(1 + CONTINGENCY) * sum(i[2] for i in BUILD), p10=float(p10), p50=float(p50), p90=float(p90))
+    add = lambda k: (1 + CONTINGENCY) * sum(i[k] for i in BUILD)
+    return dict(items=[dict(item=i, low=a, likely=m, high=c, thrifty=t, how=h) for i, a, m, c, t, h in BUILD],
+                likely=add(2), low=add(1), high=add(3), thrifty=add(4), p10=float(p10), p50=float(p50), p90=float(p90))

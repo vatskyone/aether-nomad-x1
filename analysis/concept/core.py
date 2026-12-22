@@ -120,6 +120,7 @@ class Aircraft:
     h_thrust: float = 0.0  # thrust line above the CG, m
     l_tail: float = 4.6    # tail arm, m
     hull: Hull | None = None
+    tyre: tuple = (0.50, 0.20)  # main tyre: diameter, width, m
 
     @property
     def ar(self) -> float:
@@ -228,8 +229,17 @@ def water_resistance(ac: Aircraft, load: float, v: float, m: float) -> float:
 
 
 # ------------------------------------------------------------------ field performance
-MU = {"paved": 0.03, "short grass": 0.05, "long grass": 0.10, "gravel": 0.06,
-      "firm sand": 0.08, "soft sand": 0.22, "wet snow on hull": 0.14, "dry snow on hull": 0.08}
+MU = {"paved": 0.03, "short grass": 0.05, "long grass": 0.10, "gravel": 0.06, "rough dirt track": 0.06,
+      "firm sand": 0.08, "soft wet ground": 0.18, "soft sand": 0.22, "wet snow on hull": 0.14, "dry snow on hull": 0.08}
+REF_TYRE = (0.50, 0.20)  # diameter and width (m) of the common 8.00-6 tyre, to which MU applies at 920 kg
+YIELDING = ("long grass", "gravel", "rough dirt track", "firm sand", "soft wet ground", "soft sand")
+
+
+def rolling_friction(surface: str, tyre: tuple = REF_TYRE, m: float = 920.0) -> float:
+    """Big soft tyres sink less. Wismer and Luth: pull / weight = 0.04 + 1.2 / (soil strength x width x diameter / load)."""
+    if surface not in YIELDING:
+        return MU[surface]
+    return 0.04 + (MU[surface] - 0.04) * (m / 920.0) * REF_TYRE[0] * REF_TYRE[1] / (tyre[0] * tyre[1])
 
 
 def _liftoff_speed(ac: Aircraft, m: float, rho: float, p_w: float, factor: float) -> float:
@@ -242,10 +252,11 @@ def _liftoff_speed(ac: Aircraft, m: float, rho: float, p_w: float, factor: float
 
 
 def takeoff(ac: Aircraft, surface: str = "short grass", m: float | None = None, h: float = 0.0,
-            d_temp: float = 0.0, headwind: float = 0.0, k_lof: float = 1.10, assist=None) -> dict:
+            d_temp: float = 0.0, headwind: float = 0.0, k_lof: float = 1.10, assist=None, mu_factor: float = 1.0) -> dict:
     """Run and 15 m obstacle distance. surface is a key of MU, or 'water'. Distances in m.
 
-    assist(v, t) returns extra thrust in N at airspeed v after t seconds: jets, rockets, electric boosters."""
+    assist(v, t) returns extra thrust in N at airspeed v after t seconds: jets, rockets, electric boosters.
+    mu_factor makes the ground softer or rougher than the value in MU."""
     assist = assist or (lambda v, t: 0.0)
     m = m or ac.mtow
     rho = isa_density(h, d_temp)
@@ -264,7 +275,7 @@ def takeoff(ac: Aircraft, surface: str = "short grass", m: float | None = None, 
         d_air = q * (ac.f0 + f_flap) + 0.85 * q * ac.s * cl**2 / (math.pi * ac.ar * ac.e)
         load = max(0.0, m * G - lift)
         vg = v - headwind
-        r = water_resistance(ac, load, vg, m) if surface == "water" else MU[surface] * load
+        r = water_resistance(ac, load, vg, m) if surface == "water" else mu_factor * rolling_friction(surface, ac.tyre, m) * load
         tr = thrust(p, v, rho, ac.prop) + assist(v, t)
         margin = min(margin, tr / max(1.0, r + d_air))
         a = (tr - d_air - r) / m

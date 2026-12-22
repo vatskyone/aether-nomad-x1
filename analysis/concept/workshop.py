@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from . import baseline as b
-from .core import CL_PLANING, G, RHO0, KT, stall_speed, takeoff, thrust, water_resistance
+from .core import CL_PLANING, G, KT, MU, RHO0, rolling_friction, stall_speed, takeoff, thrust, water_resistance
 
 CABIN_STATIONS = (1.25, 1.75, 2.35, 3.10, 3.75, 4.35)
 ROOF_WIDTH = 0.80  # inside, constant along the cabin
@@ -50,10 +50,29 @@ def model_targets(scale: float = 4.0) -> dict:
         mm, x, z = b.centre_of_mass(*load)
         d, t = b.float_level(mm, x)
         floats[name] = dict(mass=mm / s3, cg_from_nose_mm=1000 * x / scale, cg_height_mm=1000 * z / scale, draft_mm=1000 * d / scale, trim_deg=math.degrees(t))
-    return dict(scale=scale, mass=m / s3, length=8.5 / scale, span=b.SPAN / scale, chord_mm=1000 * b.CHORD / scale, prop_mm=1000 * b.PROP_D / scale,
+    return dict(scale=scale, mass=m / s3, length=b.LENGTH / scale, span=b.SPAN / scale, chord_mm=1000 * b.CHORD / scale, prop_mm=1000 * b.PROP_D / scale,
                 tail_area=b.S_H / scale**2, fin_area=b.S_V / scale**2, static_thrust_n=thrust(1000 * ac.engine.p_to, 0.5, RHO0, ac.prop) / s3,
                 stall=stall_speed(ac, ac.cl_ld) / s1, stall_kt=stall_speed(ac, ac.cl_ld) / KT / s1, liftoff=v_lof / s1,
                 peak_pull=max(tow, key=lambda r: r["pull_n"]), tow=tow, floats=floats)
+
+
+def panel_test(support=0.25, width=0.30, block=0.10) -> dict:
+    """Load on a small hull panel that bends it as much as the water does in a hard landing.
+
+    Local bottom pressure from the older US seaplane rule, 14 CFR 23.533(b), with a station factor of 1."""
+    chine = np.interp(2.5, b.HULL[:, 0], b.HULL[:, 2]), np.interp(2.5, b.HULL[:, 0], b.HULL[:, 3])
+    v = stall_speed(b.AIRCRAFT, b.AIRCRAFT.cl_to) / KT
+    keel = 0.00213 * v**2 / (chine[0] / chine[1]) * 6894.757
+    load = keel * support**2 / 8 * width / (support / 4 - block / 8) / G
+    return dict(keel_pressure_kpa=keel / 1000, chine_pressure_kpa=0.75 * keel / 1000, hold_kg=load, break_kg=1.5 * load,
+                support=support, width=width, block=block)
+
+
+def pull_tests() -> dict:
+    """Pull needed to keep a loaded trolley or board moving, kg per 100 kg of load, as the model assumes."""
+    tyres = {name: {s: 100 * rolling_friction(s, t, b.MTOW) for s in ("short grass", "firm sand", "soft wet ground", "soft sand")}
+             for name, t in (("small", (0.50, 0.20)), ("big", b.MAIN_TYRE))}
+    return dict(tyres=tyres, shoe={s: 100 * MU[s] for s in ("dry snow on hull", "wet snow on hull")})
 
 
 def write(folder: Path) -> None:
