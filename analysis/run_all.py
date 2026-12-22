@@ -11,6 +11,7 @@ from concept.benchmarks import ENGINE_CHOICE
 from concept.core import (KT, MU, RHO0, climb_rate, cruise, landing, speed_at_power, stall_speed, takeoff, thrust)
 from concept.sizing import BY_KEY, CANDIDATES, Requirements, close, drag_area
 from concept.trade import CRITERIA, DIY_WEIGHTS, JUDGEMENT, OWNER_WEIGHTS, WEIGHTS, ranking_robustness, score_table
+from concept import stol
 from concept.uncertainty import run as monte_carlo
 
 OUT = Path(__file__).parent / "results"
@@ -98,6 +99,7 @@ def main():
     res["levers"] = {name: monte_carlo(400, **change)["all_musts"] for name, change in
                      {"as it is": {}, "30 kg lighter": dict(lighter=30), "50 kg lighter": dict(lighter=50), "70 kg lighter": dict(lighter=70), "propeller of 1.90 m": dict(prop_d=1.90),
                       "50 kg lighter and that propeller": dict(lighter=50, prop_d=1.90), "70 kg lighter and that propeller": dict(lighter=70, prop_d=1.90)}.items()}
+    res["stol"] = dict(compare=stol.compare(), nose=stol.nose_angles(), on_x1=stol.on_x1())
     must = replace(req, range_nm=300)
     res["ideas"] = dict(engines=[ideas.with_engine(e, must) for e in ENGINE_CHOICE],
                         engines_with_boosters=[ideas.with_engine(e, must, boosters=True) for e in ENGINE_CHOICE],

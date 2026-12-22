@@ -21,6 +21,7 @@ WING_LE, WING_Z = 2.86, 1.58
 STEP_X, STEP_H = 3.45, 0.085
 PROP_X, PROP_Z, PROP_D = 4.55, 1.90, 1.78  # largest pusher size found in a catalogue for this engine
 S_H, S_V, TAIL_X, TAIL_Z = 3.5, 2.0, 7.95, 1.90
+BOOM_END = (8.5, 1.05)                           # lowest point at the tail end
 LENGTH = 8.7  # bow to the back edge of the tailplane
 MAIN_X, NOSE_X, GROUND_Z, TRACK = 3.75, 0.80, -0.36, 2.10
 MAIN_TYRE, NOSE_TYRE = ARCH.tyre, (0.50, 0.20)   # diameter, width

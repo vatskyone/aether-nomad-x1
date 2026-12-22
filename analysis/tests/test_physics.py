@@ -4,7 +4,7 @@ import math
 import pytest
 
 from concept import baseline as b
-from concept.core import (KT, RHO0, Hull, Propeller, isa_density, landing, planing_resistance, rolling_friction, stall_speed, takeoff, thrust)
+from concept.core import (G, KT, naca_planing, RHO0, Hull, Propeller, isa_density, landing, planing_resistance, rolling_friction, stall_speed, takeoff, thrust)
 from concept.benchmarks import C172S
 from concept.wheels import hole_drop, travel
 
@@ -64,6 +64,14 @@ def test_harder_landings_need_more_wheel_travel():
 def test_braking_distance_matches_the_cessna_handbook():
     assert landing(C172S, "paved")["run"] == pytest.approx(175, rel=0.05)      # handbook ground roll
     assert landing(C172S)["run"] > 1.3 * landing(C172S, "paved")["run"]        # wet or long grass is worse still
+
+
+def test_measured_flying_boat_hulls():
+    """Load over resistance read from NACA TN 576, figure 19: low and high of the PB-1, NC and S-40 hulls."""
+    hull = Hull(1.2, 20)
+    for cv, cd, lo, hi in ((3.5, 0.4, 5.4, 5.7), (4.5, 0.2, 4.45, 4.9), (6.0, 0.1, 2.2, 2.5), (6.0, 0.2, 3.2, 3.8)):
+        load = cd * 1000 * G * 1.2**3
+        assert 0.93 * lo < load / naca_planing(load, cv * (G * 1.2) ** 0.5, hull) < 1.07 * hi
 
 
 def test_reverse_thrust_matters_most_on_ice():

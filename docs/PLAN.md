@@ -12,11 +12,11 @@ X1 is the working name of a private, non-commercial, home-built aircraft: two se
 
 **The design to start from** has a boat-shaped belly, a small float on each side, and big soft wheels on long springs that fold up into those floats. The wings are simple, braced with struts and covered with fabric. The engine sits above the wing with its propeller at the back, high above stones and grass. Fully loaded it weighs 980 kg. Our best estimate, in calm air at sea level:
 
-- a take-off run of about 190 m on grass or a dirt track, 240 m on water and 305 m on soft sand
+- a take-off run of about 190 m on grass or a dirt track, 265 m on water and 310 m on soft sand
 - about 14 litres of fuel per 100 km at 90 knots (167 km/h)
-- about 280 nautical miles (520 km) of range with two people and 40 kg of bags.
+- about 270 nautical miles (500 km) of range with two people and 40 kg of bags.
 
-**It does not yet meet all its limits.** All ten limits in section 2 are met together in only about 10 cases out of 100. It must lose about 50 kg, or you must give something up. That is the main job of the next version.
+**It does not yet meet all its limits.** All ten limits in section 2 are met together in only about 5 cases out of 100. It must lose about 50 kg, or you must give something up. That is the main job of the next version.
 
 **Being rugged has a price.** Compared with small wheels, the big ones make the aircraft 99 kg heavier and add 1.8 litres per 100 km. In return they cut the run on soft sand by 40 %. On a firm strip they change almost nothing.
 
@@ -41,21 +41,21 @@ This version is called B1. Its job is to be criticised and improved.
 | What | Best estimate | Likely range (8 times in 10) | Must | Goal | Chance to meet must / goal |
 |---|---|---|---|---|---|
 | Slowest flying speed, landing flap | 39 kt | 38.7 to 40.1 | 45 | 38 | 100 % / 0 % |
-| Take-off run, short grass | 187 m | 174 to 203 | 200 | 150 | 85 % / 0 % |
-| Take-off run, rough dirt track | 191 m | 176 to 208 | 200 | 150 | 74 % / 0 % |
-| Take-off run, soft sand | 306 m | 261 to 370 | 300 | 250 | 44 % / 4 % |
-| Take-off over a 15 m obstacle, grass | 340 m | 316 to 365 | 330 | 280 | 31 % / 0 % |
-| Take-off run, calm water | 238 m | 212 to 264 | 300 | 250 | 100 % / 71 % |
-| Climb at sea level | 3.1 m/s | 2.9 to 3.5 | 3 | 4 | 75 % / 0 % |
-| Fuel at 90 kt | 14.1 L/100 km | 13.0 to 15.4 | 15 | 13 | 82 % / 9 % |
-| Useful load (people, bags, fuel) | 291 kg | 251 to 318 | 280 | 310 | 64 % / 20 % |
-| Range with 220 kg of people and bags | 279 nm | 71 to 382 | 300 | 400 | 44 % / 5 % |
+| Take-off run, short grass | 188 m | 174 to 202 | 200 | 150 | 87 % / 0 % |
+| Take-off run, rough dirt track | 192 m | 178 to 207 | 200 | 150 | 75 % / 0 % |
+| Take-off run, soft sand | 308 m | 267 to 376 | 300 | 250 | 41 % / 2 % |
+| Take-off over a 15 m obstacle, grass | 340 m | 317 to 365 | 330 | 280 | 30 % / 0 % |
+| Take-off run, calm water | 267 m | 235 to 308 | 300 | 250 | 85 % / 28 % |
+| Climb at sea level | 3.1 m/s | 2.9 to 3.5 | 3 | 4 | 71 % / 0 % |
+| Fuel at 90 kt | 14.1 L/100 km | 13.1 to 15.4 | 15 | 13 | 80 % / 9 % |
+| Useful load (people, bags, fuel) | 289 kg | 253 to 316 | 280 | 310 | 62 % / 18 % |
+| Range with 220 kg of people and bags | 266 nm | 81 to 377 | 300 | 400 | 41 % / 3 % |
 
 *Must* is the limit below which the aircraft no longer does its job. *Goal* is what we aim for. All conditions are full weight, sea level, no wind. These middle values include our known optimism, so they are a little worse than the plain model results in section 3. The chances only cover the uncertainties we thought of, and only hold if our formulas are right.
 
-**What the table says: weight decides everything.** B1 meets all the "must" values together in about 10 cases out of 100. That is far from good enough to build. The obstacle take-off, range and soft sand fail most often. Each extra kilogram of structure costs 5 nm of range. Each extra kilogram of people or bags, if you keep the same performance, makes the whole aircraft 2.8 kg heavier.
+**What the table says: weight decides everything.** B1 meets all the "must" values together in about 5 cases out of 100. That is far from good enough to build. The obstacle take-off, range and soft sand fail most often. Each extra kilogram of structure costs 5 nm of range. Each extra kilogram of people or bags, if you keep the same performance, makes the whole aircraft 2.8 kg heavier.
 
-**Losing weight is the way out.** Taking 50 kg out of the empty aircraft and fitting a 1.90 m propeller raises those 10 cases to about 32. That is better, but still not enough. The rest has to come from wishes: smaller wheels, less range, fewer bags or a longer soft-sand limit. Smaller wheels alone save about 100 kg once the whole aircraft shrinks with them. **Which wish to give up is your decision,** and it is best made after the tests of Phase 1.
+**Losing weight is the way out.** Taking 50 kg out of the empty aircraft and fitting a 1.90 m propeller raises those 5 cases to about 33. Small vortex fins on the wing bring it to about 50, as the study of [four short-field aircraft](research/short-takeoff-aircraft.md) shows. That is better, but still not enough. The rest has to come from wishes: smaller wheels, less range, fewer bags or a longer soft-sand limit. Smaller wheels alone save about 100 kg once the whole aircraft shrinks with them. **Which wish to give up is your decision,** and it is best made after the tests of Phase 1.
 
 **A real aircraft of almost this size exists.** The Taylor Coot, a two-seat amphibian built from plans, has a 16.7 m² wing, 180 hp and 884 kg at take-off. About 70 had been finished by 2007. Its published empty weight runs from 499 to 658 kg depending on the source; B1 assumes 677 kg, because it carries big wheels, foam and a parachute. The size is believable, and the weight is the number to watch.
 
@@ -179,6 +179,7 @@ Each one was tested on the same aircraft. The full reasoning is in [founder-idea
 | Hull sealed so that no water gets in | **Yes** | Resin and glass inside and outside, no hole below the waterline. Compartments stay as the backup. See section 4. |
 | Cheaper build | **Yes: from about 229,000 to 148,000 dollars** | The engine and bought parts decide the cost, not the hull material. See section 11. |
 | Very efficient, military-style propeller | **Buy a good one** | Large and slow is what helps. Going from three blades to eight gains 1 to 2 % here. |
+| Tricks from the CH 701, Carbon Cub and DRACO | **Yes to three of them** | Low weight, a bigger propeller and small vortex fins work together. Fixed slats and huge power cost too much range or fuel. [Study](research/short-takeoff-aircraft.md). |
 | Best possible engine | **Rotax 916 iS, or a used Lycoming O-360** | The first is lighter and better at height. The second saves about 39,000 dollars, but fits only if the aircraft first loses weight. |
 | Side floats that fold away in flight | **No** | It adds 50 kg and saves no fuel. |
 | Jets, rockets or nitrous | **No** | They help take-off, but bring fire, legal and engine-damage risks. |
@@ -399,6 +400,8 @@ Of its "first 10 actions", this repository now contains first versions of the mi
 **Compared with five real aircraft.** Three of them, the amphibians, also helped to set the water constants, so this is a check only for land runs. The model predicts land take-off runs within about 15 % and water runs within 15 % for the ICON A5 and the Lake. For the SeaRey it is 68 % too long, which we believe comes from an optimistic brochure figure. It over-predicts the climb of the two Cessnas by 15 to 22 %, so the ranges in section 2 use a lower climb.
 
 **An independent reviewer** recalculated the main figures. Thrust, power, climb and fuel agreed within about 5 %. The reviewer expects even less lift than we use now, and so runs a few percent longer.
+
+**Water drag has now been compared with real tank tests** of three flying-boat hulls from the 1930s ([NACA TN 576](https://ntrs.nasa.gov/citations/19930081331)). Our formula was too kind at high speed. With a hull that wet, X1 would need about 315 m of water instead of 230 m. The modern ICON A5 does much better than those old hulls, so the plan now carries the whole range between them. The tow test in Phase 1 decides.
 
 **What it cannot see:** stability and control in detail, bouncing on the water or on bumps, spray, waves, strength, vibration, engine cooling, and how the aircraft feels to fly. That is why models, test pieces and an engineer come before any full-size part.
 

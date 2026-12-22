@@ -50,6 +50,7 @@ Version 2, 22 December 2026, for baseline B1. Review it at every gate. Likelihoo
 | H-23 | Bouncing on the water that grows with each bounce | Wrong nose angle at speed | Model tests of the step and hull bottom | Hold the angle, cut power at the first bounce | Towed and flown model |
 | H-24 | Flying into smooth water without seeing it | No waves, no shore in view | None is enough | Land beside a shore, slow steady descent with power | Training |
 | H-25 | Propeller goes into reverse in flight | Failure or wrong move | Mechanical block unless the wheels or hull carry weight; no reverse if the maker cannot offer it | Not selected before touchdown | Maker's data, ground test |
+| H-27 | Side wind or a gust lifts a wing on the ground, as with DRACO in 2019 | Slow, light aircraft with a big wing | Wide wheels, strong rudder | Written wind limit, tie down, wait | Taxi tests in rising wind |
 | H-26 | Tips onto its tail when parked | Empty, with about 35 kg of snow or a person on the tail | Tail stand | Fit the stand before leaving, brush off snow | Weighing |
 
 H-01, H-02, H-03 and H-17 matter most. They are where people in similar aircraft have died.

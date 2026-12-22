@@ -6,13 +6,14 @@ drag polar on a drag-area basis, time-stepped ground and water runs. Expect +/-1
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 G = 9.80665
 RHO0 = 1.225
 
 # Global hull constants, fitted once to the A5, SeaRey and Lake runs inside the range of published
 # tank tests. They are not adjusted per aircraft.
+NACA_HUMP = (0.205, 0.11)          # the same two numbers read from NACA TN 576, figure 19 (three hulls, best trim)
 HUMP_BASE, HUMP_SLOPE = 0.15, 0.25  # resistance/load at load coefficient 0.35, and its slope
 CL_PLANING = 1.35                   # wing lift coefficient while planing with takeoff flap
 PLANING_TRIM = 6.0                  # deg
@@ -99,6 +100,7 @@ class Hull:
     beam: float              # m at the step
     deadrise: float = 20.0   # deg at the step
     hump_factor: float = 1.0 # scales hump resistance (1.0 = conventional stepped hull)
+    old: float = 0.0         # 0 = clean modern hull, 1 = the 1930s hulls measured in the NACA tank
 
 
 @dataclass(frozen=True)
@@ -185,6 +187,8 @@ def planing_resistance(load: float, v: float, hull: Hull, rho_w: float = 1000.0)
     """Savitsky (1964) prismatic planing resistance (N) at fixed trim."""
     if load <= 0:
         return 0.0
+    if hull.old:                          # wet rear hull and spray, which Savitsky leaves out
+        return (1 - hull.old) * planing_resistance(load, v, replace(hull, old=0.0), rho_w) + hull.old * naca_planing(load, v, hull, rho_w)
     b, tau = hull.beam, PLANING_TRIM
     cv = v / math.sqrt(G * b)
     clb = load / (0.5 * rho_w * v * v * b * b)
@@ -208,6 +212,11 @@ def planing_resistance(load: float, v: float, hull: Hull, rho_w: float = 1000.0)
     return load * math.tan(math.radians(tau)) + K_WETTING * friction
 
 
+def naca_planing(load: float, v: float, hull: Hull, rho_w: float = 1000.0) -> float:
+    """Planing resistance (N) of the PB-1, NC and S-40 hulls: straight-line fit to NACA TN 576, figures 9 and 19."""
+    return 0.18 * load + 0.009 * max(0.0, v / math.sqrt(G * hull.beam) - 3.4) * rho_w * G * hull.beam**3
+
+
 def hump(ac: Aircraft, m: float, rho_w: float = 1000.0) -> tuple[float, float]:
     """(hump speed m/s, resistance/load ratio). The ratio rises with beam loading.
 
@@ -215,7 +224,9 @@ def hump(ac: Aircraft, m: float, rho_w: float = 1000.0) -> tuple[float, float]:
     and about 4 at a gross load coefficient of 0.75.
     """
     c_delta = m / (rho_w * ac.hull.beam**3)
-    return 2.4 * math.sqrt(G * ac.hull.beam), ac.hull.hump_factor * (HUMP_BASE + HUMP_SLOPE * (c_delta - 0.35))
+    old = ac.hull.old
+    ratio = (1 - old) * (HUMP_BASE + HUMP_SLOPE * (c_delta - 0.35)) + old * (NACA_HUMP[0] + NACA_HUMP[1] * (c_delta - 0.35))
+    return 2.4 * math.sqrt(G * ac.hull.beam), ac.hull.hump_factor * ratio
 
 
 def water_resistance(ac: Aircraft, load: float, v: float, m: float) -> float:

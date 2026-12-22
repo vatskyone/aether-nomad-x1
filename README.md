@@ -13,7 +13,7 @@ A plan for a private, non-commercial, home-built aircraft: two seats, room to sl
 3. **[Building X1 for less](docs/cheaper-build.md)**: engines, materials, prices.
 4. **[Phase 1 guide](docs/guides/phase-1.md)**: the cabin mock-up, test pieces and models, step by step.
 5. **[Decisions](docs/registers/decisions.md)**, **[requirements](docs/registers/requirements.md)**, **[risks](docs/registers/risks.md)** and **[assumptions](docs/registers/assumptions.csv)**.
-6. **Research:** [existing aircraft](docs/research/market-and-precedents.md), [engines and parts](docs/research/propulsion-and-components.md), [rules by country](docs/research/regulatory-paths.md), [what others built from ideas like yours](docs/research/founder-ideas-precedents.md). [All other sources](docs/references.md).
+6. **Research:** [existing aircraft](docs/research/market-and-precedents.md), [engines and parts](docs/research/propulsion-and-components.md), [rules by country](docs/research/regulatory-paths.md), [lessons from four short-field aircraft](docs/research/short-takeoff-aircraft.md), [what others built from ideas like yours](docs/research/founder-ideas-precedents.md). [All other sources](docs/references.md).
 
 ## The model behind the numbers
 

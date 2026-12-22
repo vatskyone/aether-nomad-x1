@@ -27,7 +27,8 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-21 | 2026-12-22 | Side floats that lower and become skis: prepared now, added as a second stage | Proposed | Owner's idea. Best on snow, but 90 kg and one more mechanism | Snow tests, first flights |
 | D-22 | 2026-12-22 | Hull sealed inside and out with glass and epoxy, no opening below the waterline, compartments and tail foam as backup | Proposed | Owner's idea. Leaks also upset the balance | Sealed-box test |
 | D-24 | 2026-12-22 | Watertight cabin floor over closed bays, full-height walls at bow and tail | Proposed | Review: with low walls, a flooded cabin would have run into the bow | Model flooding test |
-| D-25 | 2026-12-22 | Which wish to give up if 50 kg cannot be found: big wheels, range, bags, or the soft-sand and obstacle limits | **Open, owner decides** | B1 meets all limits together in about 10 cases out of 100 | Results of Phase 1 |
+| D-25 | 2026-12-22 | Which wish to give up if 50 kg cannot be found: big wheels, range, bags, or the soft-sand and obstacle limits | **Open, owner decides** | B1 meets all limits together in about 5 cases out of 100 | Results of Phase 1 |
+| D-26 | 2026-12-22 | B2 to be built around three changes: 50 kg less, a 1.90 m propeller, small vortex fins. Wing prepared for opening slats. No fixed slats, no bigger engine. | Proposed | Study of four short-field aircraft: about 50 cases out of 100 instead of 5 | Maker's answer, wing tests |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

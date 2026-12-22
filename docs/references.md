@@ -62,9 +62,9 @@ This page lists what the model and the plan use besides those. **Limit:** web pa
 | Adkins and Liebeck optimum propeller, blade-element momentum analysis | propeller study | Adkins, Liebeck: *Design of Optimum Propellers*, Journal of Propulsion and Power, 1994 |
 | Savitsky planing equations | drag of the hull above hump speed | Savitsky: *Hydrodynamic Design of Planing Hulls*, Marine Technology, 1964 |
 | Froude scaling | quarter-scale model | standard textbook theory |
-| Hull hump resistance | water runs | fitted to the ICON A5 and Lake; to be replaced by tank-test reports |
+| Hull hump resistance | water runs | fitted to the ICON A5 and Lake, with NACA tank tests as the pessimistic end |
 
-**Still to be read:** the NACA flying-boat tank tests on the NASA server ([19930081263](https://ntrs.nasa.gov/citations/19930081263), [19930090795](https://ntrs.nasa.gov/citations/19930090795), [19930093029](https://ntrs.nasa.gov/citations/19930093029), [19930081331](https://ntrs.nasa.gov/citations/19930081331), [19930081276](https://ntrs.nasa.gov/citations/19930081276), [19930085938](https://ntrs.nasa.gov/citations/19930085938)). They would replace the hull drag and hump assumptions with measured values.
+**Read from the original reports:** NACA TN 576, PB-1 hull compared with the NC and S-40 hulls ([19930081331](https://ntrs.nasa.gov/citations/19930081331)): load over resistance of 4.4 to 5.3 at the hump, falling to about 2.4 when light and fast. NACA TN 504, pointed-step hulls ([19930081263](https://ntrs.nasa.gov/citations/19930081263)): 6 to 7 at the hump at X1's loading, so clearly better, an idea worth testing on the scale model. Not used yet: [19930090795](https://ntrs.nasa.gov/citations/19930090795), [19930093029](https://ntrs.nasa.gov/citations/19930093029), [19930081276](https://ntrs.nasa.gov/citations/19930081276), [19930085938](https://ntrs.nasa.gov/citations/19930085938).
 
 ## Names
 
