@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-label="Slower landing gets expensive below about 38 knots">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-label="A stall speed of about 38 knots gives the lightest aircraft">
 <rect x="0.0" y="0.0" width="960.0" height="380.0" rx="0" fill="#F7F6F1" />
-<text x="32.0" y="40.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#191D21" text-anchor="start">Slower landing gets expensive below about 38 knots</text>
+<text x="32.0" y="40.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#191D21" text-anchor="start">A stall speed of about 38 knots gives the lightest aircraft</text>
 <text x="32.0" y="62.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6369" text-anchor="start">Hull layout resized for each stall speed, all other requirements unchanged</text>
 <text x="32.0" y="94.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5B6369" text-anchor="start">Take-off mass, kg</text>
 <line x1="78.0" y1="326.0" x2="428.0" y2="326.0" stroke="#DAD8CE" stroke-width="1.0"/>
-<text x="70.0" y="330.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">800</text>
+<text x="70.0" y="330.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">900</text>
 <line x1="78.0" y1="290.3" x2="428.0" y2="290.3" stroke="#DAD8CE" stroke-width="1.0"/>
-<text x="70.0" y="294.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">850</text>
+<text x="70.0" y="294.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">950</text>
 <line x1="78.0" y1="254.7" x2="428.0" y2="254.7" stroke="#DAD8CE" stroke-width="1.0"/>
-<text x="70.0" y="258.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">900</text>
+<text x="70.0" y="258.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">1000</text>
 <line x1="78.0" y1="219.0" x2="428.0" y2="219.0" stroke="#DAD8CE" stroke-width="1.0"/>
-<text x="70.0" y="223.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">950</text>
+<text x="70.0" y="223.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">1050</text>
 <line x1="78.0" y1="183.3" x2="428.0" y2="183.3" stroke="#DAD8CE" stroke-width="1.0"/>
-<text x="70.0" y="187.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">1000</text>
+<text x="70.0" y="187.3" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">1100</text>
 <line x1="78.0" y1="147.7" x2="428.0" y2="147.7" stroke="#DAD8CE" stroke-width="1.0"/>
-<text x="70.0" y="151.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">1050</text>
+<text x="70.0" y="151.7" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">1150</text>
 <line x1="78.0" y1="112.0" x2="428.0" y2="112.0" stroke="#DAD8CE" stroke-width="1.0"/>
-<text x="70.0" y="116.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">1100</text>
+<text x="70.0" y="116.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">1200</text>
 <text x="78.0" y="346.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">32</text>
 <text x="165.5" y="346.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">36</text>
 <text x="253.0" y="346.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">40</text>
 <text x="340.5" y="346.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">44</text>
 <text x="428.0" y="346.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">48</text>
 <text x="253.0" y="366.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">Stall speed in landing configuration, knots</text>
-<path d="M78.0 128.2 L99.9 155.7 L121.8 178.0 L143.6 196.5 L165.5 212.0 L187.4 225.2 L209.2 227.4 L231.1 225.1 L253.0 221.3 L274.9 214.9 L296.8 206.3 L318.6 196.9 L340.5 183.4 L362.4 170.6 L384.2 152.6 L406.1 130.3" fill="none" fill-opacity="1.0" stroke="#838C93" stroke-width="2.2" stroke-linejoin="round"/>
-<line x1="209.2" y1="326.0" x2="209.2" y2="227.4" stroke="#D83B36" stroke-width="1.2" stroke-dasharray="3 3"/>
-<circle cx="209.2" cy="227.4" r="5.5" fill="#D83B36" stroke="#F7F6F1" stroke-width="2"/>
-<text x="219.2" y="217.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="start">reference 938</text>
+<path d="M99.9 120.0 L121.8 151.6 L143.6 177.2 L165.5 198.3 L187.4 207.4 L209.2 208.0 L231.1 206.7 L253.0 202.1 L274.9 194.7 L296.8 186.1 L318.6 172.5 L340.5 158.4 L362.4 140.2 L384.2 117.3" fill="none" fill-opacity="1.0" stroke="#838C93" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="209.2" y1="326.0" x2="209.2" y2="208.0" stroke="#D83B36" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="209.2" cy="208.0" r="5.5" fill="#D83B36" stroke="#F7F6F1" stroke-width="2"/>
+<text x="219.2" y="230.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="start">reference 1065</text>
 <text x="514.0" y="94.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#5B6369" text-anchor="start">Wing area, m²</text>
 <line x1="560.0" y1="326.0" x2="910.0" y2="326.0" stroke="#DAD8CE" stroke-width="1.0"/>
 <text x="552.0" y="330.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="end">10</text>
@@ -44,8 +44,8 @@
 <text x="822.5" y="346.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">44</text>
 <text x="910.0" y="346.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">48</text>
 <text x="735.0" y="366.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#5B6369" text-anchor="middle">Stall speed in landing configuration, knots</text>
-<path d="M560.0 136.9 L581.9 164.6 L603.8 187.7 L625.6 207.5 L647.5 224.6 L669.4 239.5 L691.2 250.1 L713.1 258.8 L735.0 266.5 L756.9 273.0 L778.8 278.6 L800.6 283.7 L822.5 287.6 L844.4 291.5 L866.2 294.3 L888.1 296.1 L910.0 297.5" fill="none" fill-opacity="1.0" stroke="#838C93" stroke-width="2.2" stroke-linejoin="round"/>
-<line x1="691.2" y1="326.0" x2="691.2" y2="250.1" stroke="#D83B36" stroke-width="1.2" stroke-dasharray="3 3"/>
-<circle cx="691.2" cy="250.1" r="5.5" fill="#D83B36" stroke="#F7F6F1" stroke-width="2"/>
-<text x="701.2" y="240.1" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="start">reference 17</text>
+<path d="M603.8 134.9 L625.6 160.5 L647.5 182.3 L669.4 198.5 L691.2 210.9 L713.1 221.8 L735.0 230.9 L756.9 238.8 L778.8 245.9 L800.6 251.4 L822.5 256.5 L844.4 260.5 L866.2 263.3 L888.1 265.0 L910.0 272.4" fill="none" fill-opacity="1.0" stroke="#838C93" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="691.2" y1="326.0" x2="691.2" y2="210.9" stroke="#D83B36" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="691.2" cy="210.9" r="5.5" fill="#D83B36" stroke="#F7F6F1" stroke-width="2"/>
+<text x="701.2" y="200.9" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="start">reference 21</text>
 </svg>

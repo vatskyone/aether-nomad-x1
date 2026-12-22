@@ -83,7 +83,7 @@ AIDS = [
     ("Nitrous oxide, +30 kW for 60 s", 14, 0.0, 30, None, {}, "no"),
     ("Electric motor on the main propeller, +40 kW", 95, 0.0, 40, None, {}, "yes, if shaft turns"),
     ("Two electric folding propellers, 20 kW each", 100, 0.006, 0, _electric_props(20, 1.2), {}, "yes, independent"),
-    ("Slats that open by themselves", 14, 0.035, 0, None, dict(cl_to=2.30, cl_ld=2.65), "no"),
+    ("Slats that open by themselves", 14, 0.035, 0, None, dict(cl_to=2.15, cl_ld=2.50), "no"),
     ("Bigger main propeller, 2.05 m", 3, 0.0, 0, None, dict(diameter=2.05), "no"),
 ]
 
@@ -140,7 +140,7 @@ def equipment_archs() -> list[tuple]:
             ("Even bigger wheels, 31 inch", add(14, 0.030, tyre=(0.79, 0.33), f_gear_down=0.15)),
             ("Clean metal wings without struts", replace(a, wing_density=7.0, wing_cd=0.0085, strut_f=0.0)),
             ("Wings of Super Cub size, 10.8 m span", replace(a, aspect=7.0)),
-            ("Sliding shoe under the hull", add(8, 0.0)), ("Side floats that lower to become skis", add(30, 0.005)),
+            ("Side floats that lower to become skis", add(30, 0.005)),
             ("Separate retractable skis beside the wheels", add(50, 0.030)),
             ("Side floats that fold away in flight", add(20, -0.030)),
             ("Two electric boosters and their battery", add(AIDS[4][1], AIDS[4][2])),

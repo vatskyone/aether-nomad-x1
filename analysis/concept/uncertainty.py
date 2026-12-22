@@ -21,7 +21,7 @@ TARGETS = dict(stall_kt=("low", 45, 38), land_run=("low", 200, 150), dirt_run=("
 # runs, and a climb rate that the model puts slightly too high.
 
 
-def run(n: int = 1500, seed: int = 7, lighter: float = 0.0, prop_d: float | None = None) -> dict:
+def run(n: int = 1500, seed: int = 7, lighter: float = 0.0, payload: float = 220.0, prop_d: float | None = None) -> dict:
     """lighter: kilograms taken out of the empty mass; prop_d: another propeller diameter (m)."""
     rng = np.random.default_rng(seed)
     r, out = Requirements(), {}
@@ -34,7 +34,7 @@ def run(n: int = 1500, seed: int = 7, lighter: float = 0.0, prop_d: float | None
         land = takeoff(ac)
         c = cruise(ac, r.v_cruise_kt * KT, r.h_cruise, 0.95 * b.MTOW)
         useful = b.MTOW - (b.EMPTY - lighter) * k["empty"]
-        fuel = min(b.FUEL_CAPACITY_L, max(0.0, useful - r.payload) / a.engine.fuel_density)
+        fuel = min(b.FUEL_CAPACITY_L, max(0.0, useful - payload) / a.engine.fuel_density)
         rng_nm = max(0.0, (fuel - 5) / c["lph"] - r.reserve_h) * r.v_cruise_kt
         row = dict(stall_kt=stall_speed(ac, ac.cl_ld) / KT, land_run=land["run"] * k["land_model"],
                    dirt_run=takeoff(ac, "rough dirt track", mu_factor=k["ground"])["run"] * k["land_model"],

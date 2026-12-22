@@ -58,7 +58,7 @@ Weigh cloth, resin and finished panel. Write down your hours.
 
 **Bend them.** Lay each panel across two supports 250 mm apart. Press in the middle through a wooden block 100 mm wide with rubber under it. A 2.5 m beam as a lever turns 70 kg in a water barrel into 350 kg.
 
-- **Pass:** it holds 330 kg with no crack, no sound and no dent, and breaks above 490 kg.
+- **Pass:** it holds 345 kg with no crack, no sound and no dent, and breaks above 515 kg.
 - These loads bend the panel as much as the water pressure above does. The engineer will set the final ones.
 
 **Make one sealed box,** 300 × 300 × 150 mm, from the best panel, the way the hull will be made:
@@ -83,8 +83,8 @@ An ordinary quad-bike tyre marked 26×10-12 has the size of our main tyre. It is
 |---|---|---|
 | Short grass | 5 kg per 100 kg of load | 5 kg |
 | Firm sand | 6.5 kg | 8 kg |
-| Soft wet ground | 13 kg | 18 kg |
-| Soft sand | 15 kg | 22 kg |
+| Soft wet ground | 13 kg | 19 kg |
+| Soft sand | 16 kg | 23 kg |
 
 Send your numbers into the model. If soft sand needs more than 25 kg per 100 with big tyres, take soft sand off the list of surfaces.
 
@@ -103,37 +103,37 @@ The model assumes 8 kg of pull per 100 kg on dry snow and 14 on wet snow. The th
 
 | Loading | Mass | Balance point from the nose | Depth of the keel in the water |
 |---|---|---|---|
-| Two people, bags, full fuel | 937 g | 323 mm | 40 mm |
-| Two people, bags, little fuel | 860 g | 324 mm | 39 mm |
-| One light person, little fuel | 700 g | 342 mm | 35 mm |
-| Parked, nobody aboard | 640 g | 353 mm | 34 mm |
+| Two people, bags, full fuel | 980 g | 322 mm | 41 mm |
+| Two people, bags, little fuel | 909 g | 324 mm | 40 mm |
+| One light person, little fuel | 749 g | 340 mm | 36 mm |
+| Parked, nobody aboard | 689 g | 350 mm | 35 mm |
 
 3. Push one side down by 10 degrees and let go. It must come back.
 4. Tow it beside a boat, or with a rod from a dock, on calm water. Tie the line at the height of the propeller.
 
-**Pass:** depth within 5 mm, bow slightly up, no bouncing from 1 to 4.5 m/s, and a pull that never passes 200 g. The model expects a peak of 170 g near 2.5 m/s.
+**Pass:** depth within 5 mm, bow slightly up, no bouncing from 1 to 4.5 m/s, and a pull that never passes 210 g. The model expects a peak of 180 g near 2.5 m/s.
 
 ## 6. Quarter-scale model (4 to 6 months, about USD 1,500 to 4,000)
 
-A model of this size can hurt people. Fly it only at a club, with their approval and insurance, and let an experienced model pilot do the first flights. Many countries have a weight limit for models, so ask before you build.
+A model of this size can kill. Fly it only at a club, with their approval and insurance, and let an experienced model pilot do the first flights. The motor must stop by itself when the radio signal is lost. Keep people far away and never stand in line with the propeller. Many countries have a weight limit for models, so ask before you build.
 
 | What | Target |
 |---|---|
-| Span, length, weight | 3.0 m, 2.18 m, 14.7 kg |
-| Wing width front to back | 348 mm |
+| Span, length, weight | 3.0 m, 2.18 m, 15.3 kg |
+| Wing width front to back | 375 mm |
 | Propeller | 445 mm, giving 52 N of pull standing still |
-| Balance point | 804 to 855 mm behind the nose |
+| Balance point | 800 to 876 mm behind the nose |
 | Main tyres | 165 mm across, 63 mm wide, soft |
 | Slowest flying speed, flaps down | about 10 m/s. Expect it a little higher: small wings stall earlier. |
-| Tow test | pull peaks at 26 N near 4 m/s |
+| Tow test | pull peaks at 28 N near 4 m/s |
 
 **Order of tests.** Float. Tow. Taxi on water. Fly from grass. Fly from water. Then the failures:
 
 | Failure test | Pass |
 |---|---|
-| Open one compartment to the water, then each pair of neighbours | floats upright, door sill at least 45 mm above the water |
+| Open one compartment to the water, then each pair of neighbours, cabin included | floats upright, door sill at least 45 mm above the water |
 | Cut the power in a climb, and add full power when slow | the nose moves, but one hand can hold it |
-| Slow down until it stalls, straight and in a turn, high up | it warns, and drops a wing by less than 15 degrees |
+| Slow down until it stalls, straight and in a turn, high up | it can be recovered every time. Small wings stall differently, so this does not prove that the real wing stalls gently. |
 | Land on water with the wheels down, 20 times, from slow to normal speed | it stays upright; count every flip and film each one |
 | Land with one side float in a wave | it straightens out |
 | Stand it on a table with the wheels held at keel height | it stands level: this is the snow position |

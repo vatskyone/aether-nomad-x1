@@ -1,6 +1,6 @@
 # What others built: propellers, skis, floats, take-off boost and batteries (concept X1)
 
-22 December 2026. X1 is a private, non-commercial, scratch-built amphibian: two seats, 920 kg at take-off, 602 kg empty, 16.7 m² of wing, a Rotax 916 iS (117 kW) and a 1.78 m propeller at the rear.
+22 December 2026. X1 is a private, non-commercial, scratch-built amphibian: two seats, about 980 kg at take-off, 677 kg empty and 18.0 m² of wing in the current version (920, 602 and 16.7 when this was written), a Rotax 916 iS (117 kW) and a 1.78 m propeller at the rear.
 
 This is the evidence behind five ideas: what others built, what it weighed, what it cost and what went wrong. For the verdicts, see [Your ideas, tested one by one](../founder-ideas.md); for the law, [Regulatory paths](regulatory-paths.md); for whole aircraft such as Rutan's SkiGull, [Market and precedents](market-and-precedents.md).
 

@@ -1,6 +1,6 @@
 # X1: the plan
 
-Version 2, 22 December 2026. New in this version: rugged first, big folding wheels on long springs, side skis, a hull sealed like a boat, and cheaper ways to build.
+Version 3, 22 December 2026. New in this version: rugged first, big folding wheels on long springs, side skis, a hull sealed like a boat, and cheaper ways to build. An independent review then found mistakes in version 2, now corrected: the aircraft is heavier, needs longer runs, and does not yet meet all its limits.
 
 X1 is the working name of a private, non-commercial, home-built aircraft: two seats, room behind them to sleep or carry bags, able to use land and water without adding parts. It should be tough before it is pretty.
 
@@ -8,23 +8,25 @@ X1 is the working name of a private, non-commercial, home-built aircraft: two se
 
 ## 1. The short answer
 
-**The idea works on paper, with limits.** One light two-seater can use runways, grass, dirt tracks, gravel, sand, calm water and some snow and ice without adding parts. Rough water, steep or blocked ground and unknown snow stay out of reach. No aircraft can use "any terrain", so this plan gives each surface its own limit.
+**We have not found a reason why the idea cannot work, but today's design is too heavy.** On paper, one light two-seater can use runways, grass, dirt tracks, gravel, sand, calm water and some snow and ice without adding parts. Rough water, steep or blocked ground and unknown snow stay out of reach. No aircraft can use "any terrain", so this plan gives each surface its own limit.
 
-**The design to start from** has a boat-shaped belly, a small float on each side, and big soft wheels on long springs that fold up into those floats. The wings are simple, braced with struts and covered with fabric. The engine sits above the wing with its propeller at the back, high above stones and grass. Fully loaded it weighs 940 kg. The model expects:
+**The design to start from** has a boat-shaped belly, a small float on each side, and big soft wheels on long springs that fold up into those floats. The wings are simple, braced with struts and covered with fabric. The engine sits above the wing with its propeller at the back, high above stones and grass. Fully loaded it weighs 980 kg. Our best estimate, in calm air at sea level:
 
-- a take-off run of about 165 m on grass or a dirt track, 200 m on water and 235 m on soft sand
-- about 13 litres of fuel per 100 km at 90 knots (167 km/h)
-- about 340 nautical miles (630 km) of range with two people and 40 kg of bags.
+- a take-off run of about 190 m on grass or a dirt track, 240 m on water and 305 m on soft sand
+- about 14 litres of fuel per 100 km at 90 knots (167 km/h)
+- about 280 nautical miles (520 km) of range with two people and 40 kg of bags.
 
-**Being rugged has a price.** Compared with small wheels, the big ones make the aircraft 88 kg heavier and add 1.6 litres per 100 km. In return they cut the run on soft sand by a third. On a firm strip they change almost nothing.
+**It does not yet meet all its limits.** All ten limits in section 2 are met together in only about 10 cases out of 100. It must lose about 50 kg, or you must give something up. That is the main job of the next version.
 
-**Using water has a bigger price.** The same aircraft without water would weigh about 200 kg less and burn 29 % less fuel. Ask yourself how often you will really use water.
+**Being rugged has a price.** Compared with small wheels, the big ones make the aircraft 99 kg heavier and add 1.8 litres per 100 km. In return they cut the run on soft sand by 40 %. On a firm strip they change almost nothing.
+
+**Using water has a bigger price.** The same aircraft without water would weigh about 280 kg less and burn 34 % less fuel. Ask yourself how often you will really use water.
 
 **Nobody sells this combination.** We found no aircraft, to buy or to build, that uses all these surfaces without added parts and carries this load ([precedents](research/market-and-precedents.md)).
 
 **The main risk is not physics. It is time.** An original amphibian means roughly 5,000 to 7,000 hours of work: 10 to 14 years at 10 hours a week. By one second-hand estimate, only about 1 in 10 aircraft started from plans ever fly.
 
-**There is an easier route.** Build a proven bush plane from a kit or plans and put it on bought amphibious floats. It burns about the same fuel, and others have already proved that it flies. Its weak points are rough ground, because such floats roll on small wheels, and snow. With a first-time builder's priorities, this route still wins.
+**There is an easier route.** Build a proven bush plane from a kit or plans and put it on bought amphibious floats. With the same engine it would burn about the same fuel, though the usual kits with their usual engines burn more. Others have already proved that it flies. Its weak points are rough ground, because such floats roll on small wheels, and snow. With a first-time builder's priorities, this route clearly wins.
 
 **Recommendation.** Develop the original design through Phase 1 only: about a year and USD 2,000 to 8,000 for a cabin mock-up, test pieces, and a quarter-scale model that floats and flies. Then choose with evidence: your own design, a proven aircraft on floats, or stop. If flying within three or four years matters more to you than designing, take the proven route now.
 
@@ -38,39 +40,39 @@ This version is called B1. Its job is to be criticised and improved.
 
 | What | Best estimate | Likely range (8 times in 10) | Must | Goal | Chance to meet must / goal |
 |---|---|---|---|---|---|
-| Slowest flying speed, landing flap | 39 kt | 38.0 to 39.5 | 45 | 38 | 100 % / 8 % |
-| Take-off run, short grass | 166 m | 154 to 179 | 200 | 150 | 100 % / 3 % |
-| Take-off run, rough dirt track | 169 m | 156 to 184 | 200 | 150 | 100 % / 3 % |
-| Take-off run, soft sand | 257 m | 222 to 303 | 300 | 250 | 88 % / 41 % |
-| Take-off over a 15 m obstacle, grass | 305 m | 285 to 328 | 330 | 280 | 92 % / 5 % |
-| Take-off run, calm water | 207 m | 185 to 229 | 300 | 250 | 100 % / 99 % |
-| Climb at sea level | 3.4 m/s | 3.1 to 3.8 | 3 | 4 | 98 % / 1 % |
-| Fuel at 90 kt | 13.5 L/100 km | 12.5 to 14.6 | 15 | 13 | 96 % / 29 % |
-| Useful load (people, bags, fuel) | 301 kg | 264 to 325 | 280 | 310 | 76 % / 34 % |
-| Range with 220 kg of people and bags | 342 nm | 143 to 413 | 300 | 400 | 62 % / 18 % |
+| Slowest flying speed, landing flap | 39 kt | 38.7 to 40.1 | 45 | 38 | 100 % / 0 % |
+| Take-off run, short grass | 187 m | 174 to 203 | 200 | 150 | 85 % / 0 % |
+| Take-off run, rough dirt track | 191 m | 176 to 208 | 200 | 150 | 74 % / 0 % |
+| Take-off run, soft sand | 306 m | 261 to 370 | 300 | 250 | 44 % / 4 % |
+| Take-off over a 15 m obstacle, grass | 340 m | 316 to 365 | 330 | 280 | 31 % / 0 % |
+| Take-off run, calm water | 238 m | 212 to 264 | 300 | 250 | 100 % / 71 % |
+| Climb at sea level | 3.1 m/s | 2.9 to 3.5 | 3 | 4 | 75 % / 0 % |
+| Fuel at 90 kt | 14.1 L/100 km | 13.0 to 15.4 | 15 | 13 | 82 % / 9 % |
+| Useful load (people, bags, fuel) | 291 kg | 251 to 318 | 280 | 310 | 64 % / 20 % |
+| Range with 220 kg of people and bags | 279 nm | 71 to 382 | 300 | 400 | 44 % / 5 % |
 
-*Must* is the limit below which the aircraft no longer does its job. *Goal* is what we aim for. All conditions are full weight, sea level, no wind. These middle values include our known optimism, so they are a little worse than the plain model results in section 3. The chances only cover the uncertainties we thought of.
+*Must* is the limit below which the aircraft no longer does its job. *Goal* is what we aim for. All conditions are full weight, sea level, no wind. These middle values include our known optimism, so they are a little worse than the plain model results in section 3. The chances only cover the uncertainties we thought of, and only hold if our formulas are right.
 
-**What the table says: weight decides everything.** B1 meets all the "must" values together in about 50 cases out of 100. That is a coin toss, and not yet good enough to build. The one that fails most is range, because an aircraft that comes out heavy has to leave fuel behind. Each extra kilogram of structure costs 6 nm of range. Each extra kilogram of people or bags, if you keep the same performance, makes the whole aircraft 2.6 kg heavier.
+**What the table says: weight decides everything.** B1 meets all the "must" values together in about 10 cases out of 100. That is far from good enough to build. The obstacle take-off, range and soft sand fail most often. Each extra kilogram of structure costs 5 nm of range. Each extra kilogram of people or bags, if you keep the same performance, makes the whole aircraft 2.8 kg heavier.
 
-**Losing weight is the way out.** Taking 30 kg out of the empty aircraft raises those 50 cases to about 74, and 50 kg to about 78. A larger propeller, if a supplier offers one, adds about 8. The next version of the design has one main job: find those 30 to 50 kg.
+**Losing weight is the way out.** Taking 50 kg out of the empty aircraft and fitting a 1.90 m propeller raises those 10 cases to about 32. That is better, but still not enough. The rest has to come from wishes: smaller wheels, less range, fewer bags or a longer soft-sand limit. Smaller wheels alone save about 100 kg once the whole aircraft shrinks with them. **Which wish to give up is your decision,** and it is best made after the tests of Phase 1.
 
-**A real aircraft of almost this size exists.** The Taylor Coot, a two-seat amphibian built from plans, has the same 16.7 m² wing, 180 hp and 884 kg at take-off. About 70 had been finished by 2007. Its published empty weight runs from 499 to 658 kg depending on the source; B1 assumes 628 kg. So the size is believable, and the weight is the number to watch.
+**A real aircraft of almost this size exists.** The Taylor Coot, a two-seat amphibian built from plans, has a 16.7 m² wing, 180 hp and 884 kg at take-off. About 70 had been finished by 2007. Its published empty weight runs from 499 to 658 kg depending on the source; B1 assumes 677 kg, because it carries big wheels, foam and a parachute. The size is believable, and the weight is the number to watch.
 
 | Size | | Weight when empty | |
 |---|---|---|---|
 | Span, length | 12.0 m, 8.7 m | Engine, installed | 130 kg |
-| Wing area | 16.7 m² | Wing and struts | 108 kg |
-| Width without wings and tailplane | 2.52 m | Hull and cabin shell | 104 kg |
-| Main tyres | 66 cm across, 25 cm wide | Wheels, arms, springs, folding | 93 kg |
-| Belly above the ground | 36 cm | Seats, doors, windows, floor | 39 kg |
-| Propeller tip above the ground | 1.37 m | Parachute, tail, controls, electrics, propeller | 109 kg |
-| Depth in the water | 0.40 m | Side floats, paint, fuel system, tail foam and seals | 45 kg |
-| Engine, propeller | Rotax 916 iS, 160 hp; 1.78 m, three blades | **Total, with an 8 % margin** | **628 kg** |
+| Wing area | 18.0 m² | Wing and struts | 117 kg |
+| Width without wings and tailplane | 2.52 m | Hull and cabin shell | 105 kg |
+| Main tyres | 66 cm across, 25 cm wide | Wheels, arms, springs, folding | 92 kg |
+| Belly above the ground | 36 cm | Seats, doors, windows, floor | 45 kg |
+| Propeller tip above the ground | 1.37 m | Parachute, tail, controls, electrics, propeller | 120 kg |
+| Depth in the water | 0.41 m | Side floats, paint, fuel system, foam, seals, shoe | 67 kg |
+| Engine, propeller | Rotax 916 iS, 160 hp; 1.78 m, three blades | **Total, with an 8 % margin** | **677 kg** |
 
-The structure is planned for 980 kg, so that a cheaper and heavier engine also fits (section 11).
+The structure is planned for 990 kg, which is also the limit of the largest suitable parachute we found. There is almost no room left for growth. A cheaper, heavier engine fits only after the aircraft has lost weight (section 11).
 
-**Speed costs fuel.** The model gives 12.5 L/100 km at 80 kt, 13.1 at 90, 14.7 at 100 and 17.9 at 110.
+**Speed costs fuel.** The model gives 13.0 L/100 km at 80 kt, 13.7 at 90, 15.5 at 100 and 19.3 at 110.
 
 **Two people can sleep in it.** With the seats slid forward and folded, the floor is 1.95 m long, 1.14 m wide at the shoulders and 0.85 m at the feet, with 1.12 m of headroom. Used for cargo, the same space holds about 1,100 litres.
 
@@ -80,29 +82,29 @@ The structure is planned for 980 kg, so that a cheaper and heavier engine also f
 
 | Surface | Uses | Take-off run, full load | Limits to respect | Main open question |
 |---|---|---|---|---|
-| Paved runway | wheels | 155 m | crosswind limit, to be tested | none |
-| Short grass | wheels | 165 m | slope, wet grass, hidden holes | none |
-| Rough dirt track | wheels | 165 m | ruts, trees and wires beside it, walk or fly over it first | bumps on the nosewheel |
-| Gravel | wheels | 165 m | loose stones, taxi slowly | stone damage |
-| Long grass | wheels | 175 m | nothing hidden in the grass | belly damage |
-| Firm sand | wheels | 170 m | walk it first, tide | salt and sand in the wheel wells |
-| Soft wet ground | wheels | 215 m | keep rolling, do not stop in it | nosewheel digging in |
-| Soft sand | wheels | 235 m | lighter load, keep rolling | friction differs from beach to beach |
-| Calm water | hull | 200 m | waves up to about 30 cm (assumption) | spray, bouncing, salt |
-| Dry snow | hull and side supports | 180 m | flat, known depth, nothing buried | friction, getting moving again |
-| Wet snow | hull and side supports | 225 m | as above, may stick when parked | friction could be much higher |
-| Ice | wheels | as paved | thickness measured first | stopping: 310 m, or 130 m with reverse |
+| Paved runway | wheels | 170 m | crosswind limit, to be tested | none |
+| Short grass | wheels | 185 m | slope, wet grass, hidden holes | none |
+| Rough dirt track | wheels | 185 m | ruts, trees and wires beside it, walk or fly over it first | bumps on the nosewheel |
+| Gravel | wheels | 185 m | loose stones, taxi slowly | stone damage |
+| Long grass | wheels | 200 m | nothing hidden in the grass | belly damage |
+| Firm sand | wheels | 190 m | walk it first, tide | salt and sand in the wheel wells |
+| Soft wet ground | wheels | 250 m | keep rolling, do not stop in it | nosewheel digging in |
+| Soft sand | wheels | 280 m | lighter load, keep rolling | friction differs from beach to beach |
+| Calm water | hull | 230 m | waves up to about 30 cm (assumption) | spray, bouncing, salt |
+| Dry snow | hull and side supports | 200 m | flat, known depth, nothing buried | friction, getting moving again |
+| Wet snow | hull and side supports | 260 m | as above, may stick when parked | friction could be much higher |
+| Ice | wheels | as paved | thickness measured first | stopping: 340 m, or 155 m if the propeller can reverse |
 
-Landing from 15 m height needs about 330 m on grass and 385 m on water, including the approach. The rolling part is about 100 m and 150 m.
+Landing from 15 m height needs about 420 m on grass and 410 m on water, including the approach. The rolling part is about 160 m on each. **So landing, not take-off, decides how short a grass strip may be.**
 
-**Heat and height matter.** At a lake 1,500 m up on a hot day, the water run grows from 200 to 280 m, and the grass run from 165 to 215 m.
+**Heat and height matter.** At a lake 1,500 m up on a hot day, the water run grows from 230 to 325 m, and the grass run from 185 to 245 m.
 
 ## 4. Built for rough ground, snow and water
 
 **The wheels are the biggest change from the first version.**
 
 - **Big soft tyres.** At 0.7 bar they press on the ground half as hard as normal small tyres, so they sink less and roll over smaller holes.
-- **One long arm for each wheel,** like the rear suspension of many off-road cars, with a spring and a damper. It gives about 22 cm of wheel travel. The model says that is enough to touch down at 3.5 m/s, 40 % harder than the usual design case, with no more than three times the normal load on the wheels.
+- **One long arm for each wheel,** like the rear suspension of many off-road cars, with a spring and a damper. It gives about 22 cm of wheel travel. The model says that is enough to touch down at 3.2 m/s, nearly 30 % harder than a normal firm landing (2.5 m/s), with no more than three times the normal load on the wheels.
 - **The same arm keeps turning and folds the wheel up** into an arch in the side float. One mechanism does two jobs.
 - **The wheels run outside the propeller's path.** Stones thrown straight back pass beside it, and its tip stays 1.37 m above the ground. On most bush planes the propeller is the first thing to hit grass and stones.
 - **The belly is 36 cm above the ground** and has a sliding shoe that can be replaced.
@@ -117,7 +119,7 @@ Landing from 15 m height needs about 330 m on grass and 385 m on water, includin
 
 There are two ways to fix it:
 
-1. **Simple, for the first aircraft:** hold the wheels at the height of the keel, so the tyres steady it on ice and hard snow. In soft snow the hull sinks in and the side floats steady it. Weight: only the sliding shoe.
+1. **Simple, for the first aircraft:** hold the wheels at the height of the keel, so the tyres steady it on ice and hard snow. In soft snow the hull sinks in and the side floats steady it. Weight: only the sliding shoe. This is a third wheel position, and as dangerous on water as wheels down, so the warning must cover it.
 2. **Better on snow, for later:** side floats that lower and become skis, with suspension. Section 7 has the price.
 
 Snow and ice remain the least proven part. We found no light hull approved for landing on snow with nothing added, and no measured friction for one. The shoe has to be tested on its own, on a sled, before the hull design is final.
@@ -125,8 +127,8 @@ Snow and ice remain the least proven part. We found no light hull approved for l
 **Keeping water out works like on a good boat,** in three layers:
 
 1. **One sealed skin.** Glass cloth and epoxy resin cover the hull inside and outside, and every seam is overlapped with cloth. No bolt goes through the bottom: the shoe is screwed into solid blocks glued to the inside.
-2. **Nothing sticks through it.** Wheels, arms and springs sit outside the hull, in the side floats. The nosewheel has a box of its own, closed off from the hull. Doors and hatches have rubber seals, and the lowest door sill is 40 cm above calm water.
-3. **Separate compartments for the day a rock makes a hole.** No resin can prevent that. With any two neighbouring compartments open to the lake, the cabin included, the sill still stays 19 cm above calm water. The older United States rule for seaplanes of this size asked for one.
+2. **Nothing sticks through it.** Wheels, arms and springs sit outside the hull, in the side floats. The nosewheel has a box of its own, closed off from the hull. Doors and hatches have rubber seals, and the lowest door sill is 39 cm above calm water.
+3. **Separate compartments for the day a rock makes a hole.** No resin can prevent that. The cabin floor is watertight, with three closed bays below it. The bow and the tail are closed by full-height walls. With any two neighbouring spaces open to the lake, the cabin included, the aircraft still floats upright and the sill stays 19 cm above calm water. If the floor leaked too, only 10 cm would be left. The older United States rule for seaplanes of this size asked for one flooded space.
 
 **A little water always gets in,** from seepage and condensation. So every compartment has a drain plug, a water sensor and a small vent high up, and is checked before each flight. This matters in the air too: with a light pilot alone, 60 litres of unnoticed water in the tail would remove all stability. Foam blocks fill most of that space, and come out for inspection.
 
@@ -139,16 +141,16 @@ We sized nine layouts for the same job: two people, 220 kg of people and bags, 4
 - **The tundra-tyre aircraft on the dossier's cover (A)** is the lightest and cheapest, but it cannot touch water.
 - **The boat hull with a rear propeller (C)** is a proven way to add water and keeps the propeller away from the ground. It is the baseline.
 - **The same hull with the engine in front, on a pylon (D)** is nearly equal. It is the backup if a rear engine cannot be cooled.
-- **A bush plane on amphibious floats (B)** is about 70 kg heavier and burns slightly less, and every part of it already exists. Its floats roll on small wheels. Owners on pilot forums mostly keep such floats to pavement, good grass and smooth gravel ([example](https://www.supercub.org/forum/threads/aluminum-or-composite-amphibs-for-pa18-on-rough-gravel-strip.64176/)).
+- **A bush plane on amphibious floats (B)** is about 45 kg heavier and burns slightly less, and every part of it already exists. Its floats roll on small wheels. Owners on pilot forums mostly keep such floats to pavement, good grass and smooth gravel ([example](https://www.supercub.org/forum/threads/aluminum-or-composite-amphibs-for-pa18-on-rough-gravel-strip.64176/)).
 - **Hydrofoils, air cushions, a tail propeller, two engines, or a full hybrid (E to I)** are unproven, heavier or both.
 
 **Which one wins depends on whose priorities count.** We varied the weights and scores thousands of times to see how firm the ranking is.
 
 | Priorities | Hull, rear propeller (C) | Bush plane on floats (B) | Hull, front propeller (D) |
 |---|---|---|---|
-| Yours today: rugged, safe, affordable | **first in 48 % of cases** | 32 % | 17 % |
-| A first-time builder's: safety, simplicity and low risk | 26 % | **first in 67 % of cases** | 7 % |
-| The first dossier's: efficiency and cost | 35 % | **first in 51 % of cases** | 11 % |
+| Yours today: rugged, safe, affordable | **first in 45 % of cases** | 35 % | 17 % |
+| A first-time builder's: safety, simplicity and low risk | 24 % | **first in 69 % of cases** | 6 % |
+| The first dossier's: efficiency and cost | 30 % | **first in 58 % of cases** | 10 % |
 
 So the hull is the right choice only if rough ground really matters to you, and even then it is not a landslide. That is the decision to make at Gate 1.
 
@@ -158,9 +160,9 @@ Every extra wish makes the whole aircraft grow, because more weight needs more w
 
 ![What each wish costs](figures/wish-price.svg)
 
-- **Two seats instead of four** is the best decision so far. Four seats would add 654 kg.
-- **A grass run of 100 m instead of 150 m** costs 293 kg and half as much fuel again. Flying light and into wind is free: 100 kg less on board shortens the run to about 125 m, and a 10-knot headwind to about 105 m.
-- **Simple strut-braced wings** save 64 kg against clean metal ones, are easier to build and repair, and burn slightly less. They are now part of the design.
+- **Two seats instead of four** is the best decision so far. Four seats would add 752 kg.
+- **A grass run of 100 m instead of 150 m** costs 305 kg and almost half as much fuel again. Flying light and into wind is free: 100 kg less on board shortens the run to about 145 m, and a 10-knot headwind to about 120 m.
+- **Simple strut-braced wings** save 92 kg against clean metal ones, are easier to build and repair, and burn slightly less. They are now part of the design.
 - **Landing slower than 38 kt** adds weight quickly. Landing faster saves nothing.
 
 ## 7. Your ideas
@@ -170,19 +172,19 @@ Each one was tested on the same aircraft. The full reasoning is in [founder-idea
 | Idea | Verdict | Why |
 |---|---|---|
 | Rugged before fancy | **Yes, now rule number one** | It changed the wheels, the wings and the ranking of the layouts. |
-| Big tundra wheels that fold away | **Yes, 26 inch** | They make soft ground usable. 31-inch ones add another 49 kg. |
+| Big tundra wheels that fold away | **Yes, 26 inch** | They make soft ground usable. 31-inch ones add another 53 kg. |
 | Suspension like a 4x4 | **Yes** | Long arms with spring and damper. Bush planes already use shock absorbers from off-road racing. |
-| Side skis that are also the floats | **Yes, designed in now, added second** | They fix the snow problem. Price: 85 kg and 9 % more fuel, against 148 kg and 18 % for separate skis. |
+| Side skis that are also the floats | **Yes, designed in now, added second** | They fix the snow problem. Price: 90 kg and 9 % more fuel, against 162 kg and 18 % for separate skis. |
 | Belly that floats | **Yes** | It is the core of the design. |
 | Hull sealed so that no water gets in | **Yes** | Resin and glass inside and outside, no hole below the waterline. Compartments stay as the backup. See section 4. |
 | Cheaper build | **Yes: from about 229,000 to 148,000 dollars** | The engine and bought parts decide the cost, not the hull material. See section 11. |
 | Very efficient, military-style propeller | **Buy a good one** | Large and slow is what helps. Going from three blades to eight gains 1 to 2 % here. |
-| Best possible engine | **Rotax 916 iS, or a used Lycoming O-360** | The first is lighter and better at height. The second saves about 39,000 dollars. |
-| Side floats that fold away in flight | **No** | It adds 47 kg and saves no fuel. |
+| Best possible engine | **Rotax 916 iS, or a used Lycoming O-360** | The first is lighter and better at height. The second saves about 39,000 dollars, but fits only if the aircraft first loses weight. |
+| Side floats that fold away in flight | **No** | It adds 50 kg and saves no fuel. |
 | Jets, rockets or nitrous | **No** | They help take-off, but bring fire, legal and engine-damage risks. |
 | Two electric boosters | **No longer recommended** | Parts on sale today weigh about 100 kg, not the 40 kg we first assumed. Leaving 100 kg at home works better. |
-| Lithium batteries | **Not for flying** | A 300 nm trip would need 1,800 kg of batteries, against 66 kg of petrol. Even emergency power needs 50 to 80 kg. |
-| Full hybrid | **No** | 336 kg heavier and 33 % more fuel. |
+| Lithium batteries | **Not for flying** | A 300 nm trip would need 1,900 kg of batteries, against 69 kg of petrol. Even emergency power needs 57 to 84 kg. |
+| Full hybrid | **No** | 287 kg heavier and 24 % more fuel. |
 | Two seats, space to sleep, light | **Yes** | It is the first requirement. |
 
 **On being original.** Be original in one place and copy everywhere else. The place that deserves it here is the landing gear: one leg that handles rough ground, water and snow. The wing, the hull shape, the engine and the building method should all be things that others have already flown.
@@ -192,17 +194,17 @@ Each one was tested on the same aircraft. The full reasoning is in [founder-idea
 1. **Rugged before sleek.** If a choice is between looks or speed and toughness, toughness wins.
 2. **Weigh every part and write it down.** Nothing goes on board without an entry in the mass list.
 3. **Repairable in a field.** Wheels, brakes, belts, struts, fabric and the shoe can be fixed with hand tools.
-4. **The hull is sealed like a boat, and floats even when holed.** No opening below the waterline except drain plugs. Four watertight walls, foam in the tail (section 4).
-5. **The side floats keep it upright at rest.** Without them it rolls over.
+4. **The hull is sealed like a boat, and floats even when holed.** No opening below the waterline except drain plugs. A watertight floor over closed bays, full walls at bow and tail, foam in the tail (section 4).
+5. **The side floats keep it upright at rest.** Without them it rolls over. Nobody stands on them: a person's weight on one float can roll the aircraft over, and the propeller is close.
 6. **The tail sits in the propeller's wind.** The engine is high, so full power pushes the nose down and losing power lets it rise. This is the first handling question for the scale model.
 7. **The wing stalls gently and gives warning.** On Burt Rutan's SkiGull, the closest precedent, the wing stalled without warning on its first flight.
 8. **One simple wing.** Same width from root to tip, identical ribs. Outer wings and tailplane come off so that it fits a trailer.
 9. **The keel shoe is a wearing part.** It bolts on and can be replaced in an hour. Hull strength never depends on it.
 10. **The cabin has no wall across it.** The main frame is an open ring, so two people can lie flat.
 11. **Fuel sits in a sealed, vented bay under the floor,** with a vapour alarm. No refuelling with people inside.
-12. **The engine never runs while someone sleeps.** A carbon monoxide alarm is always on.
+12. **The engine never runs while someone sleeps, and there is no stove, heater or flame in the cabin.** The fuel is under the floor. A carbon monoxide alarm is always on.
 13. **Two ways out, on opposite sides,** that open from inside and outside, under water and upside down.
-14. **Solo flight needs about 15 kg in the bow.** A tool bag or water can be that weight.
+14. **Solo flight needs about 15 kg in the bow,** strapped down and clear of the pedals.
 15. **Small electronics, nothing automatic in charge.** One device records data and warns: "wheels down, water below". It can never move a control.
 16. **Buy what others have proven:** engine, propeller, parachute, wheels, brakes, seat belts, instruments.
 17. **Build only with methods that amateurs have finished at this size.** The first candidate is an Osprey-style hull: a wood frame covered with foam and fibreglass, without moulds.
@@ -214,7 +216,7 @@ The full list is in the [risk register](registers/risks.md). Accident figures an
 | Danger | What is known | What X1 does |
 |---|---|---|
 | Landing on water with the wheels down | 35 accidents in the United States in 2008-2022. Only amphibians can make this mistake. | A warning that knows water from land, wheels the pilot can see, a spoken check. Goal: stay upright even if it happens. Big wheels make this harder, so it is tested early on the model. |
-| Losing control when slow and low | The deadliest cause for seaplanes: 33 of 77 fatal accidents. | Gentle stall, angle-of-attack display, generous tail, strict training. |
+| Losing control | The deadliest cause for seaplanes: 33 of 77 fatal accidents, slow turns and bad landings included. | Gentle stall, angle-of-attack display, generous tail, strict training. |
 | Trapped after turning over | In Canada, 54 % of seaplane deaths in 1995-2019 were people who drowned inside the cabin. | Two exits, life jackets worn, underwater escape training for both people. |
 | Too heavy or out of balance | Two finished amphibians came out 14 % over their planned weight. | An 8 % margin, a weekly mass log, weighing at each gate. |
 | Engine stops after take-off | Engine failure is among the top causes in homebuilts. | Proven engine without modifications, parachute, practice, short trips over land first. |
@@ -234,7 +236,7 @@ This is research and not legal advice. Details and sources are in the [regulator
 
 ## 11. Time and money
 
-**A comfortable build costs about USD 229,000. A thrifty one costs about USD 148,000.** Both include 20 % for surprises. These are our estimates. No supplier has quoted yet. If every item came in dear, the total would be about 371,000.
+**A comfortable build costs about USD 229,000. A thrifty one costs about USD 148,000.** Both include 20 % for surprises. These are our estimates, and no supplier has quoted yet. When the prices are varied at random, the middle result is 244,000, so plan for that. Licence, training, trailer, taxes and freight are not included. If every item came in dear, the total would be about 371,000.
 
 ![Cost of each part of the build](figures/build-cost.svg)
 
@@ -242,14 +244,14 @@ This is research and not legal advice. Details and sources are in the [regulator
 
 | Choice | Saves, USD | What it costs you |
 |---|---|---|
-| Used Lycoming O-360 and used automatic propeller | about 39,000 | 58 kg more at take-off, 17 % more fuel, 370 m instead of 255 m on a hot mountain lake |
+| Used Lycoming O-360 and used automatic propeller | about 39,000 | 58 kg more at take-off, 16 % more fuel, 455 m instead of 310 m on a hot mountain lake. For 300 nm it would weigh 1,027 kg, above the 990 kg limit, so the aircraft must first lose about 40 kg. |
 | Simple daytime instruments, partly used | about 7,000 | no glass cockpit |
 | Club workshop, borrowed tools | about 6,000 | travel, shared time |
 | Used wheels and brakes, second-hand fittings | about 6,000 | time to find and check them |
 
 **Do not save on** the engineer's review, the parachute for the first flights, the tyres or the escape training.
 
-**Flying it costs about USD 119 per hour** at 100 hours a year, if you maintain it yourself, use road petrol, keep it on a trailer and insure only the damage you may cause to others. At 50 hours a year it is about 161. The thrifty version costs about 125 per hour, or 142 if its older engine has to use aviation fuel.
+**Flying it costs about USD 121 per hour** at 100 hours a year, if you maintain it yourself, use road petrol, keep it on a trailer and insure only the damage you may cause to others. At 50 hours a year it is about 163. The thrifty version costs about 126 per hour, or 145 if its older engine has to use aviation fuel.
 
 ![Cost per flight hour](figures/cost-per-hour.svg)
 
@@ -277,16 +279,16 @@ Fly in an amphibian. Join the homebuilders' association. Answer the questions in
 The step-by-step instructions are in the [Phase 1 guide](guides/phase-1.md).
 
 - **Cabin mock-up** in wood and cardboard, full size. Two people enter, sleep, and get out in the dark.
-- **Quarter-scale model** of 14.7 kg and 3.0 m span. It floats, is towed, then flies from land and water by radio control. A model this size may need permission, so ask a model-flying club first. At this scale the stall should be near 19 kt.
+- **Quarter-scale model** of 15.3 kg and 3.0 m span. It floats, is towed, then flies from land and water by radio control. A model this size may need permission, so ask a model-flying club first. At this scale the stall should be near 20 kt.
 - **Test pieces**: three small panels of the hull material, loaded until they break; one sealed box left under water for a month and weighed; one keel-shoe sample pulled over grass, sand and snow; one big tyre pulled over the same sand as a small one.
 - **Version B2 of the design**: updated weights, the full 3D model, an engineer's first reading.
 
 **Gate 1, the big decision.** Go on with your own design only if all of these are true:
 
-- the model gets off the water without bouncing, stalls gently and behaves when power is cut
+- the model gets off the water without bouncing, and behaves when power is cut (how gently the real wing stalls cannot be judged at this size)
 - it floats level at every loading, and with a compartment flooded
 - repeated wheels-down water landings of the model have shown how often it flips, and a way to prevent it
-- the weight estimate is still at most 940 kg with its 8 % margin unused
+- the design meets its limits on paper in at least 80 cases out of 100, at no more than 980 kg, with its 8 % margin unused
 - the engineer found nothing that stops the project
 - you worked at least 8 hours a week in the last three months, and enjoyed it.
 
@@ -300,19 +302,19 @@ Loads, structure, a full computer model of every part, systems, and a safety ana
 
 ### Phase 3: Build the risky parts first (12 months, USD 20,000 to 45,000)
 
-A full-size section of the hull. A piece of the main wing beam, loaded to 1.5 times the highest expected load. One complete wheel arm, dropped, driven over blocks, then folded 200 times in salt spray. The engine and propeller on a stand, on a hot day.
+A full-size section of the hull. A piece of the main wing beam, loaded to 1.5 times the highest expected load. One complete wheel arm, dropped, driven over blocks, then folded 200 times in salt spray. The engine and propeller, bought at the start of this phase after Gate 2, run on a stand on a hot day.
 
-**Gate 3:** every part passed, its weight is within 10 % of plan, and the money for the rest is secured. Choose and buy the engine only now.
+**Gate 3:** every part passed, the aircraft as weighed so far still fits the plan with half of its margin left, and the money for the rest is secured.
 
 ### Phase 4: Build the aircraft (3 to 8 years, about USD 90,000 to 150,000)
 
-Hull, wing, tail, systems, engine, in that order. Weigh each part. Have each closed structure inspected before it is closed. Finish with a load test of wing and tail, a leak test of every compartment, and a flooding test in calm water.
+Hull, wing, tail, systems, engine, in that order. Weigh each part. Have each closed structure inspected before it is closed. Finish with a load test of wing and tail, and a leak test of every compartment. Do the flooding test on the bare hull, before engine and instruments go in.
 
 **Gate 4:** inspections signed, weight and balance measured, load test passed, test pilot chosen.
 
 ### Phase 5: Test it (6 to 12 months, about USD 10,000)
 
-Slow taxi, fast taxi, first flight from a long runway, slow flight and stalls at height, then grass, dirt, sand, calm water, waves, and snow last. Record everything.
+Slow taxi, fast taxi, first flight from a long runway, slow flight and stalls at height, speed raised in small steps, balance moved in small steps. Then grass, dirt, sand, planing runs on calm water, water take-off, small waves, and snow last. Record everything.
 
 **Gate 5:** measured numbers replace every estimate in this plan. Only then does a passenger come aboard, and only then does the word *verified* appear.
 
@@ -345,6 +347,16 @@ Once you agree on the overall design, the next round is a complete 3D model that
 
 **What the wind-tunnel view can and cannot do.** It is good for comparing two shapes and for finding obvious trouble spots. It cannot prove that the aircraft is safe, and it is weakest exactly where it matters most: the stall, the propeller behind the cabin, and water. The scale model has to confirm it.
 
+**A first simple 3D sketch already showed problems the flat drawings hid.** The next version has to solve them:
+
+- the wing and engine sit up to 56 cm above the sloping rear roof, so they need a proper mount, and its weight
+- the nosewheel box fills much of the bow, where the ballast for solo flight was meant to go
+- the tailplane passes through the rudder as drawn, and the fin is smaller than the 2.0 m² the calculation uses
+- the folded tyres dip about 5 cm into the water
+- moored empty, the aircraft leans a few degrees until a side float holds it. The side floats should sit a little lower or be a little larger
+- the floor is only 45 cm wide at the feet, although the space is wider half a metre up
+- the propeller passes 10 cm from the tail boom, which is tight if the boom bends.
+
 **To agree first,** because changing them later means redrawing everything:
 
 | Question | Our proposal |
@@ -353,7 +365,8 @@ Once you agree on the overall design, the next round is a complete 3D model that
 | Main wheels | 26 inch, on long arms, folding into the side floats |
 | Snow | First aircraft: wheels held at keel height. Later: side floats that lower as skis. The fittings are there from the start. |
 | Wings | Our own 12 m wing. Option: Super Cub size (10.8 m), so that existing kits and drawings can be used |
-| Engine | Space and strength for both the Rotax 916 iS and the Lycoming O-360 |
+| Engine | Rotax 916 iS drawn first. The Lycoming O-360 only if the aircraft loses about 40 kg |
+| What to give up | Weight, wheel size, range or bags: today's version cannot have them all |
 | Cabin | 1.95 m to lie down. Your height decides. |
 
 ## 15. What changed from the first dossier
@@ -375,7 +388,7 @@ Once you agree on the overall design, the next round is a complete 3D model that
 | First country | **Open: yours to decide** |
 | Payload | Proposed: 220 kg. Confirm with real weights. |
 | First configuration | Proposed: hull. Final choice at Gate 1. |
-| Engine type | Proposed: piston engine on road petrol. Which one: Gate 3. |
+| Engine type | Proposed: piston engine on road petrol. Which one: Gate 2. |
 | Ownership model | Decided: personal, self-built, not for sale |
 | Limit for AI | Proposed: may warn and record, never control |
 
@@ -383,7 +396,9 @@ Of its "first 10 actions", this repository now contains first versions of the mi
 
 ## 16. How far to trust these numbers
 
-**Checked against five real aircraft.** The model predicts land take-off runs within about 15 % and water runs within 15 % for the ICON A5 and the Lake. For the SeaRey it is 68 % too long, which we believe comes from an optimistic brochure figure. It over-predicts the climb of the two Cessnas by 15 to 22 %, so the ranges in section 2 use a lower climb.
+**Compared with five real aircraft.** Three of them, the amphibians, also helped to set the water constants, so this is a check only for land runs. The model predicts land take-off runs within about 15 % and water runs within 15 % for the ICON A5 and the Lake. For the SeaRey it is 68 % too long, which we believe comes from an optimistic brochure figure. It over-predicts the climb of the two Cessnas by 15 to 22 %, so the ranges in section 2 use a lower climb.
+
+**An independent reviewer** recalculated the main figures. Thrust, power, climb and fuel agreed within about 5 %. The reviewer expects even less lift than we use now, and so runs a few percent longer.
 
 **What it cannot see:** stability and control in detail, bouncing on the water or on bumps, spray, waves, strength, vibration, engine cooling, and how the aircraft feels to fly. That is why models, test pieces and an engineer come before any full-size part.
 

@@ -48,11 +48,10 @@ def test_side_floats_are_what_keeps_it_upright():
 
 def test_any_two_neighbouring_compartments_may_flood():
     for name, case in b.flood_cases().items():
-        if name.startswith("without"):
-            assert case["sill_above_water"] < 0.10          # why the last bulkhead is there
+        if name.startswith("floor not"):
+            assert case["sill_above_water"] < 0.12          # why the floor has to be watertight
         else:
-            three = name == "whole cabin and rear hull front part"
-            assert case["floats"] and case["sill_above_water"] > (0.10 if three else 0.15), name
+            assert case["floats"] and case["sill_above_water"] > 0.15 and case["righting_mm"] > 20, name
 
 
 def test_trapped_water_in_the_tail_is_a_balance_hazard():

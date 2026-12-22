@@ -96,7 +96,8 @@ def main():
     baseline_checks(res, req)
     res["uncertainty"] = monte_carlo()
     res["levers"] = {name: monte_carlo(400, **change)["all_musts"] for name, change in
-                     {"as it is": {}, "30 kg lighter": dict(lighter=30), "50 kg lighter": dict(lighter=50), "propeller of 1.90 m": dict(prop_d=1.90)}.items()}
+                     {"as it is": {}, "30 kg lighter": dict(lighter=30), "50 kg lighter": dict(lighter=50), "70 kg lighter": dict(lighter=70), "propeller of 1.90 m": dict(prop_d=1.90),
+                      "50 kg lighter and that propeller": dict(lighter=50, prop_d=1.90), "70 kg lighter and that propeller": dict(lighter=70, prop_d=1.90)}.items()}
     must = replace(req, range_nm=300)
     res["ideas"] = dict(engines=[ideas.with_engine(e, must) for e in ENGINE_CHOICE],
                         engines_with_boosters=[ideas.with_engine(e, must, boosters=True) for e in ENGINE_CHOICE],

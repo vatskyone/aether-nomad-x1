@@ -44,8 +44,8 @@ class Arch:
     prop_install: float = 0.92
     prop_d: float = 1.83
     h_thrust: float = 0.70
-    cl_to: float = 1.95
-    cl_ld: float = 2.30
+    cl_to: float = 1.80         # inside the range of the five aircraft in benchmarks.py (1.65-1.85 and 1.95-2.17)
+    cl_ld: float = 2.15
     hump_factor: float = 1.0
     sfc_factor: float = 1.0
     power_tax: float = 0.0      # kW taken from the propeller during takeoff
@@ -72,9 +72,9 @@ def empty_mass(a: Arch, s: float, m: float, p_kw: float, seats: int, fuel_l: flo
         propeller=15.0 * a.n_props,
         fuel_system=3 + 0.05 * fuel_l,
         controls=0.017 * m,
-        electrical_avionics=20.0,
-        cabin=18.0 * seats,
-        parachute=0.027 * m,    # Stratos Magnum 901 with straps: about 26 kg for 950 kg
+        electrical_avionics=24.0,
+        cabin=21.0 * seats,
+        parachute=0.027 * m + 5.0,  # Stratos Magnum 901 with straps: about 26 kg for 950 kg; mount and attachments 5 kg
         finish_and_marine=14.0 if a.water else 9.0,
         layout_specific=a.extra_m + a.extra_m_frac * m,
     )
@@ -151,8 +151,8 @@ def close(a: Arch, r: Requirements, growth: float = 1.08) -> dict:
 # into wheel arches in the side floats (WHEELS_KG and WHEELS_F on top of small wheels), and a strut-braced, fabric-covered
 # wing of the Piper Cub kind. Flight tests of tyres in the open show about +0.03 m2 for 25.5-inch and +0.06 m2 for 31-inch;
 # the same is assumed for the wheel arches.
-# Every hull also carries DRY_KG: removable foam blocks in the tail, seals and water sensors.
-WHEELS_KG, WHEELS_F, DRY_KG = 30.0, 0.030, 5.0
+# Every hull also carries DRY_KG: foam blocks in bow, side floats and tail, seals and water sensors 15 kg, sliding shoe 8 kg.
+WHEELS_KG, WHEELS_F, DRY_KG = 30.0, 0.030, 23.0
 RUGGED = dict(tyre=(0.66, 0.25), f_gear_down=0.11, wing_density=5.6, wing_cd=0.0092, strut_f=0.040)
 CANDIDATES = [
     Arch("A", "Tundra-tyre landplane (dossier render)", False, 0.150, 62, 0.0095, 0.040, 0.200, wing_density=6.2, tyre=(0.79, 0.33),
@@ -163,7 +163,7 @@ CANDIDATES = [
     Arch("C", "Hull, pusher behind cabin, side floats", True, 0.330, 80, extra_f=0.045 + WHEELS_F, extra_m=14 + WHEELS_KG + DRY_KG,
          prop_d=1.78, **RUGGED),
     Arch("D", "Hull, tractor engine on pylon", True, 0.350, 80, extra_f=0.045 + WHEELS_F, extra_m=24 + WHEELS_KG + DRY_KG,
-         prop_install=0.96, h_thrust=1.40, cl_to=2.05, **RUGGED),
+         prop_install=0.96, h_thrust=1.40, cl_to=1.90, **RUGGED),
     Arch("E", "Hull, tail propeller on long shaft", True, 0.270, 84, extra_f=0.045 + WHEELS_F, extra_m=44 + WHEELS_KG + DRY_KG,
          prop_install=0.94, prop_d=1.70, h_thrust=0.45, **RUGGED),
     Arch("F", "Slim hull with hydrofoils and wheel-skis", True, 0.240, 76, extra_f=0.075, extra_m=36 + DRY_KG,

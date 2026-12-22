@@ -15,11 +15,15 @@ TYRES = {"Small wheels, 20 inch": (0.50, 0.20, 140, 0.0, 0.0, 0.06, 0.05),
          "Very big wheels, 31 inch": (0.79, 0.33, 40, 44.0, 0.060, 0.15, 0.13)}
 
 
+HARD = 3.2  # m/s, hard landing the suspension is planned for
+
+
 def travel(sink: float, tyre_squash: float, load_factor: float = 3.0) -> float:
-    """Wheel travel (m) that stops a given sink speed (m/s) without passing the load factor; the wing still carries the weight.
+    """Wheel travel (m) that stops a given sink speed (m/s) without passing the load factor. The wing carries two thirds of the weight.
 
     Efficiencies: 0.75 for a damped spring, 0.47 for a tyre (usual textbook values)."""
-    return max(0.0, (sink**2 / (2 * G * load_factor) - 0.47 * tyre_squash) / 0.75)
+    third = 1 / 3
+    return max(0.0, (sink**2 / (2 * G) - (0.47 * load_factor - third) * tyre_squash) / (0.75 * load_factor - third))
 
 
 def hole_drop(diameter: float, width: float = 0.30) -> float:
@@ -39,7 +43,7 @@ def comparison() -> list[dict]:
         sized = close(replace(c, tyre=(d, w), extra_m=c.extra_m + kg - base[3], extra_f=c.extra_f + f - base[4], f_gear_down=f_down), r)
         lph = cruise(ac, r.v_cruise_kt * KT, r.h_cruise, 0.95 * b.MTOW)
         out.append(dict(name=name, diameter=d, width=w, pressure_kpa=kpa, contact_cm2=1e4 * main_load / (1000 * kpa), hole_drop_cm=100 * hole_drop(d),
-                        travel_normal_cm=100 * travel(2.5, squash), travel_hard_cm=100 * travel(3.5, squash), chosen=(d, w) == ref,
+                        travel_normal_cm=100 * travel(2.5, squash), travel_hard_cm=100 * travel(HARD, squash), chosen=(d, w) == ref,
                         run={s: takeoff(ac, s)["run"] for s in ("short grass", *YIELDING)}, l_100km=lph["l_100km"],
                         useful=b.MTOW - b.EMPTY - b.GROWTH * (kg - base[3]), sized_mtow=sized["mtow"], sized_l_100km=sized["l_100km"]))
     return out

@@ -19,7 +19,7 @@ def quotes(r):
     say = lambda *texts: [("PLAN.md", t) for t in texts]
 
     # section 1
-    yield from say(f"Fully loaded it weighs {b['mtow']:.0f} kg", f"about {five(run['short grass']['run'])} m on grass or a dirt track, {five(run['water']['run'])} m on water and {five(run['soft sand']['run'])} m on soft sand",
+    yield from say(f"Fully loaded it weighs {b['mtow']:.0f} kg", f"about {five((u['land_run']['p50'] + u['dirt_run']['p50']) / 2)} m on grass or a dirt track, {five(u['water_run']['p50'])} m on water and {five(u['soft_sand']['p50'])} m on soft sand",
                    f"about {b['cruise']['90']['l_100km']:.0f} litres of fuel per 100 km", f"about {10 * round(u['range_nm']['p50'] / 10):.0f} nautical miles")
     small = wish["Small wheels instead of big ones"]
     yield from say(f"make the aircraft {kg('Small wheels instead of big ones')} kg heavier and add {ref['l_100km'] - small['l_100km']:.1f} litres per 100 km",
@@ -29,7 +29,7 @@ def quotes(r):
                               ("climb", " m/s", 1), ("l_100km", " L/100 km", 1), ("useful", " kg", 0), ("range_nm", " nm", 0)):
         v = u[key]
         yield from say(f"| {v['p50']:.{digits}f}{unit} | {v['p10']:.{digits}f} to {v['p90']:.{digits}f} | {v['must']:g} | {v['goal']:g} | {pc(v['chance_must'])} / {pc(v['chance_goal'])} |")
-    yield from say(f"in about {five(100 * u['all_musts'])} cases out of 100", f"to about {100 * r['levers']['30 kg lighter']:.0f}, and 50 kg to about {100 * r['levers']['50 kg lighter']:.0f}",
+    yield from say(f"in about {five(100 * u['all_musts'])} cases out of 100", f"raises those {five(100 * u['all_musts'])} cases to about {100 * r['levers']['50 kg lighter and that propeller']:.0f}",
                    f"| **{b['empty']:.0f} kg** |", f"B1 assumes {b['empty']:.0f} kg", f"costs {k['nm_per_kg']:.0f} nm of range", f"{k['mtow_per_payload_kg']:.1f} kg heavier",
                    "The model gives {:.1f} L/100 km at 80 kt, {:.1f} at 90, {:.1f} at 100 and {:.1f} at 110".format(*(b["cruise"][v]["l_100km"] for v in ("80", "90", "100", "110"))))
     # sections 3 and 4
@@ -39,15 +39,15 @@ def quotes(r):
         yield from say(f"| {cell} | {five(run[name]['run'])} m |")
     yield from say(f"to {five(hot['water']['run'])} m, and the grass run from {five(run['short grass']['run'])} to {five(hot['short grass']['run'])} m",
                    f"would lean {r['ideas']['snow']['lean_deg']['wing tip']:.0f} degrees and rest on a wing tip")
-    two = min(v["sill_above_water"] for n, v in r["flooding"].items() if n in ("whole cabin", "bow and front cabin", "rear hull, both parts", "rear cabin and rear hull front part"))
-    yield from say(f"the sill still stays {100 * two:.0f} cm above calm water", f"the lowest door sill is {100 * r['flooding']['intact']['sill_above_water']:.0f} cm above calm water")
+    two = min(v["sill_above_water"] for n, v in r["flooding"].items() if not n.startswith("floor not"))
+    yield from say(f"the sill stays {100 * two:.0f} cm above calm water", f"the lowest door sill is {100 * r['flooding']['intact']['sill_above_water']:.0f} cm above calm water")
     # sections 5 to 7
     for w, row in (("owner_rugged", "Yours today"), ("first_time_builder", "A first-time builder's"), ("dossier_weights", "The first dossier's")):
         share = {x: r["trade"][w][x]["first_place_share"] for x in "CBD"}
         best = max(share, key=share.get)
         line = next(t for t in (DOCS / "PLAN.md").read_text().splitlines() if t.startswith(f"| {row}"))
         yield "PLAN.md", f"{line.split('|')[1].strip()} | " + " | ".join(f"**first in {pc(v)} of cases**" if x == best else pc(v) for x, v in share.items()) + " |"
-    yield from say(f"Four seats would add {kg('4 seats and 380 kg payload')} kg", f"costs {kg('Grass run of 100 m instead of 150')} kg and half as much fuel again",
+    yield from say(f"Four seats would add {kg('4 seats and 380 kg payload')} kg", f"costs {kg('Grass run of 100 m instead of 150')} kg and almost half as much fuel again",
                    f"to about {five(aid['100 kg less on board']['grass'])} m, and a 10-knot headwind to about {five(aid['10 kt headwind']['grass'])} m",
                    f"save {kg('Clean metal wings without struts')} kg against clean metal ones", f"31-inch ones add another {kg('Even bigger wheels, 31 inch')} kg",
                    f"Price: {kg('Side floats that lower to become skis')} kg and {fuel('Side floats that lower to become skis')} more fuel, against "

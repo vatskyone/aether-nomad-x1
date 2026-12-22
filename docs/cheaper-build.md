@@ -1,12 +1,12 @@
 # Building X1 for less
 
-Version 1, 22 December 2026. All prices are USD. Totals are our own estimates from the [model](../analysis), and no supplier has quoted yet. Links show the asking prices and articles we found.
+Version 2, 22 December 2026. All prices are USD. Totals are our own estimates from the [model](../analysis), and no supplier has quoted yet. Links show the asking prices and articles we found.
 
 ## The short answer
 
-A comfortable build costs about 229,000. A thrifty one costs about 148,000, with the same hull, wings, wheels and safety equipment.
+A comfortable build costs about 229,000. A thrifty one costs about 148,000, with the same hull, wings, wheels and safety equipment. When prices are varied at random, the comfortable one ends nearer 244,000. Licence, training, trailer, taxes and freight are extra.
 
-- **The engine decides.** Engine and propeller are 40 % of the comfortable budget. A used 180-horsepower Lycoming with a used automatic propeller saves about 39,000.
+- **The engine decides.** Engine and propeller are 40 % of the comfortable budget. A used 180-horsepower Lycoming with a used automatic propeller saves about 39,000. **It is too heavy for today's design,** so it depends on losing weight first.
 - **Cheaper hull material hardly helps.** Wood, foam, glass and resin for hull, side floats and tail cost about 14,000. A cheaper kind saves two or three thousand, and usually adds work or weight.
 - **Your own hours are the biggest saving.** They are not counted anywhere in these prices.
 
@@ -18,19 +18,21 @@ All five were calculated on the same finished aircraft, with two people, 40 kg o
 
 | Engine and propeller | Price with fitting | Saves | Take-off weight | Fuel per hour | Climb | Take-off run: grass, soft sand, water | Water, hot mountain lake |
 |---|---|---|---|---|---|---|---|
-| New Rotax 916 iS, automatic propeller | 77,000 | | 916 kg | 21.4 L | 4.0 m/s | 153, 217, 186 m | 257 m |
-| New UL Power 520i, hand-set propeller | 47,500 | 29,500 | 934 kg | 23.7 L | 3.8 m/s | 183, 292, 243 m | 543 m |
-| **Used Lycoming O-360, used automatic propeller** | **38,000** | **39,000** | 974 kg | 25.0 L | 5.4 m/s | 156, 224, 188 m | 370 m |
-| Used Lycoming O-360, hand-set propeller | 34,500 | 42,500 | 970 kg | 25.6 L | 4.5 m/s | 190, 311, 253 m | 574 m |
-| New converted car engine, hand-set propeller | 29,500 | 47,500 | 928 kg | 23.9 L | 3.1 m/s | 192, 317, 262 m | 371 m |
+| New Rotax 916 iS, automatic propeller | 77,000 | | 969 kg | 22.6 L | 3.6 m/s | 178, 268, 221 m | 311 m |
+| New UL Power 520i, hand-set propeller | 47,500 | 29,500 | 986 kg | 25.0 L | 3.4 m/s | 213, 371, 295 m | 736 m |
+| **Used Lycoming O-360, used automatic propeller** | **38,000** | **39,000** | 1,027 kg | 26.2 L | 4.9 m/s | 180, 274, 222 m | 455 m |
+| Used Lycoming O-360, hand-set propeller | 34,500 | 42,500 | 1,022 kg | 26.8 L | 4.1 m/s | 219, 395, 307 m | 790 m |
+| New converted car engine, hand-set propeller | 29,500 | 47,500 | 981 kg | 25.3 L | 2.7 m/s | 224, 411, 322 m | 463 m |
 
 *Automatic* means that the blade angle adjusts itself in flight. *Hand-set* means that you choose one angle on the ground.
 
+The limit for the structure and the parachute is 990 kg. Both Lycoming versions are above it today.
+
 **What this says**
 
-- **Keep the automatic propeller.** Going hand-set saves only 3,500 more and makes the soft-sand and water runs more than a third longer.
+- **Keep the automatic propeller.** Going hand-set saves only 3,500 more and makes the soft-sand and water runs about 40 % longer.
 - **The used Lycoming is the best thrifty choice.** It is heavier, but strong, simple and known by every mechanic. Rear-engine Lake amphibians have used this family of engine for decades.
-- **Its fuel is a catch.** The maker accepts some petrol for some of its engines, and [does not accept ethanol](https://www.easa.europa.eu/community/system/files/2022-10/SI1070AB%20Specified%20Fuels.pdf). Where road petrol contains ethanol, count on aviation fuel: about 142 per hour instead of 125.
+- **Its fuel is a catch.** The maker accepts some petrol for some of its engines, and [does not accept ethanol](https://www.easa.europa.eu/community/system/files/2022-10/SI1070AB%20Specified%20Fuels.pdf). Where road petrol contains ethanol, count on aviation fuel: about 145 per hour instead of 126.
 - **The Rotax wins high up and in heat,** because its turbo keeps its power. If mountain lakes in summer matter most to you, it earns its price.
 - **The converted car engine is not worth the risk here.** About 43 % of the accidents of homebuilts with car engines start with a loss of power, against almost a third for all homebuilts ([Kitplanes](https://www.kitplanes.com/homebuilt-accidents-evaluating-engines/)). Our climb figure is also the weakest.
 
@@ -62,7 +64,7 @@ Builders' overview of these methods: [EAA](https://insidetheeaa.com/comparing-th
 
 **Our advice:** build two test panels in Phase 1, one with foam and one with plywood, both under the same glass skin. Weigh them, break them, and note your hours. The plywood one should cost less. If it is also light enough, use it for the flat parts of the hull bottom, where it should resist stones better than foam.
 
-**Ready-made wings are an option.** Super Cub-type wing kits start around [8,500](https://dakotacub.com/products/pa-18-150-wing-kit-left-and-right) for a pair, about the same as our materials, and save hundreds of hours. Their span is 10.8 m instead of 12. In the model the aircraft becomes 18 kg lighter and burns 2 % more. The amateur-built [Anderson Kingfisher](https://en.wikipedia.org/wiki/Anderson_Kingfisher) amphibian did exactly this with Piper Cub wings. Check first that your country still counts the aircraft as mainly built by you.
+**Ready-made wings are an option.** Super Cub-type wing kits start around [8,500](https://dakotacub.com/products/pa-18-150-wing-kit-left-and-right) for a pair, about the same as our materials, and save hundreds of hours. Their span is 10.8 m instead of 12. In the model the aircraft becomes 27 kg lighter and burns 1 % more. The amateur-built [Anderson Kingfisher](https://en.wikipedia.org/wiki/Anderson_Kingfisher) amphibian did exactly this with Piper Cub wings. Check first that your country still counts the aircraft as mainly built by you.
 
 ## The rest of the saving
 
@@ -100,7 +102,7 @@ If the money matters more than the design, these cost less than any version of X
 |---|---|---|
 | Phase 1 | test panels, wood for the mock-up, model parts, one tyre for the sand test | engine, propeller, parachute |
 | Phase 2 | two written quotes for each expensive item | anything that ages on a shelf |
-| Phase 3 | the engine and propeller, for the test stand | instruments: they get better and cheaper |
+| Phase 3, after Gate 2 | the engine and propeller, for the test stand | instruments: they get better and cheaper |
 | Phase 4 | the rest, in the order you fit it | |
 
-The aircraft's structure is planned for 980 kg, so the choice between a light new engine and a heavier used one can stay open until Phase 3.
+The choice between a light new engine and a heavier used one stays open until Gate 2. If the aircraft has not lost about 40 kg by then, only the light one fits.

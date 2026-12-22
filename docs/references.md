@@ -36,6 +36,24 @@ This page lists what the model and the plan use besides those. **Limit:** web pa
 - New US light-sport rules ([FAA fact sheet](https://www.faa.gov/newsroom/fact_sheets/MOSAIC_Fact_Sheet.pdf))
 - Insurance examples ([BWI](https://bwifly.com/icon-a5-insurance-cost), [Sunset](https://www.sunsetais.com/airplanes/icon/icon-a5/))
 
+## Big wheels, suspension and cheaper building
+
+- **Long-travel suspension on a bush plane:** [Just SuperSTOL](https://www.kitplanes.com/just-aircrafts-superstol/)
+- **Wheels, skis and floats on one aircraft:** Gevers patent ([US 6,098,927](https://patents.google.com/patent/US6098927)), other precedents in [their own file](research/founder-ideas-precedents.md)
+- **Engines and propellers, used and new:** links beside each price in [Building X1 for less](cheaper-build.md)
+- **Car engines in homebuilts:** ([Kitplanes](https://www.kitplanes.com/homebuilt-accidents-evaluating-engines/))
+
+## Keeping water out
+
+- Seaplane safety advice of the US authority ([AC 91-69A](https://www.faa.gov/documentLibrary/media/Advisory_Circular/91-69A.pdf))
+- Older US rules on flooding of hulls and floats, 23.751 to 23.757 ([eCFR, 2017](https://www.ecfr.gov/on/2017-05-01/title-14/chapter-I/subchapter-C/part-23/subpart-D)), and on water pressure on the bottom ([23.533](http://www.risingup.com/fars/info/part23-533-FAR.shtml))
+- Accident with water in the floats ([NTSB](https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/200698/pdf))
+- Drains and bilge pump on the Lake ([AVweb](https://avweb.com/features/lake-amphibian/)), vents in floats ([Aerocet manual](https://www.aerocet.com/uploads/A-10038.pdf)), epoxy as a barrier ([West Marine](https://www.westmarine.com/WestAdvisor/Epoxy-Barrier-Coats))
+
+## Landing distance
+
+- Cessna 172S: 175 m of braking on a hard runway, 45 % more on grass ([General Aviation News](https://generalaviationnews.com/2026/07/03/cessna-performance-charts-grass-runway-landings/))
+
 ## Methods
 
 | Method | Used for | Source |

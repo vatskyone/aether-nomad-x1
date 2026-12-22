@@ -102,9 +102,9 @@ def wishes(res, path):
 
 def stall_sweep(res, path):
     d = [r for r in res["stall_sweep"] if r["mtow"]]
-    s = Svg(960, 380, "Slower landing gets expensive below about 38 knots",
+    s = Svg(960, 380, "A stall speed of about 38 knots gives the lightest aircraft",
             "Hull layout resized for each stall speed, all other requirements unchanged")
-    for x0, key, name, lo, hi, step, fmt in ((78, "mtow", "Take-off mass, kg", 800, 1100, 50, "{:.0f}"),
+    for x0, key, name, lo, hi, step, fmt in ((78, "mtow", "Take-off mass, kg", 900, 1200, 50, "{:.0f}"),
                                              (560, "wing", "Wing area, m\u00b2", 10, 30, 5, "{:.0f}")):
         W, y0, y1 = 350, 326, 112
         X = lambda v: x0 + W * (v - 32) / 16
@@ -121,7 +121,7 @@ def stall_sweep(res, path):
         p = next(r for r in d if r["vs0"] == 38)
         s.line(X(38), y0, X(38), Y(p[key]), RED, 1.2, "3 3")
         s.circle(X(38), Y(p[key]), 5.5, RED, PAPER, 2)
-        s.text(X(38) + 10, Y(p[key]) - 10, f"reference {fmt.format(p[key])}", 12.5, weight=600)
+        s.text(X(38) + 10, Y(p[key]) + (22 if key == "mtow" else -10), f"reference {fmt.format(p[key])}", 12.5, weight=600)
     s.save(path)
 
 
@@ -156,7 +156,7 @@ def wheels(res, path):
     rows, order = res["ideas"]["wheels"], ("short grass", "rough dirt track", "gravel", "firm sand", "long grass", "soft wet ground", "soft sand")
     s = Svg(960, 470, "Big soft wheels change little on firm ground and a lot on soft ground",
             f"Take-off run at full load ({b.MTOW:.0f} kg), sea level, no wind. Same aircraft, three tyre sizes, with their pressure on the ground.")
-    x0, W, top, cols = 172, 700, 400, (BAR, RED, WATER)
+    x0, W, top, cols = 172, 700, 500, (BAR, RED, WATER)
     X = lambda v: x0 + W * v / top
     x = x0
     for r, c in zip(rows, cols):

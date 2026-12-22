@@ -16,13 +16,13 @@ A-014,Aircraft,"wing struts, drag area",0.04,m2,own estimate,medium,flight test
 A-015,Aircraft,"basic landing gear, share of take-off mass",0.058,-,own estimate,low,weigh real parts
 A-016,Aircraft,"side floats, extra mass",14.0,kg,own estimate,low,weigh real parts
 A-017,Aircraft,"side floats, extra drag area",0.045,m2,own estimate,low,wind tunnel on the model
-A-018,Aircraft,"tail foam, seals and water sensors",5.0,kg,0.22 m3 of closed-cell foam at 24 kg/m3,medium,weigh real parts
+A-018,Aircraft,"tail foam, seals and water sensors",23.0,kg,0.22 m3 of closed-cell foam at 24 kg/m3,medium,weigh real parts
 A-019,Aircraft,"big wheels, arms and springs, extra mass",30.0,kg,"tyre masses from dealers, rest own estimate",low,weigh real parts
 A-020,Aircraft,"open wheel arches in flight, extra drag area",0.03,m2,speed loss reported for exposed big tyres,low,wind tunnel on the model
-A-021,Aircraft,mass the structure is sized for,980.0,kg,design choice,to confirm,engineer's review
+A-021,Aircraft,mass the structure is sized for,990.0,kg,design choice,to confirm,engineer's review
 A-022,Aircraft,propeller loss behind the cabin,0.08,-,own estimate,low,engine test stand and flight test
-A-023,Aircraft,"lift coefficient, take-off flap",1.95,-,fitted to published aircraft,medium,tufts and stall tests
-A-024,Aircraft,"lift coefficient, landing flap",2.3,-,fitted to published aircraft,medium,tufts and stall tests
+A-023,Aircraft,"lift coefficient, take-off flap",1.8,-,fitted to published aircraft,medium,tufts and stall tests
+A-024,Aircraft,"lift coefficient, landing flap",2.15,-,fitted to published aircraft,medium,tufts and stall tests
 A-025,Aircraft,growth margin on empty mass,0.08,-,practice; two finished amphibians came out 14 % heavy,medium,weekly mass log
 A-026,Aircraft,"hull hump resistance, 1 = normal stepped hull",1.0,-,fitted to published aircraft,low,tow and flight test of the quarter-scale model
 A-027,Aircraft,planing trim,6.0,deg,own estimate,medium,tow and flight test of the quarter-scale model
@@ -64,7 +64,7 @@ A-062,Take-off aids,"Two solid rockets, 1100 N each, 12 s",47 kg; 0.01 m2 drag; 
 A-063,Take-off aids,"Nitrous oxide, +30 kW for 60 s",14 kg; 0 m2 drag; 30 kW on the main propeller,,own estimate,low,written quote
 A-064,Take-off aids,"Electric motor on the main propeller, +40 kW",95 kg; 0 m2 drag; 40 kW on the main propeller,,own estimate,low,written quote
 A-065,Take-off aids,"Two electric folding propellers, 20 kW each",100 kg; 0.006 m2 drag; 0 kW on the main propeller,,own estimate,low,written quote
-A-066,Take-off aids,Slats that open by themselves,14 kg; 0.035 m2 drag; 0 kW on the main propeller; cl_to 2.3; cl_ld 2.65,,own estimate,low,written quote
+A-066,Take-off aids,Slats that open by themselves,14 kg; 0.035 m2 drag; 0 kW on the main propeller; cl_to 2.15; cl_ld 2.5,,own estimate,low,written quote
 A-067,Take-off aids,"Bigger main propeller, 2.05 m",3 kg; 0 m2 drag; 0 kW on the main propeller; diameter 2.05,,own estimate,low,written quote
 A-068,Batteries,energy per kilogram of finished pack,0.17,kWh/kg,research files,medium,supplier data sheet
 A-069,Batteries,usable share of the pack,0.85,-,own estimate,medium,bench test
@@ -73,37 +73,36 @@ A-071,Equipment options,Small wheels instead of big ones,-30 kg; -0.030 m2 drag;
 A-072,Equipment options,"Even bigger wheels, 31 inch",+14 kg; +0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
 A-073,Equipment options,Clean metal wings without struts,+0 kg; -0.040 m2 drag; wing 7 kg/m2,,own estimate,low,drawing and weighed parts
 A-074,Equipment options,"Wings of Super Cub size, 10.8 m span",+0 kg; -0.000 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
-A-075,Equipment options,Sliding shoe under the hull,+8 kg; -0.000 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
-A-076,Equipment options,Side floats that lower to become skis,+30 kg; +0.005 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
-A-077,Equipment options,Separate retractable skis beside the wheels,+50 kg; +0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
-A-078,Equipment options,Side floats that fold away in flight,+20 kg; -0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
-A-079,Equipment options,Two electric boosters and their battery,+100 kg; +0.006 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
-A-080,Cost of flying,road petrol,1.5,USD/L,own estimate,low,written quote
-A-081,Cost of flying,new engine,59500,USD,own estimate,low,written quote
-A-082,Cost of flying,engine overhaul interval,2000,h,own estimate,low,written quote
-A-083,Cost of flying,trailer storage at home,900,USD/year,own estimate,low,written quote
-A-084,Cost of flying,liability insurance,1800,USD/year,own estimate,low,written quote
-A-085,Cost of flying,"yearly inspection, own work",600,USD/year,own estimate,low,written quote
-A-086,Cost of flying,"airframe parts and care, own work",12.0,USD/h,own estimate,low,written quote
-A-087,Cost of flying,propeller reserve,3.0,USD/h,own estimate,low,written quote
-A-088,Cost of flying,"parachute, databases, registration",900,USD/year,own estimate,low,written quote
-A-089,Cost of building,"Engine with exhaust, cooling and wiring",38000 / 65000 / 78000 / 30000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-090,Cost of building,Independent engineering review and load tests,5000 / 15000 / 40000 / 12000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-091,Cost of building,"Hull, side floats and tail: wood, foam, glass, resin",9000 / 14000 / 22000 / 12000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-092,Cost of building,Parachute,10000 / 13000 / 19000 / 13000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-093,Cost of building,Propeller,6000 / 12000 / 20000 / 8000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-094,Cost of building,"Instruments, radio, transponder, sensors",6000 / 12000 / 22000 / 5000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-095,Cost of building,"Landing gear, big tyres, brakes, retraction",8000 / 12000 / 18000 / 9000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-096,Cost of building,"Tools, jigs and test pieces",6000 / 12000 / 25000 / 6000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-097,Cost of building,"Wings, struts, flaps and ailerons",7000 / 10000 / 17000 / 8500,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-098,Cost of building,"Controls, fuel system, hardware",5000 / 8000 / 13000 / 6500,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-099,Cost of building,"Inspections, registration, test-flight insurance",3000 / 6000 / 12000 / 5000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-100,Cost of building,"Windscreen, doors, seats, sleeping floor",3000 / 5000 / 9000 / 4000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-101,Cost of building,Paint and corrosion protection,2000 / 4000 / 8000 / 2500,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-102,Cost of building,"Scale models, mock-up",1500 / 3000 / 6000 / 2000,USD low / likely / high / thrifty version,own estimate,low,written quote
-A-103,Cheaper engines,"New Rotax 916 iS, automatic propeller",engine 57000; fitting out 8000; propeller 12000; 2000 h of life,USD,"asking prices seen, own estimate",low,written quote
-A-104,Cheaper engines,"New UL Power 520i, hand-set propeller",engine 35000; fitting out 8000; propeller 4500; 2000 h of life,USD,"asking prices seen, own estimate",low,written quote
-A-105,Cheaper engines,"Used Lycoming O-360, used automatic propeller",engine 22000; fitting out 8000; propeller 8000; 1000 h of life,USD,"asking prices seen, own estimate",low,written quote
-A-106,Cheaper engines,"Used Lycoming O-360, hand-set propeller",engine 22000; fitting out 8000; propeller 4500; 1000 h of life,USD,"asking prices seen, own estimate",low,written quote
-A-107,Cheaper engines,"New converted car engine, hand-set propeller",engine 17000; fitting out 8000; propeller 4500; 1500 h of life,USD,"asking prices seen, own estimate",low,written quote
-A-108,Cost of building,contingency on top,0.2,-,practice,medium,quotes
+A-075,Equipment options,Side floats that lower to become skis,+30 kg; +0.005 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-076,Equipment options,Separate retractable skis beside the wheels,+50 kg; +0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-077,Equipment options,Side floats that fold away in flight,+20 kg; -0.030 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-078,Equipment options,Two electric boosters and their battery,+100 kg; +0.006 m2 drag; wing 5.6 kg/m2,,own estimate,low,drawing and weighed parts
+A-079,Cost of flying,road petrol,1.5,USD/L,own estimate,low,written quote
+A-080,Cost of flying,new engine,59500,USD,own estimate,low,written quote
+A-081,Cost of flying,engine overhaul interval,2000,h,own estimate,low,written quote
+A-082,Cost of flying,trailer storage at home,900,USD/year,own estimate,low,written quote
+A-083,Cost of flying,liability insurance,1800,USD/year,own estimate,low,written quote
+A-084,Cost of flying,"yearly inspection, own work",600,USD/year,own estimate,low,written quote
+A-085,Cost of flying,"airframe parts and care, own work",12.0,USD/h,own estimate,low,written quote
+A-086,Cost of flying,propeller reserve,3.0,USD/h,own estimate,low,written quote
+A-087,Cost of flying,"parachute, databases, registration",900,USD/year,own estimate,low,written quote
+A-088,Cost of building,"Engine with exhaust, cooling and wiring",38000 / 65000 / 78000 / 30000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-089,Cost of building,Independent engineering review and load tests,5000 / 15000 / 40000 / 12000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-090,Cost of building,"Hull, side floats and tail: wood, foam, glass, resin",9000 / 14000 / 22000 / 12000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-091,Cost of building,Parachute,10000 / 13000 / 19000 / 13000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-092,Cost of building,Propeller,6000 / 12000 / 20000 / 8000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-093,Cost of building,"Instruments, radio, transponder, sensors",6000 / 12000 / 22000 / 5000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-094,Cost of building,"Landing gear, big tyres, brakes, retraction",8000 / 12000 / 18000 / 9000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-095,Cost of building,"Tools, jigs and test pieces",6000 / 12000 / 25000 / 6000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-096,Cost of building,"Wings, struts, flaps and ailerons",7000 / 10000 / 17000 / 8500,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-097,Cost of building,"Controls, fuel system, hardware",5000 / 8000 / 13000 / 6500,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-098,Cost of building,"Inspections, registration, test-flight insurance",3000 / 6000 / 12000 / 5000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-099,Cost of building,"Windscreen, doors, seats, sleeping floor",3000 / 5000 / 9000 / 4000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-100,Cost of building,Paint and corrosion protection,2000 / 4000 / 8000 / 2500,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-101,Cost of building,"Scale models, mock-up",1500 / 3000 / 6000 / 2000,USD low / likely / high / thrifty version,own estimate,low,written quote
+A-102,Cheaper engines,"New Rotax 916 iS, automatic propeller",engine 57000; fitting out 8000; propeller 12000; 2000 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-103,Cheaper engines,"New UL Power 520i, hand-set propeller",engine 35000; fitting out 8000; propeller 4500; 2000 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-104,Cheaper engines,"Used Lycoming O-360, used automatic propeller",engine 22000; fitting out 8000; propeller 8000; 1000 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-105,Cheaper engines,"Used Lycoming O-360, hand-set propeller",engine 22000; fitting out 8000; propeller 4500; 1000 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-106,Cheaper engines,"New converted car engine, hand-set propeller",engine 17000; fitting out 8000; propeller 4500; 1500 h of life,USD,"asking prices seen, own estimate",low,written quote
+A-107,Cost of building,contingency on top,0.2,-,practice,medium,quotes

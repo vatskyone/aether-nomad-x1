@@ -300,13 +300,14 @@ def takeoff(ac: Aircraft, surface: str = "short grass", m: float | None = None, 
 
 
 def landing(ac: Aircraft, surface: str = "short grass", m: float | None = None, h: float = 0.0,
-            mu_brake: float = 0.30, reverse_n: float = 0.0) -> dict:
+            mu_brake: float | None = None, reverse_n: float = 0.0) -> dict:
     """Stopping run and distance from 15 m. Water uses hull resistance instead of brakes."""
     m = m or ac.mtow
+    mu_brake = mu_brake if mu_brake is not None else 0.30 if surface == "paved" else 0.19  # grass is slippery
     rho = isa_density(h)
     v_td = 1.10 * stall_speed(ac, ac.cl_ld, m, rho)
     v_app = 1.25 * stall_speed(ac, ac.cl_ld, m, rho)
-    v, s, dt = v_td, 0.7 * v_td if surface != "water" else 0.0, 0.05
+    v, s, dt = v_td, 1.6 * v_td if surface != "water" else 0.0, 0.05
     v_end = 0.5 if surface != "water" else 3.0  # displacement taxi speed on water
     while v > v_end:
         q = 0.5 * rho * v * v
@@ -316,5 +317,5 @@ def landing(ac: Aircraft, surface: str = "short grass", m: float | None = None, 
         a = (r + q * (ac.f0 + ac.dcd_ld * ac.s + ac.f_gear) + reverse_n) / m
         v -= a * dt
         s += v * dt
-    air = 15.24 / math.tan(math.radians(5.0)) + (v_app**2 - v_td**2) / (2 * 0.12 * G)
+    air = 15.24 / math.tan(math.radians(4.5)) + (v_app**2 - v_td**2) / (2 * 0.12 * G)
     return dict(run=s, obstacle=s + air, v_app=v_app, v_td=v_td)

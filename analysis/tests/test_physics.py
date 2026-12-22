@@ -5,6 +5,7 @@ import pytest
 
 from concept import baseline as b
 from concept.core import (KT, RHO0, Hull, Propeller, isa_density, landing, planing_resistance, rolling_friction, stall_speed, takeoff, thrust)
+from concept.benchmarks import C172S
 from concept.wheels import hole_drop, travel
 
 
@@ -30,7 +31,7 @@ def test_thrust_falls_with_speed_and_never_beats_power():
 def test_stall_speed_scales_with_square_root_of_mass():
     ac = b.AIRCRAFT
     assert stall_speed(ac, 2.3, 900) / stall_speed(ac, 2.3, 450) == pytest.approx(math.sqrt(2))
-    assert stall_speed(ac, ac.cl_ld) / KT == pytest.approx(38.5, abs=0.5)
+    assert stall_speed(ac, ac.cl_ld) / KT == pytest.approx(39.3, abs=0.5)
 
 
 def test_planing_resistance_is_a_plausible_share_of_load():
@@ -58,6 +59,11 @@ def test_harder_landings_need_more_wheel_travel():
     assert travel(3.5, 0.10) > travel(2.5, 0.10) > 0
     assert travel(3.5, 0.05) > travel(3.5, 0.10)
     assert hole_drop(0.50) > hole_drop(0.66)
+
+
+def test_braking_distance_matches_the_cessna_handbook():
+    assert landing(C172S, "paved")["run"] == pytest.approx(175, rel=0.05)      # handbook ground roll
+    assert landing(C172S)["run"] > 1.3 * landing(C172S, "paved")["run"]        # wet or long grass is worse still
 
 
 def test_reverse_thrust_matters_most_on_ice():

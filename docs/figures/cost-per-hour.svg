@@ -14,78 +14,78 @@
 <text x="555.2" y="93.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#191D21" text-anchor="start">Storage and other</text>
 <text x="32.0" y="131.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="start">Self-built</text>
 <text x="32.0" y="147.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6369" text-anchor="start">50 hours a year</text>
-<rect x="236.0" y="116.0" width="96.6" height="32.0" rx="2" fill="#D83B36" />
-<text x="284.3" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">36</text>
-<rect x="334.6" y="116.0" width="63.7" height="32.0" rx="2" fill="#838C93" />
-<text x="366.4" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">24</text>
-<rect x="400.3" y="116.0" width="87.7" height="32.0" rx="2" fill="#C3C6C6" />
-<text x="444.1" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
-<rect x="489.9" y="116.0" width="87.5" height="32.0" rx="2" fill="#4C6A78" />
-<text x="533.7" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">33</text>
-<rect x="579.5" y="116.0" width="96.6" height="32.0" rx="2" fill="#A9A493" />
-<text x="627.8" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">36</text>
-<text x="686.0" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">161</text>
+<rect x="236.0" y="116.0" width="95.9" height="32.0" rx="2" fill="#D83B36" />
+<text x="284.0" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">36</text>
+<rect x="333.9" y="116.0" width="63.3" height="32.0" rx="2" fill="#838C93" />
+<text x="365.5" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">24</text>
+<rect x="399.2" y="116.0" width="87.1" height="32.0" rx="2" fill="#C3C6C6" />
+<text x="442.7" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
+<rect x="488.3" y="116.0" width="91.1" height="32.0" rx="2" fill="#4C6A78" />
+<text x="533.8" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">34</text>
+<rect x="581.3" y="116.0" width="95.9" height="32.0" rx="2" fill="#A9A493" />
+<text x="629.3" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">36</text>
+<text x="687.2" y="137.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">163</text>
 <text x="32.0" y="187.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="start">Self-built</text>
 <text x="32.0" y="203.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6369" text-anchor="start">100 hours a year</text>
-<rect x="236.0" y="172.0" width="47.3" height="32.0" rx="2" fill="#D83B36" />
-<text x="259.6" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">18</text>
-<rect x="285.3" y="172.0" width="47.3" height="32.0" rx="2" fill="#838C93" />
-<text x="308.9" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
-<rect x="334.6" y="172.0" width="87.7" height="32.0" rx="2" fill="#C3C6C6" />
-<text x="378.4" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
-<rect x="424.2" y="172.0" width="87.5" height="32.0" rx="2" fill="#4C6A78" />
-<text x="468.0" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">33</text>
-<rect x="513.8" y="172.0" width="47.3" height="32.0" rx="2" fill="#A9A493" />
-<text x="537.4" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
-<text x="571.1" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">119</text>
+<rect x="236.0" y="172.0" width="47.0" height="32.0" rx="2" fill="#D83B36" />
+<text x="259.5" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">18</text>
+<rect x="285.0" y="172.0" width="47.0" height="32.0" rx="2" fill="#838C93" />
+<text x="308.4" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
+<rect x="333.9" y="172.0" width="87.1" height="32.0" rx="2" fill="#C3C6C6" />
+<text x="377.4" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
+<rect x="423.0" y="172.0" width="91.1" height="32.0" rx="2" fill="#4C6A78" />
+<text x="468.5" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">34</text>
+<rect x="516.0" y="172.0" width="47.0" height="32.0" rx="2" fill="#A9A493" />
+<text x="539.5" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
+<text x="573.0" y="193.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">121</text>
 <text x="32.0" y="243.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="start">Self-built</text>
 <text x="32.0" y="259.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6369" text-anchor="start">200 hours a year</text>
-<rect x="236.0" y="228.0" width="22.6" height="32.0" rx="2" fill="#D83B36" />
-<rect x="260.6" y="228.0" width="39.1" height="32.0" rx="2" fill="#838C93" />
-<text x="280.2" y="249.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">15</text>
-<rect x="301.7" y="228.0" width="87.7" height="32.0" rx="2" fill="#C3C6C6" />
-<text x="345.5" y="249.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
-<rect x="391.4" y="228.0" width="87.5" height="32.0" rx="2" fill="#4C6A78" />
-<text x="435.1" y="249.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">33</text>
-<rect x="480.9" y="228.0" width="22.6" height="32.0" rx="2" fill="#A9A493" />
-<text x="513.6" y="249.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">98</text>
+<rect x="236.0" y="228.0" width="22.5" height="32.0" rx="2" fill="#D83B36" />
+<rect x="260.5" y="228.0" width="38.8" height="32.0" rx="2" fill="#838C93" />
+<text x="279.9" y="249.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">15</text>
+<rect x="301.3" y="228.0" width="87.1" height="32.0" rx="2" fill="#C3C6C6" />
+<text x="344.8" y="249.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
+<rect x="390.3" y="228.0" width="91.1" height="32.0" rx="2" fill="#4C6A78" />
+<text x="435.9" y="249.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">34</text>
+<rect x="483.4" y="228.0" width="22.5" height="32.0" rx="2" fill="#A9A493" />
+<text x="515.9" y="249.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">100</text>
 <text x="32.0" y="299.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="start">Self-built, thrifty version</text>
 <text x="32.0" y="315.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6369" text-anchor="start">100 hours a year</text>
-<rect x="236.0" y="284.0" width="47.3" height="32.0" rx="2" fill="#D83B36" />
-<text x="259.6" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">18</text>
-<rect x="285.3" y="284.0" width="47.3" height="32.0" rx="2" fill="#838C93" />
-<text x="308.9" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
-<rect x="334.6" y="284.0" width="88.3" height="32.0" rx="2" fill="#C3C6C6" />
-<text x="378.7" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
-<rect x="424.9" y="284.0" width="100.7" height="32.0" rx="2" fill="#4C6A78" />
-<text x="475.3" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">38</text>
-<rect x="527.6" y="284.0" width="47.3" height="32.0" rx="2" fill="#A9A493" />
-<text x="551.2" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
-<text x="584.9" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">125</text>
+<rect x="236.0" y="284.0" width="47.0" height="32.0" rx="2" fill="#D83B36" />
+<text x="259.5" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">18</text>
+<rect x="285.0" y="284.0" width="47.0" height="32.0" rx="2" fill="#838C93" />
+<text x="308.4" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
+<rect x="333.9" y="284.0" width="87.8" height="32.0" rx="2" fill="#C3C6C6" />
+<text x="377.8" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
+<rect x="423.7" y="284.0" width="104.9" height="32.0" rx="2" fill="#4C6A78" />
+<text x="476.1" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">39</text>
+<rect x="530.6" y="284.0" width="47.0" height="32.0" rx="2" fill="#A9A493" />
+<text x="554.0" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
+<text x="587.5" y="305.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">126</text>
 <text x="32.0" y="355.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="start">Self-built, thrifty, aviation fuel</text>
 <text x="32.0" y="371.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6369" text-anchor="start">100 hours a year</text>
-<rect x="236.0" y="340.0" width="47.3" height="32.0" rx="2" fill="#D83B36" />
-<text x="259.6" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">18</text>
-<rect x="285.3" y="340.0" width="47.3" height="32.0" rx="2" fill="#838C93" />
-<text x="308.9" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
-<rect x="334.6" y="340.0" width="88.3" height="32.0" rx="2" fill="#C3C6C6" />
-<text x="378.7" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
-<rect x="424.9" y="340.0" width="148.6" height="32.0" rx="2" fill="#4C6A78" />
-<text x="499.2" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">55</text>
-<rect x="575.5" y="340.0" width="47.3" height="32.0" rx="2" fill="#A9A493" />
-<text x="599.2" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
-<text x="632.8" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">142</text>
+<rect x="236.0" y="340.0" width="47.0" height="32.0" rx="2" fill="#D83B36" />
+<text x="259.5" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">18</text>
+<rect x="285.0" y="340.0" width="47.0" height="32.0" rx="2" fill="#838C93" />
+<text x="308.4" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
+<rect x="333.9" y="340.0" width="87.8" height="32.0" rx="2" fill="#C3C6C6" />
+<text x="377.8" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
+<rect x="423.7" y="340.0" width="154.8" height="32.0" rx="2" fill="#4C6A78" />
+<text x="501.1" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">58</text>
+<rect x="580.5" y="340.0" width="47.0" height="32.0" rx="2" fill="#A9A493" />
+<text x="603.9" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
+<text x="637.4" y="361.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">145</text>
 <text x="32.0" y="411.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="600" fill="#191D21" text-anchor="start">Fully insured, paid work</text>
 <text x="32.0" y="427.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6369" text-anchor="start">100 hours a year</text>
-<rect x="236.0" y="396.0" width="249.9" height="32.0" rx="2" fill="#D83B36" />
-<text x="360.9" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">92</text>
-<rect x="487.9" y="396.0" width="137.6" height="32.0" rx="2" fill="#838C93" />
-<text x="556.7" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">51</text>
-<rect x="627.5" y="396.0" width="87.7" height="32.0" rx="2" fill="#C3C6C6" />
-<text x="671.3" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
-<rect x="717.2" y="396.0" width="87.5" height="32.0" rx="2" fill="#4C6A78" />
-<text x="760.9" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">33</text>
-<rect x="806.7" y="396.0" width="47.3" height="32.0" rx="2" fill="#A9A493" />
-<text x="830.4" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
-<text x="864.0" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">226</text>
+<rect x="236.0" y="396.0" width="248.2" height="32.0" rx="2" fill="#D83B36" />
+<text x="360.1" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">92</text>
+<rect x="486.2" y="396.0" width="136.7" height="32.0" rx="2" fill="#838C93" />
+<text x="554.6" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">51</text>
+<rect x="624.9" y="396.0" width="87.1" height="32.0" rx="2" fill="#C3C6C6" />
+<text x="668.5" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">33</text>
+<rect x="714.0" y="396.0" width="91.1" height="32.0" rx="2" fill="#4C6A78" />
+<text x="759.5" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">34</text>
+<rect x="807.0" y="396.0" width="47.0" height="32.0" rx="2" fill="#A9A493" />
+<text x="830.5" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#191D21" text-anchor="middle">18</text>
+<text x="864.0" y="417.0" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#191D21" text-anchor="start">228</text>
 </svg>

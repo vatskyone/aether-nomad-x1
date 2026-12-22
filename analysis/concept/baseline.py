@@ -15,8 +15,8 @@ from .core import G, KT, RHO0, Aircraft, Hull, Propeller, stall_speed, thrust
 from .sizing import BY_KEY, drag_area, empty_mass
 
 ARCH = BY_KEY["C"]
-MTOW, S, SPAN, CHORD = 940.0, 16.68, 12.0, 1.39
-DESIGN_MASS = 980.0  # the structure is sized for this, so that a cheaper and heavier engine still fits
+MTOW, S, SPAN, CHORD = 980.0, 18.0, 12.0, 1.50
+DESIGN_MASS = 990.0  # the structure is sized for this; also the limit of the largest suitable parachute found
 WING_LE, WING_Z = 2.86, 1.58
 STEP_X, STEP_H = 3.45, 0.085
 PROP_X, PROP_Z, PROP_D = 4.55, 1.90, 1.78  # largest pusher size found in a catalogue for this engine
@@ -33,8 +33,8 @@ WHEEL_KEEL = (ARM_HINGE[0] + math.sqrt(ARM**2 - (ARM_HINGE[1] - MAIN_TYRE[0] / 2
 SHOCK = ((3.38, 0.22), (3.05, 0.76))             # x, z: on the arm 0.45 m behind its hinge, and on the ring frame
 STRUT = ((3.15, 0.66, 0.80), (3.30, 2.95, 1.645))  # x, y, z at the hull and at the wing
 SEAT_X, FUEL_CAPACITY_L = 2.25, 120.0
-SPONSON = dict(x0=2.40, x1=4.45, y0=0.64, y1=1.26, z_in=0.36, z_out=0.42, z_top=0.70)  # side floats
-WHEEL_SLOTS = ((3.02, 3.50, 0.11), (3.50, 4.25, 0.18))  # x from, x to, width of float lost to the arm and around the folded tyre
+SPONSON = dict(x0=2.40, x1=4.45, y0=0.64, y1=1.26, z_in=0.36, z_out=0.42, z_top=0.90)  # side floats
+WHEEL_SLOTS = ((2.91, 3.95, 0.11), (3.50, 4.25, 0.18))  # x from, x to, width of float lost to the arm and around the folded tyre
 SILL_Z = 0.82  # lowest opening; buoyancy above this is not counted
 
 # x, keel z, chine z, chine half-beam, deck z, deck half-beam
@@ -46,12 +46,12 @@ HULL = np.array([
 
 ROOF = np.array([[1.25, 1.02], [2.35, 1.55], [3.10, 1.55], [3.75, 1.32], [4.35, 0.98], [4.55, 0.90], [5.00, 0.86]])  # x, z of the cabin top
 FLOOR_Z, WALL = 0.32, 0.05                       # top of the flat floor, structure and lining thickness
-BULKHEADS = (1.0, 2.3, 3.45, 4.4)                # watertight below the floor; the last one is a full wall
+BULKHEADS = (1.0, 2.3, 3.45, 4.4)                # the first and last are full walls, the others stop at the watertight floor
 FOAM_SHARE = 0.6                                 # closed-cell foam behind the last bulkhead: this share still floats when holed
 
 AIRCRAFT = Aircraft("X1 baseline B1", MTOW, S, SPAN, sum(drag_area(ARCH, S, MTOW).values()), R916IS,
                     Propeller(PROP_D, True, ARCH.prop_install), 1.55, ARCH.cl_to, ARCH.cl_ld, 0.80, 0.025, 0.070,
-                    ARCH.f_gear_down, 0.70, TAIL_X - 3.2, Hull(1.20, 20), ARCH.tyre)
+                    ARCH.f_gear_down, 0.95, TAIL_X - 3.2, Hull(1.20, 20), ARCH.tyre)
 GROWTH = 1.08
 PARTS = empty_mass(ARCH, S, DESIGN_MASS, R916IS.p_to, 2, FUEL_CAPACITY_L, R916IS.m_inst)
 EMPTY = GROWTH * sum(PARTS.values())
@@ -60,18 +60,18 @@ EMPTY = GROWTH * sum(PARTS.values())
 POSITIONS = dict(wing=(WING_LE + 0.40 * CHORD, WING_Z), tail=(TAIL_X + 0.1, 1.60), body=(3.45, 0.62),
                  gear=(2.93, 0.38), propulsion=(4.00, 1.78), propeller=(PROP_X, PROP_Z), fuel_system=(3.1, 0.5),
                  controls=(3.8, 1.0), electrical_avionics=(0.95, 0.75), cabin=(2.3, 0.85), parachute=(2.9, 1.45),
-                 finish_and_marine=(2.8, 0.6), layout_specific=(3.68, 0.33))  # side floats 14 kg, big wheels and arms 30 kg, tail foam and seals 5 kg
+                 finish_and_marine=(2.8, 0.6), layout_specific=(3.55, 0.33))  # side floats 14 kg, big wheels and arms 30 kg, foam and seals 15 kg, shoe 8 kg
 
 
-def centre_of_mass(crew=180.0, bags=40.0, fuel=89.0, bow=0.0, asleep=0.0) -> tuple[float, float, float]:
+def centre_of_mass(crew=180.0, bags=40.0, fuel=83.0, bow=0.0, asleep=0.0) -> tuple[float, float, float]:
     items = [(GROWTH * PARTS[k], *POSITIONS[k]) for k in PARTS]
-    items += [(crew, SEAT_X, 0.66), (bags, 3.15, 0.85), (fuel, 3.10, 0.45), (bow, 0.45, 0.45), (asleep, 3.0, 0.55)]
+    items += [(crew, SEAT_X, 0.66), (bags, 3.15, 0.85), (fuel, 2.97, 0.21), (bow, 0.45, 0.45), (asleep, 3.0, 0.55)]
     m = sum(i[0] for i in items)
     return m, sum(i[0] * i[1] for i in items) / m, sum(i[0] * i[2] for i in items) / m
 
 
 # crew, bags, fuel, water ballast in the bow, people lying down behind the seats (kg)
-LOADINGS = {"two people, bags, full fuel": (180, 40, 89), "two people, bags, reserve fuel": (180, 40, 12),
+LOADINGS = {"two people, bags, full fuel": (180, 40, 83), "two people, bags, reserve fuel": (180, 40, 12),
             "two heavy, no bags": (200, 0, 89), "solo 60 kg, reserve fuel": (60, 0, 12),
             "solo 60 kg, 15 kg bow ballast": (60, 0, 12, 15), "solo 90 kg, bags, full fuel": (90, 40, 89),
             "parked, two asleep in the back": (0, 20, 12, 0, 180), "parked, nobody aboard": (0, 0, 12)}
@@ -135,17 +135,23 @@ def _sections(x, sponsons=True, top=SILL_Z):
 def immersed(draft, trim=0.0, heel=0.0, sponsons=True, x_ref=3.2, n=140, flooded=()):
     """Displaced volume (m3) and its centroid for a waterplane at z=draft at x_ref.
 
-    flooded: (x0, x1) lengths of hull open to the sea; they give no buoyancy, but the side floats and the foam in the tail do."""
+    flooded: (x0, x1) or (x0, x1, "below" or "above" the watertight floor): parts of the hull open to the sea; they give no buoyancy, but the side floats and the foam in the tail do."""
     xs = np.linspace(0.0, 5.95, n)
     vol, mx, my, mz = 0.0, 0.0, 0.0, 0.0
     dx = xs[1] - xs[0]
     for x in xs:
         d = draft + (x - x_ref) * math.tan(trim)
         polys = _sections(x, sponsons)
-        holed = any(x0 <= x <= x1 for x0, x1 in flooded)
-        for i, poly in enumerate(polys):
+        wet = [f for f in flooded if f[0] <= x <= f[1]]
+        parts = [(poly, 1.0) for poly in polys]
+        if wet:
+            foam = FOAM_SHARE if x > BULKHEADS[-1] else 0.0
+            below, above = _clip(polys[0], 0, 1, FLOOR_Z), _clip(polys[0], 0, -1, -FLOOR_Z)
+            lost = {f[2] if len(f) > 2 else "all" for f in wet}
+            parts[0:1] = [(below, foam if lost & {"all", "below"} else 1.0), (above, foam if lost & {"all", "above"} else 1.0)]
+        for poly, share in parts:
             a, y, z = _area(_clip(poly, -math.sin(heel), math.cos(heel), d * math.cos(heel)))
-            a *= (FOAM_SHARE if x > BULKHEADS[-1] else 0.0) if holed and i == 0 else 1.0
+            a *= share
             vol, mx, my, mz = vol + a * dx, mx + a * dx * x, my + a * dx * y, mz + a * dx * z
     return vol, mx / max(vol, 1e-9), my / max(vol, 1e-9), mz / max(vol, 1e-9)
 
@@ -168,30 +174,32 @@ def float_level(m, x_cg, heel=0.0, sponsons=True, flooded=()):
     return draft, trim
 
 
-def righting_arm(m, x_cg, z_cg, heel_deg, sponsons=True):
+def righting_arm(m, x_cg, z_cg, heel_deg, sponsons=True, flooded=()):
     """GZ (m): positive values push the aircraft upright."""
     h = math.radians(heel_deg)
-    d, t = float_level(m, x_cg, h, sponsons)
-    _, _, yb, zb = immersed(d, t, h, sponsons)
+    d, t = float_level(m, x_cg, h, sponsons, flooded)
+    _, _, yb, zb = immersed(d, t, h, sponsons, flooded=flooded)
     return (yb * math.cos(h) + (zb - z_cg) * math.sin(h))
 
 
 def flood_cases():
-    """Draft, trim and height of the door sill above the water with parts of the hull open to the sea."""
+    """Draft, trim, door sill above the water and the smallest righting arm (5 to 15 degrees of heel) with parts open to the sea."""
     b1, b2, b3, b4 = BULKHEADS
-    end = HULL[-1, 0]
-    cases = {"intact": (), "bow": ((0, b1),), "whole cabin": ((b1, b3),), "rear hull, front part": ((b3, b4),),
-             "rear hull, last part": ((b4, end),), "bow and front cabin": ((0, b2),),
-             "rear cabin and rear hull front part": ((b2, b4),), "whole cabin and rear hull front part": ((b1, b4),),
-             "rear hull, both parts": ((b3, end),),
-             "without the bulkhead at 4.4 m: rear cabin and rear hull": ((b2, end),)}
-    m, x, _ = centre_of_mass()
+    bow, tail, cabin = (0, b1), (b4, HULL[-1, 0]), (b1, b4, "above")
+    front, tank, rear = (b1, b2, "below"), (b2, b3, "below"), (b3, b4, "below")
+    cases = {"intact": (), "bow": (bow,), "front bay": (front,), "tank bay": (tank,), "rear bay": (rear,), "tail": (tail,), "cabin": (cabin,),
+             "bow and front bay": (bow, front), "front and tank bays": (front, tank), "tank and rear bays": (tank, rear), "rear bay and tail": (rear, tail),
+             "cabin and bow": (cabin, bow), "cabin and front bay": (cabin, front), "cabin and tank bay": (cabin, tank),
+             "cabin and rear bay": (cabin, rear), "cabin and tail": (cabin, tail),
+             "floor not watertight: cabin and all bays": ((b1, b4),)}
+    m, x, z = centre_of_mass()
     out = {}
     for name, flooded in cases.items():
         d, t = float_level(m, x, flooded=flooded)
         floats = abs(immersed(d, t, flooded=flooded)[0] - m / 1000) < 2e-3 and abs(t) < math.radians(25)
         sill = min(SILL_Z - (d + (q - 3.2) * math.tan(t)) for q in (1.3, 3.4))
-        out[name] = dict(floats=floats, draft=d, trim_deg=math.degrees(t), sill_above_water=sill) if floats else dict(floats=False)
+        out[name] = dict(floats=floats, draft=d, trim_deg=math.degrees(t), sill_above_water=sill,
+                         righting_mm=1000 * min(righting_arm(m, x, z, h, flooded=flooded) for h in (5, 10, 15))) if floats else dict(floats=False)
     return out
 
 
