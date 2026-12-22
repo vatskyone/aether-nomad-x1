@@ -16,7 +16,7 @@ def quotes(r):
     aid = {a["name"]: a for a in r["ideas"]["takeoff_aids"]}
     five = lambda x: f"{5 * round(x / 5):.0f}"
     pc = lambda x: f"{100 * x:.0f} %"
-    say = lambda *texts: [("PLAN.md", t) for t in texts]
+    say = lambda *texts: [("archive/plan-b1-amphibian.md", t) for t in texts]
 
     # section 1
     yield from say(f"Fully loaded it weighs {b['mtow']:.0f} kg", f"about {five((u['land_run']['p50'] + u['dirt_run']['p50']) / 2)} m on grass or a dirt track, {five(u['water_run']['p50'])} m on water and {five(u['soft_sand']['p50'])} m on soft sand",
@@ -45,8 +45,8 @@ def quotes(r):
     for w, row in (("owner_rugged", "Yours today"), ("first_time_builder", "A first-time builder's"), ("dossier_weights", "The first dossier's")):
         share = {x: r["trade"][w][x]["first_place_share"] for x in "CBD"}
         best = max(share, key=share.get)
-        line = next(t for t in (DOCS / "PLAN.md").read_text().splitlines() if t.startswith(f"| {row}"))
-        yield "PLAN.md", f"{line.split('|')[1].strip()} | " + " | ".join(f"**first in {pc(v)} of cases**" if x == best else pc(v) for x, v in share.items()) + " |"
+        line = next(t for t in (DOCS / "archive/plan-b1-amphibian.md").read_text().splitlines() if t.startswith(f"| {row}"))
+        yield "archive/plan-b1-amphibian.md", f"{line.split('|')[1].strip()} | " + " | ".join(f"**first in {pc(v)} of cases**" if x == best else pc(v) for x, v in share.items()) + " |"
     yield from say(f"Four seats would add {kg('4 seats and 380 kg payload')} kg", f"costs {kg('Grass run of 100 m instead of 150')} kg and almost half as much fuel again",
                    f"to about {five(aid['100 kg less on board']['grass'])} m, and a 10-knot headwind to about {five(aid['10 kt headwind']['grass'])} m",
                    f"save {kg('Clean metal wings without struts')} kg against clean metal ones", f"31-inch ones add another {kg('Even bigger wheels, 31 inch')} kg",

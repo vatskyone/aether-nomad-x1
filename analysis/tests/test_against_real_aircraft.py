@@ -3,7 +3,7 @@ import numpy as np
 
 import validate
 
-# A brochure figure far below what the same method gives for every other flying boat; see docs/PLAN.md.
+# A brochure figure far below what the same method gives for every other flying boat; see docs/archive/plan-b1-amphibian.md.
 KNOWN_OUTLIER = ("SeaRey Elite", "water_run")
 
 

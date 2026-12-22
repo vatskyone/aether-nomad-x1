@@ -1,6 +1,8 @@
 # Phase 1 guide: prove the shape small
 
-Version 1, 22 December 2026. For Phase 1 of the [plan](../PLAN.md#12-the-phases-and-when-to-stop). Time: 9 to 12 months. Money: USD 2,000 to 8,000.
+> **Written for the amphibian B1.** For B2, use the cabin sizes in the [plan](../PLAN.md), section 13, and leave out the water, hull and shoe tests until the float kit.
+
+Version 1, 22 December 2026. For Phase 1 of the [plan](../archive/plan-b1-amphibian.md#12-the-phases-and-when-to-stop). Time: 9 to 12 months. Money: USD 2,000 to 8,000.
 
 > The numbers here come from the [model](../../analysis) of baseline B1. They are targets for tests, not proof. Nothing you build in this phase will ever carry a person in the air.
 
@@ -143,4 +145,4 @@ Film everything from the side. Slow the film down by half: that is how the full-
 
 ## Write it down
 
-One line per test: date, what you did, the number, pass or fail, one photo. Put the numbers in the [assumptions register](../registers/assumptions.csv) and run the model again. Then open Gate 1 in the [plan](../PLAN.md#12-the-phases-and-when-to-stop) with facts on the table.
+One line per test: date, what you did, the number, pass or fail, one photo. Put the numbers in the [assumptions register](../registers/assumptions.csv) and run the model again. Then open Gate 1 in the [plan](../archive/plan-b1-amphibian.md#12-the-phases-and-when-to-stop) with facts on the table.

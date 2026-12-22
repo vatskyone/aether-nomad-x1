@@ -1,19 +1,20 @@
 # X1
 
-A plan for a private, non-commercial, home-built aircraft: two seats, room to sleep behind them, and the ability to use land and water without adding parts.
+A plan for a private, non-commercial, home-built bush plane: two seats, room to sleep, big soft wheels, and floats that bolt on later.
 
 > **Concept only. Do not build from anything in this repository.** No drawing, size or number here has been checked by an aircraft engineer, tested or approved.
 
-![Three-view sketch of baseline B1](docs/figures/baseline-three-view.svg)
+![Three-view sketch of version B2](docs/figures/b2-three-view.svg)
 
 ## Read in this order
 
-1. **[The plan](docs/PLAN.md)**: the answer, the aircraft, the costs, the phases, the first 90 days.
-2. **[Your ideas, tested one by one](docs/founder-ideas.md)**: big wheels and suspension, side skis, sealed hull, engine, propeller, boosters, batteries.
-3. **[Building X1 for less](docs/cheaper-build.md)**: engines, materials, prices.
+1. **[The plan](docs/PLAN.md)**: the answer, the aircraft, the costs, the phases, the next steps.
+2. **[Your ideas, tested one by one](docs/founder-ideas.md)** (on the earlier amphibian): big wheels and suspension, side skis, sealed hull, engine, propeller, boosters, batteries.
+3. **[Building X1 for less](docs/cheaper-build.md)** (on the earlier amphibian): engines, materials, prices.
 4. **[Phase 1 guide](docs/guides/phase-1.md)**: the cabin mock-up, test pieces and models, step by step.
 5. **[Decisions](docs/registers/decisions.md)**, **[requirements](docs/registers/requirements.md)**, **[risks](docs/registers/risks.md)** and **[assumptions](docs/registers/assumptions.csv)**.
 6. **Research:** [existing aircraft](docs/research/market-and-precedents.md), [engines and parts](docs/research/propulsion-and-components.md), [rules by country](docs/research/regulatory-paths.md), [lessons from four short-field aircraft](docs/research/short-takeoff-aircraft.md), [what others built from ideas like yours](docs/research/founder-ideas-precedents.md). [All other sources](docs/references.md).
+7. **Archive:** the [amphibian plan B1](docs/archive/plan-b1-amphibian.md) and its [limits](docs/archive/requirements-b1.md).
 
 ## The model behind the numbers
 
@@ -25,7 +26,7 @@ Install the two packages it uses:
 pip install numpy pytest
 ```
 
-Recalculate every number and chart (about half a minute):
+Recalculate every number and chart (about a minute and a half):
 
 ```bash
 cd analysis && python3 run_all.py
@@ -40,7 +41,8 @@ cd analysis && python3 -m pytest -q tests
 | To change | Edit |
 |---|---|
 | what the aircraft must do | `Requirements` in `analysis/concept/sizing.py` |
-| shape, balance, compartments | `analysis/concept/baseline.py` |
+| the current aircraft, B2 | `analysis/concept/land.py` |
+| the archived amphibian, B1 | `analysis/concept/baseline.py` |
 | engines | `analysis/concept/benchmarks.py` |
 | prices | `analysis/concept/cost.py` |
 

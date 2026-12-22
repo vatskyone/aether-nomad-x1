@@ -1547,6 +1547,1068 @@
   "headroom_feet": 0.7686666666666664,
   "cargo_litres": 1121.7117051599048
  },
+ "land": {
+  "mtow": 900.0,
+  "empty": 620.7035232185848,
+  "mass_parts": {
+   "wing": 120.51601247018418,
+   "tail": 26.127360000000003,
+   "body": 77.41935074840057,
+   "gear": 60.912,
+   "propulsion": 156.60000000000002,
+   "propeller": 12.96,
+   "fuel_system": 10.260000000000002,
+   "controls": 17.2584,
+   "electrical_avionics": 25.92,
+   "cabin": 45.36,
+   "parachute": 32.8104,
+   "finish_and_marine": 9.72,
+   "layout_specific": 24.840000000000003
+  },
+  "f0": 0.745566101756056,
+  "takeoff": {
+   "paved": 136.24079234180553,
+   "short grass": 143.73138665073773,
+   "rough dirt track": 143.9448404058237,
+   "gravel": 143.9448404058237,
+   "long grass": 153.3143187663154,
+   "firm sand": 148.7632717713556,
+   "soft wet ground": 174.29428205393037,
+   "soft sand": 187.64758671791796
+  },
+  "light_mass": 732.7035232185848,
+  "light_grass": 93.14256429099649,
+  "landing": {
+   "run": 145.53263266262525,
+   "obstacle": 392.4631980458919,
+   "v_app": 23.57822688895583,
+   "v_td": 20.74883966228113
+  },
+  "landing_paved": {
+   "run": 108.51100639198233,
+   "obstacle": 355.441571775249,
+   "v_app": 23.57822688895583,
+   "v_td": 20.74883966228113
+  },
+  "cruise": {
+   "80": {
+    "p_kw": 46.8397712288007,
+    "load": 0.3936115229310983,
+    "lph": 19.90549670935383,
+    "l_100km": 13.435147075014907
+   },
+   "90": {
+    "p_kw": 57.794013043444515,
+    "load": 0.48566397515499593,
+    "lph": 23.291001497137433,
+    "l_100km": 13.973495091774875
+   },
+   "100": {
+    "p_kw": 73.46611231969702,
+    "load": 0.6173622884008153,
+    "lph": 28.289919035604548,
+    "l_100km": 15.275347449330704
+   },
+   "110": {
+    "p_kw": 93.13289436418769,
+    "load": 0.7826293644049386,
+    "lph": 35.86303442232029,
+    "l_100km": 17.60409650772145
+   }
+  },
+  "high": {
+   "0": {
+    "run": 168.60269020186615,
+    "over_15m": 315.26628929511884,
+    "climb": 4.238308238159228
+   },
+   "1500": {
+    "run": 245.89372173319896,
+    "over_15m": 451.47166970028024,
+    "climb": 3.1461602662879864
+   },
+   "2000": {
+    "run": 281.48316867890156,
+    "over_15m": 520.2926781426355,
+    "climb": 2.7941334118894927
+   },
+   "3000": {
+    "run": 378.04128541785457,
+    "over_15m": 732.3681911886637,
+    "climb": 2.112302534387701
+   }
+  },
+  "uncertainty": {
+   "stall_kt": {
+    "p10": 36.23035171739742,
+    "p50": 36.83436294500279,
+    "p90": 37.590924123431556,
+    "must": 45,
+    "goal": 38,
+    "chance_must": 1.0,
+    "chance_goal": 0.9886666666666667
+   },
+   "land_run": {
+    "p10": 137.76779596819387,
+    "p50": 148.02943905354903,
+    "p90": 159.18403970690605,
+    "must": 200,
+    "goal": 150,
+    "chance_must": 1.0,
+    "chance_goal": 0.5946666666666667
+   },
+   "dirt_run": {
+    "p10": 138.7140331245883,
+    "p50": 149.68304577388594,
+    "p90": 161.1483690769761,
+    "must": 200,
+    "goal": 150,
+    "chance_must": 1.0,
+    "chance_goal": 0.5153333333333333
+   },
+   "soft_sand": {
+    "p10": 180.67436525929932,
+    "p50": 201.60834046757276,
+    "p90": 228.1778558451596,
+    "must": 300,
+    "goal": 250,
+    "chance_must": 1.0,
+    "chance_goal": 0.99
+   },
+   "land_15m": {
+    "p10": 263.08518975273466,
+    "p50": 281.31580800809513,
+    "p90": 301.3534822181042,
+    "must": 330,
+    "goal": 280,
+    "chance_must": 1.0,
+    "chance_goal": 0.46266666666666667
+   },
+   "climb": {
+    "p10": 3.882575998215225,
+    "p50": 4.239665643094404,
+    "p90": 4.717938198160355,
+    "must": 3.0,
+    "goal": 4.0,
+    "chance_must": 1.0,
+    "chance_goal": 0.7966666666666666
+   },
+   "l_100km": {
+    "p10": 13.38787060976247,
+    "p50": 14.364443813188561,
+    "p90": 15.511203908363074,
+    "must": 15,
+    "goal": 13,
+    "chance_must": 0.7513333333333333,
+    "chance_goal": 0.032
+   },
+   "lph": {
+    "p10": 22.314883453818407,
+    "p50": 23.942634263023603,
+    "p90": 25.854052338325946
+   },
+   "useful": {
+    "p10": 233.25119194096482,
+    "p50": 266.28512540664,
+    "p90": 291.2707066963888,
+    "must": 235,
+    "goal": 260,
+    "chance_must": 0.8846666666666667,
+    "chance_goal": 0.5973333333333334
+   },
+   "range_nm": {
+    "p10": 190.58041690172297,
+    "p50": 358.5061680667434,
+    "p90": 420.73785620494175,
+    "must": 300,
+    "goal": 400,
+    "chance_must": 0.67,
+    "chance_goal": 0.24066666666666667
+   },
+   "fast_kt": {
+    "p10": 103.19428203818197,
+    "p50": 107.11402238615818,
+    "p90": 111.26033905761201,
+    "must": 100,
+    "goal": 108,
+    "chance_must": 0.9993333333333333,
+    "chance_goal": 0.3973333333333333
+   },
+   "high_run": {
+    "p10": 268.8193626619558,
+    "p50": 289.78586283285387,
+    "p90": 313.6196919536253,
+    "must": 300,
+    "goal": 220,
+    "chance_must": 0.718,
+    "chance_goal": 0.0
+   },
+   "high_climb": {
+    "p10": 2.2139927384118385,
+    "p50": 2.4597301734783614,
+    "p90": 2.7741966506793285,
+    "must": 2.0,
+    "goal": 3.0,
+    "chance_must": 0.9926666666666667,
+    "chance_goal": 0.010666666666666666
+   },
+   "all_musts": 0.3873333333333333
+  },
+  "engines_all_musts": [
+   {
+    "name": "Rotax 912 ULS, 100 hp",
+    "auto_prop": false,
+    "all_musts": 0.0
+   },
+   {
+    "name": "Rotax 914 UL",
+    "auto_prop": false,
+    "all_musts": 0.0
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "all_musts": 0.4275
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": true,
+    "all_musts": 0.5175
+   },
+   {
+    "name": "Used Lycoming O-360, 180 hp",
+    "auto_prop": false,
+    "all_musts": 0.2225
+   },
+   {
+    "name": "Rotax 915 iS",
+    "auto_prop": true,
+    "all_musts": 0.6425
+   }
+  ],
+  "levers": [
+   {
+    "name": "B2 as it is",
+    "kg": 0,
+    "all_musts": 0.41,
+    "range_nm": 361.03648774514033,
+    "l_100km": 14.384900973687458,
+    "fast_kt": 107.08539056921174,
+    "high_run": 290.1696283351748
+   },
+   {
+    "name": "25 kg heavier",
+    "kg": 25,
+    "all_musts": 0.198,
+    "range_nm": 237.89735900940966,
+    "l_100km": 14.384900973687458,
+    "fast_kt": 107.08539056921174,
+    "high_run": 290.1696283351748
+   },
+   {
+    "name": "25 kg lighter",
+    "kg": -25,
+    "all_musts": 0.536,
+    "range_nm": 394.5828395375155,
+    "l_100km": 14.384900973687458,
+    "fast_kt": 107.08539056921174,
+    "high_run": 290.1696283351748
+   },
+   {
+    "name": "20 kg less in bags",
+    "kg": 0,
+    "all_musts": 0.506,
+    "range_nm": 389.3995721468373,
+    "l_100km": 14.384900973687458,
+    "fast_kt": 107.08539056921174,
+    "high_run": 290.1696283351748
+   },
+   {
+    "name": "10 % less drag",
+    "kg": 0,
+    "all_musts": 0.598,
+    "range_nm": 392.06292258008074,
+    "l_100km": 13.458978474511468,
+    "fast_kt": 111.33267638769797,
+    "high_run": 286.7653337001619
+   },
+   {
+    "name": "Tail wheel that stays out",
+    "kg": -3.24,
+    "all_musts": 0.408,
+    "range_nm": 363.8211198787153,
+    "l_100km": 14.539234894389317,
+    "fast_kt": 106.4530095976929,
+    "high_run": 290.55167222827043
+   },
+   {
+    "name": "Big main wheels that fold away",
+    "kg": 32.400000000000006,
+    "all_musts": 0.264,
+    "range_nm": 229.99048013907748,
+    "l_100km": 12.829884710101771,
+    "fast_kt": 114.56895160745427,
+    "high_run": 285.00658032508244
+   },
+   {
+    "name": "Automatic propeller",
+    "kg": 11,
+    "all_musts": 0.494,
+    "range_nm": 322.23842407618554,
+    "l_100km": 14.00821359609225,
+    "fast_kt": 108.55851769950124,
+    "high_run": 228.67381768991265
+   },
+   {
+    "name": "10 % less drag and 25 kg lighter",
+    "kg": -25,
+    "all_musts": 0.748,
+    "range_nm": 426.622937554343,
+    "l_100km": 13.458978474511468,
+    "fast_kt": 111.33267638769797,
+    "high_run": 286.7653337001619
+   },
+   {
+    "name": "The same, with 20 kg less in bags",
+    "kg": -25,
+    "all_musts": 0.772,
+    "range_nm": 432.43759979831555,
+    "l_100km": 13.458978474511468,
+    "fast_kt": 111.33267638769797,
+    "high_run": 286.7653337001619
+   },
+   {
+    "name": "All of these, with an automatic propeller",
+    "kg": -14,
+    "all_musts": 0.978,
+    "range_nm": 442.8127574305414,
+    "l_100km": 13.112689073943397,
+    "fast_kt": 112.85086235672034,
+    "high_run": 226.55976390053792
+   }
+  ],
+  "speed_75": 108.18348807312017,
+  "engines": [
+   {
+    "name": "Rotax 912 ULS, 100 hp",
+    "auto_prop": false,
+    "mtow": 726.2226853179978,
+    "empty": 479.81167104421985,
+    "wing": 13.522546062178346,
+    "grass": 191.88390201513567,
+    "over_15m": 375.60870110515884,
+    "soft_sand": 251.15459256734815,
+    "climb": 2.7499988726389013,
+    "high_run": 406.1002525730735,
+    "high_climb": 1.1903697223512641,
+    "l_100km": 11.127975595572174,
+    "lph": 18.548093698414842,
+    "price": 18000
+   },
+   {
+    "name": "Rotax 912 ULS, 100 hp",
+    "auto_prop": true,
+    "mtow": 741.9865194977851,
+    "empty": 496.6234597270709,
+    "wing": 13.816074725110948,
+    "grass": 156.09660484591,
+    "over_15m": 302.5017423282803,
+    "soft_sand": 192.78076283997513,
+    "climb": 3.498138771344809,
+    "high_run": 317.66864441880296,
+    "high_climb": 1.729872627403088,
+    "l_100km": 10.937895445508131,
+    "lph": 18.23126837800351,
+    "price": 18000
+   },
+   {
+    "name": "Rotax 914 UL",
+    "auto_prop": false,
+    "mtow": 756.19443135205,
+    "empty": 507.45543127800426,
+    "wing": 14.080631515171198,
+    "grass": 175.79885643399996,
+    "over_15m": 335.2840624472195,
+    "soft_sand": 225.09636735709086,
+    "climb": 2.861402497761282,
+    "high_run": 252.74916883988917,
+    "high_climb": 2.7444919532716097,
+    "l_100km": 11.502739130075403,
+    "lph": 19.172749018065335,
+    "price": 38000
+   },
+   {
+    "name": "Rotax 914 UL",
+    "auto_prop": true,
+    "mtow": 771.8045406652285,
+    "empty": 524.2381396903833,
+    "wing": 14.371297761889538,
+    "grass": 143.8475833501852,
+    "over_15m": 276.33131820506674,
+    "soft_sand": 174.64986876825657,
+    "climb": 3.622725246344808,
+    "high_run": 206.97475179085296,
+    "high_climb": 3.4142865743248625,
+    "l_100km": 11.30455698839476,
+    "lph": 18.84241930969432,
+    "price": 38000
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "mtow": 851.3913755437101,
+    "empty": 592.7725967672716,
+    "wing": 15.853235275471883,
+    "grass": 146.81589980609766,
+    "over_15m": 274.2519627220464,
+    "soft_sand": 184.25604833842965,
+    "climb": 5.157166401120626,
+    "high_run": 283.72585556610886,
+    "high_climb": 3.0425990306415827,
+    "l_100km": 13.493103285817996,
+    "lph": 22.490285126732708,
+    "price": 16000
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": true,
+    "mtow": 867.1700264961623,
+    "empty": 609.710820866703,
+    "wing": 16.147039832417306,
+    "grass": 121.84453761535028,
+    "over_15m": 236.1424287192776,
+    "soft_sand": 146.66672133300423,
+    "climb": 6.101165275777935,
+    "high_run": 231.09866124962414,
+    "high_climb": 3.7260703336001506,
+    "l_100km": 13.295787283332235,
+    "lph": 22.161399097924484,
+    "price": 16000
+   },
+   {
+    "name": "Used Lycoming O-360, 180 hp",
+    "auto_prop": false,
+    "mtow": 895.1565269706906,
+    "empty": 631.4336836511511,
+    "wing": 16.668159248592346,
+    "grass": 140.02961318078707,
+    "over_15m": 261.68929654481894,
+    "soft_sand": 175.740713487559,
+    "climb": 5.683588667856999,
+    "high_run": 267.73917555087536,
+    "high_climb": 3.445487067495194,
+    "l_100km": 14.338758827962282,
+    "lph": 23.89982256663482,
+    "price": 25000
+   },
+   {
+    "name": "Used Lycoming O-360, 180 hp",
+    "auto_prop": true,
+    "mtow": 911.0105069440501,
+    "empty": 648.4412398918417,
+    "wing": 16.963366460915566,
+    "grass": 116.571482351008,
+    "over_15m": 227.84529526666864,
+    "soft_sand": 139.35490355943986,
+    "climb": 6.6566511019751795,
+    "high_run": 218.43515917667125,
+    "high_climb": 4.151299738270351,
+    "l_100km": 14.12541927219556,
+    "lph": 23.54422850229181,
+    "price": 25000
+   },
+   {
+    "name": "Rotax 915 iS",
+    "auto_prop": false,
+    "mtow": 800.0126986812638,
+    "empty": 545.8874973459938,
+    "wing": 14.896544526845684,
+    "grass": 153.07030945405018,
+    "over_15m": 286.7879681576392,
+    "soft_sand": 190.93816223878275,
+    "climb": 4.434776615187759,
+    "high_run": 217.74988572684444,
+    "high_climb": 4.396745844077888,
+    "l_100km": 12.289458788274423,
+    "lph": 20.484052211475156,
+    "price": 50000
+   },
+   {
+    "name": "Rotax 915 iS",
+    "auto_prop": true,
+    "mtow": 815.8257640222737,
+    "empty": 562.7907616952198,
+    "wing": 15.190989892958708,
+    "grass": 126.39335378878009,
+    "over_15m": 244.15380262139354,
+    "soft_sand": 151.41394053965985,
+    "climb": 5.329671717122893,
+    "high_run": 181.04265406089098,
+    "high_climb": 5.1684256863992095,
+    "l_100km": 12.111489876935918,
+    "lph": 20.187413886331367,
+    "price": 50000
+   },
+   {
+    "name": "Rotax 916 iS",
+    "auto_prop": false,
+    "mtow": 795.1747538887402,
+    "empty": 544.0232645545411,
+    "wing": 14.806460131761645,
+    "grass": 137.47694981366752,
+    "over_15m": 259.0300646856206,
+    "soft_sand": 167.20558354034648,
+    "climb": 4.4787024684581125,
+    "high_run": 195.0188006457248,
+    "high_climb": 4.442143363021827,
+    "l_100km": 11.80477332958626,
+    "lph": 19.676179186880784,
+    "price": 59500
+   },
+   {
+    "name": "Rotax 916 iS",
+    "auto_prop": true,
+    "mtow": 811.2140909464661,
+    "empty": 561.0092605605462,
+    "wing": 15.105118764375042,
+    "grass": 115.83236817369726,
+    "over_15m": 227.07331449209988,
+    "soft_sand": 134.84007063348395,
+    "climb": 5.375187146894372,
+    "high_run": 164.62575512141163,
+    "high_climb": 5.214620676824703,
+    "l_100km": 11.637019008886565,
+    "lph": 19.396566526704753,
+    "price": 59500
+   }
+  ],
+  "choices": [
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "mtow": 851.3913755437101,
+    "empty": 592.7725967672716,
+    "wing": 15.853235275471883,
+    "grass": 146.81589980609766,
+    "over_15m": 274.2519627220464,
+    "soft_sand": 184.25604833842965,
+    "climb": 5.157166401120626,
+    "high_run": 283.72585556610886,
+    "high_climb": 3.0425990306415827,
+    "l_100km": 13.493103285817996,
+    "lph": 22.490285126732708,
+    "price": 16000,
+    "choice": "B2 as drawn: main wheels fixed, two side by side"
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "mtow": 893.4156116734097,
+    "empty": 641.5529079134603,
+    "wing": 16.635742735346795,
+    "grass": 153.37130792188188,
+    "over_15m": 283.7642784023074,
+    "soft_sand": 198.63734405112297,
+    "climb": 5.228543040606981,
+    "high_run": 297.40434637958367,
+    "high_climb": 3.1362674261587618,
+    "l_100km": 12.286997884575436,
+    "lph": 20.479950380733385,
+    "price": 16000,
+    "choice": "Wheels that fold away"
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "mtow": 834.3483514239272,
+    "empty": 579.1269840171584,
+    "wing": 15.535887603252496,
+    "grass": 143.25480318802315,
+    "over_15m": 267.4751862345136,
+    "soft_sand": 177.20085160801108,
+    "climb": 5.462526494990516,
+    "high_run": 275.19441594190016,
+    "high_climb": 3.281904226451077,
+    "l_100km": 12.832129897855081,
+    "lph": 21.388575635477796,
+    "price": 16000,
+    "choice": "One seat behind the other"
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "mtow": 873.5497508550872,
+    "empty": 611.1167870667631,
+    "wing": 16.265832756752612,
+    "grass": 150.8157828294,
+    "over_15m": 282.53033320118567,
+    "soft_sand": 194.37152155462812,
+    "climb": 4.8341419719114285,
+    "high_run": 296.26383364065293,
+    "high_climb": 2.7888309244371463,
+    "l_100km": 14.1846315846403,
+    "lph": 23.64292349940897,
+    "price": 16000,
+    "choice": "Nosewheel instead of tailwheel"
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "mtow": 816.2299690357245,
+    "empty": 564.0269682819518,
+    "wing": 15.198516345964729,
+    "grass": 138.52352746284095,
+    "over_15m": 259.9005954836464,
+    "soft_sand": 229.1385613473573,
+    "climb": 5.761754102823903,
+    "high_run": 265.3437205259583,
+    "high_climb": 3.5159771439546144,
+    "l_100km": 12.295127329275816,
+    "lph": 20.493500527453573,
+    "price": 16000,
+    "choice": "Smaller 21-inch tyres"
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "mtow": 877.7981098239272,
+    "empty": 616.0135394713418,
+    "wing": 16.344938836755677,
+    "grass": 151.45857474686412,
+    "over_15m": 283.5141451891059,
+    "soft_sand": 182.51562907257082,
+    "climb": 4.833230007802043,
+    "high_run": 297.8883113366316,
+    "high_climb": 2.7931178506801198,
+    "l_100km": 14.073179646663727,
+    "lph": 23.457155569680406,
+    "price": 16000,
+    "choice": "Bigger 31-inch tyres"
+   },
+   {
+    "name": "Used Lycoming O-320, 160 hp",
+    "auto_prop": false,
+    "mtow": 793.0948746766629,
+    "empty": 537.4118525996228,
+    "wing": 14.767731979890755,
+    "grass": 135.48210040235276,
+    "over_15m": 255.3835218829386,
+    "soft_sand": 163.78875167716402,
+    "climb": 5.748728196366534,
+    "high_run": 258.914392621563,
+    "high_climb": 3.483413208352894,
+    "l_100km": 12.919097418580513,
+    "lph": 21.533532973789715,
+    "price": 16000,
+    "choice": "No parachute"
+   }
+  ],
+  "floats": [
+   {
+    "name": "Straight floats, home-made in foam and glass",
+    "engine": "Used Lycoming O-320, 160 hp",
+    "empty": 669.7915232185848,
+    "useful": 270.20847678141524,
+    "water": 214.44412628460236,
+    "water_worst": 292.14550228551457,
+    "water_hot": 470.7397985806842,
+    "water_hot_worst": 1530.820661475775,
+    "climb": 4.348831159029787,
+    "l_100km": 14.694388191893838,
+    "cost": 10000,
+    "litres_each": 846.0
+   },
+   {
+    "name": "Straight floats, home-made in foam and glass",
+    "engine": "the same with an automatic propeller",
+    "empty": 680.5915232185847,
+    "useful": 259.40847678141523,
+    "water": 157.19393132928388,
+    "water_worst": 193.64307870254953,
+    "water_hot": 304.3573910178052,
+    "water_hot_worst": 529.3449167615756,
+    "climb": 5.36925217942103,
+    "l_100km": 14.3037388196767,
+    "cost": 10000,
+    "litres_each": 846.0
+   },
+   {
+    "name": "Bought amphibious floats with wheels",
+    "engine": "Used Lycoming O-320, 160 hp",
+    "empty": 709.7915232185848,
+    "useful": 230.20847678141524,
+    "water": 215.25373711763598,
+    "water_worst": 293.84417074737235,
+    "water_hot": 474.3255524406356,
+    "water_hot_worst": 1628.2740566266302,
+    "climb": 4.247316442479467,
+    "l_100km": 15.190428091560184,
+    "cost": 30000,
+    "litres_each": 846.0
+   },
+   {
+    "name": "Bought amphibious floats with wheels",
+    "engine": "the same with an automatic propeller",
+    "empty": 720.5915232185847,
+    "useful": 219.40847678141523,
+    "water": 157.02277516218652,
+    "water_worst": 194.55579078788537,
+    "water_hot": 306.3724836105083,
+    "water_hot_worst": 536.8449208337274,
+    "climb": 5.274474981044046,
+    "l_100km": 14.778770944648045,
+    "cost": 30000,
+    "litres_each": 846.0
+   }
+  ],
+  "balance": {
+   "loads": {
+    "both people, bags, full weight": {
+     "mass": 894.3035232185848,
+     "cg_pct": 33.38734765025508,
+     "static_margin_pct": 9.789794249450557,
+     "behind_wheels_deg": 20.033779531546294,
+     "tail_wheel_share": 17.708846714157016
+    },
+    "both people, bags, little fuel": {
+     "mass": 812.7035232185848,
+     "cg_pct": 32.723400200387765,
+     "static_margin_pct": 10.45374169931787,
+     "behind_wheels_deg": 20.542922985867097,
+     "tail_wheel_share": 17.20388024504011
+    },
+    "tall pilot alone, little fuel": {
+     "mass": 722.7035232185848,
+     "cg_pct": 28.79800909487479,
+     "static_margin_pct": 14.379132804830846,
+     "behind_wheels_deg": 18.019858462462366,
+     "tail_wheel_share": 16.163527357240486
+    },
+    "light pilot alone, little fuel": {
+     "mass": 682.7035232185848,
+     "cg_pct": 28.25755703545901,
+     "static_margin_pct": 14.919584864246627,
+     "behind_wheels_deg": 17.58302470355022,
+     "tail_wheel_share": 16.057570977067527
+    },
+    "light pilot alone, full tanks": {
+     "mass": 763.7035232185848,
+     "cg_pct": 29.502985203865663,
+     "static_margin_pct": 13.674156695839972,
+     "behind_wheels_deg": 17.438989339010558,
+     "tail_wheel_share": 16.76612316751542
+    },
+    "tall pilot, 70 kg of bags": {
+     "mass": 820.7035232185848,
+     "cg_pct": 34.999213939589886,
+     "static_margin_pct": 8.177927960115749,
+     "behind_wheels_deg": 21.440176830160144,
+     "tail_wheel_share": 17.997897363293845
+    }
+   },
+   "neutral_point_pct": 43.17714189970563,
+   "parked_nose_up_deg": 12.643221139416449,
+   "prop_clearance_level": 0.31500000000000017
+  },
+  "cabin": {
+   "tall": {
+    "head_z": 1.964562859340631,
+    "head_room": 0.12043714065936895,
+    "eye_z": 1.849562859340631,
+    "leg": 1.22
+   },
+   "short": {
+    "head_z": 1.863650287472505,
+    "head_room": 0.22134971252749502,
+    "eye_z": 1.748650287472505,
+    "leg": 0.976
+   },
+   "pedal_travel": 0.24399999999999994,
+   "width": 1.0899999999999999,
+   "sleeping_length": 2.1,
+   "height": 1.29,
+   "cargo_litres": 952.6599999999999
+  },
+  "money": {
+   "items": [
+    {
+     "item": "Used engine, inspected, with accessories",
+     "low": 14000,
+     "likely": 20000,
+     "high": 32000,
+     "thrifty": 14000,
+     "how": "running engine from a flying aircraft, with its papers"
+    },
+    {
+     "item": "Parachute",
+     "low": 10000,
+     "likely": 13000,
+     "high": 19000,
+     "thrifty": 13000,
+     "how": "kept; bought last"
+    },
+    {
+     "item": "Wings and tail: wood, foam, glass, fabric",
+     "low": 8000,
+     "likely": 11000,
+     "high": 17000,
+     "thrifty": 9000,
+     "how": "own work, wood bought in one lot"
+    },
+    {
+     "item": "Independent engineering review and load tests",
+     "low": 4000,
+     "likely": 9000,
+     "high": 25000,
+     "thrifty": 6000,
+     "how": "you prepare the files; the review stays"
+    },
+    {
+     "item": "Wheels, big tyres, brakes, arms, dampers",
+     "low": 5000,
+     "likely": 8000,
+     "high": 12000,
+     "thrifty": 6000,
+     "how": "used brakes, off-road car dampers after tests"
+    },
+    {
+     "item": "Steel cabin frame and rear fuselage",
+     "low": 4000,
+     "likely": 7000,
+     "high": 12000,
+     "thrifty": 5500,
+     "how": "pre-cut tubes, you tack, a certified welder finishes"
+    },
+    {
+     "item": "Instruments, radio, transponder",
+     "low": 4000,
+     "likely": 7000,
+     "high": 14000,
+     "thrifty": 4000,
+     "how": "daylight basics, partly used"
+    },
+    {
+     "item": "Controls, fuel system, hardware",
+     "low": 4000,
+     "likely": 6000,
+     "high": 10000,
+     "thrifty": 5000,
+     "how": "parts from a scrapped aircraft"
+    },
+    {
+     "item": "Tools and jigs",
+     "low": 3000,
+     "likely": 6000,
+     "high": 12000,
+     "thrifty": 3000,
+     "how": "you own part of them"
+    },
+    {
+     "item": "Engine mount, cowling, exhaust, battery",
+     "low": 3000,
+     "likely": 5000,
+     "high": 8000,
+     "thrifty": 3500,
+     "how": "used exhaust and mount as a base"
+    },
+    {
+     "item": "Windows, doors, seats, sleeping floor",
+     "low": 2500,
+     "likely": 4000,
+     "high": 7000,
+     "thrifty": 3000,
+     "how": "flat or single-curve windows"
+    },
+    {
+     "item": "Inspection, registration, first insurance",
+     "low": 2500,
+     "likely": 4000,
+     "high": 8000,
+     "thrifty": 3000,
+     "how": "volunteer counsellors first"
+    },
+    {
+     "item": "Propeller, pitch set on the ground",
+     "low": 2000,
+     "likely": 3500,
+     "high": 6000,
+     "thrifty": 2500,
+     "how": "used"
+    },
+    {
+     "item": "Paint and corrosion protection",
+     "low": 1500,
+     "likely": 2500,
+     "high": 5000,
+     "thrifty": 1500,
+     "how": "one plain colour"
+    },
+    {
+     "item": "Mock-up and scale model",
+     "low": 500,
+     "likely": 1500,
+     "high": 3000,
+     "thrifty": 1000,
+     "how": "scrap wood"
+    }
+   ],
+   "likely": 123624.99999999999,
+   "thrifty": 92000.0,
+   "thrifty_no_parachute": 77050.0,
+   "p10": 128727.42248928185,
+   "p50": 139946.49737843382,
+   "p90": 151735.31869995507,
+   "per_hour": {
+    "50": 154.2529028445611,
+    "100": 112.25290284456112,
+    "200": 91.25290284456112
+   }
+  },
+  "loads": {
+   "limit": 3.8,
+   "ultimate": 5.699999999999999,
+   "wing_kg_m2": 52.22222222222223,
+   "va_kt": 88.00813307595585,
+   "gust_cruise": 4.021933505143185,
+   "gust_light": 4.718417553104237,
+   "gust_light_90": 4.042341634358012,
+   "test_load_per_wing_kg": 2335.529364459975,
+   "strut_pull_kn": 39.65215792224729,
+   "strut_steel_mm2": 86.20034330923325,
+   "strut_push_in_wing_kn": 33.45934607872068
+  },
+  "range_fast_nm": 315.69927660973315,
+  "drag_check": [
+   {
+    "name": "Aviat Husky, small tyres",
+    "f0": 0.6236229624111728
+   },
+   {
+    "name": "Aviat Husky, 31-inch tyres (one owner)",
+    "f0": 0.8485835571023926
+   },
+   {
+    "name": "Carbon Cub FX-3",
+    "f0": 0.6770633844316765
+   },
+   {
+    "name": "Super Cub 150",
+    "f0": 0.8035619809023048
+   }
+  ],
+  "aids": [
+   {
+    "name": "Nothing added",
+    "kg": 0,
+    "full": {
+     "run": 143.73138665073773,
+     "high": 281.48316867890156,
+     "holds_height": null
+    },
+    "light": {
+     "run": 93.14256429099649,
+     "high": 172.09121338790456,
+     "holds_height": null
+    },
+    "stays_up": "no"
+   },
+   {
+    "name": "Automatic propeller",
+    "kg": 11,
+    "full": {
+     "run": 121.21609261075406,
+     "high": 228.61105797688498,
+     "holds_height": null
+    },
+    "light": {
+     "run": 79.4358755030891,
+     "high": 143.83103586337006,
+     "holds_height": null
+    },
+    "stays_up": "no"
+   },
+   {
+    "name": "Nitrous oxide, +30 kW for 60 s",
+    "kg": 14,
+    "full": {
+     "run": 123.51070784764659,
+     "high": 230.82514442576286,
+     "holds_height": null
+    },
+    "light": {
+     "run": 81.56484181453114,
+     "high": 146.61757632450826,
+     "holds_height": null
+    },
+    "stays_up": "no"
+   },
+   {
+    "name": "Two small jets, 550 N each",
+    "kg": 32,
+    "full": {
+     "run": 107.2512279980523,
+     "high": 174.4754253867591,
+     "holds_height": 1.0461604528756296
+    },
+    "light": {
+     "run": 73.71263074667394,
+     "high": 116.13311911946761,
+     "holds_height": 1.2907343759628462
+    },
+    "stays_up": ""
+   },
+   {
+    "name": "Two solid rockets, 1100 N each, 12 s",
+    "kg": 47,
+    "full": {
+     "run": 84.42258831081993,
+     "high": 124.80386098291908,
+     "holds_height": 2.3284229786696757
+    },
+    "light": {
+     "run": 59.970056314784145,
+     "high": 86.63719910491938,
+     "holds_height": 2.828019234411002
+    },
+    "stays_up": "for 12 seconds"
+   },
+   {
+    "name": "Two electric folding propellers, 20 kW each",
+    "kg": 100,
+    "full": {
+     "run": 120.29146755288649,
+     "high": 200.4500055835324,
+     "holds_height": 0.8671714523009151
+    },
+    "light": {
+     "run": 82.80321281167143,
+     "high": 133.54822170868914,
+     "holds_height": 1.0957335098629757
+    },
+    "stays_up": ""
+   },
+   {
+    "name": "40 kg left at home",
+    "kg": -40,
+    "full": {
+     "run": 130.80692738929977,
+     "high": 251.27214577041573,
+     "holds_height": null
+    },
+    "light": {
+     "run": 93.14256429099649,
+     "high": 172.09121338790456,
+     "holds_height": null
+    },
+    "stays_up": "no"
+   }
+  ],
+  "battery": {
+   "pack_kg": 200.0,
+   "minutes": 36.80763693927539,
+   "nm": 46.00954617409423
+  }
+ },
  "uncertainty": {
   "stall_kt": {
    "p10": 38.675537876853745,
@@ -1593,15 +2655,6 @@
    "chance_must": 0.29733333333333334,
    "chance_goal": 0.0
   },
-  "water_run": {
-   "p10": 235.1522849930816,
-   "p50": 267.35793208007664,
-   "p90": 308.45783147516926,
-   "must": 300,
-   "goal": 250,
-   "chance_must": 0.8473333333333334,
-   "chance_goal": 0.28
-  },
   "climb": {
    "p10": 2.859232902782065,
    "p50": 3.126068700666422,
@@ -1647,6 +2700,15 @@
    "p10": 93.52517307875259,
    "p50": 97.29653133437743,
    "p90": 101.27433617141953
+  },
+  "water_run": {
+   "p10": 235.1522849930816,
+   "p50": 267.35793208007664,
+   "p90": 308.45783147516926,
+   "must": 300,
+   "goal": 250,
+   "chance_must": 0.8473333333333334,
+   "chance_goal": 0.28
   },
   "all_musts": 0.056666666666666664
  },

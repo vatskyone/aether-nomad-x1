@@ -1,5 +1,7 @@
 # Building X1 for less
 
+> **For the amphibian B1.** Costs of the land-first version B2 are in the [plan](PLAN.md), section 11.
+
 Version 2, 22 December 2026. All prices are USD. Totals are our own estimates from the [model](../analysis), and no supplier has quoted yet. Links show the asking prices and articles we found.
 
 ## The short answer

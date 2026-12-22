@@ -70,3 +70,12 @@ This page lists what the model and the plan use besides those. **Limit:** web pa
 
 - *Explorer:* AEA Explorer and MD Explorer. *Ranger:* Vashon Ranger R7. *Frontier:* a Sky Raider kit. *Nomad:* [GAF Nomad](https://en.wikipedia.org/wiki/GAF_Nomad).
 - A quick web search found no light aircraft called *Cairn* or *Portage*. That is not a legal check.
+
+## Added for version B2
+
+Read as search summaries, not checked line by line.
+
+- Closest existing aircraft: [Bearhawk Patrol, maker](https://www.bearhawkaircraft.com/bearhawk-patrol-bushplane), [Patrol, AOPA](https://www.aopa.org/news-and-media/all-news/2021/november/pilot/capable-homebuilt-performer), [Patrol, Wikipedia](https://en.wikipedia.org/wiki/Barrows_Bearhawk_Patrol), [Aviat Husky](https://aviataircraft.com/husky-180hp/)
+- Speed lost with big tyres: [Husky owner](https://backcountrypilot.org/forum/big-tire-husky-real-speed-8278), [Super Cub owners](https://www.supercub.org/forum/threads/31-bush-wheels-effect-of-cruise-speed.31423/)
+- Floats: [Murphy](https://www.murphyair.com/murphyfloats/), [Zenair](https://www.zenairfloats.com/1450.html), [used and new prices](https://www.barnstormers.com/category-16318-Amphibian--Floats.html), [floats as a major change](https://www.kitplanes.com/ask-the-dar-16/), [FAA flight testing guide](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-89C.pdf)
+- Rules: [FAA on the new light aircraft rule](https://www.faa.gov/newsroom/fact_sheets/MOSAIC_Fact_Sheet.pdf), [EAA on crossing borders](https://www.eaa.org/eaa/aircraft-building/BuilderResources/next-steps-after-your-airplane-is-built/operating-articles/border-crossings/us-border-crossing-information-for-homebuilts)

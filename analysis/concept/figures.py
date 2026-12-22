@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from . import baseline as b
+from . import land as a
 
 PAPER, INK, MUTED, GRID = "#F7F6F1", "#191D21", "#5B6369", "#DAD8CE"
 RED, BAR, SOFT, WATER = "#D83B36", "#838C93", "#C3C6C6", "#4C6A78"
@@ -444,8 +445,84 @@ def three_view(res, path):
     s.save(path)
 
 
+def b2_view(res, path):
+    """Side, top and front views of B2, from the numbers in land.py."""
+    s = Svg(1200, 930, "X1 version B2: land first, propeller in front",
+            "Layout sketch generated from the sizing model, all views at one scale. Concept only: not a drawing to build from.")
+    k, r = 50.0, res["land"]
+    c, le, tyre = a.CHORD, a.WING_LE, a.TYRE[0] / 2
+    foil = [(0, 0.03), (0.02, 0.07), (0.1, 0.115), (0.3, 0.14), (0.6, 0.10), (1, 0.015), (0.6, -0.02), (0.2, -0.03), (0.03, -0.015)]
+    # ---- side view, fuselage level
+    P = lambda x, z: (60 + k * x, 262 - k * z)
+    s.line(*P(-0.4, 0), *P(8.0, 0), MUTED, 1)
+    s.path([P(*q) for q in [(0.22, 1.12), (0.35, 1.0), (1.1, 0.80), (1.3, a.FLOOR_Z), (3.6, a.FLOOR_Z), (6.9, 1.36), (6.95, 1.62), (3.9, 2.06), (3.2, a.ROOF_Z), (1.95, a.ROOF_Z), (1.42, 1.62), (0.35, 1.56), (0.22, 1.5)]], INK, 1.8, "#FFFFFF", True)
+    s.line(*P(a.FIREWALL_X, 0.80), *P(a.FIREWALL_X, 1.60), BAR, 1.1)
+    s.path([P(*q) for q in [(1.50, 1.62), (1.98, 2.07), (3.25, 2.07), (3.80, 1.90), (3.80, 1.50), (1.95, 1.50)]], INK, 1.2, "#CBD3D6", True)
+    s.path([P(*q) for q in [(1.95, 0.82), (1.95, 1.50), (2.75, 1.50), (2.75, 0.82)]], BAR, 1.1, close=True)
+    for u in (0.18, 0.66):                                                   # V strut
+        s.line(*P(2.15, 0.90), *P(le + u * c, a.WING_Z), INK, 4)
+    s.path([P(le + c * u, a.WING_Z - 0.03 + c * v) for u, v in foil], INK, 1.5, "#2B3136", True)
+    s.line(*P(a.PROP_X, a.PROP_Z - a.PROP_D / 2), *P(a.PROP_X, a.PROP_Z + a.PROP_D / 2), RED, 3)
+    s.path([P(*q) for q in [(5.75, 1.76), (6.45, 2.62), (6.80, 2.62), (6.95, 1.40)]], INK, 1.6, "#FFFFFF", True)
+    s.path([P(*q) for q in [(6.75, 1.36), (6.80, 2.62), (7.15, 2.55), (7.15, 1.45)]], RED, 1.5, "#FFFFFF", True)
+    ch = math.sqrt(a.S_H / 3.8)
+    s.line(*P(a.TAIL_X - 0.25 * ch, a.TAIL_Z), *P(a.TAIL_X + 0.75 * ch, a.TAIL_Z), INK, 3.4)
+    s.line(*P(1.15, 0.80), *P(a.MAIN_X, tyre), INK, 5)                       # leading pivot, wheel trails behind it
+    s.line(*P(1.52, 0.44), *P(1.50, 0.98), RED, 4)
+    s.circle(*P(1.15, 0.80), 4, PAPER, INK, 1.5)
+    s.circle(*P(a.MAIN_X, tyre), k * tyre, "#3A4046", INK, 1.5)
+    s.circle(*P(a.MAIN_X, tyre), k * tyre * 0.36, PAPER, INK, 1)
+    dx, dz, turn = a.TAIL_DOWN[0] - a.TAIL_PIVOT[0], a.TAIL_DOWN[1] - a.TAIL_PIVOT[1], math.radians(a.TAIL_TURN)
+    s.circle(*P(a.TAIL_PIVOT[0] + dx * math.cos(turn) - dz * math.sin(turn), a.TAIL_PIVOT[1] + dx * math.sin(turn) + dz * math.cos(turn)), k * a.TAIL_R, "none", INK, 1.1, "3 2")
+    s.line(*P(*a.TAIL_PIVOT), *P(*a.TAIL_DOWN), INK, 4)
+    s.circle(*P(*a.TAIL_DOWN), k * a.TAIL_R, "#3A4046", INK, 1.2)
+    s.path([P(a.MAIN_X, 0), P(a.TAIL_WHEEL[0], a.TAIL_WHEEL[1])], MUTED, 1, dash="4 4")
+    s.text(P(5.2, 0)[0], P(0, 0.30)[1], "ground when parked", 11.5, MUTED)
+    x, zc = a.centre_of_mass()[1:]
+    s.circle(*P(x, zc), 6, RED, PAPER, 2)
+    s.text(P(x, zc)[0] + 11, P(x, zc)[1] + 5, "CG", 12, INK, weight=600)
+    s.text(P(0.2, 0)[0], P(0, -0.35)[1], "swinging arm (black), damper (red). The tail wheel folds up (dashed).", 11.5, MUTED)
+    # ---- front view
+    F = lambda y, z: (850 + k * y, 262 - k * z)
+    s.line(*F(-6, 0), *F(6, 0), MUTED, 1)
+    s.circle(*F(0, a.PROP_Z), k * a.PROP_D / 2, "none", RED, 1.6, "5 4")
+    half = a.SPAN / 2
+    for g in (1, -1):
+        dih = half * math.tan(math.radians(1.5))
+        s.path([F(0, a.WING_Z - 0.05), F(g * half, a.WING_Z - 0.05 + dih), F(g * half, a.WING_Z + 0.08 + dih), F(0, a.WING_Z + 0.13)], INK, 1.5, "#2B3136", True)
+        s.line(*F(g * 0.55, 0.82), *F(g * a.STRUT_Y, a.WING_Z), INK, 3)
+        s.line(*F(g * 0.55, 0.85), *F(g * (a.TRACK / 2 - 0.14), tyre), INK, 4)
+        s.rect(F(g * a.TRACK / 2 - a.TYRE[1] / 2, 0)[0], F(0, 2 * tyre)[1], k * a.TYRE[1], k * 2 * tyre, "#3A4046", 4)
+    w = a.CABIN_W / 2
+    s.path([F(*q) for q in [(-w, 0.95), (-w + 0.08, 0.78), (w - 0.08, 0.78), (w, 0.95), (w, 1.65), (w - 0.10, a.ROOF_Z), (-w + 0.10, a.ROOF_Z), (-w, 1.65)]], INK, 1.7, "#FFFFFF", True)
+    s.path([F(*q) for q in [(-w + 0.05, 1.64), (-w + 0.14, 2.05), (w - 0.14, 2.05), (w - 0.05, 1.64)]], INK, 1.2, "#CBD3D6", True)
+    # ---- top view
+    T = lambda x, y: (60 + k * x, 625 - k * y)
+    out = [(0.22, 0.20), (0.4, 0.38), (1.1, 0.52), (1.5, w), (3.0, w), (6.95, 0.06)]
+    s.path([T(x, y) for x, y in out] + [T(x, -y) for x, y in reversed(out)], INK, 1.8, "#FFFFFF", True)
+    span_t = 3.8 * ch
+    for g in (1, -1):
+        s.path([T(a.MAIN_X + sx * tyre, g * a.TRACK / 2 + sy * a.TYRE[1] / 2) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))], INK, 1.2, "#3A4046", True)
+        s.path([T(le, 0), T(le, g * (half - 0.15)), T(le + 0.2, g * half), T(le + c, g * half), T(le + c, 0)], INK, 1.6, "#FFFFFF", True, opacity=0.86)
+        s.path([T(le + 0.72 * c, g * w), T(le + 0.72 * c, g * (half - 0.1))], BAR, 1.1)
+        s.path([T(le + 0.72 * c, g * 3.1), T(le + c, g * 3.1)], BAR, 1.1)
+        s.path([T(a.TAIL_X - 0.25 * ch, 0), T(a.TAIL_X - 0.25 * ch, g * span_t / 2), T(a.TAIL_X + 0.75 * ch, g * span_t / 2), T(a.TAIL_X + 0.75 * ch, 0)], INK, 1.5, "#FFFFFF", True, opacity=0.9)
+    s.line(*T(a.PROP_X, -a.PROP_D / 2), *T(a.PROP_X, a.PROP_D / 2), RED, 3)
+    s.text(T(le + c, 0)[0] + 10, T(0, 2.4)[1], "slotted flap", 11.5, MUTED)
+    s.text(T(le + c, 0)[0] + 10, T(0, 4.4)[1], "drooping aileron", 11.5, MUTED)
+    facts = [("Span / length", f"{a.SPAN:.1f} m / {a.LENGTH:.1f} m"), ("Wing area / chord", f"{a.S:.1f} m\u00b2 / {c:.2f} m constant"), ("Full weight", f"{r['mtow']:.0f} kg"),
+             ("Empty weight, with 8 % margin", f"{r['empty']:.0f} kg"), ("Engine", "used Lycoming O-320, 160 hp"), ("Propeller", f"{a.PROP_D:.2f} m, in front"), ("Main tyres", f"{a.TYRE[0]:.2f} x {a.TYRE[1]:.2f} m, soft"),
+             ("Propeller tip above the ground", f"{r['balance']['prop_clearance_level']:.2f} m, tail up"), ("Cabin width inside", f"{r['cabin']['width']:.2f} m"), ("Normal cruise", f"{r['speed_75']:.0f} kt")]
+    for i, (n, v) in enumerate(facts):
+        s.text(600, 440 + 32 * i, n, 13, MUTED)
+        s.text(845, 440 + 32 * i, v, 13, INK, mono=True)
+    s.line(600, 800, 600 + 2 * k, 800, INK, 2)
+    s.text(600 + 2 * k + 10, 804, "2 m, all views", 11.5, MUTED)
+    s.save(path)
+
+
 def write_all(res, out: Path):
-    for name, draw in {"layout-comparison": candidates, "wish-price": wishes, "stall-speed": stall_sweep, "cost-per-hour": cost,
+    for name, draw in {"b2-three-view": b2_view, "layout-comparison": candidates, "wish-price": wishes, "stall-speed": stall_sweep, "cost-per-hour": cost,
                        "baseline-three-view": three_view, "takeoff-aids": takeoff_aids, "propeller-choice": propeller,
                        "sleeping-space": sleeping, "cabin-frames": cabin_frames, "wheels": wheels, "build-cost": build_money,
                        "snow-support": snow_lean}.items():

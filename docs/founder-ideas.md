@@ -1,5 +1,7 @@
 # Your ideas, tested one by one
 
+> **For the amphibian B1.** The land-first version B2 has its own answers in the [plan](PLAN.md): wheels in section 4, boosters in section 9, floats and skis in section 8.
+
 Version 3, 22 December 2026. Every idea was put on the same aircraft, baseline B1 (980 kg, 160 hp, big wheels), and calculated with the same model. Numbers are estimates. What other people built, and what it cost them, is in the [precedents file](research/founder-ideas-precedents.md).
 
 Two kinds of cost appear here:

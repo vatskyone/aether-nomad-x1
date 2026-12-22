@@ -1,6 +1,6 @@
 # Risk register
 
-Version 2, 22 December 2026, for baseline B1. Review it at every gate. Likelihood and effect are judgements: L low, M medium, H high.
+Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-01, H-03, H-06 to H-08, H-11, H-18, H-19, H-22 to H-26 matter only for the float kit, if at all. Review it at every gate. Likelihood and effect are judgements: L low, M medium, H high.
 
 ## What could stop the project
 
@@ -51,6 +51,13 @@ Version 2, 22 December 2026, for baseline B1. Review it at every gate. Likelihoo
 | H-24 | Flying into smooth water without seeing it | No waves, no shore in view | None is enough | Land beside a shore, slow steady descent with power | Training |
 | H-25 | Propeller goes into reverse in flight | Failure or wrong move | Mechanical block unless the wheels or hull carry weight; no reverse if the maker cannot offer it | Not selected before touchdown | Maker's data, ground test |
 | H-27 | Side wind or a gust lifts a wing on the ground, as with DRACO in 2019 | Slow, light aircraft with a big wing | Wide wheels, strong rudder | Written wind limit, tie down, wait | Taxi tests in rising wind |
+| H-28 | Swings round on the ground after landing (ground loop) | A tail wheel aircraft wants to turn round in a crosswind | Wide wheel track, large rudder, tail wheel that locks straight | Tailwheel training, written crosswind limit | Model, taxi tests |
+| H-29 | Tips onto its nose under hard braking | Tail wheel layout, soft ground | Centre of gravity 17 degrees or more behind the wheels | Stick back, gentle brakes | Taxi tests |
+| H-30 | Tail wheel stays up, or folds on landing | Jam, broken latch | Falls down by weight and spring, latch, skid, visible flag | Check the flag before landing | 500 cycles dirty on the rig |
+| H-31 | Seat or engine mount overloaded in a gust when flying light | Light aircraft, big wing | Fixed weights held for 5 times their weight | Slow to 88 kt in rough air | Engineer's report, load test |
+| H-32 | Wing beam fails from bad wood or glue | Hidden flaw, wrong mix, damp | Approved materials, test piece from each batch | Records, inspection before closing | Load test |
+| H-33 | Flips when ditching with fixed wheels | Caribbean or lake crossing on wheels | Two doors that open under pressure from outside | Vests worn, raft, height, short crossings | Procedure |
+| H-34 | Take-off tried from a strip too high and hot | Thin air takes power and lift | Written table for height, heat and weight | Go light, go early | Measured runs |
 | H-26 | Tips onto its tail when parked | Empty, with about 35 kg of snow or a person on the tail | Tail stand | Fit the stand before leaving, brush off snow | Weighing |
 
 H-01, H-02, H-03 and H-17 matter most. They are where people in similar aircraft have died.

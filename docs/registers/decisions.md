@@ -6,7 +6,7 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 |---|---|---|---|---|---|
 | D-01 | 2026-12-22 | Personal, non-commercial, built from scratch | **Decided** | Owner's choice | Wish to sell or share aircraft |
 | D-02 | 2026-12-22 | Two seats, room to sleep or carry bags behind, as light as possible | **Decided** | Owner's choice. Saves 752 kg against four seats. | none |
-| D-03 | 2026-12-22 | One aircraft in one configuration, no swapped parts | **Decided** | "Without needing to add parts" | none |
+| D-03 | 2026-12-22 | One aircraft in one configuration, no swapped parts | **Replaced by D-27** | "Without needing to add parts" | none |
 | D-04 | 2026-12-22 | Amateur-built registration, designed to the strictest limits until the country is known | Proposed | Accepted in all five countries studied | Country chosen |
 | D-05 | 2026-12-22 | Boat hull, rear propeller, fixed side floats (layout C) as the design to develop | Proposed | Lightest proven way to add water to land | Gate 1 |
 | D-06 | 2026-12-22 | A proven bush plane on amphibious floats (layout B) kept as the alternative until Gate 1 | Proposed | Wins with a first-time builder's priorities | Gate 1 |
@@ -29,8 +29,19 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-24 | 2026-12-22 | Watertight cabin floor over closed bays, full-height walls at bow and tail | Proposed | Review: with low walls, a flooded cabin would have run into the bow | Model flooding test |
 | D-25 | 2026-12-22 | Which wish to give up if 50 kg cannot be found: big wheels, range, bags, or the soft-sand and obstacle limits | **Open, owner decides** | B1 meets all limits together in about 5 cases out of 100 | Results of Phase 1 |
 | D-26 | 2026-12-22 | B2 to be built around three changes: 50 kg less, a 1.90 m propeller, small vortex fins. Wing prepared for opening slats. No fixed slats, no bigger engine. | Proposed | Study of four short-field aircraft: about 50 cases out of 100 instead of 5 | Maker's answer, wing tests |
+| D-27 | 2026-12-22 | Land aircraft first. Floats, and later skis, are kits that bolt on. | **Decided** | Owner's choice: water matters little at first, simpler to engineer. Replaces D-03, D-05, D-06, D-11, D-20 to D-22 and D-24 to D-26. | Water becomes important |
+| D-28 | 2026-12-22 | Propeller in front, high wing, in the style of the CH 701 and Carbon Cub, with an own design | **Decided** | Owner's choice | none |
+| D-29 | 2026-12-22 | Order of priorities: tough and reliable, then efficient, then fast. Cruise goal 108 kt, 100 is enough. | **Decided** | Owner's choice | none |
+| D-30 | 2026-12-22 | If it gets too heavy, give up load first, then range, then wheels | **Decided** | Owner's choice | none |
+| D-31 | 2026-12-22 | United States first, then Canada. Europe is no priority. | **Decided** | Owner's choice | Move |
+| D-32 | 2026-12-22 | The small tail wheel folds away in flight, with a skid as backup | **Decided** | Owner's choice. 3 kg, about 1 % less fuel. | Jams on the test rig |
+| D-33 | 2026-12-22 | Big main wheels stay out in flight | Proposed | Folding costs 32 kg and 130 nm of range | Much lighter mechanism |
+| D-34 | 2026-12-22 | B2: 900 kg on wheels, 940 kg on floats, 18.0 m², 11.8 m, used Lycoming O-320, simple propeller first. Replaces D-07 to D-10. | Proposed | Tough, affordable, proven engine | Engine found, engineer's review |
+| D-35 | 2026-12-22 | Steel tube cabin, wooden wing with fabric, flat composite panels. Replaces D-15. | Proposed | Proven, repairable, no moulds | Test pieces |
+| D-36 | 2026-12-22 | Jets, nitrous and electric help are looked at again after two years of flying. No rockets. Changes D-12. | Proposed | The automatic propeller does as much as nitrous | Approval path for small jets |
+| D-37 | 2026-12-22 | No rush: each phase ends with proof, not with a date | **Decided** | Owner's choice | none |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them
 
-Country. Real weights and heights of both people. Total budget. Hours per week and workshop. Flying and building experience. Main flying area, and how often on water. What matters more: flying soon or designing. Whether the overall design of B1 is agreed, so that the full 3D model can start.
+Whether B2's layout and look are agreed, so that the full 3D model can start. Tail wheel or nosewheel after a trial flight in a tailwheel aircraft. Hours per week. Name.
