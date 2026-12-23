@@ -1,6 +1,6 @@
 # Stronger B3 and long-range B3 Plus
 
-Portage, 23 December 2026. **Proposed, calculated, not drawn yet.** Every number is our own *estimate* from hand formulas. An engineer has to redo the strength work before anyone cuts wood.
+Portage, 23 December 2026. **The stronger B3 is drawn in 3D. The new B3 Plus is calculated, not drawn yet.** Every number is our own *estimate* from hand formulas. An engineer has to redo the strength work before anyone cuts wood.
 
 ## Two models from now on
 
@@ -9,9 +9,9 @@ Portage, 23 December 2026. **Proposed, calculated, not drawn yet.** Every number
 
 Later versions follow the same rule: a base model and a Plus model.
 
-## First, a problem in the present drawing
+## First, a problem in the first drawing
 
-**The wing spars drawn today are too weak.** I had carried them over by weight, without a strength check of the drawn shape. With cautious wood strengths, the weakest spot is the rear spar at the strut: it would break at about 2.9 G, where the goal was at least 5.7 G. The front spar is too weak as well. The front strut is also too slender when the wing is pushed down. B3, B3 Plus and B3-X all share these spars, so statements that the wing "is sized for 940 kg" were wrong for the drawn wing.
+**The wing spars of the first drawing were too weak.** I had carried them over by weight, without a strength check of the drawn shape. With cautious wood strengths, the weakest spot is the rear spar at the strut: it would break at about 2.9 G, where the goal was at least 5.7 G. The front spar is too weak as well. The front strut is also too slender when the wing is pushed down. B3, B3 Plus and B3-X all share these spars, so statements that the wing "is sized for 940 kg" were wrong for the drawn wing.
 
 The changes below are meant to fix this and add strength on top.
 
@@ -19,8 +19,8 @@ The changes below are meant to fix this and add strength on top.
 
 I chose **4.4 G** instead of 3.8 to 4.0. A strong gust of 15 m/s at 110 kt and full weight gives 4.0 G. A 4.0 G wing would have no room left, and the step to 4.4 costs only a few kilos once the spars have to change anyway. The breaking load is 1.5 times higher, 6.6 G.
 
-1. **Move the strut 50 cm further out on the wing.** The part of the wing that hangs free becomes shorter, and the bending at the strut drops by about a quarter. The strut itself pulls about as hard as before.
-2. **Glue thin carbon strips on top and bottom of the wooden spars,** over the 4 m next to the body. The rear spar also gets 4 mm wider.
+1. **Move the strut 60 cm further out on the wing.** The part of the wing that hangs free becomes shorter, and the bending at the strut drops by about a quarter. The strut itself pulls about as hard as before.
+2. **Glue thin carbon strips on top and bottom of the wooden spars,** over the 4.2 m next to the body. The upper and lower edges of the rear spar also grow from 26 to 30 mm.
 3. **Add small helper struts** halfway along the main struts, so that they cannot bend sideways when the wing is pushed down.
 
 What is the best thing to add along the spars? Each row gives the same strength:
@@ -33,7 +33,7 @@ What is the best thing to add along the spars? Each row gives the same strength:
 
 **Aluminium tubes along the wing do not pay off as the main strength.** For its weight aluminium is only about as stiff as spruce, and a tube in the middle of the wing sits where it helps least. Replacing the wooden front spars by tubes of 20 cm would weigh about 46 kg instead of 23. Aluminium tubes are still good for the short cross pieces between the spars, so I use them there.
 
-**If a carbon strip came loose, the wood alone should still hold about 4.6 G**, more than the highest load allowed in flight. Glass cloth goes between carbon and any metal, because carbon makes aluminium and steel corrode. Every glued strip needs test pieces, and each wing a load test.
+**If a carbon strip came loose, the wood alone should still hold about 4.5 G**, more than the highest load allowed in flight. Glass cloth goes between carbon and any metal, because carbon makes aluminium and steel corrode. Every glued strip needs test pieces, and each wing a load test.
 
 ## Bad weather
 
@@ -65,7 +65,7 @@ Peak load on each main leg, compared with its load when parked:
 
 | Change | Weight |
 |---|---|
-| Carbon strips on both spars with glass cloth under them, rear spar 4 mm wider | +5.0 kg |
+| Carbon strips on both spars with glass cloth under them, rear spar with thicker edges | +5.0 kg |
 | Struts 0.4 m longer, with small helper struts | +5.0 kg |
 | Longer dampers with an oil and rubber stop | +3.0 kg |
 | Stronger wheel arms, damper mounts and cage corners | +6.0 kg |
@@ -73,12 +73,14 @@ Peak load on each main leg, compared with its load when parked:
 | Carbon skins on body panels, floor and engine cover | -7.0 kg |
 | Aluminium tubes for the cross pieces inside the wing | -1.0 kg |
 | Fuel injection without electronics, flown lean | +2.0 kg |
+| Belt bar, floor bars, small brackets and weld seams, found while drawing | +3.7 kg |
+| Joined wing centre, belly panel, large work light, longer exhaust | +5.6 kg |
 
-With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. The savings and the fuel injection bring the whole change down to about 15 kg.
+With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. With the savings, the fuel injection and the parts found while drawing, the whole change is about 25 kg.
 
 | | B3 | B3 Plus |
 |---|---|---|
-| Empty weight | 623 kg | 634 kg |
+| Empty weight | 633 kg | 644 kg |
 | Highest take-off weight | 940 kg | 1,000 kg |
 | Highest load | 4.4 G | 4.2 G at 1,000 kg, 4.4 G at 940 kg |
 | Take-off run, short grass | 126 m | 143 m |
@@ -95,19 +97,19 @@ Range at 90 kt, no wind, half an hour of fuel left:
 
 | On board | B3 | B3 Plus |
 |---|---|---|
-| One tall pilot, 20 kg of bags | 130 L, 554 nm | 260 L, 1150 nm |
-| Two people, no bags | 130 L, 547 nm | 260 L, 1136 nm |
-| Two people, 40 kg of bags | 130 L, 538 nm | 259 L, 1112 nm |
+| One tall pilot, 20 kg of bags | 130 L, 552 nm | 260 L, 1145 nm |
+| Two people, no bags | 130 L, 545 nm | 260 L, 1131 nm |
+| Two people, 40 kg of bags | 130 L, 535 nm | 245 L, 1046 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 981 nm. With 15 kt of headwind it is about 926 nm. When all my guesses vary at random, the middle result is about 946 nm. So 1,000 nm is within reach, but not safe yet. These steps would add room, each for B3 Plus alone:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 915 nm. With 15 kt of headwind it is about 871 nm. When all my guesses vary at random, the middle result is about 887 nm. So 1,000 nm is within reach, but not safe yet. These steps would add room, each for B3 Plus alone:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1153 nm | 1034 nm |
-| Wing 1 m longer, same area | 1087 nm | 954 nm |
-| Smaller wheels for paved strips | 1212 nm | 1136 nm |
-| Lighter propeller, 22 kg | 1120 nm | 1030 nm |
-| Staggered seats and lighter propeller together | 1157 nm | 1085 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1101 nm | 966 nm |
+| Wing 1 m longer, same area | 1020 nm | 887 nm |
+| Smaller wheels for paved strips | 1206 nm | 1065 nm |
+| Lighter propeller, 22 kg | 1095 nm | 965 nm |
+| Staggered seats and lighter propeller together | 1152 nm | 1017 nm |
 
 I suggest **the staggered seats and the lighter propeller**, together with the later interior work. A longer wing does not help, because its weight costs more fuel than it saves.
 
@@ -115,18 +117,30 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 
 ## Price of the higher weight
 
-- All limits are met in 100 of 100 cases for B3, but only in 79 of 100 at 1,000 kg, because the hot mountain take-off gets too long. **So 1,000 kg is for normal airfields, 940 kg for short mountain strips.**
+- All limits are met in 98 of 100 cases for B3, but only in 79 of 100 at 1,000 kg, because the hot mountain take-off gets too long. **So 1,000 kg is for normal airfields, 940 kg for short mountain strips.**
 - The parachute in the drawing is a 1,000 kg model. That leaves no margin. The maker has to confirm it, or a bigger one is needed.
 - Tyres, wheels, brakes and tail wheel must be checked for 1,000 kg.
 - With a light pilot alone and little fuel, the balance sits right at the limit for not tipping forward (16.0 degrees, the limit is 16). A small part, such as the battery, has to move back.
 
+## What the drawing added
+
+- **Every tube joint now has a weld seam,** and every part has something that holds it: a weld, a bolt, a bracket or a clamp. Many small parts were only floating next to their neighbours before. The weld seams are shape and weight only. Their strength is not calculated.
+- **The two wings are joined in the middle** by a strip over the gap, so that no air blows through.
+- **The front light bar is one straight piece.**
+- **A panel closes the belly behind the engine cover.** Its rear edge stays open by about 60 x 7 cm, because the cooling air of the engine has to get out there. It carries a large work light that is level when the aircraft is parked and can be tilted 15 degrees by hand.
+- **The exhaust pipe is longer** and points to the tail.
+
+These parts add about 10 kg to the first estimate. The drawing gives an empty weight of 633 kg. The drag of the large light is not in the numbers on this page. My rough guess is 2 kt less speed.
+
 ## Not calculated yet
+
+Whether the opening in the belly panel is big enough to cool the engine in a slow climb. Weld seams.
 
 Joints and bolts, wing twist, vibration, the cage around the wheel arms, fatigue, and how the glue ages in heat and wet. The spar strengths are textbook values, cut down with caution.
 
 ## Order of work
 
-1. Draw the stronger base model B3: spars, struts, suspension, rudder.
+1. Done: draw the stronger base model B3.
 2. Draw B3 Plus from it, with big tanks and the long-range changes.
 3. Have an engineer check the wing and the landing gear.
 4. Break test pieces: spruce with and without a carbon strip.

@@ -44,8 +44,8 @@ def test_page_quotes_tough(results):
 
 def test_beam_against_hand_formula():
     """A beam without strut push: evenly spread load on a cantilever gives w L^2 / 2. The strut moment must lie near that."""
-    s = tough.spar(940, 4.4, 0.9, tough.section(**tough.FRONT), strut_y=3.25)
-    arm = tough.HALF - 3.25
+    s = tough.spar(940, 4.4, 0.9, tough.section(**tough.FRONT), strut_y=tough.STRUT_Y)
+    arm = tough.HALF - tough.STRUT_Y
     w = 0.5 * 4.4 * 1.5 * tough.G * 0.9 * (940 - tough.WING_KG) / tough.HALF
     assert 0.75 < s["moment"] / (w * arm**2 / 2) < 1.05
 

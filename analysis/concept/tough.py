@@ -109,13 +109,13 @@ def drop(sink, mass, up, down, spring, preload, damp, blow, stop_len, stop_k, ty
 
 
 # ---------------------------------------------------------------- the choice
-LIMIT_G, STRUT_Y = 4.4, 3.25                            # strut meets the wing 50 cm further out
+LIMIT_G, STRUT_Y = 4.4, 3.345                           # strut meets the wing 60 cm further out, as drawn
 FRONT, REAR = dict(h=0.205, width=0.036, web=0.012, cap=0.034), dict(h=0.125, width=0.028, web=0.010, cap=0.026)
-REAR_NEW = {**REAR, "width": 0.032}                   # 4 mm wider, so that the wood alone still holds LIMIT_G if a strip comes loose
+REAR_NEW = {**REAR, "cap": 0.030}                     # upper and lower edge 4 mm thicker, as drawn, so that the wood alone still holds LIMIT_G if a strip comes loose
 TIP = (0.018, 0.015)                                    # cap height at the tip, front and rear, as drawn
 SHARE = (0.90, 0.35)                                    # worst case of each spar over the speed range, rounded up
 STRIPS = {"wood": (0.021, 0.021), "aluminium": (0.0043, 0.0041), "carbon": (0.0015, 0.0015)}   # thickness that brings both spars below 0.9
-STRIP_L = 4.0                                           # m of each spar half that gets strips, from the body outwards
+STRIP_L = 4.2                                           # m of each spar half that gets strips, from the body outwards
 GEAR_NOW = dict(up=0.18, down=0.0, spring=35e3, preload=940 / 2 * G, damp=3e3, blow=8e3, stop_len=0.05, stop_k=60e3)
 GEAR_NEW = dict(up=0.18, down=0.11, spring=25e3, preload=940 / 2 * G - 25e3 * 0.11, damp=5e3, blow=12e3, stop_len=0.07, stop_k=150e3)
 LONG_MASS = 1000.0                                      # kg, take-off only, for B3 Plus with full wing tanks
@@ -179,13 +179,14 @@ def side_wind(chord_part, degrees, v_kt=1.15 * 37) -> float:
 
 
 # kg, own estimates before drawing. Growth is added later
-STRONG = [("Carbon strips on both spars with glass cloth under them, rear spar 4 mm wider", 5.0), ("Struts 0.4 m longer, with small helper struts", 5.0), ("Longer dampers with an oil and rubber stop", 3.0),
+STRONG = [("Carbon strips on both spars with glass cloth under them, rear spar with thicker edges", 5.0), ("Struts 0.4 m longer, with small helper struts", 5.0), ("Longer dampers with an oil and rubber stop", 3.0),
           ("Stronger wheel arms, damper mounts and cage corners", 6.0), ("Larger rudder", 1.0)]
 LIGHT = [("Carbon skins on body panels, floor and engine cover", -7.0), ("Aluminium tubes for the cross pieces inside the wing", -1.0)]
 FUEL = [("Fuel injection without electronics, flown lean", 2.0)]
+DRAWN = [("Belt bar, floor bars, small brackets and weld seams, found while drawing", 3.7), ("Joined wing centre, belly panel, large work light, longer exhaust", 5.6)]
 LEAN = 0.95            # fuel burned with injection and lean running, against without: own cautious estimate
 TANKS = plus.STEPS[1][1]
-CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL)
+CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN)
 PLUS_EMPTY = plus.EMPTY + b2.GROWTH * CHANGE
 BASE_EMPTY = PLUS_EMPTY - b2.GROWTH * TANKS
 ENGINE = replace(plus.ENGINE, bsfc=LEAN * plus.ENGINE.bsfc)
@@ -221,7 +222,7 @@ def study(pool) -> dict:
                 gust=dict(full_110=gust(110, 15.24, 940), light_110=gust(110, 15.24, 690), strong_full_90=gust(90, 20.1, 940), now=rough_speed(15.24, 940, 3.8), new=rough_speed(15.24, 940, LIMIT_G), new_strong=rough_speed(20.1, 940, LIMIT_G)),
                 side=dict(now=side_wind(0.235, 24), new=side_wind(0.30, 28)), base=flight(BASE, BASE_EMPTY, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY, plus.TANK_L), over=over,
                 plus_940=flight(replace(PLUS, mtow=940.0), PLUS_EMPTY, plus.TANK_L), before=flight(plus.AIRCRAFT, plus.EMPTY, plus.TANK_L), wind=head_wind(PLUS, PLUS_EMPTY, plus.TANK_L, 180),
-                balance=balance, steps=STRONG + LIGHT + FUEL, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
+                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
 
 
 def more_range() -> list:

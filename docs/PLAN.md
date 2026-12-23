@@ -2,7 +2,7 @@
 
 Version 5, 23 December 2026. **The current design is [version B3](version-b3.md)**: lighter, cleaner, a slim tail, two-part doors. With its automatic propeller it meets all limits in about 99 cases of 100, at a full weight of 930 kg, for about 14,000 dollars more than the costs in section 11. Sections 1 to 8 below still describe B2, which B3 starts from.
 
-**Next step, proposed:** a [stronger B3](stronger-b3.md) as the base model, and B3 Plus as its long-range version. The spars drawn so far are too weak and will be replaced.
+**Now:** the [stronger B3](stronger-b3.md) is drawn as the base model, with new spars, struts and suspension. **Next step, proposed:** draw B3 Plus from it as the long-range version.
 
 New in version 4: a land aircraft first, with the propeller in front and a high wing. Floats become a kit that bolts on later. The earlier amphibian, B1, is [archived](archive/plan-b1-amphibian.md).
 
