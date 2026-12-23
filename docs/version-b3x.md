@@ -35,7 +35,7 @@ The target is 80. The largest single part is the bare wheel legs, which drag mor
 
 ## Where the picture and the aircraft disagree
 
-- **A tall tail wheel makes landings faster.** B3 stands 13 degrees nose up. With the tail as high as in the picture, about 7 degrees, the wing cannot reach its full lift on three wheels, and touchdown rises from about 37 to 42 kt. Proposal: a tall leg that settles at about 9 degrees, 40 kt.
+- **A tall tail wheel makes landings faster.** B3 stands 13 degrees nose up. With the tail as high as in the picture, about 7 degrees, the wing cannot reach its full lift on three wheels, and touchdown rises from about 37 to 42 kt. **Decided:** a tall leg that settles lower when parked, at about 9 degrees nose up, for about 40 kt.
 - **The leg has to fit when folded.** A longer leg needs a longer opening in the slim tail. This decides whether it folds backwards or forwards.
 - **Lamps on the wing nose** disturb the air over the wing. They sit outside the propeller wind, and their shape needs care.
 - **Two-part doors** must still fold up under the wing with the new window shapes and struts.
