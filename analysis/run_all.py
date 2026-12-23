@@ -12,7 +12,7 @@ from concept.benchmarks import ENGINE_CHOICE
 from concept.core import (KT, MU, RHO0, climb_rate, cruise, landing, speed_at_power, stall_speed, takeoff, thrust)
 from concept.sizing import BY_KEY, CANDIDATES, Requirements, close, drag_area
 from concept.trade import CRITERIA, DIY_WEIGHTS, JUDGEMENT, OWNER_WEIGHTS, WEIGHTS, ranking_robustness, score_table
-from concept import b3, b3x, land, stol
+from concept import b3, b3plus, b3x, land, stol
 from concept.uncertainty import run as monte_carlo
 
 OUT = Path(__file__).parent / "results"
@@ -112,6 +112,7 @@ def main():
         res["land"] = land.study(pool)
         res["b3"] = b3.study(pool)
         res["b3x"] = b3x.study(pool)
+        res["b3plus"] = b3plus.study(pool)
         res["uncertainty"] = middle.result()
         res["levers"] = {name: f.result()["all_musts"] for name, f in changed.items()}
         res["stol"] = dict(compare=stol.compare(), nose=stol.nose_angles(), on_x1=recipes.result())
@@ -128,7 +129,8 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     figures.write_all(res, FIG)
-    write_simulator({k: res["b3"][k] + res["b3x"][k] if k == "versions" else res["b3"][k] | res["b3x"][k] for k in ("versions", "refs")})
+    three = [res[k] for k in ("b3", "b3plus", "b3x")]
+    write_simulator(dict(versions=[v for r in three for v in r["versions"]], refs={k: v for r in three for k, v in r["refs"].items()}))
     assumptions.write(REG)
     workshop.write(GUIDES)
     return res

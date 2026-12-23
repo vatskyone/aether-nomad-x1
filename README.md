@@ -8,7 +8,7 @@ A plan for a private, non-commercial, home-built bush plane: two seats, room to 
 
 ## Read in this order
 
-1. **[The plan](docs/PLAN.md)**: the aircraft, the costs, the phases, the next steps. Then **[version B3](docs/version-b3.md)**, the current design.
+1. **[The plan](docs/PLAN.md)**: the aircraft, the costs, the phases, the next steps. Then **[version B3](docs/version-b3.md)**, the current design, and the proposed **[B3 Plus](docs/version-b3-plus.md)**, compared with a Bearhawk Patrol.
 2. **[Your ideas, tested one by one](docs/founder-ideas.md)** (on the earlier amphibian): big wheels and suspension, side skis, sealed hull, engine, propeller, boosters, batteries.
 3. **[Building X1 for less](docs/cheaper-build.md)** (on the earlier amphibian): engines, materials, prices.
 4. **[Phase 1 guide](docs/guides/phase-1.md)**: the cabin mock-up, test pieces and models, step by step.

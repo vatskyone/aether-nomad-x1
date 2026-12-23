@@ -29,7 +29,7 @@ The two columns do not carry the same load. B1 was planned for 220 kg of people 
 
 **Fuel did not improve.** B2 carries a big fixed pair of soft tyres and an older type of engine. An early version of this model promised 11.5 L/100 km. We then checked it against the real speeds of the Husky, Carbon Cub and Super Cub, found about 25 % too little drag, and corrected it.
 
-**An honest comparison.** A [Bearhawk Patrol](https://www.bearhawkaircraft.com/bearhawk-patrol-bushplane), which can be built from plans, already does much of this job. X1 only makes sense if you want your own design, two seats side by side, a flat bed and more wheel travel. Its published figures are a good yardstick: if X1 comes out clearly worse, we should learn why.
+**An honest comparison.** A [Bearhawk Patrol](https://www.bearhawkaircraft.com/bearhawk-patrol-bushplane), which can be built from plans, already does much of this job. X1 only makes sense if you want your own design, two seats side by side, a flat bed and more wheel travel. Its published figures are a good yardstick: if X1 comes out clearly worse, we should learn why. The comparison is in [B3 Plus](version-b3-plus.md).
 
 ## 2. What it looks like
 
