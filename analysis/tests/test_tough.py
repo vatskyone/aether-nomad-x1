@@ -2,6 +2,7 @@
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 from concept import tough
 
@@ -62,5 +63,28 @@ def test_aims(results):
     t = results["tough"]
     assert t["spars"]["wood_alone_g"] >= 4.4 and max(r["worst"] for r in t["spars"]["rows"]) <= 0.9 and t["strut"]["long_jury"] < 0.7
     assert not any(x["bottoms"] for x in t["gear"]["new"][:3]) and t["gear"]["new"][2]["body_g"] < 5.0
-    assert t["plus"]["trips"][2]["nm"] > 1000 and t["cases"][0]["all_musts"] >= 0.95
+    assert min(x["nm"] for x in t["plus"]["trips"][:2]) > 1000 and t["cases"][0]["all_musts"] >= 0.85
     assert all(x["static_margin_pct"] > 5 for x in t["balance"].values())
+
+
+@pytest.mark.xfail(strict=True, reason="aim missed since the interior added 27 kg: see docs/interior.md")
+def test_aim_full_bags_1000_nm(results):
+    assert results["tough"]["plus"]["trips"][2]["nm"] > 1000
+
+
+@pytest.mark.xfail(strict=True, reason="aim missed since the interior added 27 kg: see docs/interior.md")
+def test_aim_95_of_100_cases(results):
+    assert results["tough"]["cases"][0]["all_musts"] >= 0.95
+
+
+def test_interior_page_quotes_the_model():
+    text = (PAGE.parent / "interior.md").read_text()
+    for name, kg in tough.CABIN:
+        assert f"| {name} | +{1.08 * kg:.1f} kg |" in text
+    for x in tough.short_runs():
+        assert f"| {x['name']} | " + " | ".join(f"{x[k]:.0f}" for k in ("now", "turbo", "wind", "slats", "best")) + " |" in text
+    assert f"{tough.BASE_EMPTY:.0f} kg empty" in text and f"{tough.PLUS_EMPTY:.0f} kg" in text
+
+
+def test_turbo_alone_does_not_reach_120_feet():
+    assert min(x["turbo_wind"] for x in tough.short_runs()) > 120

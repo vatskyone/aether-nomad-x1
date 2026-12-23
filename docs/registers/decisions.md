@@ -71,6 +71,12 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-66 | 2026-12-23 | Belly panel with a large work light that tilts by hand. Its rear edge stays open for cooling air | **Decided**, drawn in B3 and B3 Plus | Panel and light are the owner's choice. The opening keeps the engine cool | Cooling test needs a larger opening, or the light costs too much speed |
 | D-67 | 2026-12-23 | B3 Plus uses the same base kit as B3. Only the tanks and the wing bay around them differ. The cabin stays, no staggered seats | **Decided**, drawn | Owner's choice. One set of drawings and parts for both models | none |
 | D-68 | 2026-12-23 | Automatic propeller with two blades instead of three, 2.03 m, 22 kg installed, on B3 and B3 Plus | **Decided**, drawn | Owner's choice of the lighter propeller. Saves about 7 kg at the nose | MT does not approve it for the engine, or the price is too high |
+| D-69 | 2026-12-23 | Working interior in the base kit: one flight screen, round backup dials, place for a tablet, lockers, folding right seat, heater. Air conditioner later | **Decided**, drawn in B3 and B3 Plus | Owner's choice of a practical cabin; layout proposed by the assistant | The full-size cabin mock-up does not fit the people |
+| D-70 | 2026-12-23 | Round balloon tyres, 740 x 280 mm | **Decided**, drawn | Softer on rough ground, about 7 kg more | Drag or price is too high |
+| D-71 | 2026-12-23 | One central stick with two grips | **Decided**, drawn | Fewer moving parts, room for the folding seat | Mock-up shows it is hard to reach |
+| D-72 | 2026-12-23 | Removable foot steps; Starlink Mini under a roof panel, removable | **Decided**, drawn | Owner's wish. Inside, the antenna costs no drag | Plan price or speed limit does not suit |
+| D-73 | 2026-12-23 | No turbo in the base kit. A mountain kit stays an option, slats are studied next | **Proposed** | A turbo alone cannot give a 100 to 120 ft take-off. See [the study](../interior.md) | Hot mountain strips become the main use |
+| D-74 | 2026-12-23 | First step to a lighter aircraft: carbon rods in the wing beams | **Proposed** | Largest saving in one part, 10 to 15 kg | Test beam breaks early |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

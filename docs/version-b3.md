@@ -6,7 +6,7 @@ Portage, version B3, 23 December 2026. It starts from [B2 in the plan](PLAN.md) 
 
 **B3 meets all its limits in about 99 cases of 100. B2 managed 41, and we want 80 before anyone cuts metal.** The automatic propeller is now part of B3. If only half of the savings below come true, it is still 92.
 
-**The full weight is now 930 kg instead of 900.** The wing was planned for 940 kg, because of the float kit, but the first drawn spars and front strut were too weak for that. They are now replaced: see [stronger B3](stronger-b3.md), which is planned for 940 kg and weighs 625 kg empty in the drawing. Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier. The 30 kg are room in case it comes out heavier than planned. The price at full weight is about 6 m more take-off run on grass and 19 m more on the hot mountain strip.
+**The full weight is now 930 kg instead of 900.** The wing was planned for 940 kg, because of the float kit, but the first drawn spars and front strut were too weak for that. They are now replaced: see [stronger B3](stronger-b3.md), which is planned for 940 kg and weighs 652 kg empty in the drawing, with the [new interior and balloon tyres](interior.md). Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier. The 30 kg are room in case it comes out heavier than planned. The price at full weight is about 6 m more take-off run on grass and 19 m more on the hot mountain strip.
 
 The 99 only covers performance and useful load. It says nothing about strength, handling or cost.
 

@@ -186,9 +186,13 @@ LIGHT = [("Carbon skins on body panels, floor and engine cover", -7.0), ("Alumin
          ("Automatic propeller with two blades instead of three, 22 kg", LIGHT_PROP)]
 FUEL = [("Fuel injection without electronics, flown lean", 2.0)]
 DRAWN = [("Belt bar, floor bars, small brackets and weld seams, found while drawing", 3.7), ("Joined wing centre, belly panel, large work light, longer exhaust", 5.6)]
+CABIN = [("Interior: dashboard, lockers, folding seats, lining, heater, safety items, one stick instead of two", 13.8), ("Round balloon tyres", 6.5), ("Foot steps on both sides, removable", 2.8),
+         ("Starlink Mini with holder and roof panel, removable", 1.9)]
+# where these weights sit: kg as drawn, x and z in metres
+CABIN_AT = [(3.4, 1.47, 1.45), (4.2, 2.95, 0.95), (2.5, 2.8, 0.95), (4.8, 1.9, 1.1), (7.0, 1.68, 0.37), (3.0, 2.36, 0.65), (2.1, 2.95, 2.07)]
 LEAN = 0.95            # fuel burned with injection and lean running, against without: own cautious estimate
 TANKS = plus.STEPS[1][1]
-CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN)
+CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN)
 PLUS_EMPTY = plus.EMPTY + b2.GROWTH * CHANGE
 BASE_EMPTY = PLUS_EMPTY - b2.GROWTH * TANKS
 ENGINE = replace(plus.ENGINE, bsfc=LEAN * plus.ENGINE.bsfc)
@@ -214,7 +218,7 @@ def study(pool) -> dict:
     sinks = (3.2, 4.0, 4.5, 5.0)
     balance = {}
     for name, (crew, bags, fuel) in {"two people, full bags, full tanks": (140, 40, TANK_KG), "tall pilot alone, full tanks": (90, 0, TANK_KG), "light pilot alone, full tanks": (50, 0, TANK_KG), "light pilot alone, little fuel": (50, 0, 12)}.items():
-        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)]
+        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT
         items = b3.balance_items(b3.PROPELLER_KG["light"]) + [(b2.GROWTH * s[1], s[2], s[3]) for s in plus.STEPS] + extra + b3.load_items(crew, bags, fuel)
         balance[name] = b3.centre(items) | dict(mass=sum(i[0] for i in items))
     over = dict(base=flight(BASE, BASE_EMPTY + 20, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY + 20, plus.TANK_L))
@@ -224,8 +228,26 @@ def study(pool) -> dict:
                 gust=dict(full_110=gust(110, 15.24, 940), light_110=gust(110, 15.24, 690), strong_full_90=gust(90, 20.1, 940), now=rough_speed(15.24, 940, 3.8), new=rough_speed(15.24, 940, LIMIT_G), new_strong=rough_speed(20.1, 940, LIMIT_G)),
                 side=dict(now=side_wind(0.235, 24), new=side_wind(0.30, 28)), base=flight(BASE, BASE_EMPTY, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY, plus.TANK_L), over=over,
                 plus_940=flight(replace(PLUS, mtow=940.0), PLUS_EMPTY, plus.TANK_L), before=flight(plus.AIRCRAFT, plus.EMPTY, plus.TANK_L), wind=head_wind(PLUS, PLUS_EMPTY, plus.TANK_L, 180),
-                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
+                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
 
+
+
+# Own first estimate: a small turbo that adds power for take-off weighs about 28 kg with pipes and cooling.
+TURBO_HP, TURBO_KG = 190, 28.0
+
+
+def short_runs() -> list:
+    """Shortest take-off runs on short grass, in feet: as drawn, with a boosted turbo, with slats, with wind and with a pilot who lifts off at stall speed."""
+    rows = []
+    slats = replace(BASE, cl_to=2.5)
+    turbo = lambda a: replace(a, engine=replace(a.engine, p_to=0.7457 * TURBO_HP))
+    for name, load in (("Full weight, 940 kg", None), ("Two people, no bags, 60 L", 140 + 0.72 * 60), ("Tall pilot alone, 40 L", 90 + 0.72 * 40), ("Light pilot alone, 25 L", 50 + 0.72 * 25)):
+        m = 940.0 if load is None else BASE_EMPTY + load
+        boosted = 940.0 if load is None else m + TURBO_KG
+        run = lambda a, mass, **k: takeoff(a, m=mass, **k)["run"] / 0.3048
+        rows.append(dict(name=name, mass=m, now=run(BASE, m), turbo=run(turbo(BASE), boosted), wind=run(BASE, m, headwind=10 * KT),
+                         turbo_wind=run(turbo(BASE), boosted, headwind=10 * KT), slats=run(turbo(slats), boosted), best=run(turbo(slats), boosted, headwind=10 * KT, k_lof=1.0)))
+    return rows
 
 def more_range() -> list:
     """Further steps for B3 Plus only: name, range with two people and full bags at 90 kt. One at a time."""
