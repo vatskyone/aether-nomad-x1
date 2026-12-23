@@ -36,6 +36,18 @@ The 99 only covers performance and useful load. It says nothing about strength, 
 
 The hot mountain strip, 2,000 m up and 20 °C warmer than normal, is no longer the weak point. At 900 kg the weak point was range. The extra 30 kg cure that, but only together with the automatic propeller.
 
+## What the detailed 3D model showed
+
+The 3D model now has the steel tube frame, wing frame, engine, fuel system, controls, brakes and 113 bolts at the main joints. Drawing them brought up five things to solve:
+
+1. **It is probably heavier than planned.** With our guessed weight for every drawn part, only 10 kg of the 609 kg remain for the body panels. They will more likely need 25 to 35 kg. So expect about 15 to 25 kg more until real parts are weighed. At 20 kg more, B3 still meets all limits in about 94 cases of 100, and B3-X in about 78.
+2. **The engine cover is too narrow.** A real O-320 is about 82 cm wide. The model has about 74 cm. The cover has to grow at the front cylinders.
+3. **The wing tanks hold slightly under 65 L each** and need a little more depth or length.
+4. **The door link must change its length** by about 9 mm while the door folds.
+5. **Small clashes at the end of travel:** flap rod, aileron rod at full flap, folding link with the doors fully open, pedals and stick with the feet and legs of the seated figures.
+
+Not drawn yet: pulley brackets, the latch, spring and cable of the tail wheel, the trim drive and the wiring of the lights.
+
 ## Automatic propeller
 
 **What it does.** The pilot sets an engine speed with a third lever. The propeller then changes its blade angle by itself to hold that speed: fine for take-off, coarse for cruise, like the gears of a car. At the same weight it saves about 60 m on a hot mountain strip.

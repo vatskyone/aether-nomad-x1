@@ -57,6 +57,7 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-53 | 2026-12-23 | B3-X: full weight 930 kg, with shaped legs, lamps, light bar and scoop | **Decided** | Owner's choice. 93 of 100 instead of 60. Wing already sized for 940 kg | Wheel legs, brakes or frame too heavy at 930 kg |
 | D-51 | 2026-12-23 | B3-X: tall folding tail wheel leg that settles to about 9 degrees nose up when parked | **Decided** | Owner's choice. Touchdown about 40 kt instead of 42 | Leg does not fit in the slim tail |
 | D-54 | 2026-12-23 | B3: full weight 930 kg instead of 900, only with the automatic propeller | **Decided** | Owner's choice. 99 of 100 cases instead of 89. Wing already sized for 940 kg | Wheel legs, brakes or frame too heavy at 930 kg; return to the simple propeller |
+| D-55 | 2026-12-23 | Engine cover wide enough for a real O-320 of 82 cm, with room for cooling air. First in B3-X, then in B3 | Proposed | Found while drawing the engine | Measuring the bought engine |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them
