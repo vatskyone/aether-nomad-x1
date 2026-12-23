@@ -88,7 +88,7 @@ So the target needs **both**: a full weight of 940 kg, which the wing is already
 | Tail wheel | 10.7 |
 
 - **The tall tail wheel leg fits.** Parked, the aircraft stands 9 degrees nose up. The leg folds forward by 100 degrees behind two doors. Nothing yet stops the doors from closing on a leg that is down: that needs a simple interlock.
-- **No clashes were found** at rest and with each moving part through its travel, in a mesh check. The stricter check that B3 passed has not finished for B3-X.
+- **No clashes were found** at rest and with each moving part through its travel, in a mesh check. The stricter check, which B3 passes, still finds 107 pairs of parts that touch or overlap in B3-X. The ones it names are mostly skins and frame tubes, as they were in B3. They are not measured or fixed yet.
 - **It differs from the picture in four places.** The body is taller for its length, because people must fit. The wheel legs sit ahead of the door. The wing struts meet the body behind the door. And the picture's own perspective is not consistent, so no view fits it exactly.
 - **Check first with an engineer:** the balance when loaded far back, the tail leg with its brace and lock, then the fittings of wheel legs and struts.
 
