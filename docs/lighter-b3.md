@@ -88,4 +88,4 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 
 ## Cost
 
-No quotes yet. My guess is 2,000 to 3,500 dollars more for rods, tubes, carbon cloth and one test beam. The model costs do not include it.
+No quotes yet. My estimate is about 2,400 dollars more, with reserve, for rods, tubes, carbon cloth and one test beam. That makes about 164,000 dollars for the likely build and 116,000 for the thrifty one.

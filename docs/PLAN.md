@@ -4,7 +4,7 @@ Version 5, 23 December 2026. **The current design is [version B3](version-b3.md)
 
 **Newest step:** [lighter wing beams with carbon rods, aluminium struts and lighter doors](lighter-b3.md). B3 is now 636 kg empty at 940 kg full weight and meets all limits in about 97 cases of 100. Slats were studied and are not recommended.
 
-**The step before:** a full [interior, balloon tyres, foot steps, one central stick and an internet antenna](interior.md). They added 27 kg. The likely cost is now about 162,000 dollars, or about 113,000 in a thrifty build. These replace the older figures on this page.
+**The step before:** a full [interior, balloon tyres, foot steps, one central stick and an internet antenna](interior.md). They added 27 kg. The likely cost is now about 164,000 dollars with the lighter wing, or about 116,000 in a thrifty build. These replace the older figures on this page.
 
 **Now:** the [stronger B3](stronger-b3.md) is drawn as the base model, with new spars, struts and suspension. B3 Plus is drawn from the same kit, with bigger tanks. **Next step, proposed:** have an engineer check the wing and the landing gear, and break test pieces.
 
