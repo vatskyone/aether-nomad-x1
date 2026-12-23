@@ -1,6 +1,6 @@
 # Portage: the plan
 
-Version 5, 23 December 2026. **The current design is [version B3](version-b3.md)**: lighter, cleaner, a slim tail, two-part doors. It meets all limits in about 76 cases of 100. Sections 1 to 8 below still describe B2, which B3 starts from.
+Version 5, 23 December 2026. **The current design is [version B3](version-b3.md)**: lighter, cleaner, a slim tail, two-part doors. With its automatic propeller it meets all limits in about 88 cases of 100, for about 14,000 dollars more than the costs in section 11. Sections 1 to 8 below still describe B2, which B3 starts from.
 
 New in version 4: a land aircraft first, with the propeller in front and a high wing. Floats become a kit that bolts on later. The earlier amphibian, B1, is [archived](archive/plan-b1-amphibian.md).
 
@@ -104,7 +104,7 @@ The first line differs a little from section 1 because this table uses fewer ran
 
 1. **Clean up the drag.** Smooth covers on the legs and strut ends, a well-shaped engine cover, sealed gaps. This costs little and adds no moving parts. It is the first job of the design phase.
 2. **Watch every kilogram.** The 20 kg we added for toughness stays. The savings must come from everything else.
-3. **Prepare for an automatic propeller.** Start with a simple one whose angle is set on the ground. The automatic one shortens the hot mountain run from about 290 to 230 m, but costs more and needs more care.
+3. **Use an automatic propeller.** Decided for [version B3](version-b3.md). It shortens the hot mountain run from about 290 to 230 m, but it costs more and needs more care.
 4. **Then follow your order:** first fewer bags, then less range, and the wheels last.
 
 **Folding the big wheels is not worth it.** It would save about 11 % of the fuel at the same weight and add 7 kt. But its 32 kg come straight out of the fuel you can carry, so the range falls from about 360 to 230 nm. It also adds the mechanism most likely to jam in mud.
@@ -225,7 +225,7 @@ Our estimate is 4,000 to 6,000 hours of work for an original design. That is 4 t
 1. **Done: B2's layout is agreed.**
 2. **Done on paper: [version B3](version-b3.md).** Less drag, 30 kg saved, balance on floats, wing section, doors, slim tail.
 3. **Build the cabin mock-up** from scrap wood: inside 1.09 m wide, 1.29 m high, floor 2.10 m long, seat 20 cm above the floor. Hang the two-part doors on it. Sit in it, sleep in it, climb out of it, one leg at a time. The method is in the [Phase 1 guide](guides/phase-1.md), test 1, but use these sizes.
-4. **Then the full 3D model** with every main part, moving parts, weights and an airflow view. A computed airflow view is good for comparing shapes. It cannot prove that the aircraft is safe.
+4. **Next: the detailed 3D model** with every main part, moving parts, weights and an airflow view. A computed airflow view is good for comparing shapes. It cannot prove that the aircraft is safe.
 
 ## 14. How far to trust these numbers
 

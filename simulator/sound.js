@@ -1,0 +1,43 @@
+/* Sound made from the state of the flight, not from recordings: four cylinders firing, three blades passing, air, rain, tyres. */
+(function (root) {
+'use strict';
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+class Sound {
+  constructor() {
+    const x = this.x = new (root.AudioContext || root.webkitAudioContext)(), sr = x.sampleRate; this.out = x.createGain(); this.out.gain.value = 0; const squash = x.createDynamicsCompressor(); squash.threshold.value = -14; squash.ratio.value = 5; this.out.connect(squash).connect(x.destination);
+    const buf = (s, fill) => { const b = x.createBuffer(1, Math.round(s * sr), sr), d = b.getChannelData(0); fill(d); let m = 0; for (const v of d) m = Math.max(m, Math.abs(v)); for (let i = 0; i < d.length; i++) d[i] /= m || 1; return b; };
+    const seam = d => { const n = Math.min(4000, d.length >> 2); for (let i = 0; i < n; i++) { const t = i / n; d[i] = d[i] * t + d[d.length - n + i] * (1 - t); } return d.length - n; };
+    // engine: 24 turns of the crankshaft at 2,400 turns a minute, two bangs a turn, each cylinder a little different
+    const turns = 24, len = turns / 40, cyl = [1, .86, .95, .80];
+    this.engine = this.loop(buf(len, d => { const n = d.length; for (let k = 0; k < turns * 2; k++) { const at = Math.round((k + (Math.random() - .5) * .035 + [0, .04, -.02, .03][k % 4]) / (turns * 2) * n), g = cyl[k % 4] * (.86 + .28 * Math.random()); for (let i = 0; i < sr * .05; i++) { const t = i / sr, v = g * (Math.sin(2 * Math.PI * 92 * t) * Math.exp(-t * 60) + .62 * Math.sin(2 * Math.PI * 205 * t + .5) * Math.exp(-t * 95) + .34 * Math.sin(2 * Math.PI * 430 * t) * Math.exp(-t * 150) + .30 * (Math.random() * 2 - 1) * Math.exp(-t * 260)); d[(at + i + n) % n] += v; } } }));
+    this.valves = this.loop(buf(len, d => { const n = d.length; for (let k = 0; k < turns * 4; k++) { const at = Math.round((k + .3 * Math.random()) / (turns * 4) * n); for (let i = 0; i < sr * .006; i++) { const t = i / sr; d[(at + i) % n] += (.5 + .5 * Math.random()) * Math.sin(2 * Math.PI * (2300 + 500 * (k % 4)) * t) * Math.exp(-t * 900); } } }));
+    // propeller: three blades a turn, a hollow thump with a hiss
+    this.blades = this.loop(buf(len, d => { const n = d.length, p = n / (turns * 3); let lp = 0; for (let i = 0; i < n; i++) { const f = (i % p) / p, w = Math.exp(-(((f - .5) / .13) ** 2)); lp += .25 * ((Math.random() * 2 - 1) - lp); d[i] = (f - .5) * -6 * w + .5 * lp * (.25 + w); } }));
+    const noise = (s, kind) => buf(s, d => { let a = 0, b = 0, c = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (kind === 'brown') { a = (a + .02 * w) / 1.004; d[i] = a; } else if (kind === 'pink') { a = .99765 * a + w * .099; b = .963 * b + w * .2965; c = .57 * c + w * 1.0527; d[i] = a + b + c + w * .1848; } else d[i] = w; } const end = seam(d); d.fill(0, end); d.cut = end; });
+    const pink = noise(5, 'pink'), brown = noise(4, 'brown'), white = noise(3, 'white');
+    this.air = this.loop(pink, 'bandpass', 500, .5); this.hiss = this.loop(white, 'highpass', 3200, .4); this.buffet = this.loop(brown, 'lowpass', 140, .7); this.breeze = this.loop(pink, 'bandpass', 260, .7);
+    this.tyres = this.loop(brown, 'lowpass', 260, .6); this.stones = this.loop(buf(2.5, d => { for (let k = 0; k < 420; k++) { const at = Math.random() * d.length | 0, g = Math.random() ** 3, f = 900 + 2600 * Math.random(); for (let i = 0; i < sr * .008; i++) d[(at + i) % d.length] += g * Math.sin(2 * Math.PI * f * i / sr) * Math.exp(-i / sr * 700); } }), 'highpass', 500, .5);
+    this.rain = this.loop(buf(3.5, d => { for (let k = 0; k < 5200; k++) { const at = Math.random() * d.length | 0, g = .2 + Math.random() ** 4, f = 1200 + 4200 * Math.random(); for (let i = 0; i < sr * .004; i++) d[(at + i) % d.length] += g * Math.sin(2 * Math.PI * f * i / sr) * Math.exp(-i / sr * 1300); } for (let i = 0; i < d.length; i++) d[i] += .10 * (Math.random() * 2 - 1); }), 'lowpass', 6000, .3);
+    // stall horn: a reed
+    this.reed = x.createOscillator(); this.reed.type = 'sawtooth'; this.reed.frequency.value = 440; const rf = x.createBiquadFilter(); rf.type = 'bandpass'; rf.frequency.value = 900; rf.Q.value = 1.2; this.horn = x.createGain(); this.horn.gain.value = 0; this.reed.connect(rf).connect(this.horn).connect(this.out); this.reed.start(); this.white = white; this.brown = brown; this.bird = 4;
+  }
+  loop(b, type = 'lowpass', f = 20000, q = .5) { const x = this.x, s = x.createBufferSource(), g = x.createGain(), k = x.createBiquadFilter(); s.buffer = b; s.loop = true; k.type = type; k.frequency.value = f; k.Q.value = q; g.gain.value = 0; s.connect(k).connect(g).connect(this.out); s.start(0, Math.random() * b.duration); return {s, g, k}; }
+  set(l, gain, freq, rate) { const t = this.x.currentTime; l.g.gain.setTargetAtTime(Math.max(0, gain), t, .06); if (freq) l.k.frequency.setTargetAtTime(freq, t, .08); if (rate) l.s.playbackRate.setTargetAtTime(rate, t, .05); }
+  hit(b, f, gain, time, type = 'lowpass') { const x = this.x, s = x.createBufferSource(), g = x.createGain(), k = x.createBiquadFilter(), t = x.currentTime; s.buffer = b; k.type = type; k.frequency.value = f; k.Q.value = type === 'bandpass' ? 6 : .7; g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.001, t + time); s.connect(k).connect(g).connect(this.out); s.start(t, Math.random()); s.stop(t + time); }
+  chirp() { const x = this.x, t = x.currentTime, f = 2600 + 1800 * Math.random(); for (let i = 0, n = 2 + Math.random() * 4 | 0; i < n; i++) { const o = x.createOscillator(), g = x.createGain(), a = t + i * .13; o.frequency.setValueAtTime(f, a); o.frequency.exponentialRampToValueAtTime(f * (1.25 - .5 * Math.random()), a + .08); g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(.035, a + .015); g.gain.linearRampToValueAtTime(0, a + .09); o.connect(g).connect(this.out); o.start(a); o.stop(a + .1); } }
+  touch(sink, surface, kt) { this.hit(this.brown, 170, clamp(.35 + .35 * sink, 0, 1.4), .35); if (surface === 'paved' && kt > 15) this.hit(this.white, 1500, .35, .22, 'bandpass'); }
+  crash() { this.hit(this.brown, 300, 1.6, 1.1); this.hit(this.white, 900, .6, .7); }
+  clunk() { this.hit(this.brown, 420, .5, .14); }
+  frame(p, o, dt) {                                           // o: on, inside, distance, closing speed away in m/s, wet, volume
+    const live = o.on && !o.paused && !p.crash; this.out.gain.setTargetAtTime(o.on ? (p.crash ? .35 : o.paused ? 0 : 1) * o.volume : 0, this.x.currentTime, .08); if (!o.on) return;
+    const n = p.turns / 2400, load = p.rpm, away = clamp(343 / (343 + o.away), .75, 1.35), near = o.inside ? 1 : clamp(14 / Math.max(10, o.distance), 0, 1.2), far = o.inside ? 1500 : clamp(9000 * near + 500, 500, 9000), run = p.fuel > 0 && !p.crash ? 1 : 0, V = p.V, q = (V / 45) ** 2;
+    this.set(this.engine, run * near * (.20 + .55 * load), Math.min(far, 420 + 2600 * load), Math.max(.2, n) * away); this.set(this.valves, run * near * (o.inside ? .05 : .035), far, Math.max(.2, n) * away); this.set(this.blades, run * near * (.05 + .50 * load) * n * n, Math.min(far, 500 + 1500 * load), Math.max(.2, n) * away);
+    const wind = Math.hypot(p.wind[0], p.wind[2]), quiet = o.inside ? 1 : .45 * near + .05; this.set(this.air, live * quiet * .55 * q, 260 + 15 * V * (1 + Math.abs(p.be) * 2)); this.set(this.hiss, live * quiet * .06 * q * q); this.set(this.buffet, live * quiet * (.9 * p.flap / 40 * q + (V > 14 && !p.onGround ? clamp(1 - (p.stall - p.al) / .10, 0, 1) : 0) + .06 * Math.abs(p.gforce - 1)), 90 + 70 * q);
+    const gust = 1 + .5 * Math.sin(p.t * .7) + .35 * Math.sin(p.t * 1.9 + 1); this.set(this.breeze, live * (o.inside ? .3 : 1) * clamp((wind * gust / 14) ** 1.4, 0, .9), 180 + 28 * wind); this.set(this.rain, live * (o.wet ? (o.inside ? .30 + .30 * Math.min(1.5, q) : .20) : 0), o.inside ? 2600 : 6500);
+    const gs = Math.hypot(p.v[0], p.v[2]), roll = (p.contact & 3) && gs > .5 ? Math.min(1, gs / 20) : 0, rough = {'paved': .25, 'short grass': .5, 'long grass': .6, 'gravel': .8, 'rough dirt track': 1, 'firm sand': .4, 'soft wet ground': .6, 'soft sand': .5}[p.surface] || .5; this.set(this.tyres, live * near * roll * rough * .9, 120 + 14 * gs, .6 + gs / 30); this.set(this.stones, live * near * roll * (p.surface === 'gravel' ? .5 : p.surface === 'rough dirt track' ? .18 : 0), 700, .6 + gs / 25);
+    const margin = (p.stall - p.al) * 57.3; this.horn.gain.setTargetAtTime(live && !p.onGround && V > 9 && margin < 4 ? .13 * (o.inside ? 1 : .4) : 0, this.x.currentTime, .03);
+    if (live && !o.wet && p.agl < 40 && wind < 6 && (this.bird -= dt) < 0) { this.bird = 2 + 7 * Math.random(); if (p.turns < 1300) this.chirp(); }
+  }
+}
+root.X1Sound = Sound;
+})(window);

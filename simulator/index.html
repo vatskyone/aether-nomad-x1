@@ -10,9 +10,10 @@
 :root{color-scheme:dark;--coal:#17191b;--panel:rgba(20,22,24,.86);--line:#3b4043;--ink:#f4f1ea;--soft:#b9bdbd;--red:#e2362b;--good:#8fd08a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--coal);color:var(--ink);font:16px/1.4 "Saira Semi Condensed","Arial Narrow",Arial,sans-serif}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 button,select,input{font:inherit;color:inherit}
 button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#2a2e31;cursor:pointer}
+#top button[aria-pressed=true]{background:#4c5356;border-color:#8b9296}
 button:hover{background:#363b3f}button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 h1{font-size:20px;line-height:1.1;margin:0;font-weight:700}
@@ -26,6 +27,9 @@ h1{font-size:20px;line-height:1.1;margin:0;font-weight:700}
 #presets{scroll-margin-top:70px}
 #facts{align-self:flex-end;margin-right:12px;font-size:14px;text-align:right;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums}
 #msg{position:fixed;left:50%;top:32%;transform:translateX(-50%);max-width:min(520px,92vw);padding:12px 18px;background:var(--panel);border-left:0;border-radius:8px;font-size:18px;text-align:center;display:none}
+#dials{position:fixed;height:auto;left:50%;transform:translateX(-50%);bottom:12px;width:min(540px,calc(100vw - 510px));aspect-ratio:5/2;display:none;pointer-events:none}body.dials #dials{display:block}
+@media(max-width:1000px){#dials{bottom:256px;width:min(96vw,560px)}body.dials #facts{display:none}}
+@media(min-width:721px) and (max-width:1000px),(max-height:620px) and (min-width:721px){#dials{bottom:auto;top:112px;width:min(96vw,900px);aspect-ratio:10/1}body.dials #gauges{display:none}}
 #msg.on{display:block}
 #pad{position:fixed;left:14px;bottom:14px;width:150px;height:150px;border-radius:12px;background:var(--panel);border:1px solid var(--line);touch-action:none}
 #pad i{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--red);left:50%;top:50%;pointer-events:none}
@@ -42,16 +46,17 @@ select{width:100%;min-height:44px;background:#2a2e31;border:1px solid var(--line
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:4px 6px 4px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 .scroll{overflow-x:auto}kbd{background:#2a2e31;border:1px solid var(--line);border-radius:4px;padding:0 6px}
 #bar{position:sticky;top:-16px;margin:-16px -16px 0;padding:8px 16px;background:#1c1f21;display:flex;justify-content:space-between;align-items:center;z-index:1;border-bottom:1px solid var(--line)}#bar h2{margin:0}
-@media(max-width:720px){#gauges b{font-size:19px}#gauges div{padding:4px 9px}#top h1{flex-basis:100%}#pad{width:128px;height:128px}#feet{bottom:150px}#feet button{width:61px}#levers{width:calc(100vw - 168px)}#top button{padding:0 9px}}
+@media(max-width:720px){#gauges b{font-size:19px}#gauges div{padding:4px 9px}#top h1{flex-basis:100%;font-size:17px}#top{gap:5px;padding:6px 6px 0}#top button{font-size:14px;padding:0 8px}#pad{width:128px;height:128px}#feet{bottom:150px}#feet button{width:61px}#levers{width:calc(100vw - 168px)}#top button{padding:0 9px}}
 @media(max-height:560px){#facts{display:none}#feet{left:172px;bottom:14px}}
 </style>
 </head>
 <body>
 <canvas id="view" aria-label="View of the aircraft and the landscape"></canvas>
 <div id="hud"><div id="top"><h1>Portage flight simulator</h1>
-<button id="bPause" aria-pressed="false">Pause</button><button id="bCam">View: behind</button><button id="bReset">Restart</button><button id="bFinal">Start on approach</button><button id="bSetup" aria-expanded="false">Aircraft and weather</button></div>
-<div id="gauges"><div id="gS"><b>0</b><span>speed, kt</span></div><div><b id="gA">0</b><span>height, m</span></div><div><b id="gC">0</b><span>climb, m/s</span></div><div><b id="gH">0</b><span>heading</span></div><div id="gW"><b>0</b><span>wing angle left</span></div></div>
+<button id="bPause" aria-pressed="false">Pause</button><button id="bCam">View: behind</button><button id="bReset">Restart</button><button id="bFinal">Start on approach</button><button id="bDials" aria-pressed="true">Instruments</button><button id="bSound" aria-pressed="true">Sound on</button><button id="bSetup" aria-expanded="false">Aircraft and weather</button></div>
+<div id="gauges"><div id="gS"><b>0</b><span>speed, kt</span></div><div><b id="gA">0</b><span>height, m</span></div><div><b id="gC">0</b><span>climb, m/s</span></div><div><b id="gH">0</b><span>heading</span></div><div id="gW"><b>0</b><span>load, g</span></div></div>
 <div id="facts"></div></div><div id="msg" role="status"></div>
+<canvas id="dials" role="img" aria-label="Instruments: speed, horizon, height, climb, heading, load in g, engine speed, inlet pressure, fuel flow, fuel and stall margin"></canvas>
 <div id="feet"><button id="rL" aria-label="Rudder left">Left foot</button><button id="rR" aria-label="Rudder right">Right foot</button></div>
 <div id="pad" aria-label="Control stick"><em>nose down</em><i></i><em>nose up</em></div>
 <div id="levers">
@@ -64,12 +69,15 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 <h2>Where you start</h2><label for="strip">Strip</label><select id="strip"></select>
 <label for="elev" style="margin-top:8px">Height of the valley <output id="oE"></output></label><input id="elev" type="range" min="0" max="3000" step="100" value="0">
 <h2>Weather</h2><div class="row" id="presets"></div><div id="wx"></div>
-<h2>Handling</h2><div class="row"><button id="bEasy" aria-pressed="true">Easy: helps you</button><button id="bSound" aria-pressed="false">Engine sound</button></div>
+<h2>Handling</h2><div class="row"><button id="bEasy" aria-pressed="true">Easy: helps you</button></div>
 <p>Easy handling holds the nose where you leave it, levels the wings and keeps you away from the stall. Switch it off to fly the bare aircraft, which is much harder.</p>
+<h2>Sound</h2><label for="volume">Loudness <output id="volumeo"></output></label><input id="volume" type="range" min="0" max="1" step="0.05">
+<p>The sounds are made live from the flight itself: engine speed, propeller, airspeed, flaps, wind, rain, ground and stall horn. They are not recordings of a real aircraft.</p>
 <h2>Your take-offs and landings</h2><div class="scroll"><table id="log"></table></div><div class="row" style="margin-top:8px"><button id="bClear">Clear the list</button></div>
-<h2>Keys</h2><p><kbd>↑</kbd> <kbd>↓</kbd> nose down, nose up. <kbd>←</kbd> <kbd>→</kbd> bank. <kbd>A</kbd> <kbd>D</kbd> feet. <kbd>W</kbd> <kbd>S</kbd> engine. <kbd>F</kbd> <kbd>R</kbd> flaps down, up. <kbd>B</kbd> hold to brake, <kbd>Space</kbd> brakes on or off. <kbd>T</kbd> tail wheel. <kbd>C</kbd> view. <kbd>P</kbd> pause.</p>
+<h2>Keys</h2><p><kbd>↑</kbd> <kbd>↓</kbd> nose down, nose up. <kbd>←</kbd> <kbd>→</kbd> bank. <kbd>A</kbd> <kbd>D</kbd> feet. <kbd>W</kbd> <kbd>S</kbd> engine. <kbd>F</kbd> <kbd>R</kbd> flaps down, up. <kbd>B</kbd> hold to brake, <kbd>Space</kbd> brakes on or off. <kbd>T</kbd> tail wheel. <kbd>C</kbd> view. <kbd>I</kbd> instruments. <kbd>M</kbd> sound. <kbd>P</kbd> pause.</p>
 <h2>First flight</h2><p>Flaps 20, engine to 100, brakes off. At about 20 kt push gently so the tail rises. At about 45 kt pull gently. Climb at about 60 kt and raise the flaps. To land, use flaps 40 and about 50 kt, cut the engine close to the ground, and pull slowly until the wheels touch.</p>
+<h2>The load meter</h2><p>1 g is level flight. Tight turns and hard pulls raise it. The aircraft is planned for 3.8 g up and 1.5 g down. The thin yellow needles keep the highest and lowest values of the flight. Beyond 5.7 g the simulator breaks the wing.</p>
 <h2>What this is</h2><p>The engine, drag, lift and ground figures come from the project's own estimates. How it turns, bounces and reacts to gusts is a simplified guess. Good for comparing versions and learning the ideas. Not for flight training, and no proof of how the real aircraft would fly.</p>
 </aside>
-<script src="versions.js"></script><script src="physics.js"></script><script src="world.js"></script><script src="app.js"></script>
+<script src="versions.js"></script><script src="physics.js"></script><script src="model.js"></script><script src="world.js"></script><script src="sound.js"></script><script src="gauges.js"></script><script src="app.js"></script>
 </body></html>

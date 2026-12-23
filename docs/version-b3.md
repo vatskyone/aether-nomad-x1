@@ -4,30 +4,59 @@ Portage, version B3, 23 December 2026. It starts from [B2 in the plan](PLAN.md) 
 
 ## The result
 
-**B3 meets all its limits in about 76 cases of 100. B2 managed 41, and we want 80 before anyone cuts metal.** With an automatic propeller it reaches 94. If only half of the savings below come true, it is 63.
+**B3 meets all its limits in about 88 cases of 100. B2 managed 41, and we want 80 before anyone cuts metal.** The automatic propeller is now part of B3. If only half of the savings below come true, it is 68, so the weight still has to be watched.
 
 | Version | Empty | Meets all limits, of 100 |
 |---|---|---|
 | B2 | 621 kg | 41 |
-| B3, if only half of the savings work | 606 kg | 63 |
-| B3 | 590 kg | 76 |
-| B3 with 20 kg less in bags | 590 kg | 78 |
-| B3 with an automatic propeller | 601 kg | 94 |
-| Both | 601 kg | 99 |
+| B3 | 609 kg | 88 |
+| B3 with a light propeller, 22 kg | 601 kg | 94 |
+| B3 with a heavy propeller, 37 kg | 617 kg | 80 |
+| B3, if only half of the savings work | 624 kg | 68 |
+| B3 with 20 kg less in bags | 609 kg | 96 |
+| B3 with a simple propeller | 590 kg | 77 |
 
-| Best estimate at 900 kg | B2 | B3 | B3, automatic propeller | Must | B3's chance |
+| Best estimate at 900 kg | B2 | B3, simple propeller | B3 | Must | B3's chance |
 |---|---|---|---|---|---|
 | Take-off run, short grass | 148 m | 147 m | 120 m | 200 | 100 % |
-| Take-off run, soft sand | 201 m | 200 m | 150 m | 300 | 100 % |
+| Take-off run, soft sand | 201 m | 199 m | 150 m | 300 | 100 % |
 | Take-off over a 15 m obstacle, grass | 281 m | 278 m | 234 m | 330 | 100 % |
-| Take-off run on a hot mountain strip | 290 m | 287 m | 226 m | 300 | 78 % |
+| Take-off run on a hot mountain strip | 290 m | 287 m | 226 m | 300 | 100 % |
 | Climb at sea level | 4.2 m/s | 4.4 m/s | 5.4 m/s | 3 | 100 % |
 | Normal cruise | 107 kt | 111 kt | 113 kt | 100 | 100 % |
-| Fuel at 90 kt | 14.4 L/100 km | 13.4 L/100 km | 13.1 L/100 km | 15 | 98 % |
-| Useful load | 267 kg | 297 kg | 287 kg | 235 | 100 % |
-| Range with 180 kg of people and bags | 361 nm | 429 nm | 435 nm | 300 | 99 % |
+| Fuel at 90 kt | 14.4 L/100 km | 13.4 L/100 km | 13.1 L/100 km | 15 | 100 % |
+| Useful load | 267 kg | 298 kg | 278 kg | 235 | 97 % |
+| Range with 180 kg of people and bags | 361 nm | 430 nm | 426 nm | 300 | 88 % |
 
-The weak point is still the hot mountain strip: 2,000 m up and 20 °C warmer than normal. The automatic propeller is the best cure. Leave room for it from the start.
+The hot mountain strip, 2,000 m up and 20 °C warmer than normal, is no longer the weak point. Now it is range: with 180 kg of people and bags, a heavier aircraft can carry less fuel.
+
+## Automatic propeller
+
+**What it does.** The pilot sets an engine speed with a third lever. The propeller then changes its blade angle by itself to hold that speed: fine for take-off, coarse for cruise, like the gears of a car. On a hot mountain strip it saves about 60 m.
+
+**What to buy.** A propeller moved by engine oil, with a governor on the engine, 2.03 m (80 inches) across, approved by its maker for this exact engine.
+
+| Candidate | Weight | What we know |
+|---|---|---|
+| MT, three blades, wood core with composite skin | [27 kg](https://docs.google.com/document/d/1URyL2PCZB0wGfmRjFnM0Iks8Va-zV1fc/export?format=pdf) at 1.93 m | **First choice to ask.** Need a written weight, price and ground clearance for 2.03 m |
+| Hartzell, metal | up to [43 kg](https://hartzellprop.com/wp-content/uploads/Feb.-2021-Complete-TP-Catalog.pdf) for one three-blade model with steel hub | Tough and easy to service, but look for a lighter two-blade one |
+| Whirl Wind, two blades, 2.03 m | [20](https://whirlwindpropellers.com/aircraft/stol-constant-speed/) to [21 kg](https://www.whirlwindaviation.com/props/200400ACseries.asp) | Lightest, but the original maker [closed](https://whirlwindpropellers.com/aircraft/284-stol-constant-speed-seried/). Not without proof of support |
+| Electric ones, no oil needed | not found | Only if the engine cannot take an oil-driven one. [Slower to react](https://www.kitplanes.com/constant-speed-props/) |
+
+**B3 plans for 29 kg with governor, oil line and control,** instead of 12 kg for the simple one. That is heavier than first assumed. Buy nothing that brings the total above 37 kg: there the chance falls to 80.
+
+**It changes which engine to buy.** Not every used O-320 can take one. [Lycoming's instruction](https://www.lycoming.com/sites/default/files/attachments/Conversion%2520from%2520Constant%2520Speed%2520to%2520Fixed%2520Pitch%2520Propeller%2520and%2520Vice%2520Versa.pdf) says some crankshafts can never be converted. Before paying for an engine:
+
+1. Get the full model name and serial number, and check them with Lycoming. The O-320-D1A is on its list. The [E2D](https://www.lycoming.com/sites/default/files/attachments/O-320-E2D%2520%2526-E3D%2520Parts%2520Catalog%2520PC-203-6.pdf) is made without provision for such a propeller: avoid it.
+2. See the drive for the governor and the oil passage to the front bearing.
+3. Have the inside front of the crankshaft looked at for rust and machining.
+4. Ask the propeller maker in writing about this engine, its pistons and its ignition. Some combinations have forbidden engine speeds because of vibration.
+
+**Balance.** The weight sits at the very nose. Moving the 4 kg battery behind the cabin brings the balance back: the smallest stability margin is 10 %, and the aircraft stays hard enough to tip on its nose.
+
+**Money.** The propeller costs about 9,000 to 18,000 dollars more than the simple one, most likely 12,000. [Governors](https://aircraftspruce.com/catalog/appages/pcu5000governors1.php) alone cost about 3,100 to 6,100. With 15 % for surprises, the normal build rises from about 124,000 to about 138,000 dollars, and the thrifty one from 92,000 to about 102,000. **That is just above the target of 100,000.** Dropping back to the simple one stays possible until the engine is bought.
+
+**What can go wrong.** If oil pressure is lost, this kind of propeller normally goes to fine pitch and the engine can overspeed: pull the power back, slow down, land. It also needs an overhaul every few years, even when it flies little.
 
 ## Where the weight goes
 
@@ -73,7 +102,7 @@ The cabin now ends behind the wing, and the tail behind it is slim. The sleeping
 
 **The fin had to grow.** Checking how strongly the aircraft points itself into the wind showed that B2's fin was too small. Per radian, by the same simple method: Cessna 172 0.050, B2 0.025, B3 0.061, B3 on floats 0.047. The aim is 0.050. The fin and rudder grow from 1.7 to 2.4 m². On floats a small extra fin of about 0.1 m² under the tail is needed, which is [common on floatplanes](https://www.kitplanes.com/design-process-strakes-and-ventral-fins/).
 
-**Balance on floats works on paper.** The smallest stability margin falls from 8.2 to 5.6 %, and we want at least 5.
+**Balance on floats works on paper.** The smallest stability margin falls from 10.1 to 7.6 %, and we want at least 5.
 
 ## Wing section
 
@@ -105,10 +134,13 @@ The folder [`simulator`](../simulator) holds a small flight simulator that runs 
 
 A test pilot in the code flies each version. Take-off runs agree with this model within 15 to 25 %, climb within 5 %, landing runs within 30 %. How it turns, bounces and reacts to gusts is a simplified guess. It is for comparing versions, not for flight training.
 
+It draws the parts of the 3D model, with moving flaps, tail, wheel arms and tail wheel. Version B2 is still a simple sketch. Ten instruments include a load meter: 3.8 g is the plan's limit. The sounds are calculated from the flight and are not recordings.
+
 ## What B3 still needs
 
+1. **The detailed 3D model:** every part drawn precisely and joined as in reality, with bolts, joints, steel frame, wing frame, engine, fuel tanks and reserve, pipes and cables. The paint closer to the reference picture, with better materials and light.
 1. The cabin mock-up, now with the two-part doors.
 2. A way out when upside down.
 3. An engineer's look at the cage around the doors.
-4. Real weights for tyres, seats and starter.
+4. Real weights for propeller, tyres, seats and starter.
 5. An airflow view of the cabin's rear end, where the slim tail begins.

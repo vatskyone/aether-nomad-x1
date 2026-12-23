@@ -48,6 +48,10 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-43 | 2026-12-23 | Fin and rudder of 2.4 m² instead of 1.7 | Proposed | B2's was too small | Scale model flights |
 | D-44 | 2026-12-23 | Small doors cover the folded tail wheel, pushed open by the wheel | Proposed | Owner's request. Less drag, less mud | Jams on the test rig |
 | D-45 | 2026-12-23 | A flight simulator for comparing versions | **Decided** | Owner's request | none |
+| D-46 | 2026-12-23 | Automatic propeller from the start, moved by engine oil, 2.03 m. Changes D-34. | **Decided** | Owner's choice. Hot mountain run 60 m shorter; 88 of 100 cases instead of 77, even at 29 kg | Installed weight above 37 kg, no suitable engine |
+| D-47 | 2026-12-23 | Only an engine that can take that propeller, checked by model, serial number and crankshaft | Proposed | Some O-320 can never be converted | none |
+| D-48 | 2026-12-23 | Battery of 4 kg moves behind the cabin | Proposed | Balances the heavier nose | Weighing |
+| D-49 | 2026-12-23 | Next round: detailed 3D model with frame, joints, bolts, engine, tanks, pipes, cables, and paint closer to the reference picture | **Decided** | Owner's request | none |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

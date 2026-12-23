@@ -45,7 +45,7 @@ class Plane {
       wind: 0, windFrom: 0, gust: 0, wet: false, easy: true, seed: 5}, o);
     this.fuel = this.o.fuel; this.c = {stick: 0, roll: 0, rudder: 0, throttle: 0, flap: 0, brake: 0, tailDown: true, trim: 0};
     this.flap = 0; this.tail = 1; this.tailPart = 1; this.rpm = 0; this.t = 0; this.gustV = [0, 0, 0]; this.rnd = this.o.seed; this.ev = []; this.wasAir = false; this.crash = null; this.assist = {theta: null, hdg: null, i: 0};
-    Object.assign(this, {V: 0, agl: 0, al: 0, be: 0, stall: .22, cl: 0, thrustN: 0, gforce: 1, wind: [0, 0, 0], ias: 0, onGround: true, contact: 7, compress: [0, 0, 0], lph: 0, power: 0, surface: 'short grass', dt: 1 / 240, moved: {stick: 0, roll: 0, rudder: 0}});
+    Object.assign(this, {V: 0, agl: 0, al: 0, be: 0, stall: .22, cl: 0, thrustN: 0, gforce: 1, wind: [0, 0, 0], ias: 0, onGround: true, contact: 7, compress: [0, 0, 0], lph: 0, power: 0, surface: 'short grass', dt: 1 / 240, moved: {stick: 0, roll: 0, rudder: 0}, turns: 750, inlet: 12, load: 1, gMax: 1, gMin: 1});
     this.place(0, 0, 0);
   }
   random() { this.rnd = (this.rnd * 16807) % 2147483647; return this.rnd / 2147483647; }
@@ -149,6 +149,11 @@ class Plane {
     const [q0, q1, q2, q3] = this.q, [p, y, z] = this.w, h = dt / 2, q = [q0 - h * (q1 * p + q2 * y + q3 * z), q1 + h * (q0 * p + q2 * z - q3 * y), q2 + h * (q0 * y - q1 * z + q3 * p), q3 + h * (q0 * z + q1 * y - q2 * p)], n = Math.hypot(...q);
     this.q = q.map(e => e / n); this.matrix();
     Object.assign(this, {V, al, be, agl, stall: P.stall, cl: P.cl, thrustN: T, gforce: (L + load) / (m * G), wind, ias: V * Math.sqrt(this.rho / RHO0)});
+    // instruments: a simple estimate of engine speed and inlet pressure, for display and sound only
+    const part = Math.cbrt(Math.max(0, this.rpm)), full = 2700, turns = this.rpm < .02 ? (this.fuel > 0 ? 750 : 0) : a.auto ? Math.min(c.throttle > .85 ? full : 2450, full * 1.12 * part * (.88 + .12 * Math.min(1, V / 40))) : full * part * (.82 + .18 * Math.min(1, V / 58));
+    this.turns += (Math.max(this.fuel > 0 ? 750 : 0, turns) - this.turns) * Math.min(1, 3 * dt);
+    this.inlet = 29.92 * this.rho / RHO0 * (this.rpm < .02 ? .38 : .42 + .55 * this.rpm);
+    this.load = L / (m * G); if (this.wasAir && this.airT > .5) { this.gMax = Math.max(this.gMax, this.load); this.gMin = Math.min(this.gMin, this.load); if (this.load > 5.7 || this.load < -2.25) this.crash = 'The wing would break at ' + this.load.toFixed(1) + ' g. It is planned for 3.8, with a safety factor of 1.5.'; }
     this.watch(dt, vsink, g);
   }
   watch(dt, sink, g) {

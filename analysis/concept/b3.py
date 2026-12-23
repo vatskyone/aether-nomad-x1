@@ -26,9 +26,17 @@ CL_CLEAN = 1.45          # NACA 4415 at Reynolds number 3 million reaches 1.42 i
 
 S_V = 2.4                # fin and rudder, m2; B2 had 1.7
 EMPTY = b2.EMPTY + b2.GROWTH * sum(kg for _, kg in MASS)
-AIRCRAFT = replace(b2.AIRCRAFT, name="X1 version B3", f0=b2.AIRCRAFT.f0 + sum(f for _, f in DRAG), cl_clean=CL_CLEAN)
-AUTO = replace(AIRCRAFT, prop=Propeller(b2.PROP_D, True, 0.97))
-AUTO_KG = 10 * b2.GROWTH
+SIMPLE = replace(b2.AIRCRAFT, name="Portage B3, simple propeller", f0=b2.AIRCRAFT.f0 + sum(f for _, f in DRAG), cl_clean=CL_CLEAN)
+# The automatic propeller is part of B3 (decision D-46). Weight in kg, installed, against the simple one of 12 kg.
+# Published: MT three-blade 59 lb (27 kg); Whirl Wind two-blade of 80 inch 47 lb (21 kg), maker closed. Governor, oil line and control: about 2 kg (own estimate).
+PROPELLER_KG = dict(simple=12.0, planned=29.0, light=22.0, heavy=37.0)
+SIMPLE_EMPTY = EMPTY
+extra = lambda kind: b2.GROWTH * (PROPELLER_KG[kind] - PROPELLER_KG["simple"])
+AIRCRAFT = replace(SIMPLE, name="Portage B3", prop=Propeller(b2.PROP_D, True, 0.97))
+EMPTY = SIMPLE_EMPTY + extra("planned")
+BATTERY_X = 4.30         # the 4 kg battery moves behind the cabin to balance the propeller
+# extra cost of the propeller, USD: low, likely, high. Propeller 8,500 to 16,000, governor 3,100 to 6,100, control and gauge; minus the simple one
+PROP_COST = dict(low=9000, likely=12000, high=18000)
 
 # ---------------------------------------------------------------- wing section: read from the charts of NACA TR 824, pages 142 and 147
 SECTIONS = {"NACA 4415": dict(reynolds=3.0e6, cl_max=1.42, cl_after=1.30, cl_rough=1.28, cd_cruise=0.0075, cm=-0.10),
@@ -67,7 +75,7 @@ def stability() -> dict:
     x1 = lambda s_v, side=SIDE_B3, **k: yaw(s_v, arm, body_volume(side), s, b, **k)
     pair = 2 * FLOAT_L / 1000
     pitch_loss = 2 * 0.90 * pair / (s * b2.CHORD) / (0.9 * lift_slope(b * b / s))      # floats move the neutral point forward, in chords
-    worst = min(x["static_margin_pct"] for x in b2.balance()["loads"].values())
+    worst = min(x["static_margin_pct"] for x in balance().values())
     belly = 0.0
     while x1(S_V, floats=pair, belly_fin=belly) < 0.050:
         belly += 0.01
@@ -83,11 +91,29 @@ def stability() -> dict:
                 roll_gm=2 * area * (gap / 2) ** 2 / (2 * afloat) - lift_cg, pitch_gm=2 * 0.7 * beam * wl**3 / 12 / (2 * afloat) - lift_cg)
 
 
+# where the changes sit: kg, x, z, in the order of MASS
+STATIONS = [(0.75, 1.3), (1.20, 1.3), (2.35, 1.2), (5.2, 1.5), (5.2, 1.5), (1.45, 1.5), (1.95, 0.4), (3.0, 0.8), (3.2, 1.5), (2.3, 1.5), (1.7, 0.6), (6.6, 2.2), (4.5, 1.3)]
+
+
+def balance(propeller_kg=PROPELLER_KG["planned"], battery_x=BATTERY_X) -> dict:
+    out, more = {}, propeller_kg - PROPELLER_KG["simple"]
+    empty = SIMPLE_EMPTY + b2.GROWTH * more
+    for name, (crew, bags, fuel) in b2.LOADINGS.items():
+        fuel = min(b2.TANK_L * b2.O320.fuel_density, b2.MTOW - empty - crew - bags) if fuel is None else fuel
+        items = [(b2.GROWTH * v, *b2.POSITIONS[k]) for k, v in b2.PARTS.items()] + [(b2.GROWTH * kg, *at) for (_, kg), at in zip(MASS, STATIONS)]
+        items += [(b2.GROWTH * more, 0.13, 1.33), (-4 * b2.GROWTH, 1.2, 1.3), (4 * b2.GROWTH, battery_x, 1.3), (crew, b2.SEAT_X, 1.25), (bags, b2.BAG_X, 1.05), (fuel, b2.WING_LE + 0.40 * b2.CHORD, 2.18)]
+        m = sum(i[0] for i in items)
+        x, z = (sum(i[0] * i[k] for i in items) / m for k in (1, 2))
+        out[name] = dict(static_margin_pct=100 * (b2.neutral_point() - (x - b2.WING_LE) / b2.CHORD), behind_wheels_deg=math.degrees(math.atan2(x - b2.MAIN_X, z)))
+    return out
+
+
 def cases(pool) -> list[dict]:
     kw = dict(payload=b2.REQ.payload, tank_l=b2.TANK_L, targets=b2.TARGETS, high=True, mtow=b2.MTOW)
-    half = replace(b2.AIRCRAFT, f0=0.5 * (b2.AIRCRAFT.f0 + AIRCRAFT.f0), cl_clean=CL_CLEAN)
-    rows = [("B2", b2.AIRCRAFT, b2.EMPTY, 180, 500), ("B3, if only half of the savings work", half, 0.5 * (b2.EMPTY + EMPTY), 180, 500), ("B3", AIRCRAFT, EMPTY, 180, 1500),
-            ("B3 with 20 kg less in bags", AIRCRAFT, EMPTY, 160, 500), ("B3 with an automatic propeller", AUTO, EMPTY + AUTO_KG, 180, 500), ("Both", AUTO, EMPTY + AUTO_KG, 160, 500)]
+    half = replace(AIRCRAFT, f0=0.5 * (b2.AIRCRAFT.f0 + AIRCRAFT.f0))
+    rows = [("B2", b2.AIRCRAFT, b2.EMPTY, 180, 500), ("B3", AIRCRAFT, EMPTY, 180, 1500), ("B3 with a light propeller, 22 kg", AIRCRAFT, SIMPLE_EMPTY + extra("light"), 180, 500),
+            ("B3 with a heavy propeller, 37 kg", AIRCRAFT, SIMPLE_EMPTY + extra("heavy"), 180, 500), ("B3, if only half of the savings work", half, 0.5 * (b2.EMPTY + SIMPLE_EMPTY) + extra("planned"), 180, 500),
+            ("B3 with 20 kg less in bags", AIRCRAFT, EMPTY, 160, 500), ("B3 with a simple propeller", SIMPLE, SIMPLE_EMPTY, 180, 500)]
     jobs = [pool.submit(spread, n, aircraft=a, empty=e, **(kw | dict(payload=p))) for _, a, e, p, n in rows]
     return [dict(name=r[0], empty=r[2], **j.result()) for r, j in zip(rows, jobs)]
 
@@ -105,10 +131,10 @@ def study(pool) -> dict:
     ac = AIRCRAFT
     rows = cases(pool)
     light = replace(ac, mtow=EMPTY + 90 + 22)
-    versions = [export("B2", b2.AIRCRAFT, b2.EMPTY, b2.S_V, SIDE_B2), export("B3", AIRCRAFT, EMPTY, S_V, SIDE_B3), export("B3, automatic propeller", AUTO, EMPTY + AUTO_KG, S_V, SIDE_B3)]
+    versions = [export("B2", b2.AIRCRAFT, b2.EMPTY, b2.S_V, SIDE_B2), export("B3", AIRCRAFT, EMPTY, S_V, SIDE_B3), export("B3, simple propeller", SIMPLE, SIMPLE_EMPTY, S_V, SIDE_B3)]
     refs = {}
-    for v, a in zip(versions, (b2.AIRCRAFT, AIRCRAFT, AUTO)):
+    for v, a in zip(versions, (b2.AIRCRAFT, AIRCRAFT, SIMPLE)):
         refs[v["name"]] = dict(stall_ld=stall_speed(a, a.cl_ld) / KT, stall_clean=stall_speed(a, a.cl_clean) / KT, grass=takeoff(a)["run"], sand=takeoff(a, "soft sand")["run"], hot=takeoff(a, h=2000, d_temp=20)["run"],
                                climb=climb_rate(a, 0, b2.MTOW, takeoff_power=True), kt75=speed_at_power(a, 0.75 * a.engine.p_mc, 2440, 0.95 * b2.MTOW) / KT, landing=landing(a)["run"])
     return dict(empty=EMPTY, body_volumes=[body_volume(SIDE_B2), body_volume(SIDE_B3)], f0=ac.f0, f0_b2=b2.AIRCRAFT.f0, mass=[dict(item=i, kg=k) for i, k in MASS], drag=[dict(item=i, m2=f) for i, f in DRAG], sections=SECTIONS, flap_check=FLAP_CHECK,
-                stability=stability(), cases=rows, light_grass=takeoff(light)["run"], cruise={v: cruise(ac, v * KT, 2440, 0.95 * b2.MTOW) for v in (80, 90, 100, 110)}, versions=versions, refs=refs)
+                stability=stability(), balance=balance(), balance_battery_front=balance(battery_x=1.2), propeller=dict(kg=PROPELLER_KG, cost=PROP_COST, simple_empty=SIMPLE_EMPTY), cases=rows, light_grass=takeoff(light)["run"], cruise={v: cruise(ac, v * KT, 2440, 0.95 * b2.MTOW) for v in (80, 90, 100, 110)}, versions=versions, refs=refs)
