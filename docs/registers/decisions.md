@@ -69,6 +69,7 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-64 | 2026-12-23 | Every tube joint is drawn with its weld seam, and every part must be held by a weld, bolt, bracket or clamp | **Decided**, drawn in B3 | Owner's choice | none |
 | D-65 | 2026-12-23 | One straight light bar, wings joined in the middle, longer exhaust that points to the tail | **Decided**, drawn in B3 and B3 Plus | Owner's choice | none |
 | D-66 | 2026-12-23 | Belly panel with a large work light that tilts by hand. Its rear edge stays open for cooling air | **Decided**, drawn in B3 and B3 Plus | Panel and light are the owner's choice. The opening keeps the engine cool | Cooling test needs a larger opening, or the light costs too much speed |
+| D-67 | 2026-12-23 | B3 Plus uses the same base kit as B3. Only the tanks and the wing bay around them differ. The cabin stays, no staggered seats | **Decided**, drawn | Owner's choice. One set of drawings and parts for both models | none |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

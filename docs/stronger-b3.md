@@ -1,6 +1,6 @@
 # Stronger B3 and long-range B3 Plus
 
-Portage, 23 December 2026. **The stronger B3 is drawn in 3D. The new B3 Plus is calculated, not drawn yet.** Every number is our own *estimate* from hand formulas. An engineer has to redo the strength work before anyone cuts wood.
+Portage, 23 December 2026. **The stronger B3 and the new B3 Plus are both drawn in 3D.** Every number is our own *estimate* from hand formulas. An engineer has to redo the strength work before anyone cuts wood.
 
 ## Two models from now on
 
@@ -101,7 +101,7 @@ Range at 90 kt, no wind, half an hour of fuel left:
 | Two people, no bags | 130 L, 545 nm | 260 L, 1131 nm |
 | Two people, 40 kg of bags | 130 L, 535 nm | 245 L, 1046 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 915 nm. With 15 kt of headwind it is about 871 nm. When all my guesses vary at random, the middle result is about 887 nm. So 1,000 nm is within reach, but not safe yet. These steps would add room, each for B3 Plus alone:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 915 nm. With 15 kt of headwind it is about 871 nm. When all my guesses vary at random, the middle result is about 887 nm. So 1,000 nm is within reach, but not safe yet. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
@@ -111,7 +111,7 @@ Range at 90 kt, no wind, half an hour of fuel left:
 | Lighter propeller, 22 kg | 1095 nm | 965 nm |
 | Staggered seats and lighter propeller together | 1152 nm | 1017 nm |
 
-I suggest **the staggered seats and the lighter propeller**, together with the later interior work. A longer wing does not help, because its weight costs more fuel than it saves.
+**B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The two rows with staggered seats need a different cabin and are not planned. They only show what the wide cabin costs. The lighter propeller bolts on like the present one and would suit both models. A longer wing does not help, because its weight costs more fuel than it saves.
 
 At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a relief break or a stop, and part of the comfort work.
 
@@ -132,6 +132,16 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 
 These parts add about 10 kg to the first estimate. The drawing gives an empty weight of 633 kg. The drag of the large light is not in the numbers on this page. My rough guess is 2 kt less speed.
 
+## B3 Plus is the same kit
+
+Frame, cabin, doors, seats, engine, propeller, struts, spars and landing gear are the same parts as on B3. Only these are different:
+
+- **Two tanks of 130 L** instead of 65 L.
+- **Thin plywood above and below each tank** keeps the wing square there, in place of one cross tube and its wires. It has cut-outs around the plates that hold the small helper struts.
+- **Other ribs beside the tank,** and the filler cap sits further out.
+
+Drawn, B3 Plus weighs 644 kg empty, 11 kg more than B3. In the 3D check no parts cut into each other, except the small tail doors if they are shut while the tail wheel is down. That is the same on B3. Every part is held by a weld, bolt, bracket or clamp.
+
 ## Not calculated yet
 
 Whether the opening in the belly panel is big enough to cool the engine in a slow climb. Weld seams.
@@ -141,6 +151,6 @@ Joints and bolts, wing twist, vibration, the cage around the wheel arms, fatigue
 ## Order of work
 
 1. Done: draw the stronger base model B3.
-2. Draw B3 Plus from it, with big tanks and the long-range changes.
+2. Done: draw B3 Plus from the same kit, with the big tanks.
 3. Have an engineer check the wing and the landing gear.
 4. Break test pieces: spruce with and without a carbon strip.

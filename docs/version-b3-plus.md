@@ -2,6 +2,8 @@
 
 Portage, 23 December 2026. **Proposed, and drawn as a detailed 3D model.** It is [B3](version-b3.md) with a few changes, compared with the aircraft closest to it. Everything is an *estimate* from our own calculation.
 
+> **Newer:** B3 Plus is now drawn on the [stronger B3 kit](stronger-b3.md), with the same cabin and only the tanks and their bay different. Weights and ranges on this page belong to the earlier, lighter version. Staggered seats are no longer planned.
+
 ## The result
 
 **B3 Plus lands shorter and slower than the Patrol, and flies further with light loads. The Patrol stays lighter, climbs better, cruises faster and flies further with full bags.** Take-off is about equal.
@@ -157,7 +159,7 @@ Each row is B3 Plus with one change. Range is with two people and 40 kg of bags.
 ## Ideas outside the box
 
 1. **Two sets of wheels.** Small ones for long trips, 29-inch ones for rough ground. It is the best single step for speed and range. **Never land on soft ground with the small ones.** A Patrol can do the same, so this is not a lead over it.
-2. **Staggered seats.** One seat 30 cm further back, so shoulders overlap and the cabin narrows from 116 to about 100 cm. It costs some of the flat bed. Cheap to try in the cabin mock-up.
+2. **Staggered seats.** One seat 30 cm further back, so shoulders overlap and the cabin narrows from 116 to about 100 cm. It costs some of the flat bed. **Not planned:** B3 Plus keeps the cabin of B3.
 3. **An aircraft in kits.** The second seat and bed panels come out in minutes for solo flights. The parachute could be made removable too, but leaving it at home is a safety decision, not a free gain.
 4. **Turbo engine.** A Rotax 916 is about 27 kg lighter with our margin and keeps its power at height. It gives the best hot mountain take-off here. But it climbs less at low level on continuous power, cruises slower, costs [about 50,000 dollars or more](https://flying411.com/blog/rotax-916-vs-io-360/360), and the light nose needs a new balance.
 5. **Cooling air that helps.** Exhaust pipes shaped to pull cooling air out of the cover allow smaller openings and less drag. Not calculated yet.
@@ -172,7 +174,7 @@ Each row is B3 Plus with one change. Range is with two people and 40 kg of bags.
 | The tanks replace a drag strut and wires | The wing must stay square without them | Plywood above and below, drawn. Strength and crash check by the engineer |
 | Longer flaps push the nose down harder | The tail must still lift the nose at landing | Tail check, then the scale model |
 | Engine cooling | Not calculated, and slow climbs are the worst case | Calculate it before the cover is final |
-| Wide cabin | The largest drag we chose ourselves | Staggered seats in the mock-up |
+| Wide cabin | The largest drag we chose ourselves | Accepted: B3 Plus keeps the cabin of B3 |
 | Way out when upside down | Doors that open upward may be blocked | Pull-out hinge pins or a second way out |
 | Cost | Ignition, tanks and flaps are not priced yet, and B3 is already at the edge of the budget | Written quotes before deciding |
 
@@ -180,5 +182,4 @@ Each row is B3 Plus with one change. Range is with two people and 40 kg of bags.
 
 1. Done: B3 Plus drawn with the 160 hp engine. A 180 hp engine is wider, [about 85 cm wide](https://pilotfriend.com/aero_engines/engine_specs/Lycoming%200%20360.htm), so the cover must be checked before choosing it.
 2. Go through the 3D model part by part and take out 20 kg.
-3. Try staggered seats in the cabin mock-up.
-4. Only then choose the 180 hp engine, if the weight is really gone.
+3. Only then choose the 180 hp engine, if the weight is really gone.
