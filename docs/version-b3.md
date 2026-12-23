@@ -4,35 +4,41 @@ Portage, version B3, 23 December 2026. It starts from [B2 in the plan](PLAN.md) 
 
 ## The result
 
-**B3 meets all its limits in about 88 cases of 100. B2 managed 41, and we want 80 before anyone cuts metal.** The automatic propeller is now part of B3. If only half of the savings below come true, it is 68, so the weight still has to be watched.
+**B3 meets all its limits in about 99 cases of 100. B2 managed 41, and we want 80 before anyone cuts metal.** The automatic propeller is now part of B3. If only half of the savings below come true, it is still 92.
 
-| Version | Empty | Meets all limits, of 100 |
-|---|---|---|
-| B2 | 621 kg | 41 |
-| B3 | 609 kg | 88 |
-| B3 with a light propeller, 22 kg | 601 kg | 94 |
-| B3 with a heavy propeller, 37 kg | 617 kg | 80 |
-| B3, if only half of the savings work | 624 kg | 68 |
-| B3 with 20 kg less in bags | 609 kg | 96 |
-| B3 with a simple propeller | 590 kg | 77 |
+**The full weight is now 930 kg instead of 900.** The wing was already sized for 940 kg, because of the float kit. Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier. The 30 kg are room in case it comes out heavier than planned. The price at full weight is about 6 m more take-off run on grass and 19 m more on the hot mountain strip.
 
-| Best estimate at 900 kg | B2 | B3, simple propeller | B3 | Must | B3's chance |
+The 99 only covers performance and useful load. It says nothing about strength, handling or cost.
+
+| Version | Empty | Full weight | Meets all limits, of 100 |
+|---|---|---|---|
+| B2 | 621 kg | 900 kg | 41 |
+| B3 | 609 kg | 930 kg | 99 |
+| B3 with a light propeller, 22 kg | 601 kg | 930 kg | 100 |
+| B3 with a heavy propeller, 37 kg | 617 kg | 930 kg | 98 |
+| B3, if only half of the savings work | 624 kg | 930 kg | 92 |
+| B3 with 20 kg less in bags | 609 kg | 930 kg | 100 |
+| B3 with a simple propeller | 590 kg | 900 kg | 77 |
+| B3 with a simple propeller, at 930 kg | 590 kg | 930 kg | 29 |
+| B3 at the earlier full weight of 900 kg | 609 kg | 900 kg | 89 |
+
+| Best estimate at full weight | B2, 900 kg | B3, simple propeller, 900 kg | B3, 930 kg | Must | B3's chance |
 |---|---|---|---|---|---|
-| Take-off run, short grass | 148 m | 147 m | 120 m | 200 | 100 % |
-| Take-off run, soft sand | 201 m | 199 m | 150 m | 300 | 100 % |
-| Take-off over a 15 m obstacle, grass | 281 m | 278 m | 234 m | 330 | 100 % |
-| Take-off run on a hot mountain strip | 290 m | 287 m | 226 m | 300 | 100 % |
-| Climb at sea level | 4.2 m/s | 4.4 m/s | 5.4 m/s | 3 | 100 % |
+| Take-off run, short grass | 148 m | 147 m | 128 m | 200 | 100 % |
+| Take-off run, soft sand | 201 m | 199 m | 165 m | 300 | 100 % |
+| Take-off over a 15 m obstacle, grass | 281 m | 278 m | 247 m | 330 | 100 % |
+| Take-off run on a hot mountain strip | 290 m | 287 m | 245 m | 300 | 100 % |
+| Climb at sea level | 4.2 m/s | 4.4 m/s | 5.2 m/s | 3 | 100 % |
 | Normal cruise | 107 kt | 111 kt | 113 kt | 100 | 100 % |
-| Fuel at 90 kt | 14.4 L/100 km | 13.4 L/100 km | 13.1 L/100 km | 15 | 100 % |
-| Useful load | 267 kg | 298 kg | 278 kg | 235 | 97 % |
-| Range with 180 kg of people and bags | 361 nm | 430 nm | 426 nm | 300 | 88 % |
+| Fuel at 90 kt | 14.4 L/100 km | 13.4 L/100 km | 13.2 L/100 km | 15 | 99 % |
+| Useful load | 267 kg | 298 kg | 308 kg | 235 | 100 % |
+| Range with 180 kg of people and bags | 361 nm | 430 nm | 441 nm | 300 | 100 % |
 
-The hot mountain strip, 2,000 m up and 20 °C warmer than normal, is no longer the weak point. Now it is range: with 180 kg of people and bags, a heavier aircraft can carry less fuel.
+The hot mountain strip, 2,000 m up and 20 °C warmer than normal, is no longer the weak point. At 900 kg the weak point was range. The extra 30 kg cure that, but only together with the automatic propeller.
 
 ## Automatic propeller
 
-**What it does.** The pilot sets an engine speed with a third lever. The propeller then changes its blade angle by itself to hold that speed: fine for take-off, coarse for cruise, like the gears of a car. On a hot mountain strip it saves about 60 m.
+**What it does.** The pilot sets an engine speed with a third lever. The propeller then changes its blade angle by itself to hold that speed: fine for take-off, coarse for cruise, like the gears of a car. At the same weight it saves about 60 m on a hot mountain strip.
 
 **What to buy.** A propeller moved by engine oil, with a governor on the engine, 2.03 m (80 inches) across, approved by its maker for this exact engine.
 
@@ -43,7 +49,7 @@ The hot mountain strip, 2,000 m up and 20 °C warmer than normal, is no longer t
 | Whirl Wind, two blades, 2.03 m | [20](https://whirlwindpropellers.com/aircraft/stol-constant-speed/) to [21 kg](https://www.whirlwindaviation.com/props/200400ACseries.asp) | Lightest, but the original maker [closed](https://whirlwindpropellers.com/aircraft/284-stol-constant-speed-seried/). Not without proof of support |
 | Electric ones, no oil needed | not found | Only if the engine cannot take an oil-driven one. [Slower to react](https://www.kitplanes.com/constant-speed-props/) |
 
-**B3 plans for 29 kg with governor, oil line and control,** instead of 12 kg for the simple one. That is heavier than first assumed. Buy nothing that brings the total above 37 kg: there the chance falls to 80.
+**B3 plans for 29 kg with governor, oil line and control,** instead of 12 kg for the simple one. That is heavier than first assumed. Buy nothing that brings the total above 37 kg: the calculation ends there. **With the simple propeller, 930 kg is too much:** the hot mountain run gets too long and only 29 cases of 100 pass. If we ever go back to it, the full weight goes back to 900 kg.
 
 **It changes which engine to buy.** Not every used O-320 can take one. [Lycoming's instruction](https://www.lycoming.com/sites/default/files/attachments/Conversion%2520from%2520Constant%2520Speed%2520to%2520Fixed%2520Pitch%2520Propeller%2520and%2520Vice%2520Versa.pdf) says some crankshafts can never be converted. Before paying for an engine:
 

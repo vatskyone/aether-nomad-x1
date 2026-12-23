@@ -18,7 +18,7 @@ def quotes(b):
     for key, label, unit, d in ROWS:
         yield f"| {label} | " + " | ".join(f"{c[key]['p50']:.{d}f}{unit}" for c in trio) + f" | {trio[2][key]['must']:g} | {100 * trio[2][key]['chance_must']:.0f} % |"
     for name, c in case.items():
-        yield f"| {name} | {c['empty']:.0f} kg | {100 * c['all_musts']:.0f} |"
+        yield f"| {name} | {c['empty']:.0f} kg | {c['mtow']:.0f} kg | {100 * c['all_musts']:.0f} |"
     yield f"smallest stability margin is {min(x['static_margin_pct'] for x in b['balance'].values()):.0f} %"
     for x in b["mass"]:
         yield f"| {x['item']} | {x['kg']:+.0f} kg |"
@@ -38,6 +38,13 @@ def test_page_quotes_b3(results):
 def test_heavy_propeller_keeps_the_balance(results):
     for name, x in results["b3"]["balance"].items():
         assert x["static_margin_pct"] > 5 and x["behind_wheels_deg"] > 16, name
+
+
+def test_weight_and_target(results):
+    b = results["b3"]
+    case = {c["name"]: c for c in b["cases"]}
+    assert case["B3"]["all_musts"] >= 0.90 and case["B3"]["mtow"] <= 940
+    assert case["B3 with a simple propeller"]["mtow"] == 900      # heavier, its hot mountain run is too long
 
 
 def test_fin_is_large_enough(results):
