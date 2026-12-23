@@ -22,11 +22,21 @@ function sync() {
   for (const e of document.querySelectorAll('[data-k]')) { e.value = st[e.dataset.k]; $(e.id + 'o').textContent = fmt[e.dataset.k](st[e.dataset.k]); }
   $('ver').value = st.ver; $('strip').value = st.strip; $('wet').setAttribute('aria-pressed', st.wet); $('bEasy').setAttribute('aria-pressed', st.easy); $('bSound').setAttribute('aria-pressed', st.sound); $('bSound').textContent = st.sound ? 'Sound on' : 'Sound off'; $('bDials').setAttribute('aria-pressed', st.dials); document.body.classList.toggle('dials', st.dials); $('bEasy').textContent = st.easy ? 'Easy: helps you' : 'Bare aircraft';
   const v = versions[st.ver], m = v.empty + st.people + st.bags + st.fuel * v.fuelDensity, r = refs[v.name];
-  $('verNote').textContent = `${v.engine}. Weighs ${m.toFixed(0)} kg now, ${v.mtow} allowed${m > v.mtow ? ': too heavy by ' + (m - v.mtow).toFixed(0) + ' kg' : ''}. Plan at full weight: ${r.grass.toFixed(0)} m of grass to take off, stall at ${r.stall_ld.toFixed(0)} kt with landing flaps.`;
+  $('verNote').textContent = `${v.engine}. Weighs ${m.toFixed(0)} kg now, ${v.mtow} allowed${m > v.mtow ? ': too heavy by ' + (m - v.mtow).toFixed(0) + ' kg' : ''}. Plan at full weight: ${r.grass.toFixed(0)} m of grass to take off, stall at ${r.stall_ld.toFixed(0)} kt with landing flaps, cruise ${r.kt75.toFixed(0)} kt true speed at 2,440 m.`;
   $('log').innerHTML = '<tr><th>What</th><th>Aircraft</th><th>Surface</th><th>Run</th><th>Weather</th></tr>' + (st.log.length ? st.log.map(l => `<tr>${l.map(c => '<td>' + String(c).replace(/[&<>"']/g, '') + '</td>').join('')}</tr>`).join('') : '<tr><td colspan="5">Nothing yet. Your first take-off will appear here.</td></tr>');
   save();
 }
-const levers = () => { const c = p.c; $('oT').textContent = Math.round(c.throttle * 100) + ' %'; $('thr').value = c.throttle * 100; $('oF').textContent = Math.round(c.flap) + '°'; $('flp').value = c.flap; $('oR').textContent = Math.round(c.trim * 100); $('trm').value = c.trim * 100; $('bBrake').setAttribute('aria-pressed', c.brake > 0); $('bTail').setAttribute('aria-pressed', c.tailDown); $('bTail').textContent = c.tailDown ? 'Tail wheel down' : 'Tail wheel folded'; };
+const levers = () => { const c = p.c; $('oT').textContent = Math.round(c.throttle * 100) + ' %'; $('thr').value = c.throttle * 100; $('oF').textContent = Math.round(c.flap) + '°'; $('flp').value = c.flap; $('oR').textContent = Math.round(c.trim * 100); $('trm').value = c.trim * 100; $('bBrake').setAttribute('aria-pressed', c.brake > 0); $('bTail').setAttribute('aria-pressed', c.tailDown); $('bTail').textContent = c.tailDown ? 'Tail wheel down' : 'Tail wheel folded'; $('bHold').setAttribute('aria-pressed', c.hold !== null); };
+function cruise() {
+  restart(false); const s = STRIPS[st.strip], h = s.hdg * D; p.place(s.x, s.z, h, Math.max(300, 2440 - st.elev), 55); Object.assign(p.c, {throttle: 1, flap: 0, brake: 0, tailDown: false, hold: p.x[1]}); p.flap = 0; p.tail = p.tailPart = 0; p.rpm = 1; levers();
+  say(st.easy ? 'Cruise at 2,440 m, height held for you. The plan expects ' + refs[versions[st.ver].name].kt75.toFixed(0) + ' kt true speed here.' : 'Cruise at 2,440 m. Holding the height needs Easy handling.', 9);
+}
+// says once per flight what keeps the aircraft slow
+function slow() {
+  const c = p.c; if (p.onGround || p.agl < 60 || c.throttle < .7) return;
+  if (!was.flap && p.V > 33 && c.flap > 0) { was.flap = true; say('The flaps are still at ' + Math.round(c.flap) + '. Raise them to 0 to go faster.'); }
+  else if (!was.fold && p.V > 42 && c.flap === 0 && c.tailDown) { was.fold = true; say('Fold the tail wheel for about 2 kt more.'); }
+}
 function restart(approach) {
   const v = versions[st.ver], s = STRIPS[st.strip], h = s.hdg * D; p = new Plane(v, {people: st.people, bags: st.bags, fuel: st.fuel, surfaceAt, heightAt, waterAt, seed: 1 + Math.floor(Math.random() * 1e6)}); weather();
   const far = approach ? s.len / 2 + 1500 : s.len / 2 - 12; p.place(s.x - Math.cos(h) * far, s.z - Math.sin(h) * far, h, approach ? 115 : 0, approach ? 28 : 0);
@@ -64,12 +74,12 @@ function inputs(dt) {
 function gauges() {
   $('gS').firstElementChild.textContent = p.V < 1.5 ? 0 : (p.ias / KT).toFixed(0); $('gA').textContent = Math.max(0, p.onGround ? 0 : p.agl).toFixed(p.agl < 10 ? 1 : 0); $('gC').textContent = Math.abs(p.v[1]) < .05 ? '0.0' : p.v[1].toFixed(1); $('gH').textContent = String(Math.round((p.hdg / D + 360) % 360)).padStart(3, '0');
   $('gW').firstElementChild.textContent = p.gforce.toFixed(1); $('gW').classList.toggle('warn', p.load > 3.8 || p.load < -1.5); $('gS').classList.toggle('warn', !p.onGround && p.V > 8 && p.stall - p.al < 4 * D);
-  $('facts').innerHTML = [`${versions[st.ver].name}`, p.onGround ? 'on ' + p.surface : 'flying', `engine ${p.power.toFixed(0)} kW at ${(Math.round(p.turns / 10) * 10)} rpm`, `${p.a.auto ? 'automatic' : 'simple'} propeller`, `fuel ${p.fuel.toFixed(0)} L, weight ${p.mass.toFixed(0)} kg`, `wind ${(Math.hypot(p.wind[0], p.wind[2]) / KT).toFixed(0)} kt`, !p.touch && p.onGround ? `run ${Math.hypot(p.x[0] - p.start[0], p.x[2] - p.start[1]).toFixed(0)} m` : ''].filter(Boolean).join('<br>');
+  $('facts').innerHTML = [`${versions[st.ver].name}`, p.onGround ? 'on ' + p.surface : 'flying', `engine ${p.power.toFixed(0)} kW at ${(Math.round(p.turns / 10) * 10)} rpm`, `${p.a.auto ? 'automatic' : 'simple'} propeller`, p.V > 8 ? `true speed ${(p.V / KT).toFixed(0)} kt` : '', `fuel ${p.fuel.toFixed(0)} L, weight ${p.mass.toFixed(0)} kg`, `wind ${(Math.hypot(p.wind[0], p.wind[2]) / KT).toFixed(0)} kt`, !p.touch && p.onGround ? `run ${Math.hypot(p.x[0] - p.start[0], p.x[2] - p.start[1]).toFixed(0)} m` : ''].filter(Boolean).join('<br>');
 }
 let last = 0, drawn = 0, acc = 0, over = false;
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-  if (!paused && !p.crash) { inputs(dt); acc += dt; while (acc > 0) { p.step(1 / 240); acc -= 1 / 240; } events(); over = false; }
+  if (!paused && !p.crash) { inputs(dt); acc += dt; while (acc > 0) { p.step(1 / 240); acc -= 1 / 240; } events(); slow(); over = false; }
   if (p.crash && !over) { over = true; sound?.crash(); say(p.crash + ' Press Restart to try again.', 1e9); }
   if (msgT > 0 && !paused && (msgT -= dt) <= 0) say('', 0);
   if (!was.g && p.gMax > 3.8) { was.g = true; say(`${p.gMax.toFixed(1)} g: more than the 3.8 the aircraft is planned for. A real one would need an inspection.`); }
@@ -82,7 +92,7 @@ function loop(now) {
 function wake() { if (!st.sound) return; try { sound ??= new window.X1Sound(); if (sound.x.state === 'suspended') sound.x.resume(); } catch (e) { sound = null; } }
 for (const t of ['pointerdown', 'keydown']) addEventListener(t, wake);
 document.addEventListener('visibilitychange', () => { if (sound) document.hidden ? sound.x.suspend() : sound.x.resume(); });
-const toggle = { bPause() { paused = !paused; $('bPause').setAttribute('aria-pressed', paused); }, bCam() { st.cam = (st.cam + 1) % 4; orbit = [0, .16]; eye = null; $('bCam').textContent = 'View: ' + CAMS[st.cam]; save(); }, bReset: () => restart(false), bFinal: () => restart(true),
+const toggle = { bPause() { paused = !paused; $('bPause').setAttribute('aria-pressed', paused); }, bCam() { st.cam = (st.cam + 1) % 4; orbit = [0, .16]; eye = null; $('bCam').textContent = 'View: ' + CAMS[st.cam]; save(); }, bReset: () => restart(false), bFinal: () => restart(true), bCruise: cruise, bHold() { const c = p.c; if (c.hold === null && !st.easy) return say('Holding the height needs Easy handling. It is under Aircraft and weather.'); if (c.hold === null && p.onGround) return say('Take off first, then hold the height.'); c.hold = c.hold === null ? p.x[1] : null; levers(); },
   bSetup() { const o = $('setup').classList.toggle('on'); $('bSetup').setAttribute('aria-expanded', o); }, close() { toggle.bSetup(); $('bSetup').focus(); }, bBrake() { p.c.brake = p.c.brake ? 0 : 1; levers(); }, bTail() { p.c.tailDown = !p.c.tailDown; levers(); }, bEasy() { st.easy = !st.easy; weather(); sync(); },
   wet() { st.wet = !st.wet; weather(); sync(); }, bClear() { st.log = []; sync(); }, bSound() { st.sound = !st.sound; wake(); sync(); }, bDials() { st.dials = !st.dials; sync(); } };
 for (const [id, fn] of Object.entries(toggle)) $(id).addEventListener('click', e => { fn(); if (e.detail) e.currentTarget.blur(); });
@@ -97,7 +107,7 @@ let drag = null; $('view').addEventListener('pointerdown', e => { drag = [e.clie
 addEventListener('keydown', e => {
   if (e.target.matches('select,input') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (k === ' ' && e.target.matches('button')) return; if (/^Arrow/.test(k) || k === ' ') e.preventDefault(); if (e.repeat && !/^Arrow|[adws]/.test(k)) return; keys[k] = true;
-  if (k === 'f') p.c.flap = Math.min(40, p.c.flap + 10); if (k === 'r') p.c.flap = Math.max(0, p.c.flap - 10); if (k === 't') p.c.tailDown = !p.c.tailDown; if (k === ' ') p.c.brake = p.c.brake ? 0 : 1; if (k === 'b') p.c.brake = 1; if (k === 'c') toggle.bCam(); if (k === 'p') toggle.bPause(); if (k === 'i') toggle.bDials(); if (k === 'm') toggle.bSound(); levers();
+  if (k === 'f') p.c.flap = Math.min(40, p.c.flap + 10); if (k === 'r') p.c.flap = Math.max(0, p.c.flap - 10); if (k === 't') p.c.tailDown = !p.c.tailDown; if (k === ' ') p.c.brake = p.c.brake ? 0 : 1; if (k === 'b') p.c.brake = 1; if (k === 'c') toggle.bCam(); if (k === 'p') toggle.bPause(); if (k === 'i') toggle.bDials(); if (k === 'm') toggle.bSound(); if (k === 'h') toggle.bHold(); levers();
 });
 addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[k] = false; if (k === 'b') { p.c.brake = 0; levers(); } }); addEventListener('blur', () => { keys = {}; });
 try { view = new View($('view')); dials = new window.X1Gauges($('dials')); restart(false); $('bCam').textContent = 'View: ' + CAMS[st.cam]; sync(); requestAnimationFrame(loop); window.portage = {get plane() { return p; }, get sound() { return sound; }, view, st, sync, restart, weather}; }

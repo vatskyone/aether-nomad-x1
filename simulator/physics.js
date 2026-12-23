@@ -43,7 +43,7 @@ class Plane {
   constructor(version, o = {}) {
     this.a = version; this.o = Object.assign({people: 140, bags: 40, fuel: 90, surfaceAt: () => 'short grass', heightAt: () => 0, waterAt: () => false, elevation: 0, dT: 0,
       wind: 0, windFrom: 0, gust: 0, wet: false, easy: true, seed: 5}, o);
-    this.fuel = this.o.fuel; this.c = {stick: 0, roll: 0, rudder: 0, throttle: 0, flap: 0, brake: 0, tailDown: true, trim: 0};
+    this.fuel = this.o.fuel; this.c = {stick: 0, roll: 0, rudder: 0, throttle: 0, flap: 0, brake: 0, tailDown: true, trim: 0, hold: null};
     this.flap = 0; this.tail = 1; this.tailPart = 1; this.rpm = 0; this.t = 0; this.gustV = [0, 0, 0]; this.rnd = this.o.seed; this.ev = []; this.wasAir = false; this.crash = null; this.assist = {theta: null, hdg: null, i: 0};
     Object.assign(this, {V: 0, agl: 0, al: 0, be: 0, stall: .22, cl: 0, thrustN: 0, gforce: 1, wind: [0, 0, 0], ias: 0, onGround: true, contact: 7, compress: [0, 0, 0], lph: 0, power: 0, surface: 'short grass', dt: 1 / 240, moved: {stick: 0, roll: 0, rudder: 0}, turns: 750, inlet: 12, load: 1, gMax: 1, gMin: 1});
     this.place(0, 0, 0);
@@ -86,6 +86,9 @@ class Plane {
       roll = clamp(roll - 3 * this.phi - .8 * this.w[0], -1, 1);
     } else {
       s.hdg = null; if (s.theta === null) s.theta = this.theta;
+      if (c.hold !== null && Math.abs(c.stick) < .03) {      // hold height: gentle climb or descent back to it; stick moves set a new height
+        const up = clamp(.12 * (c.hold - this.x[1]), -3, 3); stick = clamp(2.5 * (up - this.v[1]) / Math.max(20, this.V), -.4, .4);
+      } else if (c.hold !== null) c.hold = this.x[1] + 2 * this.v[1];
       s.theta = clamp(s.theta + stick * 14 * D * this.dt, -25 * D, 22 * D);
       s.theta = clamp(s.theta, this.theta - 8 * D, this.theta + 8 * D);
       let e = s.theta - this.theta; s.i = clamp(s.i + e * this.dt * 2.2, -.7, .7);

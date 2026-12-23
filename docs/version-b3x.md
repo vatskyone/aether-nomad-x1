@@ -69,3 +69,7 @@ The stability margin stays between 8 and 15 %, with the tall tail wheel leg coun
 - **The leg has to fit when folded.** A longer leg needs a longer opening in the slim tail. This decides whether it folds backwards or forwards.
 - **Lamps on the wing nose** disturb the air over the wing. They sit outside the propeller wind, and their shape needs care.
 - **Two-part doors** must still fold up under the wing with the new window shapes and struts.
+
+## In the flight simulator
+
+Once its 3D model is done, B3-X becomes a version to choose there, with its own shape, weight, drag and tall tail wheel leg.

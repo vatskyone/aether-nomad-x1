@@ -140,7 +140,7 @@ The folder [`simulator`](../simulator) holds a small flight simulator that runs 
 
 A test pilot in the code flies each version. Take-off runs agree with this model within 15 to 25 %, climb within 5 %, landing runs within 30 %. How it turns, bounces and reacts to gusts is a simplified guess. It is for comparing versions, not for flight training.
 
-It draws the parts of the 3D model, with moving flaps, tail, wheel arms and tail wheel. Version B2 is still a simple sketch. Ten instruments include a load meter: 3.8 g is the plan's limit. The sounds are calculated from the flight and are not recordings.
+It draws the parts of the 3D model, with moving flaps, tail, wheel arms and tail wheel. Version B2 is still a simple sketch. Ten instruments include a load meter: 3.8 g is the plan's limit. The needle of the speed dial shows the push of the air; the small number is the true speed, which the plan quotes. At 2,440 m, 114 kt true reads about 101 on the needle. A test keeps the simulator within 3 % of the plan's speed. The sounds are calculated from the flight and are not recordings.
 
 ## What B3 still needs
 

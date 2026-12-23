@@ -40,8 +40,15 @@ for (const v of versions) {
   p = land(v, {}); check('landing run, grass, m', p.touch && p.touch.run || 999, r.landing, .30); console.log('   touchdown', p.touch && p.touch.sink.toFixed(2), 'm/s', p.touch && p.touch.kt.toFixed(0), 'kt', p.crash || '');
   let good = 0, runs = 0; for (let s = 1; s <= 20; s++) { p = land(v, {wind: 5, windFrom: Math.PI / 2, gust: 2, seed: 977 * s}); if (p.touch && p.touch.done) { good++; runs += p.touch.run; } }
   bad += good < 19; console.log(good < 19 ? 'BAD' : 'ok ', 'gusty 10 kt crosswind:', good, 'of 20 landings fine, mean run', (runs / good).toFixed(0), 'm');
-  p = new Plane(v, full(v)); p.place(0, 0, 0, 1000, 50); p.c.throttle = .8; for (let t = 0; t < 240; t += dt) { p.c.stick = Math.max(-1, Math.min(1, .15 * (1000 - p.x[1]) - .8 * p.v[1])); p.step(dt); }
-  console.log('   level flight at', p.power.toFixed(0), 'kW:', (p.V / KT).toFixed(0), 'kt', p.crash || '');
+  // speed: hold a height with the engine at full, clean, tail wheel folded; the plan's cruise is the true speed at 2,440 m
+  const drag = (V, rho, m) => { const q = .5 * rho * V * V, cl = m * G / q / v.s; return q * v.s * (v.f0 / v.s + cl * cl * v.s / (Math.PI * v.b ** 2 * v.e)); };
+  for (const h of [100, 2440]) {
+    p = new Plane(v, full(v)); p.place(0, 0, 0, h, 31); Object.assign(p.c, {throttle: 1, tailDown: false, hold: h}); let t110 = 0;
+    for (let t = 0; t < 240; t += dt) { p.step(dt); if (!t110 && p.V / KT >= 110) t110 = t; }
+    const rho = density(p.x[1], 0), pw = v.pTo * 1000 * powerFactor(rho); let V = 80; while (thrust(pw, V, rho, v) < drag(V, rho, p.mass)) V -= .02;
+    check(`full engine at ${h} m, true kt`, p.V / KT, h === 2440 ? r.kt75 : V / KT, .03); check('   height held, m', p.x[1], h, .05);
+    console.log('   the needle shows', (p.ias / KT).toFixed(0), 'kt;', t110 ? '110 kt reached after ' + t110.toFixed(0) + ' s from 60 kt' : 'never reaches 110 kt');
+  }
   p = new Plane(v, {...full(v), easy: false}); p.place(0, 0, 0, 500, 40); p.c.throttle = .5; for (let t = 0; t < 60; t += dt) p.step(dt);
   if (p.crash || Math.abs(p.theta) > .5) { bad++; console.log('BAD hands-off flight without help', p.crash, p.theta); } else console.log('ok  hands-off flight without help, bank', (p.phi * 57.3).toFixed(0));
 }
