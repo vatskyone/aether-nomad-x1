@@ -6,7 +6,7 @@ Portage, version B3, 23 December 2026. It starts from [B2 in the plan](PLAN.md) 
 
 **B3 meets all its limits in about 99 cases of 100. B2 managed 41, and we want 80 before anyone cuts metal.** The automatic propeller is now part of B3. If only half of the savings below come true, it is still 92.
 
-**The full weight is now 930 kg instead of 900.** The wing was planned for 940 kg, because of the float kit, but the first drawn spars and front strut were too weak for that. They are now replaced: see [stronger B3](stronger-b3.md), which is planned for 940 kg and weighs 633 kg empty in the drawing. Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier. The 30 kg are room in case it comes out heavier than planned. The price at full weight is about 6 m more take-off run on grass and 19 m more on the hot mountain strip.
+**The full weight is now 930 kg instead of 900.** The wing was planned for 940 kg, because of the float kit, but the first drawn spars and front strut were too weak for that. They are now replaced: see [stronger B3](stronger-b3.md), which is planned for 940 kg and weighs 625 kg empty in the drawing. Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier. The 30 kg are room in case it comes out heavier than planned. The price at full weight is about 6 m more take-off run on grass and 19 m more on the hot mountain strip.
 
 The 99 only covers performance and useful load. It says nothing about strength, handling or cost.
 
@@ -62,6 +62,8 @@ Not drawn yet: the link that slides the aileron cranks, pulley brackets, the lat
 | Hartzell, metal | up to [43 kg](https://hartzellprop.com/wp-content/uploads/Feb.-2021-Complete-TP-Catalog.pdf) for one three-blade model with steel hub | Tough and easy to service, but look for a lighter two-blade one |
 | Whirl Wind, two blades, 2.03 m | [20](https://whirlwindpropellers.com/aircraft/stol-constant-speed/) to [21 kg](https://www.whirlwindaviation.com/props/200400ACseries.asp) | Lightest, but the original maker [closed](https://whirlwindpropellers.com/aircraft/284-stol-constant-speed-seried/). Not without proof of support |
 | Electric ones, no oil needed | not found | Only if the engine cannot take an oil-driven one. [Slower to react](https://www.kitplanes.com/constant-speed-props/) |
+
+> **Newer:** the [stronger B3](stronger-b3.md) plans for 22 kg, with a two-blade MT propeller of 2.03 m.
 
 **B3 plans for 29 kg with governor, oil line and control,** instead of 12 kg for the simple one. That is heavier than first assumed. Buy nothing that brings the total above 37 kg: the calculation ends there. **With the simple propeller, 930 kg is too much:** the hot mountain run gets too long and only 29 cases of 100 pass. If we ever go back to it, the full weight goes back to 900 kg.
 

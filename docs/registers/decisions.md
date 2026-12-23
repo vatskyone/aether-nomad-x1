@@ -65,11 +65,12 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-60 | 2026-12-23 | B3 and later base versions carry every improvement. B3 Plus and later Plus versions add long range and a travel interior | **Decided** | Owner's choice | none |
 | D-61 | 2026-12-23 | Wing for 4.4 G: strut 60 cm further out, carbon strips on wooden spars, helper struts | Proposed, drawn in B3, see [stronger B3](../stronger-b3.md) | The drawn spars are too weak, and a strong gust at 110 kt already gives 4.0 G | Test pieces or an engineer show another way is better |
 | D-62 | 2026-12-23 | Touch-down at 4.5 m/s without damage: 29 cm of wheel travel, relief valve, soft stop | Proposed, drawn in B3 | Owner asked for 4 to 5 m/s | Drop test |
-| D-63 | 2026-12-23 | B3 Plus may take off at 1,000 kg from normal airfields, 940 kg from short mountain strips | Proposed | Only way to carry full tanks, two people and all bags: about 1,050 nm on paper | Wheels, brakes or parachute cannot take it |
+| D-63 | 2026-12-23 | B3 Plus may take off at 1,000 kg from normal airfields, 940 kg from short mountain strips | Proposed | Only way to carry full tanks, two people and all bags: about 1,100 nm on paper | Wheels, brakes or parachute cannot take it |
 | D-64 | 2026-12-23 | Every tube joint is drawn with its weld seam, and every part must be held by a weld, bolt, bracket or clamp | **Decided**, drawn in B3 | Owner's choice | none |
 | D-65 | 2026-12-23 | One straight light bar, wings joined in the middle, longer exhaust that points to the tail | **Decided**, drawn in B3 and B3 Plus | Owner's choice | none |
 | D-66 | 2026-12-23 | Belly panel with a large work light that tilts by hand. Its rear edge stays open for cooling air | **Decided**, drawn in B3 and B3 Plus | Panel and light are the owner's choice. The opening keeps the engine cool | Cooling test needs a larger opening, or the light costs too much speed |
 | D-67 | 2026-12-23 | B3 Plus uses the same base kit as B3. Only the tanks and the wing bay around them differ. The cabin stays, no staggered seats | **Decided**, drawn | Owner's choice. One set of drawings and parts for both models | none |
+| D-68 | 2026-12-23 | Automatic propeller with two blades instead of three, 2.03 m, 22 kg installed, on B3 and B3 Plus | **Decided**, drawn | Owner's choice of the lighter propeller. Saves about 7 kg at the nose | MT does not approve it for the engine, or the price is too high |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

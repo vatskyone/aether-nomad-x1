@@ -178,10 +178,12 @@ def side_wind(chord_part, degrees, v_kt=1.15 * 37) -> float:
     return v_kt * math.sin(math.radians(tau * degrees * fin / b3.stability()["b3"]))
 
 
+LIGHT_PROP = b3.PROPELLER_KG["light"] - b3.PROPELLER_KG["planned"]   # decision D-68
 # kg, own estimates before drawing. Growth is added later
 STRONG = [("Carbon strips on both spars with glass cloth under them, rear spar with thicker edges", 5.0), ("Struts 0.4 m longer, with small helper struts", 5.0), ("Longer dampers with an oil and rubber stop", 3.0),
           ("Stronger wheel arms, damper mounts and cage corners", 6.0), ("Larger rudder", 1.0)]
-LIGHT = [("Carbon skins on body panels, floor and engine cover", -7.0), ("Aluminium tubes for the cross pieces inside the wing", -1.0)]
+LIGHT = [("Carbon skins on body panels, floor and engine cover", -7.0), ("Aluminium tubes for the cross pieces inside the wing", -1.0),
+         ("Automatic propeller with two blades instead of three, 22 kg", LIGHT_PROP)]
 FUEL = [("Fuel injection without electronics, flown lean", 2.0)]
 DRAWN = [("Belt bar, floor bars, small brackets and weld seams, found while drawing", 3.7), ("Joined wing centre, belly panel, large work light, longer exhaust", 5.6)]
 LEAN = 0.95            # fuel burned with injection and lean running, against without: own cautious estimate
@@ -213,7 +215,7 @@ def study(pool) -> dict:
     balance = {}
     for name, (crew, bags, fuel) in {"two people, full bags, full tanks": (140, 40, TANK_KG), "tall pilot alone, full tanks": (90, 0, TANK_KG), "light pilot alone, full tanks": (50, 0, TANK_KG), "light pilot alone, little fuel": (50, 0, 12)}.items():
         extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)]
-        items = b3.balance_items() + [(b2.GROWTH * s[1], s[2], s[3]) for s in plus.STEPS] + extra + b3.load_items(crew, bags, fuel)
+        items = b3.balance_items(b3.PROPELLER_KG["light"]) + [(b2.GROWTH * s[1], s[2], s[3]) for s in plus.STEPS] + extra + b3.load_items(crew, bags, fuel)
         balance[name] = b3.centre(items) | dict(mass=sum(i[0] for i in items))
     over = dict(base=flight(BASE, BASE_EMPTY + 20, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY + 20, plus.TANK_L))
     return dict(spars=spars(), long_g=long_g(), strut=dict(now=strut(b2.STRUT_Y, 1.5, False), long_bare=strut(STRUT_Y, 0.4 * LIMIT_G, False), long_jury=strut(STRUT_Y, 0.4 * LIMIT_G, True)),
@@ -226,12 +228,11 @@ def study(pool) -> dict:
 
 
 def more_range() -> list:
-    """Further steps for B3 Plus only: name, range with two people and full bags at 90 kt. One at a time, then all."""
+    """Further steps for B3 Plus only: name, range with two people and full bags at 90 kt. One at a time."""
     a, e = PLUS, PLUS_EMPTY
     narrow = b2.ARCH.body_f * (1 - 1.00 / b2.CABIN_W)
     steps = [("Seats staggered by 30 cm, cabin 1.00 m wide", dict(f0=a.f0 - narrow), -3), ("Wing 1 m longer, same area", dict(b=a.b + 1.0), 8),
-             ("Smaller wheels for paved strips", dict(f0=a.f0 - plus.SMALL_WHEELS, tyre=(0.50, 0.20)), -10), ("Lighter propeller, 22 kg", {}, -7)]
+             ("Smaller wheels for paved strips", dict(f0=a.f0 - plus.SMALL_WHEELS, tyre=(0.50, 0.20)), -10)]
     r = lambda ac, kg, over=0: plus.range_nm(ac, e + b2.GROWTH * kg + over, plus.TANK_L, 180)[1]
     rows = [(n, r(replace(a, **k), kg), r(replace(a, **k), kg, 20)) for n, k, kg in steps]
-    both = replace(a, f0=a.f0 - narrow)
-    return rows + [("Staggered seats and lighter propeller together", r(both, -10), r(both, -10, 20))]
+    return rows
