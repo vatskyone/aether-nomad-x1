@@ -1,0 +1,236 @@
+"""The stronger version: wing spars, suspension, gusts, side wind and the way to 1,000 nm. Hand formulas for a first sizing, to be redone by an engineer.
+
+Axes as in land.py. Each spar is a wooden I-beam held by a pin at the body and by its strut, free at the tip. The strut's inward push is included.
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import replace
+
+import numpy as np
+
+from . import b3, b3plus as plus, land as b2
+from .core import G, KT, RHO0, climb_rate, takeoff
+from .uncertainty import run as spread
+
+FACTOR = 1.5
+E_WOOD, WOOD_BEND, WOOD_PUSH = 9.0e9, 45e6, 34.5e6      # spruce: textbook 65 MPa in bending, cut to 45 for an I-beam; 34.5 MPa in compression along the grain
+WOOD_RHO, SPLICE = 450.0, 1.15                          # kg/m3; glue, end blocks and doublers
+# strips glued on top and bottom of a spar: stiffness Pa, stress allowed at break Pa, kg/m3 with glue
+STRIP = {"wood": (9.0e9, 45e6, 480.0), "aluminium": (69e9, 260e6, 2800.0), "carbon": (125e9, 700e6, 1700.0)}
+WING_KG, ROOT_PIN, HALF = 130.0, 0.605, b2.SPAN / 2
+CM = -0.09                                              # nose-down moment of a cambered wing section, textbook value
+FRONT_X, REAR_X = 0.25, 0.67                            # spars, fractions of the chord
+
+
+def shares(v_kt: float, n: float, m: float) -> tuple:
+    """Part of the lift carried by the front and rear spar: the lift moves back at high speed."""
+    cl = n * m * G / (0.5 * RHO0 * (v_kt * KT) ** 2 * b2.S)
+    front = (REAR_X - (0.25 - CM / cl)) / (REAR_X - FRONT_X)
+    return front, 1 - front
+
+
+def section(h, width, web, cap, strip=0.0, kind="wood") -> dict:
+    """Spar with a strip on top and bottom: stiffness as if all wood, and weight per metre."""
+    e, _, rho = STRIP[kind]
+    r = e / E_WOOD
+    a = width * h - (width - web) * (h - 2 * cap)
+    i = (width * h**3 - (width - web) * (h - 2 * cap) ** 3) / 12
+    return dict(h=h, i=i + 2 * r * width * strip * (h / 2 + strip / 2) ** 2, a=a + 2 * r * width * strip, kg_m=a * WOOD_RHO * SPLICE + 2 * width * strip * rho, r=r, strip=strip, kind=kind)
+
+
+def use(sec, moment, push) -> float:
+    """1.0 means it breaks at the planned breaking load."""
+    wood = abs(moment) * (sec["h"] / 2) / sec["i"] / WOOD_BEND + push / sec["a"] / WOOD_PUSH
+    if not sec["strip"]:
+        return wood
+    strip = (abs(moment) * (sec["h"] / 2 + sec["strip"]) / sec["i"] + push / sec["a"]) * sec["r"] / STRIP[sec["kind"]][1]
+    return max(wood, strip)
+
+
+def spar(m, n, share, inner, outer=None, strut_y=b2.STRUT_Y, fuel=0.0, tip=None) -> dict:
+    """Moments at the breaking load. inner and outer: sections on each side of strut + 0.6 m; tip: section at the tip, the spar tapers to it."""
+    y = np.linspace(0, HALF, 1181)
+    dy = y[1] - y[0]
+    lift = 0.5 * (1 / HALF + 4 / (math.pi * HALF) * np.sqrt(np.maximum(0, 1 - (y / HALF) ** 2)))
+    w = 0.5 * n * FACTOR * G * share * (m * lift - np.where(y > 0.58, WING_KG / (HALF - 0.58), 0) - np.where((y > 0.606) & (y < 2.11), fuel / 1.504, 0))
+    k = y > ROOT_PIN
+    up = float(np.sum(w[k] * (y[k] - ROOT_PIN)) * dy / (strut_y - ROOT_PIN))
+    body_y = 0.58
+    push = up * (strut_y - body_y) / b2.STRUT_DROP
+    pull = up * math.hypot(b2.STRUT_DROP, strut_y - body_y) / b2.STRUT_DROP
+    mom = lambda a: float(np.sum(w[y > a] * (y[y > a] - a)) * dy) - (up * (strut_y - a) if a < strut_y else 0.0)
+    span_in = strut_y - ROOT_PIN
+    euler = math.pi**2 * E_WOOD * inner["i"] / span_in**2
+    mid = max(abs(mom(a)) for a in np.linspace(ROOT_PIN, strut_y - 0.5, 30)) / max(0.05, 1 - push / euler)
+    out = [(a, mom(a)) for a in np.linspace(strut_y, HALF - 0.3, 25)]
+    def at(a):
+        if a < strut_y + 0.6 or tip is None:
+            return inner
+        f = (a - strut_y - 0.6) / (HALF - strut_y - 0.6)
+        return {**inner, **{q: (1 - f) * inner[q] + f * tip[q] for q in ("i", "a", "strip")}}
+    return dict(moment=mom(strut_y), push_kn=push / 1000, pull_kn=pull / 1000, at_strut=use(inner, mom(strut_y), push), between=use(inner, mid, push),
+                outside=max(use(at(a), q, 0) for a, q in out if a > strut_y + 0.05))
+
+
+# ---------------------------------------------------------------- suspension
+G_BODY = 0.61          # damper movement for each metre the wheel moves, from the drawing of B3 Plus
+UNSPRUNG = 24.0        # kg, wheel, tyre, brake and the moving part of the arm
+
+
+def drop(sink, mass, up, down, spring, preload, damp, blow, stop_len, stop_k, tyre_k=150e3, lift=2 / 3, dt=2e-5) -> dict:
+    """One main wheel meets the ground. Two masses, tyre as a spring, spring and damper at the wheel, rubber and oil stop over the last stop_len metres.
+
+    up, down: wheel travel above and below the parked position, m. The damper force grows with speed up to `blow` N, then a valve opens.
+    """
+    total = up + down
+    zb, zw, vb, vw = 0.0, 0.0, -sink, -sink                # body and wheel, down is negative, tyre just touching, leg fully out
+    peak = tyre = hit = 0.0
+    m = mass / 2
+    for _ in range(int(0.6 / dt)):
+        s, vs = zw - zb, vw - vb                           # suspension closed by s
+        f = preload + spring * s if s >= 0 else 1e6 * s + preload
+        f += min(blow, damp * vs) if vs > 0 else max(-0.8 * blow, 1.6 * damp * vs)
+        z = s - (total - stop_len)
+        if z > 0 and stop_len:
+            f += stop_k * z * (1.0 if vs > 0 else 0.4)     # the stop gives back little
+        if s > total:
+            f += 4e6 * (s - total)                         # metal on metal
+            hit = max(hit, s - total)
+        t = max(0.0, -zw * tyre_k)
+        vb += (f / m - G * (1 - lift)) * dt
+        vw += ((t - f) / UNSPRUNG - G) * dt
+        zb += vb * dt
+        zw += vw * dt
+        peak, tyre = max(peak, f / (m * G)), max(tyre, t / (m * G))
+        if vb > 0 and s < 0.5 * total:
+            break
+    return dict(peak=peak, tyre=tyre, bottoms=hit > 0, body_g=peak + lift)
+
+
+# ---------------------------------------------------------------- the choice
+LIMIT_G, STRUT_Y = 4.4, 3.25                            # strut meets the wing 50 cm further out
+FRONT, REAR = dict(h=0.205, width=0.036, web=0.012, cap=0.034), dict(h=0.125, width=0.028, web=0.010, cap=0.026)
+REAR_NEW = {**REAR, "width": 0.032}                   # 4 mm wider, so that the wood alone still holds LIMIT_G if a strip comes loose
+TIP = (0.018, 0.015)                                    # cap height at the tip, front and rear, as drawn
+SHARE = (0.90, 0.35)                                    # worst case of each spar over the speed range, rounded up
+STRIPS = {"wood": (0.021, 0.021), "aluminium": (0.0043, 0.0041), "carbon": (0.0015, 0.0015)}   # thickness that brings both spars below 0.9
+STRIP_L = 4.0                                           # m of each spar half that gets strips, from the body outwards
+GEAR_NOW = dict(up=0.18, down=0.0, spring=35e3, preload=940 / 2 * G, damp=3e3, blow=8e3, stop_len=0.05, stop_k=60e3)
+GEAR_NEW = dict(up=0.18, down=0.11, spring=25e3, preload=940 / 2 * G - 25e3 * 0.11, damp=5e3, blow=12e3, stop_len=0.07, stop_k=150e3)
+LONG_MASS = 1000.0                                      # kg, take-off only, for B3 Plus with full wing tanks
+
+
+def spars() -> dict:
+    now = [spar(940, 3.8, s, section(**g), tip=section(**{**g, "cap": t})) for g, s, t in zip((FRONT, REAR), SHARE, TIP)]
+    moved = [spar(940, LIMIT_G, s, section(**g), strut_y=STRUT_Y, tip=section(**{**g, "cap": t})) for g, s, t in zip((FRONT, REAR_NEW), SHARE, TIP)]
+    rows = []
+    for kind, ts in STRIPS.items():
+        two = [spar(940, LIMIT_G, s, section(**g, strip=t, kind=kind), strut_y=STRUT_Y, tip=section(**{**g, "cap": c})) for g, s, t, c in zip((FRONT, REAR_NEW), SHARE, ts, TIP)]
+        kg = sum(4 * g["width"] * t * STRIP[kind][2] * STRIP_L for g, t in zip((FRONT, REAR_NEW), ts))
+        rows.append(dict(kind=kind, mm=[1000 * t for t in ts], kg=kg, front=two[0], rear=two[1], worst=max(x[k] for x in two for k in ("at_strut", "between", "outside"))))
+    # a round aluminium tube as the whole front spar: as thick as the wing allows
+    d, wall = 0.200, 0.0025
+    tube_kg = 2 * math.pi * d * wall * 2700 * 5.4
+    tube = moved[0]["moment"] / (math.pi / 4 * d**2 * wall) / 260e6
+    alone = min(LIMIT_G * FACTOR / max(x["at_strut"], x["between"], x["outside"]) for x in moved)
+    holds = 3.8 * FACTOR / max(x["at_strut"] for x in now)
+    return dict(wood_alone_g=alone, drawn_breaks_g=holds, now=now, moved=moved, rows=rows, tube=dict(kg=tube_kg, use=tube), wood_kg=2 * 5.4 * (section(**FRONT)["kg_m"]))
+
+
+def long_g() -> float:
+    """G limit at LONG_MASS with full wing tanks that loads the spar no more than LIMIT_G at 940 kg with empty ones."""
+    s = section(**FRONT, strip=STRIPS["carbon"][0], kind="carbon")
+    aim = max(spar(940, LIMIT_G, SHARE[0], s, strut_y=STRUT_Y)[k] for k in ("at_strut", "between"))
+    n = LIMIT_G
+    while max(spar(LONG_MASS, n, SHARE[0], s, strut_y=STRUT_Y, fuel=TANK_KG)[k] for k in ("at_strut", "between")) > aim:
+        n -= 0.01
+    return n
+
+
+TANK_KG = plus.TANK_L * plus.ENGINE.fuel_density
+
+
+def gust(v_kt, u, m) -> float:
+    """G in a sudden gust of u m/s, old Part 23 formula."""
+    ar = b2.SPAN**2 / b2.S
+    a_w = 2 * math.pi * ar / (2 + math.sqrt(4 + ar**2))
+    mu = 2 * (m / b2.S) / (RHO0 * b2.CHORD * a_w)
+    return 1 + 0.88 * mu / (5.3 + mu) * RHO0 * u * v_kt * KT * a_w * b2.S / (2 * m * G)
+
+
+def rough_speed(u, m, n) -> float:
+    return (n - 1) / (gust(100, u, m) - 1) * 100
+
+
+def strut(strut_y, n_down, jury: bool, d=0.044, wall=0.001) -> float:
+    """Push in the front strut when the wing is loaded downward, against its buckling load. Above 1.0 it bends."""
+    pull = spar(940, n_down, SHARE[0], section(**FRONT), strut_y=strut_y)["pull_kn"]
+    length = math.hypot(b2.STRUT_DROP, strut_y - 0.58) / (2 if jury else 1)
+    return 1000 * pull / (math.pi**2 * 205e9 * math.pi / 8 * d**3 * wall / length**2)
+
+
+def side_wind(chord_part, degrees, v_kt=1.15 * 37) -> float:
+    """Side wind (kt) that full rudder can hold straight at touch-down, without any crab. Thin-section rudder effect, cut by a quarter."""
+    th = math.acos(2 * chord_part - 1)
+    tau = 0.75 * (1 - (th - math.sin(th)) / math.pi)
+    fin = 0.9 * b3.lift_slope(1.55) * b3.S_V * (6.75 - b3.CG_X) / (b2.S * b2.SPAN)
+    return v_kt * math.sin(math.radians(tau * degrees * fin / b3.stability()["b3"]))
+
+
+# kg, own estimates before drawing. Growth is added later
+STRONG = [("Carbon strips on both spars with glass cloth under them, rear spar 4 mm wider", 5.0), ("Struts 0.4 m longer, with small helper struts", 5.0), ("Longer dampers with an oil and rubber stop", 3.0),
+          ("Stronger wheel arms, damper mounts and cage corners", 6.0), ("Larger rudder", 1.0)]
+LIGHT = [("Carbon skins on body panels, floor and engine cover", -7.0), ("Aluminium tubes for the cross pieces inside the wing", -1.0)]
+FUEL = [("Fuel injection without electronics, flown lean", 2.0)]
+LEAN = 0.95            # fuel burned with injection and lean running, against without: own cautious estimate
+TANKS = plus.STEPS[1][1]
+CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL)
+PLUS_EMPTY = plus.EMPTY + b2.GROWTH * CHANGE
+BASE_EMPTY = PLUS_EMPTY - b2.GROWTH * TANKS
+ENGINE = replace(plus.ENGINE, bsfc=LEAN * plus.ENGINE.bsfc)
+BASE = replace(plus.AIRCRAFT, name="Portage B3, stronger", engine=ENGINE)
+PLUS = replace(BASE, name="Portage B3 Plus, long range", mtow=LONG_MASS)
+CREWS = plus.LOADS
+
+
+def flight(ac, empty, tank) -> dict:
+    fields = dict(grass=takeoff(ac)["run"], hot=takeoff(ac, h=2000, d_temp=20)["run"], climb=climb_rate(ac, 0, ac.mtow), climb_hot=climb_rate(ac, 2000, ac.mtow, d_temp=20))
+    return dict(empty=empty, mtow=ac.mtow, tank=tank, trips=[dict(name=n, l=plus.range_nm(ac, empty, tank, kg)[0], slow=plus.range_nm(ac, empty, tank, kg, 80)[1], nm=plus.range_nm(ac, empty, tank, kg)[1],
+                                                                  fast=plus.range_nm(ac, empty, tank, kg, 105)[1]) for n, kg in CREWS], **fields)
+
+
+def head_wind(ac, empty, tank, load, wind=15.0, kt=90.0) -> float:
+    return plus.range_nm(ac, empty, tank, load, kt)[1] * (kt - wind) / kt
+
+
+def study(pool) -> dict:
+    kw = dict(payload=b2.REQ.payload, targets=b2.TARGETS, high=True, n=800)
+    cases = [("B3, stronger", BASE, BASE_EMPTY, b2.TANK_L), ("B3 Plus, long range, at 940 kg", replace(PLUS, mtow=940.0), PLUS_EMPTY, plus.TANK_L), ("B3 Plus, long range, at 1,000 kg", PLUS, PLUS_EMPTY, plus.TANK_L)]
+    jobs = [pool.submit(spread, aircraft=a, empty=e, mtow=a.mtow, tank_l=t, **kw) for _, a, e, t in cases]
+    sinks = (3.2, 4.0, 4.5, 5.0)
+    balance = {}
+    for name, (crew, bags, fuel) in {"two people, full bags, full tanks": (140, 40, TANK_KG), "tall pilot alone, full tanks": (90, 0, TANK_KG), "light pilot alone, full tanks": (50, 0, TANK_KG), "light pilot alone, little fuel": (50, 0, 12)}.items():
+        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)]
+        items = b3.balance_items() + [(b2.GROWTH * s[1], s[2], s[3]) for s in plus.STEPS] + extra + b3.load_items(crew, bags, fuel)
+        balance[name] = b3.centre(items) | dict(mass=sum(i[0] for i in items))
+    over = dict(base=flight(BASE, BASE_EMPTY + 20, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY + 20, plus.TANK_L))
+    return dict(spars=spars(), long_g=long_g(), strut=dict(now=strut(b2.STRUT_Y, 1.5, False), long_bare=strut(STRUT_Y, 0.4 * LIMIT_G, False), long_jury=strut(STRUT_Y, 0.4 * LIMIT_G, True)),
+                gear=dict(now=[drop(v, 940, **GEAR_NOW) for v in sinks], new=[drop(v, 940, **GEAR_NEW) for v in sinks], new_no_stop=[drop(v, 940, **{**GEAR_NEW, "stop_len": 0.0}) for v in sinks],
+                          new_heavy=[drop(v, LONG_MASS, **GEAR_NEW) for v in sinks], damper_mm=1000 * G_BODY * (GEAR_NEW["up"] + GEAR_NEW["down"])),
+                gust=dict(full_110=gust(110, 15.24, 940), light_110=gust(110, 15.24, 690), strong_full_90=gust(90, 20.1, 940), now=rough_speed(15.24, 940, 3.8), new=rough_speed(15.24, 940, LIMIT_G), new_strong=rough_speed(20.1, 940, LIMIT_G)),
+                side=dict(now=side_wind(0.235, 24), new=side_wind(0.30, 28)), base=flight(BASE, BASE_EMPTY, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY, plus.TANK_L), over=over,
+                plus_940=flight(replace(PLUS, mtow=940.0), PLUS_EMPTY, plus.TANK_L), before=flight(plus.AIRCRAFT, plus.EMPTY, plus.TANK_L), wind=head_wind(PLUS, PLUS_EMPTY, plus.TANK_L, 180),
+                balance=balance, steps=STRONG + LIGHT + FUEL, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
+
+
+def more_range() -> list:
+    """Further steps for B3 Plus only: name, range with two people and full bags at 90 kt. One at a time, then all."""
+    a, e = PLUS, PLUS_EMPTY
+    narrow = b2.ARCH.body_f * (1 - 1.00 / b2.CABIN_W)
+    steps = [("Seats staggered by 30 cm, cabin 1.00 m wide", dict(f0=a.f0 - narrow), -3), ("Wing 1 m longer, same area", dict(b=a.b + 1.0), 8),
+             ("Smaller wheels for paved strips", dict(f0=a.f0 - plus.SMALL_WHEELS, tyre=(0.50, 0.20)), -10), ("Lighter propeller, 22 kg", {}, -7)]
+    r = lambda ac, kg, over=0: plus.range_nm(ac, e + b2.GROWTH * kg + over, plus.TANK_L, 180)[1]
+    rows = [(n, r(replace(a, **k), kg), r(replace(a, **k), kg, 20)) for n, k, kg in steps]
+    both = replace(a, f0=a.f0 - narrow)
+    return rows + [("Staggered seats and lighter propeller together", r(both, -10), r(both, -10, 20))]

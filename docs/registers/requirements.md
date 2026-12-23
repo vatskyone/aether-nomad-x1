@@ -37,9 +37,9 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 
 | ID | Requirement | Level | How it will be checked |
 |---|---|---|---|
-| L-30 | Wing holds 3.8 times the full weight upward and 1.5 downward, times 1.5. The engineer sets the final values. | Must | Engineer's report, static load test |
+| L-30 | Wing holds 4.4 times the full weight upward and 1.8 downward, times 1.5 (proposed, was 3.8 and 1.5). The engineer sets the final values. | Must | Engineer's report, static load test |
 | L-31 | Seats, engine mount, battery and baggage floor hold 5 times their load, times 1.5 | Must | Engineer's report, load test |
-| L-32 | Touch down at 3.2 m/s with at most three times the normal load on each main wheel | Must | Drop test of one arm |
+| L-32 | Touch down at 4.5 m/s without damage, with at most 4.2 times the normal load on each main wheel (proposed, was 3.2 m/s and three times) | Must | Drop test of one arm |
 | L-33 | Stability margin of at least 5 % in every permitted loading | Must | Calculation, model, flight test. Estimate: 8 to 15 % on wheels |
 | L-34 | Stall gives a warning at least 5 kt before it happens and drops a wing by less than 15 degrees | Must | Model, then flight test |
 | L-35 | A landing with the tail wheel up damages only the skid | Must | Taxi test |

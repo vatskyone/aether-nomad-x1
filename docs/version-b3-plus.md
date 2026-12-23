@@ -13,7 +13,9 @@ The changes to B3:
 3. **Electronic ignition** instead of magnetos: about 4 % less fuel, 2 kg lighter. A small backup battery for one of the two units adds 1 kg. [Makers claim more](https://www.aopa.org/news-and-media/all-news/2010/november/01/frugal-flyer-save-some-gas), we do not count on it.
 4. **Spars with thinner edges** between strut and tip, where the load fades: about -1.6 kg.
 
-The full weight rises from 930 to 940 kg, which the wing is already sized for.
+The full weight rises from 930 to 940 kg.
+
+**Correction, 23 December 2026:** the wing spars and front strut as drawn are too weak for this weight and must change. See [stronger B3](stronger-b3.md).
 
 | Each at its own full weight | Bearhawk Patrol | B3 | B3 Plus |
 |---|---|---|---|

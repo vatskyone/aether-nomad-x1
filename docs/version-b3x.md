@@ -1,5 +1,7 @@
 # Version B3-X
 
+**Correction, 23 December 2026:** the wing spars and front strut as drawn are too weak for this weight and must change. See [stronger B3](stronger-b3.md).
+
 Portage, version B3-X, 23 December 2026. **Drawn as a detailed 3D model and flyable in the simulator.** It takes the engineering of [B3](version-b3.md) and the look of the reference picture, as exactly as possible. It is a separate version, so both can be compared.
 
 ## What it must show

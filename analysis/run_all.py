@@ -12,7 +12,7 @@ from concept.benchmarks import ENGINE_CHOICE
 from concept.core import (KT, MU, RHO0, climb_rate, cruise, landing, speed_at_power, stall_speed, takeoff, thrust)
 from concept.sizing import BY_KEY, CANDIDATES, Requirements, close, drag_area
 from concept.trade import CRITERIA, DIY_WEIGHTS, JUDGEMENT, OWNER_WEIGHTS, WEIGHTS, ranking_robustness, score_table
-from concept import b3, b3plus, b3x, land, stol
+from concept import b3, b3plus, b3x, land, stol, tough
 from concept.uncertainty import run as monte_carlo
 
 OUT = Path(__file__).parent / "results"
@@ -113,6 +113,7 @@ def main():
         res["b3"] = b3.study(pool)
         res["b3x"] = b3x.study(pool)
         res["b3plus"] = b3plus.study(pool)
+        res["tough"] = tough.study(pool)
         res["uncertainty"] = middle.result()
         res["levers"] = {name: f.result()["all_musts"] for name, f in changed.items()}
         res["stol"] = dict(compare=stol.compare(), nose=stol.nose_angles(), on_x1=recipes.result())

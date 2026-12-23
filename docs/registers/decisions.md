@@ -62,6 +62,10 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-57 | 2026-12-23 | [B3 Plus](../version-b3-plus.md): fuel tanks of 2 x 130 L, longer flaps, electronic ignition, full weight 940 kg, 160 hp engine | Proposed, drawn in 3D | Tanks are the owner's idea. Beats a Bearhawk Patrol on landing and on range with light loads | 20 kg cannot be saved, or the tail cannot hold the larger flaps |
 | D-58 | 2026-12-23 | Tuned exhaust on the 160 hp engine, normal compression, no turbo | Proposed, drawn in 3D | One test gave 133 hp with an ordinary exhaust and 157 with a tuned one. The plan assumes 160 | Mountain flying becomes the main use |
 | D-59 | 2026-12-23 | Lighter parts in B3 Plus: fabric rear body, sling seats, thinner ribs, tail frame, tanks and outer wing nose | Proposed, drawn in 3D | The drawn parts added up to about 640 kg, the plan is 618 | An engineer finds a part too thin, or the first parts are weighed |
+| D-60 | 2026-12-23 | B3 and later base versions carry every improvement. B3 Plus and later Plus versions add long range and a travel interior | **Decided** | Owner's choice | none |
+| D-61 | 2026-12-23 | Wing for 4.4 G: strut 50 cm further out, carbon strips on wooden spars, helper struts | Proposed, see [stronger B3](../stronger-b3.md) | The drawn spars are too weak, and a strong gust at 110 kt already gives 4.0 G | Test pieces or an engineer show another way is better |
+| D-62 | 2026-12-23 | Touch-down at 4.5 m/s without damage: 29 cm of wheel travel, relief valve, soft stop | Proposed | Owner asked for 4 to 5 m/s | Drop test |
+| D-63 | 2026-12-23 | B3 Plus may take off at 1,000 kg from normal airfields, 940 kg from short mountain strips | Proposed | Only way to carry full tanks, two people and all bags: about 1,100 nm on paper | Wheels, brakes or parachute cannot take it |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them
