@@ -16,11 +16,12 @@ GPH = 3.785
 MTOW = b2.DESIGN_MASS      # 940 kg, what the wing is already sized for
 TANK_L = 260.0             # two wing tanks of 130 L instead of 65, the owner's idea. Weight, not room, limits the fuel with two people and full bags
 IGNITION = 0.96            # fuel burned with the ignition, against without. Makers claim 8 to 15 % less; planned with 4
-CL_TO, CL_LD, DCD_LD = 1.96, 2.40, 0.080   # larger slotted flaps. A complete wing with slotted flaps reached 2.46 in the tunnel, see b3.FLAP_CHECK
+CL_TO, CL_LD, DCD_LD = 1.94, 2.34, 0.076   # slotted flaps 13 % longer, as drawn; the rear spar leaves no room for deeper ones. A complete wing with slotted flaps reached 2.46 in the tunnel, see b3.FLAP_CHECK
 # item, kg without the 8 % margin, x, z
 STEPS = [("Electronic ignition instead of magnetos", -2.0, 0.95, 1.33),
-         ("Wing tanks of 2 x 130 L instead of 2 x 65 L", 10.0, 2.33, 2.18),
-         ("Larger slotted flaps, stronger tracks", 5.0, 2.90, 2.20)]
+         ("Wing tanks of 2 x 130 L instead of 2 x 65 L, plywood over them", 10.0, 2.33, 2.18),
+         ("Backup battery for one ignition unit", 1.0, 1.43, 1.42), ("Spars with thinner edges towards the tip", -1.6, 2.35, 2.24),
+         ("Flaps 33 cm longer on each side, ailerons shorter", 1.5, 2.90, 2.20)]
 KG = sum(s[1] for s in STEPS)
 EMPTY = b3.EMPTY + b2.GROWTH * KG
 OVER = 20.0                # kg: the detailed 3D model of B3 comes out 15 to 25 kg above its plan
@@ -63,7 +64,7 @@ def figures(ac, empty, tank, payload=180.0, trip_l=60.0) -> dict:
 
     def field(a):
         w = a.mtow
-        return dict(mass=w, grass=takeoff(a)["run"], sand=takeoff(a, "soft sand")["run"], hot=takeoff(a, h=2000, d_temp=20)["run"], climb=climb_rate(a, 0, w), landing=landing(a)["run"], stall=stall_speed(a, a.cl_ld) / KT)
+        return dict(mass=w, grass=takeoff(a)["run"], sand=takeoff(a, "soft sand")["run"], hot=takeoff(a, h=2000, d_temp=20)["run"], climb=climb_rate(a, 0, w), climb_to=climb_rate(a, 0, w, takeoff_power=True), climb_hot=climb_rate(a, 2000, w, d_temp=20), landing=landing(a)["run"], stall=stall_speed(a, a.cl_ld) / KT)
 
     return dict(empty=empty, mtow=m, useful=m - empty, fuel_l=fuel, range_nm=((fuel - 5) / c[90]["lph"] - 0.5) * 90, l100_90=c[90]["l_100km"], l100_105=c[105]["l_100km"],
                 kt75=speed_at_power(ac, 0.75 * ac.engine.p_mc, 2440, 0.95 * m) / KT, full=field(ac), trip=field(trip))
@@ -89,6 +90,15 @@ def range_nm(ac, empty, tank, load, kt=90.0) -> tuple:
     return fuel, ((fuel - 5) / cruise(ac, kt * KT, 2440, m)["lph"] - 0.5) * kt
 
 
+# What can be done to the 160 hp engine. Dyno: one 160 hp O-320 gave about 133 hp with its ordinary exhaust and 157 hp with a tuned one.
+# Weights are own estimates. The turbo row only keeps sea-level power up to 3,000 m; the boosted one raises it.
+def TUNING(a, kg) -> list:
+    e = lambda **k: replace(a, engine=replace(a.engine, **k))
+    hp = lambda x: dict(p_to=0.7457 * x, p_mc=0.7457 * x)
+    return [("160 hp engine if the ordinary exhaust leaves only 133 hp", e(**hp(133)), EMPTY), ("Tuned exhaust, higher compression, smoother ports: about 170 hp", e(bsfc=0.98 * a.engine.bsfc, **hp(170)), kg(4)),
+            ("Turbo that only replaces thin air", e(crit_alt=3000, bsfc=1.02 * a.engine.bsfc), kg(20)), ("Turbo with extra boost, 190 hp for take-off only", e(crit_alt=3000, bsfc=1.06 * a.engine.bsfc, p_to=0.7457 * 190), kg(28))]
+
+
 def ideas() -> list:
     """One change at a time on B3 Plus, then mixes: name, aircraft, empty weight. Every effect is an own estimate."""
     a, kg, growth = AIRCRAFT, (lambda x, base=EMPTY: base + b2.GROWTH * x), b2.GROWTH
@@ -97,6 +107,7 @@ def ideas() -> list:
     big = lambda **k: replace(BIG_ENGINE, **k)
     prop = replace(a.prop, diameter=2.13)
     return [("180 hp engine (O-360)", BIG_ENGINE, BIG_EMPTY), ("New turbo Rotax 916 iS, 160 hp", *engine(b2.R916IS)),
+            *TUNING(a, kg),
             ("Electric boost of 15 kW for one minute", replace(a, engine=replace(a.engine, p_to=a.engine.p_to + 15)), kg(20)),
             ("Slats on the wing nose", replace(a, cl_to=2.30, cl_ld=2.85, f0=a.f0 + 0.03), kg(12)),
             ("Seats staggered by 30 cm, cabin 1.00 m wide", replace(a, f0=a.f0 - narrow), kg(-3)),

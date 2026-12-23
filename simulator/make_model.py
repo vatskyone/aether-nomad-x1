@@ -44,7 +44,8 @@ B3X = SHARED | {
     **group("arm_r", METAL, 8, (1650, 400, 735), "arm"), **group("damper_r", METAL, 7, (1680, 604, 975), "damper"), **group("damper_rod_r", METAL, 7, (1680, 836, 392), "rod"),
     **group("tail_leg tail_fork tail_axle", DARK, 7, (6450, 0, 1352), "tail_leg"), **group("tail_brace_up_r tail_brace_low_r", DARK, 7, None, "tail_brace"), **group("tail_cover_r", DARK, 3, (5850, 84, 1287), "cover"), **group("prop_tips[0]", RED, 9, (0, 0, 0), "propeller"),
 }
-MODELS = {"B3": (B3, "model.js", "X1Model"), "B3-X": (B3X, "model-x.js", "X1ModelX")}
+B3PLUS = {k: B3[k] for k in ("flap_r", "aileron_r")}     # only what differs from B3; the simulator takes the rest from there
+MODELS = {"B3 Plus": (B3PLUS, "model-plus.js", "X1ModelPlus"), "B3": (B3, "model.js", "X1Model"), "B3-X": (B3X, "model-x.js", "X1ModelX")}
 
 
 def simplify(tri, cell):
