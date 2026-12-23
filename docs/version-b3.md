@@ -1,0 +1,114 @@
+# Version B3
+
+Portage, version B3, 23 December 2026. It starts from [B2 in the plan](PLAN.md) and changes only what is listed here. Everything is an *estimate*. Nothing has been built, tested or checked by an engineer.
+
+## The result
+
+**B3 meets all its limits in about 76 cases of 100. B2 managed 41, and we want 80 before anyone cuts metal.** With an automatic propeller it reaches 94. If only half of the savings below come true, it is 63.
+
+| Version | Empty | Meets all limits, of 100 |
+|---|---|---|
+| B2 | 621 kg | 41 |
+| B3, if only half of the savings work | 606 kg | 63 |
+| B3 | 590 kg | 76 |
+| B3 with 20 kg less in bags | 590 kg | 78 |
+| B3 with an automatic propeller | 601 kg | 94 |
+| Both | 601 kg | 99 |
+
+| Best estimate at 900 kg | B2 | B3 | B3, automatic propeller | Must | B3's chance |
+|---|---|---|---|---|---|
+| Take-off run, short grass | 148 m | 147 m | 120 m | 200 | 100 % |
+| Take-off run, soft sand | 201 m | 200 m | 150 m | 300 | 100 % |
+| Take-off over a 15 m obstacle, grass | 281 m | 278 m | 234 m | 330 | 100 % |
+| Take-off run on a hot mountain strip | 290 m | 287 m | 226 m | 300 | 78 % |
+| Climb at sea level | 4.2 m/s | 4.4 m/s | 5.4 m/s | 3 | 100 % |
+| Normal cruise | 107 kt | 111 kt | 113 kt | 100 | 100 % |
+| Fuel at 90 kt | 14.4 L/100 km | 13.4 L/100 km | 13.1 L/100 km | 15 | 98 % |
+| Useful load | 267 kg | 297 kg | 287 kg | 235 | 100 % |
+| Range with 180 kg of people and bags | 361 nm | 429 nm | 435 nm | 300 | 99 % |
+
+The weak point is still the hot mountain strip: 2,000 m up and 20 °C warmer than normal. The automatic propeller is the best cure. Leave room for it from the start.
+
+## Where the weight goes
+
+Each line is a guess until the part is drawn and weighed. The heavier parts are counted too. With the 8 % margin the net saving is 30 kg.
+
+| Change | Weight |
+|---|---|
+| Light starter and alternator, no vacuum pump | -5 kg |
+| LiFePO4 battery instead of lead | -6 kg |
+| Seats of cloth on a tube frame | -5 kg |
+| Slim tail behind the cabin: about 3.5 m2 less skin, shorter tubes | -5 kg |
+| Fabric instead of panels on that tail | -4 kg |
+| One screen and one spare instrument, few wires | -4 kg |
+| Lightest 29-inch tyres, aluminium hubs | -6 kg |
+| Foam sandwich floor | -3 kg |
+| Thin paint, no filler | -2 kg |
+| Two-part doors and a stronger door frame | +5 kg |
+| Leg and damper covers | +3 kg |
+| Larger fin and rudder | +3 kg |
+| Tail wheel cover, strut end covers | +1 kg |
+
+Lighter starters and batteries exist: one [starter comparison](https://aviationconsumer.com/maintenance/lightweight-starters-sky-tec-covers-the-map/) reports several pounds saved. No good weight was found for the lightest tyres, so that line is the least certain.
+
+## Where the drag goes
+
+The drag area falls from 0.75 to 0.67 m². That is close to a Carbon Cub, so it is ambitious for a wider cabin.
+
+| Change | Drag, in 1/1000 m² |
+|---|---|
+| Smooth covers on wheel arms and dampers | -30 |
+| Better air path through the engine cover | -14 |
+| Flush windows, smooth panel joints | -10 |
+| Covers where struts meet wing and body | -8 |
+| Sealed gaps at flaps, ailerons and tail | -8 |
+| Cover over the folded tail wheel | -3 |
+| Slim tail: less surface, minus a little for the step behind the cabin | -10 |
+| Door hinges and seams | +3 |
+| Larger fin | +4 |
+
+## Shape
+
+The cabin now ends behind the wing, and the tail behind it is slim. The sleeping floor of 2.10 m still fits. The look is dark angular lower panels with a thin red line, light upper panels, dark wing nose with red bands, and a dark fin with a red rudder.
+
+**The fin had to grow.** Checking how strongly the aircraft points itself into the wind showed that B2's fin was too small. Per radian, by the same simple method: Cessna 172 0.050, B2 0.025, B3 0.061, B3 on floats 0.047. The aim is 0.050. The fin and rudder grow from 1.7 to 2.4 m². On floats a small extra fin of about 0.1 m² under the tail is needed, which is [common on floatplanes](https://www.kitplanes.com/design-process-strakes-and-ventral-fins/).
+
+**Balance on floats works on paper.** The smallest stability margin falls from 8.2 to 5.6 %, and we want at least 5.
+
+## Wing section
+
+**NACA 4415.** In the old tunnel tests ([NACA report 824](https://ntrs.nasa.gov/citations/19930090976)) it lifts slightly less than the 23015, 1.42 against 1.50. But it loses lift gently past the stall, while the 23015 drops suddenly to about 1.0. It also suffers less from a rough or dirty surface. The price is more twisting of the wing, which the struts and the tail have to carry. The [Bearhawk Patrol](https://www.aopa.org/news-and-media/all-news/2021/november/pilot/capable-homebuilt-performer) uses another section, by Riblett. The engineer should compare the two.
+
+## Two-part doors
+
+The upper window part and the lower part both fold up under the wing. In the 3D model it works, with these conditions:
+
+- **The split sits 6 cm below the window line.** Split exactly at the line, the lower part is about 16 cm too long and pokes into the cabin at head height.
+- **Both parts must move together,** through a link. If the upper part goes first, the hanging lower one passes the rear strut with about 1 mm to spare. If the lower part swings out first, it hits the strut.
+- **Smallest gaps while moving:** 68 mm to the struts, 47 mm to the wing, about 26 mm to the taller pilot's elbow.
+- **The opening** is about 0.75 m wide and 1.0 m high, with the sill 0.71 to 0.88 m above the ground. A step is needed.
+- **Getting out is tight for the legs.** A tall person's knee needs about 0.60 m to swing round and has 0.47 m, so one leg goes out at a time. The mock-up must show whether that is acceptable.
+
+Doors that open upward are common on bush planes, usually with the [lower part folding down](https://avweb.com/insider/blow-your-own-doors-off/). Builders do report [conflicts between doors and struts](https://bearhawkforums.com/forum/bearhawk-4-place-quickbuild/25309-door-lift-strut-interface?p=25413).
+
+**Not solved:** latches, the link, holding the doors up in gusts and propeller wash, and getting out when the aircraft lies on its back. With a high wing, a door that opens upward may then be blocked by the ground. Each door needs hinge pins that can be pulled from inside, or another way out. **This has to be solved before the doors are accepted.** If it cannot be, B3 goes back to a lower part that folds down.
+
+The door openings also cut the side tubes of the steel cage. A sill tube and a brace on each side replace them for now. An engineer has to check that.
+
+## Tail wheel cover
+
+Two small doors close under the folded wheel, and a closed box is meant to keep mud out of the body. The wheel drops faster than a simple link could open the doors. So the wheel pushes them open, and springs close them. With the wheel down the box is open below and will need cleaning.
+
+## Flight simulator
+
+The folder [`simulator`](../simulator) holds a small flight simulator that runs in a browser: open `index.html`. It has seven strips, wind, gusts, rain, fog, heat and altitude, and every version of the aircraft.
+
+A test pilot in the code flies each version. Take-off runs agree with this model within 15 to 25 %, climb within 5 %, landing runs within 30 %. How it turns, bounces and reacts to gusts is a simplified guess. It is for comparing versions, not for flight training.
+
+## What B3 still needs
+
+1. The cabin mock-up, now with the two-part doors.
+2. A way out when upside down.
+3. An engineer's look at the cage around the doors.
+4. Real weights for tyres, seats and starter.
+5. An airflow view of the cabin's rear end, where the slim tail begins.

@@ -79,3 +79,12 @@ Read as search summaries, not checked line by line.
 - Speed lost with big tyres: [Husky owner](https://backcountrypilot.org/forum/big-tire-husky-real-speed-8278), [Super Cub owners](https://www.supercub.org/forum/threads/31-bush-wheels-effect-of-cruise-speed.31423/)
 - Floats: [Murphy](https://www.murphyair.com/murphyfloats/), [Zenair](https://www.zenairfloats.com/1450.html), [used and new prices](https://www.barnstormers.com/category-16318-Amphibian--Floats.html), [floats as a major change](https://www.kitplanes.com/ask-the-dar-16/), [FAA flight testing guide](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-89C.pdf)
 - Rules: [FAA on the new light aircraft rule](https://www.faa.gov/newsroom/fact_sheets/MOSAIC_Fact_Sheet.pdf), [EAA on crossing borders](https://www.eaa.org/eaa/aircraft-building/BuilderResources/next-steps-after-your-airplane-is-built/operating-articles/border-crossings/us-border-crossing-information-for-homebuilts)
+
+## Added for version B3
+
+Read as search summaries, except the NACA report, whose charts were read directly.
+
+- Wing sections: [NACA report 824](https://ntrs.nasa.gov/citations/19930090976), pages 142 and 147
+- Doors: [folding Cub doors](https://avweb.com/insider/blow-your-own-doors-off/), [doors and struts](https://bearhawkforums.com/forum/bearhawk-4-place-quickbuild/25309-door-lift-strut-interface?p=25413), [seaplane doors](https://bearhawkforums.com/forum/bearhawk-general-discussion-news/30076-seaplane-doors?p=63605), [flip-up doors in flight](https://bearhawkforums.com/forum/bearhawk-4-place-plans-build/3813-flip-up-cabin-doors)
+- Weights: [light starters](https://aviationconsumer.com/maintenance/lightweight-starters-sky-tec-covers-the-map/), [light starters, Aviation Week](https://aviationweek.com/lightweight-starters), [starter and alternator catalogue](https://www.aircraftspruce.com/catalog/eppages/bcstarterlyc.php), [small lithium battery](https://www.pressreader.com/south-africa/african-pilot/20190201/281986083852263)
+- Fins under the tail: [design process](https://www.kitplanes.com/design-process-strakes-and-ventral-fins/), [floatplane stability](https://backcountrypilot.org/forum/floatplane-destabilization-and-ufiw-23265)

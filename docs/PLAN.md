@@ -1,8 +1,10 @@
-# X1: the plan
+# Portage: the plan
 
-Version 4, 22 December 2026. New in this version: a land aircraft first, with the propeller in front and a high wing. Floats become a kit that bolts on later. The earlier amphibian, B1, is [archived](archive/plan-b1-amphibian.md).
+Version 5, 23 December 2026. **The current design is [version B3](version-b3.md)**: lighter, cleaner, a slim tail, two-part doors. It meets all limits in about 76 cases of 100. Sections 1 to 8 below still describe B2, which B3 starts from.
 
-X1 is the working name of a private, home-built aircraft for two people and their camping gear. It has to be tough and reliable first, efficient second, and fast last.
+New in version 4: a land aircraft first, with the propeller in front and a high wing. Floats become a kit that bolts on later. The earlier amphibian, B1, is [archived](archive/plan-b1-amphibian.md).
+
+Portage, earlier called X1, is the working name of a private, home-built aircraft for two people and their camping gear. It has to be tough and reliable first, efficient second, and fast last.
 
 > **Status: concept.** Nothing here has been built or tested, and no drawing here is fit to build from. Performance figures are *estimates* from the model in [`analysis/`](../analysis). The plan was drafted with an AI assistant and has not been checked by an aircraft engineer. That check is part of the plan.
 
@@ -159,7 +161,7 @@ Float kits for this size exist, and one of them could also be home-made in foam 
 - Weight on floats is limited to 940 kg, so the structure is planned for that from the start.
 - Each float needs a volume of about 850 litres. That gives the [80 % reserve](http://www.pilotfriend.com/FARS/7/Sec.%2023.751.htm) and four watertight compartments of the old US rule for certified aircraft.
 - **High lakes need the automatic propeller.** At 1,500 m on a hot day, the simple one may not get off a normal lake at all.
-- Floats sit lower at the back and reach further forward, so they change the balance and the stability. They may need a small extra fin. This is not calculated yet.
+- Floats sit lower at the back and reach further forward, so they change the balance and the stability. They may need a small extra fin. A first calculation is in [version B3](version-b3.md).
 - In the United States, fitting floats counts as a major change. Expect [at least 5 hours of new test flights](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-89C.pdf).
 - Skis use the same strong points and come after the first winter of flying.
 
@@ -220,9 +222,9 @@ Our estimate is 4,000 to 6,000 hours of work for an original design. That is 4 t
 
 ## 13. Next steps
 
-1. **Agree on B2's layout and look.** The 3D sketch is there for that.
-2. **Version B3:** 10 % less drag, 25 kg saved, stability with floats, and the wing section chosen.
-3. **Build the cabin mock-up** from scrap wood: inside 1.09 m wide, 1.29 m high, floor 2.10 m long, seat 20 cm above the floor. Sit in it, sleep in it, climb out of it. The method is in the [Phase 1 guide](guides/phase-1.md), test 1, but use these sizes.
+1. **Done: B2's layout is agreed.**
+2. **Done on paper: [version B3](version-b3.md).** Less drag, 30 kg saved, balance on floats, wing section, doors, slim tail.
+3. **Build the cabin mock-up** from scrap wood: inside 1.09 m wide, 1.29 m high, floor 2.10 m long, seat 20 cm above the floor. Hang the two-part doors on it. Sit in it, sleep in it, climb out of it, one leg at a time. The method is in the [Phase 1 guide](guides/phase-1.md), test 1, but use these sizes.
 4. **Then the full 3D model** with every main part, moving parts, weights and an airflow view. A computed airflow view is good for comparing shapes. It cannot prove that the aircraft is safe.
 
 ## 14. How far to trust these numbers
@@ -231,7 +233,7 @@ Our estimate is 4,000 to 6,000 hours of work for an original design. That is 4 t
 - **Drag** is set from the published cruise speeds of real bush planes. One figure, the Husky on 31-inch tyres, is a single owner's report.
 - **Weight:** the same formula gives 519 kg for the Bearhawk Patrol, before our 8 % margin. Published values run from 431 to 521 kg. So the formula is careful rather than hopeful.
 - **Side by side seating, the swinging arms and the lift of the flaps** have no direct proof yet.
-- **Not calculated at all:** crosswind limit, ground handling with a tail wheel, spinning, vibration, engine cooling, and balance on floats.
+- **Not calculated at all:** crosswind limit, ground handling with a tail wheel, spinning, vibration and engine cooling.
 - **Web sources** were mostly read as search summaries. Check the original before relying on a figure.
 
 ## Words used here

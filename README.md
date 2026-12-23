@@ -1,6 +1,6 @@
-# X1
+# Portage
 
-A plan for a private, non-commercial, home-built bush plane: two seats, room to sleep, big soft wheels, and floats that bolt on later.
+A plan for a private, non-commercial, home-built bush plane: two seats, room to sleep, big soft wheels, and floats that bolt on later. Earlier files call it X1.
 
 > **Concept only. Do not build from anything in this repository.** No drawing, size or number here has been checked by an aircraft engineer, tested or approved.
 
@@ -8,7 +8,7 @@ A plan for a private, non-commercial, home-built bush plane: two seats, room to 
 
 ## Read in this order
 
-1. **[The plan](docs/PLAN.md)**: the answer, the aircraft, the costs, the phases, the next steps.
+1. **[The plan](docs/PLAN.md)**: the aircraft, the costs, the phases, the next steps. Then **[version B3](docs/version-b3.md)**, the current design.
 2. **[Your ideas, tested one by one](docs/founder-ideas.md)** (on the earlier amphibian): big wheels and suspension, side skis, sealed hull, engine, propeller, boosters, batteries.
 3. **[Building X1 for less](docs/cheaper-build.md)** (on the earlier amphibian): engines, materials, prices.
 4. **[Phase 1 guide](docs/guides/phase-1.md)**: the cabin mock-up, test pieces and models, step by step.
@@ -41,12 +41,17 @@ cd analysis && python3 -m pytest -q tests
 | To change | Edit |
 |---|---|
 | what the aircraft must do | `Requirements` in `analysis/concept/sizing.py` |
-| the current aircraft, B2 | `analysis/concept/land.py` |
+| the current aircraft, B3 | `analysis/concept/b3.py` |
+| version B2, which it starts from | `analysis/concept/land.py` |
 | the archived amphibian, B1 | `analysis/concept/baseline.py` |
 | engines | `analysis/concept/benchmarks.py` |
 | prices | `analysis/concept/cost.py` |
 
 If a number changes, the tests name the sentences in the plan that are out of date.
+
+## The flight simulator
+
+Open `simulator/index.html` in a browser. Take off, fly and land on seven kinds of ground, in the weather you choose. It uses the model's figures for every version. Not for flight training.
 
 ## How to work on it
 

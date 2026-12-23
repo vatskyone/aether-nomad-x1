@@ -58,6 +58,9 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-32 | Wing beam fails from bad wood or glue | Hidden flaw, wrong mix, damp | Approved materials, test piece from each batch | Records, inspection before closing | Load test |
 | H-33 | Flips when ditching with fixed wheels | Caribbean or lake crossing on wheels | Two doors that open under pressure from outside | Vests worn, raft, height, short crossings | Procedure |
 | H-34 | Take-off tried from a strip too high and hot | Thin air takes power and lift | Written table for height, heat and weight | Go light, go early | Measured runs |
+| H-35 | People trapped with the aircraft on its back | Doors that fold up are blocked by the ground or bent | Hinge pins pulled from inside, or a second way out. **Not solved yet.** | Cutting tool and hammer within reach | Mock-up turned over |
+| H-36 | Door tears loose or slams | Gust, propeller wash, opened in flight | Latches with a visible check, stay that holds both parts | Doors shut before the engine starts | Mock-up, then fan test |
+| H-37 | Cage weak around the doors | Openings cut the side tubes | Sill tube and brace on each side | Inspection | Engineer's report, load test |
 | H-26 | Tips onto its tail when parked | Empty, with about 35 kg of snow or a person on the tail | Tail stand | Fit the stand before leaving, brush off snow | Weighing |
 
-H-01, H-02, H-03 and H-17 matter most. They are where people in similar aircraft have died.
+H-01, H-02, H-03, H-17 and H-35 matter most. They are where people in similar aircraft have died.

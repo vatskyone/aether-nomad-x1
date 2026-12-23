@@ -12,13 +12,21 @@ from concept.benchmarks import ENGINE_CHOICE
 from concept.core import (KT, MU, RHO0, climb_rate, cruise, landing, speed_at_power, stall_speed, takeoff, thrust)
 from concept.sizing import BY_KEY, CANDIDATES, Requirements, close, drag_area
 from concept.trade import CRITERIA, DIY_WEIGHTS, JUDGEMENT, OWNER_WEIGHTS, WEIGHTS, ranking_robustness, score_table
-from concept import land, stol
+from concept import b3, land, stol
 from concept.uncertainty import run as monte_carlo
 
 OUT = Path(__file__).parent / "results"
 FIG = Path(__file__).parents[1] / "docs" / "figures"
 REG = Path(__file__).parents[1] / "docs" / "registers"
 GUIDES = Path(__file__).parents[1] / "docs" / "guides"
+SIM = Path(__file__).parents[1] / "simulator" / "versions.js"
+
+
+def write_simulator(study):
+    """The aircraft versions for the flight simulator, straight from the model."""
+    data = json.dumps(dict(versions=study["versions"], refs=study["refs"]), indent=1, default=float)
+    SIM.write_text("/* Written by analysis/run_all.py. Do not edit. */\n(typeof window !== 'undefined' ? window : globalThis).X1Versions = " + data
+                   + ";\nif (typeof module !== 'undefined') module.exports = globalThis.X1Versions || window.X1Versions;\n")
 
 
 def brief(x):
@@ -102,6 +110,7 @@ def main():
         middle, recipes = pool.submit(monte_carlo), pool.submit(stol.on_x1)
         changed = {name: pool.submit(monte_carlo, 400, **change) for name, change in levers.items()}
         res["land"] = land.study(pool)
+        res["b3"] = b3.study(pool)
         res["uncertainty"] = middle.result()
         res["levers"] = {name: f.result()["all_musts"] for name, f in changed.items()}
         res["stol"] = dict(compare=stol.compare(), nose=stol.nose_angles(), on_x1=recipes.result())
@@ -118,6 +127,7 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     figures.write_all(res, FIG)
+    write_simulator(res["b3"])
     assumptions.write(REG)
     workshop.write(GUIDES)
     return res

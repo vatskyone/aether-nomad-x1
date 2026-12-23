@@ -40,8 +40,16 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-35 | 2026-12-22 | Steel tube cabin, wooden wing with fabric, flat composite panels. Replaces D-15. | Proposed | Proven, repairable, no moulds | Test pieces |
 | D-36 | 2026-12-22 | Jets, nitrous and electric help are looked at again after two years of flying. No rockets. Changes D-12. | Proposed | The automatic propeller does as much as nitrous | Approval path for small jets |
 | D-37 | 2026-12-22 | No rush: each phase ends with proof, not with a date | **Decided** | Owner's choice | none |
+| D-38 | 2026-12-22 | B2's layout is agreed; B3 builds on it | **Decided** | Owner's choice | none |
+| D-39 | 2026-12-22 | Working name: Portage. Older files still say X1. | **Decided** | Owner's choice. No light aircraft of that name found; not a legal check. | Name conflict |
+| D-40 | 2026-12-22 | Look: dark angular lower panels, thin red line, slim tail behind a short cabin | **Decided** | Owner's choice. Saves about 9 kg and some drag. | Airflow view shows trouble behind the cabin |
+| D-41 | 2026-12-23 | Doors in two parts, both folding up under the wing, linked | Proposed | Owner's idea, fits in the 3D model | No safe way out upside down, or mock-up fails |
+| D-42 | 2026-12-23 | Wing section NACA 4415 | Proposed | Gentle stall, tolerates dirt | Engineer prefers a Riblett section |
+| D-43 | 2026-12-23 | Fin and rudder of 2.4 m² instead of 1.7 | Proposed | B2's was too small | Scale model flights |
+| D-44 | 2026-12-23 | Small doors cover the folded tail wheel, pushed open by the wheel | Proposed | Owner's request. Less drag, less mud | Jams on the test rig |
+| D-45 | 2026-12-23 | A flight simulator for comparing versions | **Decided** | Owner's request | none |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them
 
-Whether B2's layout and look are agreed, so that the full 3D model can start. Tail wheel or nosewheel after a trial flight in a tailwheel aircraft. Hours per week. Name.
+Tail wheel or nosewheel after a trial flight in a tailwheel aircraft. Hours per week.
