@@ -95,16 +95,27 @@ def stability() -> dict:
 STATIONS = [(0.75, 1.3), (1.20, 1.3), (2.35, 1.2), (5.2, 1.5), (5.2, 1.5), (1.45, 1.5), (1.95, 0.4), (3.0, 0.8), (3.2, 1.5), (2.3, 1.5), (1.7, 0.6), (6.6, 2.2), (4.5, 1.3)]
 
 
+def balance_items(propeller_kg=PROPELLER_KG["planned"], battery_x=BATTERY_X) -> list:
+    """Empty aircraft: kg, x, z."""
+    items = [(b2.GROWTH * v, *b2.POSITIONS[k]) for k, v in b2.PARTS.items()] + [(b2.GROWTH * kg, *at) for (_, kg), at in zip(MASS, STATIONS)]
+    return items + [(b2.GROWTH * (propeller_kg - PROPELLER_KG["simple"]), 0.13, 1.33), (-4 * b2.GROWTH, 1.2, 1.3), (4 * b2.GROWTH, battery_x, 1.3)]
+
+
+def load_items(crew, bags, fuel) -> list:
+    return [(crew, b2.SEAT_X, 1.25), (bags, b2.BAG_X, 1.05), (fuel, b2.WING_LE + 0.40 * b2.CHORD, 2.18)]
+
+
+def centre(items) -> dict:
+    m = sum(i[0] for i in items)
+    x, z = (sum(i[0] * i[k] for i in items) / m for k in (1, 2))
+    return dict(static_margin_pct=100 * (b2.neutral_point() - (x - b2.WING_LE) / b2.CHORD), behind_wheels_deg=math.degrees(math.atan2(x - b2.MAIN_X, z)))
+
+
 def balance(propeller_kg=PROPELLER_KG["planned"], battery_x=BATTERY_X) -> dict:
-    out, more = {}, propeller_kg - PROPELLER_KG["simple"]
-    empty = SIMPLE_EMPTY + b2.GROWTH * more
+    out, empty = {}, SIMPLE_EMPTY + b2.GROWTH * (propeller_kg - PROPELLER_KG["simple"])
     for name, (crew, bags, fuel) in b2.LOADINGS.items():
         fuel = min(b2.TANK_L * b2.O320.fuel_density, b2.MTOW - empty - crew - bags) if fuel is None else fuel
-        items = [(b2.GROWTH * v, *b2.POSITIONS[k]) for k, v in b2.PARTS.items()] + [(b2.GROWTH * kg, *at) for (_, kg), at in zip(MASS, STATIONS)]
-        items += [(b2.GROWTH * more, 0.13, 1.33), (-4 * b2.GROWTH, 1.2, 1.3), (4 * b2.GROWTH, battery_x, 1.3), (crew, b2.SEAT_X, 1.25), (bags, b2.BAG_X, 1.05), (fuel, b2.WING_LE + 0.40 * b2.CHORD, 2.18)]
-        m = sum(i[0] for i in items)
-        x, z = (sum(i[0] * i[k] for i in items) / m for k in (1, 2))
-        out[name] = dict(static_margin_pct=100 * (b2.neutral_point() - (x - b2.WING_LE) / b2.CHORD), behind_wheels_deg=math.degrees(math.atan2(x - b2.MAIN_X, z)))
+        out[name] = centre(balance_items(propeller_kg, battery_x) + load_items(crew, bags, fuel))
     return out
 
 

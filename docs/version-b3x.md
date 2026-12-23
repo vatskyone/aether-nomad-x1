@@ -18,20 +18,51 @@ Portage, version B3-X, 23 December 2026. **Planned, not started.** It takes the 
 | Engine and propeller | Black engine top, large dark air inlets, black pointed spinner, three black blades with red tips |
 | Small parts | Door latch, side vent, belly pod, step, strut feet, red mark on the engine cover |
 
-## What the look costs
+## How it meets its limits
 
-First estimates with the same model. The extra drag and weight of each item are our own guesses.
+**Target: at least 90 cases of 100. Calculated: 93.** The limits are the same as for B3. Two changes do it:
 
-| | B3 | B3-X |
-|---|---|---|
-| Empty weight | 609 kg | about 621 kg |
-| Meets all limits, of 100 | 88 | about 60 |
-| Take-off run, short grass | 120 m | 120 m |
-| Normal cruise | 113 kt | about 109 kt |
-| Fuel at 90 kt | 13.1 L/100 km | about 14.0 L/100 km |
-| Range with 180 kg | 424 nm | about 365 nm |
+1. **Raise the full weight from 900 to 930 kg.** The wing was already sized for 940 kg, because of the float kit. Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier: with 180 kg of people and bags and full tanks it weighs about 895 kg. The 30 kg are room in case it comes out heavier than planned.
+2. **Shape the visible parts so that air flows around them.** They keep the look, but are smooth where the picture does not show it.
 
-The target is 80. The largest single part is the bare wheel legs, which drag more than covered ones.
+| Case | Empty | Full weight | Meets all limits, of 100 |
+|---|---|---|---|
+| B3-X | 621 kg | 930 kg | 93 |
+| B3-X built plainly, at 900 kg | 621 kg | 900 kg | 60 |
+| B3-X shaped, at 900 kg | 621 kg | 900 kg | 70 |
+| B3-X built plainly, at 930 kg | 621 kg | 930 kg | 81 |
+| B3-X, if only half of the shaping works | 621 kg | 930 kg | 87 |
+| B3-X, 10 kg heavier than planned | 631 kg | 930 kg | 86 |
+| B3-X with an ignition that saves 4 % fuel | 621 kg | 930 kg | 97 |
+| B3 at 930 kg | 609 kg | 930 kg | 100 |
+
+It has little reserve: with half of the shaping, or 10 kg too much, it falls below 90. **An electronic ignition is the spare card.** Four percent less fuel is an assumption, and the propeller maker must approve it with this engine.
+
+| At full weight | B3, 900 kg | B3-X, 930 kg | Must | B3-X's chance |
+|---|---|---|---|---|
+| Take-off run, short grass | 120 m | 129 m | 200 | 100 % |
+| Take-off run on a hot mountain strip | 226 m | 246 m | 300 | 100 % |
+| Climb at sea level | 5.4 m/s | 5.1 m/s | 3 | 100 % |
+| Normal cruise | 113 kt | 110 kt | 100 | 100 % |
+| Fuel at 90 kt | 13.1 L/100 km | 13.7 L/100 km | 15 | 95 % |
+| Useful load | 278 kg | 296 kg | 235 | 100 % |
+| Range with 180 kg | 426 nm | 418 nm | 300 | 97 % |
+| Stall, landing flaps | 37 kt | 37 kt | 45 | 100 % |
+
+What each part of the look costs, in kilograms and in drag area (1 = 10 cm²). All are own guesses until drawn:
+
+| Part | Weight | Drag, built plainly | Drag, shaped |
+|---|---|---|---|
+| Bare metal wheel legs: oval tubes instead of round ones | -3.0 kg | 30 | 8 |
+| Light bar on the roof: low, with a smooth nose and tail | +2.0 kg | 10 | 4 |
+| Lamps on the wing: housings that blend into the wing nose | +1.6 kg | 10 | 5 |
+| Air scoop on the rear body: low and closed at the back | +0.8 kg | 6 | 3 |
+| Higher cabin and new windows | +4.0 kg | 12 | 12 |
+| Tall folding tail wheel leg | +4.0 kg | 0 | 0 |
+| Side compartment, belly pod, step | +1.5 kg | 4 | 4 |
+| Antennas | +0.4 kg | 3 | 3 |
+
+The stability margin stays between 8 and 15 %, with the tall tail wheel leg counted.
 
 ## Where the picture and the aircraft disagree
 
