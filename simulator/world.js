@@ -157,8 +157,8 @@ class View {
   }
   many(shape, list) { const gl = this.gl, m = this.mesh(shape.d); m.ib = gl.createBuffer(); gl.bindVertexArray(m.v); gl.bindBuffer(gl.ARRAY_BUFFER, m.ib); gl.bufferData(gl.ARRAY_BUFFER, list, gl.DYNAMIC_DRAW); for (const [i, n, o] of [[3, 3, 0], [4, 4, 12]]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 28, o); gl.vertexAttribDivisor(i, 1); } gl.bindVertexArray(null); m.count = list.length / 7; return m; }
   setAircraft(v) {
-    this.v = v; const real = root.X1Model && v.name.startsWith('B3'); this.A = aircraft(v); this.real = real;
-    if (real) { this.A.eye = [v.cg[0] - 2.26, 1.80 - v.cg[1], -.27]; if (!this.parts3) { this.parts3 = {}; const un = (s, T) => new T(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer); for (const [k, q] of Object.entries(root.X1Model)) { const p = un(q.p, Int16Array), n = un(q.n, Int8Array), d = new Float32Array(p.length * 2); for (let i = 0; i < p.length / 3; i++) { d[6 * i] = -p[3 * i] / 4000; d[6 * i + 1] = p[3 * i + 2] / 4000; d[6 * i + 2] = p[3 * i + 1] / 4000; d[6 * i + 3] = -n[3 * i] / 127; d[6 * i + 4] = n[3 * i + 2] / 127; d[6 * i + 5] = n[3 * i + 1] / 127; } const c = [0, 2, 4].map(i => (parseInt(q.colour.substr(i, 2), 16) / 255) ** 1.12); this.parts3[k] = Object.assign(this.mesh(d, un(q.i, Uint16Array), c), {group: q.group, sides: q.sides, zero: q.zero.map(e => e / 1000)}); } } }
+    this.v = v; const tall = v.name === 'B3-X' && root.X1ModelX, real = tall || (v.name.startsWith('B3') && root.X1Model); this.x = !!tall; this.A = aircraft(v); this.real = real;
+    if (real) { this.A.eye = [v.cg[0] - 2.26, 1.80 - v.cg[1], -.27]; const have = this.models = this.models || {}, name = tall ? 'x' : 'b3'; if (have[name]) this.parts3 = have[name]; else { this.parts3 = have[name] = {}; const un = (s, T) => new T(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer); for (const [k, q] of Object.entries(real)) { const p = un(q.p, Int16Array), n = un(q.n, Int8Array), d = new Float32Array(p.length * 2); for (let i = 0; i < p.length / 3; i++) { d[6 * i] = -p[3 * i] / 4000; d[6 * i + 1] = p[3 * i + 2] / 4000; d[6 * i + 2] = p[3 * i + 1] / 4000; d[6 * i + 3] = -n[3 * i] / 127; d[6 * i + 4] = n[3 * i + 2] / 127; d[6 * i + 5] = n[3 * i + 1] / 127; } const c = [0, 2, 4].map(i => (parseInt(q.colour.substr(i, 2), 16) / 255) ** 1.12); this.parts3[k] = Object.assign(this.mesh(d, un(q.i, Uint16Array), c), {group: q.group, sides: q.sides, zero: q.zero.map(e => e / 1000)}); } } }
     else { this.parts = {}; for (const k of ['body', 'glass', 'flap', 'ail', 'prop', 'wheel', 'tail']) this.parts[k] = this.mesh(this.A[k].d); }
     this.disc = this.mesh(this.A.disc.d);
   }
@@ -172,15 +172,24 @@ class View {
       if (!inside) out.push([T.glass, B, 'glass']); out.push([T.prop, chain(B, move(...A.propAt), turnX(spin)), 'prop']); return out;
     }
     const lift = c => { let a = 0; for (let i = 0; i < 6; i++) a += (c - .53 * Math.sin(a) - .35 * (1 - Math.cos(a))) / (.53 * Math.cos(a) + .35 * Math.sin(a)); return a; }, tailUp = (1 - p.tail) * 26 * D + (p.tail > .9 ? p.compress[2] * 1.4 : 0);
+    const X = this.x, wingAt = X ? at(0, 0, 2.25) : mul(at(0, 0, 2.17), turnX(-1.5 * D));
+    const swing = c => { let a = 0; for (let i = 0; i < 6; i++) a += (c - .65 * Math.sin(a) - .365 * (1 - Math.cos(a))) / (.65 * Math.cos(a) + .365 * Math.sin(a)); return a; };   // B3-X: legs swing sideways
+    const legX = X ? chain(B, at(6.45, 0, 1.352), move(0, p.tail > .5 ? p.compress[2] : 0, 0), turnZ((1 - p.tail) * 100 * D)) : null;
     for (const m of Object.values(this.parts3)) {
       const g = m.group; if (inside && (g === 'glass' || g === 'people')) continue;
       for (let i = 0; i < m.sides; i++) {
-        const side = m.sides === 2 ? (i ? FLIP : IDENT) : IDENT, base = mul(B, side), Z = at(...m.zero), wing = mul(at(0, 0, 2.17), turnX(-1.5 * D)), roll = (i ? -1 : 1) * mv.roll, c = p.compress[i ? 0 : 1]; let M;
+        const side = m.sides === 2 ? (i ? FLIP : IDENT) : IDENT, base = mul(B, side), Z = at(...m.zero), wing = wingAt, roll = (i ? -1 : 1) * mv.roll, c = p.compress[i ? 0 : 1]; let M;
         if (g === 'wing') M = mul(base, wing);
         else if (g === 'flap') M = chain(base, wing, move(-m.zero[0], m.zero[2] - 2.17, 0), turnZ(fl));
-        else if (g === 'aileron') M = chain(base, wing, move(-m.zero[0], m.zero[2] - 2.17, 0), turnZ(fl * .4 - roll * 18 * D));
+        else if (g === 'aileron') M = chain(base, wing, move(-m.zero[0], m.zero[2] - 2.17, 0), turnZ(fl * .3 - roll * 18 * D));
         else if (g === 'elevator') M = chain(base, Z, turnZ(-mv.stick * 22 * D));
         else if (g === 'rudder') M = chain(base, Z, turnY(mv.rudder * 24 * D));
+        else if (X && g === 'arm') M = chain(base, Z, turnX(-swing(c)));
+        else if (X && (g === 'damper' || g === 'rod')) { const a = swing(c), o = .436 * Math.cos(a) + .343 * Math.sin(a), y = .436 * Math.sin(a) - .343 * Math.cos(a), tilt = turnX(Math.atan2(.232, .583) - Math.atan2(o - .204, .24 - y)); M = g === 'damper' ? chain(base, Z, tilt) : chain(base, Z, move(0, y + .343, o - .436), tilt); }
+        else if (X && g === 'wheel') { for (const s of [-1, 1]) { const a = swing(p.compress[s < 0 ? 0 : 1]); out.push([m, chain(B, at(1.68, s * (.40 + .65 * Math.cos(a) + .365 * Math.sin(a)), .735), move(0, .65 * Math.sin(a) - .365 * Math.cos(a), 0), turnX(-s * a), turnZ(-this.roll))]); } continue; }
+        else if (X && g === 'tail_leg') M = legX;
+        else if (X && g === 'tail_wheel') M = chain(legX, move(0, -.4796, 0), turnZ(-this.roll * 3.1));
+        else if (g === 'tail_brace') { if (p.tail < .98) continue; M = mul(base, Z); }
         else if (g === 'arm') M = chain(base, Z, turnZ(-lift(c)));
         else if (g === 'damper' || g === 'rod') { const a = -lift(c), ex = -.318, ey = -.135, x = Math.cos(a) * ex - Math.sin(a) * ey - ex, y = Math.sin(a) * ex + Math.cos(a) * ey - ey, tilt = Math.atan2(-.018 + x, .425 - y) - Math.atan2(-.018, .425); M = g === 'damper' ? chain(base, Z, turnZ(tilt)) : chain(base, Z, move(x, y, 0), turnZ(tilt)); }
         else if (g === 'wheel') { for (const s of [-1, 1]) { const a = -lift(p.compress[s < 0 ? 0 : 1]), x = Math.cos(a) * -.53 + Math.sin(a) * .35, y = Math.sin(a) * -.53 - Math.cos(a) * .35; out.push([m, chain(B, at(1.15, s * 1.05, .72), move(x, y, 0), turnZ(-this.roll))]); } continue; }

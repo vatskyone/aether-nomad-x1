@@ -128,7 +128,7 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
     figures.write_all(res, FIG)
-    write_simulator(res["b3"])
+    write_simulator({k: res["b3"][k] + res["b3x"][k] if k == "versions" else res["b3"][k] | res["b3x"][k] for k in ("versions", "refs")})
     assumptions.write(REG)
     workshop.write(GUIDES)
     return res

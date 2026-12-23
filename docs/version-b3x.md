@@ -1,6 +1,6 @@
 # Version B3-X
 
-Portage, version B3-X, 23 December 2026. **Planned, not started.** It takes the engineering of [B3](version-b3.md) and the look of the reference picture, as exactly as possible. It is a separate version, so both can be compared.
+Portage, version B3-X, 23 December 2026. **Drawn as a detailed 3D model and flyable in the simulator.** It takes the engineering of [B3](version-b3.md) and the look of the reference picture, as exactly as possible. It is a separate version, so both can be compared.
 
 ## What it must show
 
@@ -20,7 +20,7 @@ Portage, version B3-X, 23 December 2026. **Planned, not started.** It takes the 
 
 ## How it meets its limits
 
-**Target: at least 90 cases of 100. Calculated: 93.** The limits are the same as for B3. Two changes do it:
+**Target: at least 90 cases of 100. Calculated: 93 at the planned weight, but only about 80 at the weight of the 3D model** (see below). The limits are the same as for B3. Two changes do it:
 
 1. **A full weight of 930 kg instead of 900,** as B3 now has. The wing was already sized for 940 kg, because of the float kit. Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier: with 180 kg of people and bags and full tanks it weighs about 895 kg. The 30 kg are room in case it comes out heavier than planned.
 2. **Shape the visible parts so that air flows around them.** They keep the look, but are smooth where the picture does not show it.
@@ -63,6 +63,35 @@ What each part of the look costs, in kilograms and in drag area (1 = 10 cm²). A
 
 The stability margin stays between 8 and 15 %, with the tall tail wheel leg counted.
 
+## What the 3D model showed
+
+**It comes out about 17 kg heavier than planned.** Adding a guessed weight for every drawn part gives 638 kg empty, not 621. Then it no longer reaches 90 of 100:
+
+| Case | Empty | Full weight | Meets all limits, of 100 |
+|---|---|---|---|
+| B3-X at the weight of the 3D model | 638 kg | 930 kg | 80 |
+| The same, at 940 kg | 638 kg | 940 kg | 86 |
+| The same, at 940 kg and with that ignition | 638 kg | 940 kg | 93 |
+
+So the target needs **both**: a full weight of 940 kg, which the wing is already sized for, and an ignition that saves fuel. Saving about 15 kg would do it too. This is a proposal, not yet decided.
+
+| Group, guessed | kg |
+|---|---|
+| Engine and propeller | 176.0 |
+| Wing and struts | 115.1 |
+| Body, doors, windows, lights | 93.7 |
+| Seats, controls, electrics, parachute, bolts | 86.7 |
+| Main wheels and legs | 68.0 |
+| Steel frame | 42.5 |
+| Tail | 26.5 |
+| Fuel system | 18.7 |
+| Tail wheel | 10.7 |
+
+- **The tall tail wheel leg fits.** Parked, the aircraft stands 9 degrees nose up. The leg folds forward by 100 degrees behind two doors. Nothing yet stops the doors from closing on a leg that is down: that needs a simple interlock.
+- **No clashes were found** at rest and with each moving part through its travel, in a mesh check. The stricter check that B3 passed has not finished for B3-X.
+- **It differs from the picture in four places.** The body is taller for its length, because people must fit. The wheel legs sit ahead of the door. The wing struts meet the body behind the door. And the picture's own perspective is not consistent, so no view fits it exactly.
+- **Check first with an engineer:** the balance when loaded far back, the tail leg with its brace and lock, then the fittings of wheel legs and struts.
+
 ## Where the picture and the aircraft disagree
 
 - **A tall tail wheel makes landings faster.** B3 stands 13 degrees nose up. With the tail as high as in the picture, about 7 degrees, the wing cannot reach its full lift on three wheels, and touchdown rises from about 37 to 42 kt. **Decided:** a tall leg that settles lower when parked, at about 9 degrees nose up, for about 40 kt.
@@ -72,4 +101,4 @@ The stability margin stays between 8 and 15 %, with the tall tail wheel leg coun
 
 ## In the flight simulator
 
-Once its 3D model is done, B3-X becomes a version to choose there, with its own shape, weight, drag and tall tail wheel leg.
+B3-X can be chosen under Aircraft and weather, with its own shape, planned weight, drag and tall tail wheel leg. It flies at the planned 621 kg, as B3 flies at its planned 609 kg.

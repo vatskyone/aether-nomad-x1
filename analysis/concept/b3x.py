@@ -22,6 +22,11 @@ LOOK = [("Bare metal wheel legs: oval tubes instead of round ones", -3.0, 0.030,
 KG = sum(r[1] for r in LOOK)
 PLAIN, SHAPED = (sum(r[k] for r in LOOK) for k in (2, 3))
 EMPTY = b3.EMPTY + b2.GROWTH * KG
+DRAWN = 638.0              # kg, sum of the guessed weights of all parts in the detailed 3D model
+TAIL_WHEEL = (6.45, 0.752)  # lowest point of the tall tail wheel leg in the 3D model, m: 9 degrees nose up when parked
+WING_Z = b2.WING_Z + 0.08
+# side view of the body, measured on the 3D model: x, bottom, top
+SIDE = [(0.24, 1.07, 1.50), (0.60, 0.92, 1.60), (1.10, 0.80, 1.65), (1.30, 0.77, 1.72), (1.70, 0.76, 2.20), (3.00, 0.76, 2.20), (3.60, 0.76, 1.86), (4.60, 1.14, 1.78), (5.20, 1.24, 1.74), (6.90, 1.36, 1.62)]
 AIRCRAFT = replace(b3.AIRCRAFT, name="Portage B3-X", mtow=MTOW, f0=b3.AIRCRAFT.f0 + SHAPED)
 
 
@@ -42,9 +47,10 @@ def study(pool) -> dict:
     saved = replace(at(), engine=replace(AIRCRAFT.engine, bsfc=0.96 * AIRCRAFT.engine.bsfc))
     rows = [("B3-X", at(), EMPTY, 1500), ("B3-X built plainly, at 900 kg", at(PLAIN, 900.0), EMPTY, 800), ("B3-X shaped, at 900 kg", at(m=900.0), EMPTY, 800), ("B3-X built plainly, at 930 kg", at(PLAIN), EMPTY, 800),
             ("B3-X, if only half of the shaping works", at((PLAIN + SHAPED) / 2), EMPTY, 800), ("B3-X, 10 kg heavier than planned", at(), EMPTY + 10, 800),
-            ("B3-X with an ignition that saves 4 % fuel", saved, EMPTY, 800)]
+            ("B3-X with an ignition that saves 4 % fuel", saved, EMPTY, 800),
+            ("B3-X at the weight of the 3D model", at(), DRAWN, 800), ("The same, at 940 kg", at(m=940.0), DRAWN, 800), ("The same, at 940 kg and with that ignition", replace(saved, mtow=940.0), DRAWN, 800)]
     jobs = [pool.submit(spread, n, aircraft=a, empty=e, mtow=a.mtow, **kw) for _, a, e, n in rows]
     d = b2.DESIGN_MASS
-    return dict(mtow=MTOW, empty=EMPTY, kg=KG, plain=PLAIN, shaped=SHAPED, wing_limit_g=b2.loads()["limit"] * d / MTOW, landing_energy=MTOW / 900 - 1,
+    return dict(versions=[b3.export("B3-X", AIRCRAFT, EMPTY, b3.S_V, SIDE, tail=TAIL_WHEEL, wing_z=WING_Z)], refs={"B3-X": b3.reference(AIRCRAFT)}, mtow=MTOW, empty=EMPTY, kg=KG, plain=PLAIN, shaped=SHAPED, wing_limit_g=b2.loads()["limit"] * d / MTOW, landing_energy=MTOW / 900 - 1,
                 look=[dict(item=r[0], kg=r[1], plain=r[2], shaped=r[3]) for r in LOOK], balance=balance(),
                 cases=[dict(name=r[0], empty=r[2], mtow=r[1].mtow, **j.result()) for r, j in zip(rows, jobs)])

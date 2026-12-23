@@ -130,13 +130,19 @@ def cases(pool) -> list[dict]:
     return [dict(name=r[0], empty=r[2], mtow=r[1].mtow, **j.result()) for r, j in zip(rows, jobs)]
 
 
-def export(name: str, a, empty: float, s_v: float, side, tail_folds=True) -> dict:
+def export(name: str, a, empty: float, s_v: float, side, tail_folds=True, tail=b2.TAIL_WHEEL, wing_z=b2.WING_Z) -> dict:
     """What the flight simulator needs to know about one version."""
     e = a.engine
     return dict(name=name, empty=empty, mtow=a.mtow, tank=b2.TANK_L, s=a.s, b=a.b, chord=b2.CHORD, f0=a.f0, e=a.e, clClean=a.cl_clean, clTo=a.cl_to, clLd=a.cl_ld, dcdTo=a.dcd_to, dcdLd=a.dcd_ld,
                 pTo=e.p_to, bsfc=e.bsfc, pMc=e.p_mc, fuelDensity=e.fuel_density, propD=a.prop.diameter, install=a.prop.install, auto=a.prop.constant_speed, tyre=list(a.tyre), sv=s_v, tailFolds=tail_folds,
                 tailDrag=0.012, engine=e.name, cnBeta=yaw(s_v, 6.75 - CG_X, body_volume(side), a.s, a.b), side=side,
-                cg=[CG_X, 1.38], mainX=b2.MAIN_X, track=b2.TRACK, tail=list(b2.TAIL_WHEEL), prop=[b2.PROP_X, b2.PROP_Z], wing=[b2.WING_LE, b2.WING_Z])
+                cg=[CG_X, 1.38], mainX=b2.MAIN_X, track=b2.TRACK, tail=list(tail), prop=[b2.PROP_X, b2.PROP_Z], wing=[b2.WING_LE, wing_z])
+
+
+def reference(a) -> dict:
+    """The model's own figures, shown beside the simulator's and used to test it."""
+    return dict(stall_ld=stall_speed(a, a.cl_ld) / KT, stall_clean=stall_speed(a, a.cl_clean) / KT, grass=takeoff(a)["run"], sand=takeoff(a, "soft sand")["run"], hot=takeoff(a, h=2000, d_temp=20)["run"],
+                climb=climb_rate(a, 0, a.mtow, takeoff_power=True), kt75=speed_at_power(a, 0.75 * a.engine.p_mc, 2440, 0.95 * a.mtow) / KT, landing=landing(a)["run"])
 
 
 def study(pool) -> dict:
@@ -144,9 +150,6 @@ def study(pool) -> dict:
     rows = cases(pool)
     light = replace(ac, mtow=EMPTY + 90 + 22)
     versions = [export("B2", b2.AIRCRAFT, b2.EMPTY, b2.S_V, SIDE_B2), export("B3", AIRCRAFT, EMPTY, S_V, SIDE_B3), export("B3, simple propeller", SIMPLE, SIMPLE_EMPTY, S_V, SIDE_B3)]
-    refs = {}
-    for v, a in zip(versions, (b2.AIRCRAFT, AIRCRAFT, SIMPLE)):
-        refs[v["name"]] = dict(stall_ld=stall_speed(a, a.cl_ld) / KT, stall_clean=stall_speed(a, a.cl_clean) / KT, grass=takeoff(a)["run"], sand=takeoff(a, "soft sand")["run"], hot=takeoff(a, h=2000, d_temp=20)["run"],
-                               climb=climb_rate(a, 0, a.mtow, takeoff_power=True), kt75=speed_at_power(a, 0.75 * a.engine.p_mc, 2440, 0.95 * a.mtow) / KT, landing=landing(a)["run"])
+    refs = {v["name"]: reference(a) for v, a in zip(versions, (b2.AIRCRAFT, AIRCRAFT, SIMPLE))}
     return dict(empty=EMPTY, body_volumes=[body_volume(SIDE_B2), body_volume(SIDE_B3)], f0=ac.f0, f0_b2=b2.AIRCRAFT.f0, mass=[dict(item=i, kg=k) for i, k in MASS], drag=[dict(item=i, m2=f) for i, f in DRAG], sections=SECTIONS, flap_check=FLAP_CHECK,
                 stability=stability(), balance=balance(), balance_battery_front=balance(battery_x=1.2), propeller=dict(kg=PROPELLER_KG, cost=PROP_COST, simple_empty=SIMPLE_EMPTY), cases=rows, light_grass=takeoff(light)["run"], cruise={v: cruise(ac, v * KT, 2440, 0.95 * MTOW) for v in (80, 90, 100, 110)}, versions=versions, refs=refs)
