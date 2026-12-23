@@ -43,37 +43,29 @@ A Starlink Mini sits under a glass-fibre panel in the roof, not in a box on top 
 | Foot steps on both sides, removable | +3.0 kg |
 | Starlink Mini with holder and roof panel, removable | +2.1 kg |
 
-B3 now weighs 652 kg empty and B3 Plus 663 kg. **Two aims are now missed.** B3 Plus flies about 919 nm with two people and 40 kg of bags, where 1,000 was the aim; without bags it still flies about 1,121 nm. B3 meets all limits in about 86 of 100 random cases, where 95 was the aim: if the finished aircraft comes out heavy, it must leave fuel behind to stay at 940 kg. Weight has to come out again, see the last section.
+With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg empty, and B3 Plus to 647 kg. Both aims are now met, one of them only just.
 
 Steps and antenna come off in a minute, so the lighter aircraft is still there when it is wanted.
 
 ## Can a small turbo give a take-off of 100 to 120 ft?
 
-**Not on its own.** At sea level the engine already breathes thick air. A small turbo that only replaces thin air adds nothing there; it helps on a hot mountain strip, where the run falls from about 238 to 178 m. A turbo that adds power, to 190 hp for take-off, shortens the run by about 5 to 13 %. It weighs about 28 kg with pipes and cooling, and light loads lose part of the gain to that weight.
+**Not on its own.** At sea level the engine already breathes thick air. A small turbo that only replaces thin air adds nothing there; it helps on a hot mountain strip, where the run falls from about 239 to 179 m. A turbo that adds power, to 190 hp for take-off, shortens the run by about 4 to 13 %. It weighs about 28 kg with pipes and cooling, and light loads lose part of the gain to that weight.
 
 The table gives runs on short grass at sea level, in feet.
 
-| Load | Today | Turbo, 190 hp | Today, 10 kt wind | Turbo and slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
+| Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
 |---|---|---|---|---|---|
-| Full weight, 940 kg | 412 | 359 | 266 | 272 | 128 |
-| Two people, no bags, 60 L | 322 | 300 | 203 | 232 | 107 |
-| Tall pilot alone, 40 L | 276 | 258 | 170 | 203 | 91 |
-| Light pilot alone, 25 L | 241 | 228 | 147 | 178 | 80 |
+| Full weight, 940 kg | 412 | 359 | 266 | 381 | 164 |
+| Two people, no bags, 60 L | 311 | 293 | 194 | 295 | 134 |
+| Tall pilot alone, 40 L | 265 | 250 | 161 | 249 | 113 |
+| Light pilot alone, 25 L | 230 | 221 | 138 | 219 | 98 |
 
-So 100 to 120 ft is possible only with everything together: two people without bags, slats on the front of the wing, more power, wind on the nose, and a trained pilot who lifts off at the very edge of stalling. There is no reserve in that last column, so it is a show flight and not a value to plan a strip with. Slats bring more than the turbo, because they let the wing fly slower. Low weight brings the most.
+So 100 to 120 ft is possible only for a pilot alone with everything together: slats on the front of the wing, more power, wind on the nose, and a trained pilot who lifts off at the very edge of stalling. With two people the best case is about 134 ft. There is no reserve in that last column, so it is a show flight and not a value to plan a strip with. Low weight and wind bring the most. An earlier version of this table was too hopeful about slats.
 
-**Proposal:** keep the base engine without a turbo. Study slats next. Keep a "mountain kit" as an option, a turbo that only restores thin-air power. No ready kit with weight and price was found for this engine, so it would need its own engineering, more cooling and stronger exhaust parts.
+**Proposal:** keep the base engine without a turbo. No slats either, see [the study](lighter-b3.md). Keep a "mountain kit" as an option, a turbo that only restores thin-air power. No ready kit with weight and price was found for this engine, so it would need its own engineering, more cooling and stronger exhaust parts.
 
 ## Lighter materials
 
-| Idea | Saves | What speaks against it |
-|---|---|---|
-| Bought carbon rods as the edges of both wing beams | 10 to 15 kg | Glue joints and wing fittings need new tests. One maker says its carbon beam weighs [25 lb against 38 lb and is twice as strong](https://marskeaircraft.com/carbon-rod). That is the seller's own number, compared with a glass beam and not with spruce |
-| Frame tubes with sizes set by an engineer | 3 to 6 kg | Can also go the other way |
-| Wing struts from shaped aluminium tubes | 3 to 4 kg | Larger diameter, more drag, new end fittings |
-| Wheel arms sized after the drop test | 2 to 4 kg | Only after the test |
-| Smaller screen, no round engine dials | 1 to 2 kg | Less backup if the screen fails |
+This is now worked out on [its own page](lighter-b3.md), with the beams, the struts, the list of further ideas and the slats study.
 
-Steel stays the best choice for the cabin frame: it bends before it breaks, and it can be welded and repaired almost anywhere. A full carbon body would be lighter, but it needs molds, an oven and inspections that a home workshop lacks. The first step is the wing beam, because it is one part, easy to test until it breaks, and the largest saving.
-
-These savings are own estimates. They are not in the numbers above.
+Steel stays the best choice for the cabin frame: it bends before it breaks, and it can be welded and repaired almost anywhere. A full carbon body would be lighter, but it needs molds, an oven and inspections that a home workshop lacks.

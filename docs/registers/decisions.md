@@ -77,6 +77,10 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-72 | 2026-12-23 | Removable foot steps; Starlink Mini under a roof panel, removable | **Decided**, drawn | Owner's wish. Inside, the antenna costs no drag | Plan price or speed limit does not suit |
 | D-73 | 2026-12-23 | No turbo in the base kit. A mountain kit stays an option, slats are studied next | **Proposed** | A turbo alone cannot give a 100 to 120 ft take-off. See [the study](../interior.md) | Hot mountain strips become the main use |
 | D-74 | 2026-12-23 | First step to a lighter aircraft: carbon rods in the wing beams | **Proposed** | Largest saving in one part, 10 to 15 kg | Test beam breaks early |
+| D-75 | 2026-12-23 | Wing beams with bought carbon rods, birch plywood web and spruce strips, same outside size. Aluminium struts. Carbon door shells. Replaces D-74 | **Proposed, drawn** | 15.8 kg lighter after the weight of the strut tails, B3 meets all limits in 97 of 100 cases. See [the page](../lighter-b3.md) | The test beam breaks early, or the engineer rejects the glue joints |
+| D-76 | 2026-12-23 | Teardrop tails behind all struts, never bare round tubes | **Proposed, drawn** | Bare tubes would nearly double the drag. The drawing had missed this | Shaped tubes of the right strength are found |
+| D-77 | 2026-12-23 | No slats | **Proposed** | Parked at 13 degrees the wing cannot reach most of their lift. Cost: up to 67 nm and 8 kt | A special short-field version with longer legs |
+| D-78 | 2026-12-23 | Every finished beam is loaded to the highest flight load before it is used | **Proposed** | The wood alone can no longer carry the flight loads | None |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

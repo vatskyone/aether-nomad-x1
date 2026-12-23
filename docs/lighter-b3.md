@@ -1,0 +1,91 @@
+# Lighter B3, and the study of slats
+
+Portage, 23 December 2026. Every number is our own *estimate* from hand formulas. An aircraft engineer has to redo the strength work before anyone cuts material.
+
+## The result
+
+**B3 now weighs 636 kg empty instead of 652, and meets all limits in 97 % of 800 random cases.** The aim was 95, and it was 86 before. A longer run of 3,000 cases gives 96 as well. The limits cover performance and useful load. They say nothing about strength, handling or cost.
+
+B3 Plus uses the same parts and weighs 647 kg. With two people and 40 kg of bags it now flies about 1,004 nm, just over the aim of 1,000. There is no room in that: 20 kg too heavy means about 876 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 90 % of cases at 940 kg and 78 % at 1,000 kg.
+
+| Change, for both models | Weight |
+|---|---|
+| Wing beams with bought carbon rods at the edges and a birch plywood web | -12.3 kg |
+| Wing struts from aluminium tubes | -3.5 kg |
+| Door shells with carbon instead of glass fibre | -1.6 kg |
+| Teardrop tails of light foam behind the wing struts | +2.8 kg |
+
+With the usual 8 % margin that is -16 kg.
+
+## Wing beams with carbon rods
+
+Each beam is now a thin birch plywood web between two spruce strips, with bought square carbon rods glued along the top and bottom edges. The outside size stays the same, so ribs, steel plates and fabric do not change.
+
+| Used part of the strength at the breaking load (4.4 G times 1.5) | Front | Rear |
+|---|---|---|
+| Carbon rods, at a third of the strength makers quote | 67 % | 69 % |
+| Spruce strips | 68 % | 67 % |
+| Plywood web | 81 % | 71 % |
+| Stiffness against the old beam | 1.4 times | 1.2 times |
+
+The limit for the web comes from [NACA report 344](https://ntrs.nasa.gov/api/citations/19930091413/downloads/19930091413.pdf), which tested such webs: about 15 MPa for birch with the grain at 45 degrees and stiffeners as far apart as our ribs. For the rods, [one supplier quotes 1,900 MPa](https://www.tapplastics.com/image/pdf/Pultruded_Carbon_Rods__Tubes.pdf) in compression; 630 is used here.
+
+**This gives up one safety net.** The old beam could carry the highest flight load on wood alone. The new one cannot. On paper up to three of the nine rods on an edge may come loose and the beam still holds the breaking load, but not all of them. So the rules are:
+
+1. Build one full-size test beam with its bolt blocks and load it until it breaks.
+2. Glue the rods one by one, keep a test piece of every glue batch and break it.
+3. Load every finished beam to the highest flight load before it goes into a wing.
+
+## Struts
+
+Aluminium tubes, 50 x 2 mm in front and 44 x 1.5 mm behind, replace steel. A steel tongue is bolted into each end. They use 65 % of their strength against bending when pushed and 53 % when pulled. Aluminium tires with repeated load, so the bolt holes need regular checks.
+
+**A mistake found on the way: the struts were drawn as bare round tubes.** The range had been calculated with little strut drag, as if they were teardrop-shaped. Bare tubes would add about 0.6 m² of drag and nearly double the total. Teardrop tails of light foam are now drawn behind all struts. Their weight and a bit more drag are in the numbers. They are not optional.
+
+## Slats
+
+A slat is a small extra wing along the front edge. It lets the wing fly slower with the nose higher. [NACA report 427](https://ntrs.nasa.gov/citations/19930091501) measured a wing with a flap: a fixed slot raised the highest lift by 12 % and moved it from 12 to 19 degrees of angle. It also raised the smallest drag of the wing by more than half.
+
+**That angle is the catch.** Parked on its tail wheel, B3 stands at about 13 degrees. On the ground it cannot reach most of the extra lift.
+
+| | Weight | Stall, full weight | Take-off, full | Two people, no bags | Fast cruise | Range, full bags |
+|---|---|---|---|---|---|---|
+| No slats | +0 kg | 36.7 kt | 412 ft | 311 ft | 112 kt | 525 nm |
+| Fixed slats | +10 kg | 34.9 kt | 381 ft | 295 ft | 105 kt | 458 nm |
+| Fixed slats and longer legs | +14 kg | 34.9 kt | 352 ft | 274 ft | 105 kt | 457 nm |
+| Slats that slide out by themselves | +15 kg | 34.9 kt | 378 ft | 294 ft | 111 kt | 511 nm |
+
+**Recommendation: no slats.** They shorten the run by 17 to 34 ft and slow the stall by about 2 kt. In return fixed slats cost about 8 kt and 67 nm, and only 72 of 100 cases would meet all limits. Slats that slide out by themselves cost less speed, but their weight brings the 100 cases down to 85, and they can stick, freeze or open on one side only. Owners see the same: [removing fixed slats from a CH 750](https://zenith.aero/forum/topics/half-slats) gave several knots.
+
+The small vortex fins already planned on the wing do part of the same job for almost no weight. If a gentler stall is wanted after the first flights, fixed slots only in front of the ailerons are the next thing to study.
+
+Slats would be good for one thing: a special short-field aircraft with longer legs, where nobody minds slow cruise.
+
+## Take-off runs, corrected
+
+Runs on short grass at sea level, in feet. **The earlier table was too hopeful about slats,** because it ignored the angle on the ground. It gave 107 ft for two people in the best case. The better number is about 134 ft.
+
+| Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
+|---|---|---|---|---|---|
+| Full weight, 940 kg | 412 | 359 | 266 | 381 | 164 |
+| Two people, no bags, 60 L | 311 | 293 | 194 | 295 | 134 |
+| Tall pilot alone, 40 L | 265 | 250 | 161 | 249 | 113 |
+| Light pilot alone, 25 L | 230 | 221 | 138 | 219 | 98 |
+
+## Where else weight can go
+
+| Idea | Could save | Advice |
+|---|---|---|
+| Steel frame, sizes set by an engineer | 3 to 6 kg | Yes, in the engineer's round. It can also go the other way |
+| Wheel arms, after the drop test | 2 to 4 kg | Only after the test |
+| Ribs with foam cores | 2 to 3 kg | Later, with test pieces. Plywood ribs are easier to repair |
+| Smaller screen, fewer round dials | 1 to 2 kg | Your choice. Less backup if the screen fails |
+| Steps and antenna taken off for a trip | 5 kg | Free, takes a minute |
+| Thinner wing nose | 2 to 3 kg | No. It takes stones and hail |
+| Aluminium foot steps | 1 kg | No. A heavy step loads the thin legs almost to their limit |
+| Smaller tyres | 8 to 10 kg | No, only for a paved-strip version. Balloon tyres are the point of this aircraft |
+| No rescue parachute | about 30 kg | No. It would have to be replaced by other safety, so it is not a free gain |
+
+## Cost
+
+No quotes yet. My guess is 2,000 to 3,500 dollars more for rods, tubes, carbon cloth and one test beam. The model costs do not include it.

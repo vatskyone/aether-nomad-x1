@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from concept import tough
+from concept import light, tough
 
 PAGE = Path(__file__).parents[2] / "docs" / "stronger-b3.md"
 
@@ -67,12 +67,10 @@ def test_aims(results):
     assert all(x["static_margin_pct"] > 5 for x in t["balance"].values())
 
 
-@pytest.mark.xfail(strict=True, reason="aim missed since the interior added 27 kg: see docs/interior.md")
 def test_aim_full_bags_1000_nm(results):
     assert results["tough"]["plus"]["trips"][2]["nm"] > 1000
 
 
-@pytest.mark.xfail(strict=True, reason="aim missed since the interior added 27 kg: see docs/interior.md")
 def test_aim_95_of_100_cases(results):
     assert results["tough"]["cases"][0]["all_musts"] >= 0.95
 
@@ -81,10 +79,10 @@ def test_interior_page_quotes_the_model():
     text = (PAGE.parent / "interior.md").read_text()
     for name, kg in tough.CABIN:
         assert f"| {name} | +{1.08 * kg:.1f} kg |" in text
-    for x in tough.short_runs():
+    for x in light.short_runs():
         assert f"| {x['name']} | " + " | ".join(f"{x[k]:.0f}" for k in ("now", "turbo", "wind", "slats", "best")) + " |" in text
     assert f"{tough.BASE_EMPTY:.0f} kg empty" in text and f"{tough.PLUS_EMPTY:.0f} kg" in text
 
 
 def test_turbo_alone_does_not_reach_120_feet():
-    assert min(x["turbo_wind"] for x in tough.short_runs()) > 120
+    assert min(x["turbo_wind"] for x in light.short_runs()) > 120
