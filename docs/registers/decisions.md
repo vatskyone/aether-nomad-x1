@@ -52,6 +52,7 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-47 | 2026-12-23 | Only an engine that can take that propeller, checked by model, serial number and crankshaft | Proposed | Some O-320 can never be converted | none |
 | D-48 | 2026-12-23 | Battery of 4 kg moves behind the cabin | Proposed | Balances the heavier nose | Weighing |
 | D-49 | 2026-12-23 | Next round: detailed 3D model with frame, joints, bolts, engine, tanks, pipes, cables, and paint closer to the reference picture | **Decided** | Owner's request | none |
+| D-50 | 2026-12-23 | [Version B3-X](../version-b3x.md) after the detailed B3: B3's engineering with the exact look of the reference picture | **Decided** | Owner's request. Costs some range and speed | none |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them
