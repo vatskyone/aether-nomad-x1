@@ -154,13 +154,17 @@ Two small doors close under the folded wheel, and a closed box is meant to keep 
 
 The folder [`simulator`](../simulator) holds a small flight simulator that runs in a browser: open `index.html`. It has every version of the aircraft.
 
-**The land.** Plains with fields, hills, a lake, a river and mountains up to 3,400 m. There are 13 strips. Seven lie on the plains: grass, dirt, two beaches, gravel, wet meadow and pavement. Six are wild: a hill pasture (7 % slope), a steep track (13 %), a ridge, a forest clearing, a high meadow at 1,250 m, and a village at 2,000 m with a 460 m gravel strip that slopes 8 %. On sloping strips you land uphill and take off downhill.
+**The land.** Plains with fields, hills, a lake, a river, pine forests and mountains up to about 4,000 m. The mountains have crests, gullies cut by simulated rain, and crags the wheels can touch. The ground and the cliffs carry real photos from [Poly Haven](https://polyhaven.com) (public domain). There are 13 strips. Seven lie on the plains: grass, dirt, two beaches, gravel, wet meadow and pavement. Six are wild: a hill pasture (7 % slope), a steep track (13 %), a ridge, a forest clearing, a high meadow at 1,250 m, and a village at 2,000 m with a 460 m gravel strip that slopes 8 %. On sloping strips you land uphill and take off downhill.
 
-**Time and weather.** Any time of day, with sun, moon and stars. Cloud amount and height, wind, gusts, rain, snow, fog, heat and altitude. The headlight switch works the wing lamps, the light bar and the belly light.
+**Time and weather.** Any time of day, with sun, moon and stars. Clouds with real depth that you can fly through, with high clouds and the Milky Way taken from sky photos. Wind, gusts, rain, falling snow, snow on the ground, blizzard, fog, heat and altitude. Time can run up to 16 times faster in the air; it returns to normal near the ground. The headlight switch works the wing lamps, the light bar and the belly light.
 
 **The aircraft.** B3 is the detailed 3D model with the lighter parts, reduced to 113,000 triangles by `make_b3.py`. B3 Plus uses the same shape, as it is the same kit. In the cabin, the dials, the flight screen, the map and the spare horizon show the real state of the flight. Stick, pedals, throttle and flap lever move. Version B2 is still a simple sketch.
 
 **The physics.** The wing works in six sections, so one side can stall first. The propeller pulls to the left at full power. Air rises in front of a hill and sinks behind it. Wheels feel the slope. Trees and houses can be hit. Load limits differ by version: 4.4 g for B3, 4.15 g for B3 Plus.
+
+**The screen.** Flight figures at the bottom left, slim levers at the bottom right, and a row of icons at the top that fades away. The Esc key opens the menu and stops the flight.
+
+**Speed of the picture.** Automatic detail aims for 60 pictures a second. The earlier version ran mostly smoothly on the owner's computer. The frame rate of this version is not measured on a real graphics card yet.
 
 **How far to trust it.** A test pilot in the code flies each version. Take-off runs agree with this model within 15 to 25 %, climb within 5 %, landing runs within 30 % and speed within 3 %. The same pilot takes off and lands B3 on all 13 strips. How it turns, bounces and reacts to gusts is a simplified guess. It is for comparing versions, not for flight training.
 

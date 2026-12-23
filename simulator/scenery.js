@@ -55,19 +55,21 @@ function things() {
       if (village) { s.tube([x, y, z], [x, y + 4.2, z], .06, [.25, .27, .28], 5); lamp(x, y + 4.3, z, .9, [1, .74, .40, .95]); } else { s.box(x - .06, x + .06, y - .2, y + 1.15, z - .06, z + .06, [.42, .36, .28]); if (last) for (const h of [.5, .95]) s.quad([last[0], last[1] + h - .05, last[2]], [x, y + h - .05, z], [x, y + h + .05, z], [last[0], last[1] + h + .05, last[2]], [.46, .40, .31]); last = [x, y, z]; } } } });
   return {shape: s, dots: new Float32Array(dots)};
 }
-/* ---- trees, one unit high */
-const leaf = (sh, c, r, squash, col, n, seed, rough) => {        // a rough ball of leaves
-  const g = (1 + Math.sqrt(5)) / 2, V = [[-1, g, 0], [1, g, 0], [-1, -g, 0], [1, -g, 0], [0, -1, g], [0, 1, g], [0, -1, -g], [0, 1, -g], [g, 0, -1], [g, 0, 1], [-g, 0, -1], [-g, 0, 1]].map(v => v.map(x => x / Math.hypot(1, g)));
-  let F = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]].map(f => f.map(i => V[i]));
-  const mid = (a, b) => { const m = a.map((x, i) => x + b[i]), l = Math.hypot(...m); return m.map(x => x / l); };
-  for (let k = 0; k < n; k++) F = F.flatMap(([a, b, e]) => { const d = mid(a, b), f = mid(b, e), h = mid(e, a); return [[a, d, h], [d, b, f], [h, f, e], [d, f, h]]; });
-  for (const f of F) for (const v of f) { const q = 1 + rough * (hash(v[0] * 9.1 + seed, v[1] * 7.3 + v[2] * 5.7) - .5), l = Math.hypot(v[0], v[1] / squash, v[2]), y = c[1] + v[1] * r * squash * q; sh.d.push(c[0] + v[0] * r * q, y, c[2] + v[2] * r * q, v[0] / l, v[1] / squash / l, v[2] / l, ...col.map(e => e * (.70 + .42 * clamp(y, 0, 1))), 1); }
-};
-function treeShapes(rich) {
-  const bark = [.34, .27, .20], round = new Shape(), fir = new Shape(), n = rich ? 1 : 0; round.tube([0, -.03, 0], [0, .42, 0], .035, bark, 5, .018); fir.tube([0, -.03, 0], [0, .35, 0], .026, bark, 5, .018);
-  for (const [c, r, q, k] of [[[0, .62, 0], .29, 1.05, 1], [[.17, .49, .07], .20, .85, 2], [[-.14, .50, .13], .20, .9, 3], [[-.03, .52, -.18], .20, .85, 4], [[.05, .80, .03], .17, .95, 5]]) leaf(round, c, r, q, [.265, .345, .155], n, k, .22);
-  const green = [.20, .30, .19], m = rich ? 9 : 7; for (let k = 0; k < 6; k++) { const y0 = .10 + .135 * k, y1 = y0 + .27 - .012 * k, r = .235 * (1 - k / 6.8), turn = k * 1.1; for (let i = 0; i < m; i++) { const a = turn + 6.283 * i / m, b = turn + 6.283 * (i + 1) / m, h = turn + 6.283 * (i + .5) / m, q = r * (.80 + .4 * hash(i, k)), P = [[0, y1, 0], [Math.cos(a) * r * .72, y0 + .045, Math.sin(a) * r * .72], [Math.cos(h) * q, y0 - .02, Math.sin(h) * q], [Math.cos(b) * r * .72, y0 + .045, Math.sin(b) * r * .72]]; for (const [u, v, w] of [[0, 1, 2], [0, 2, 3]]) for (const e of [u, v, w]) { const p = P[e], t = e === 0 ? h : [0, a, h, b][e]; fir.d.push(...p, Math.cos(t) * .82, .57, Math.sin(t) * .82, ...green.map(c => c * (e === 0 ? .72 : 1.12) * (.8 + .3 * k / 5)), 1); } } }
-  return [round, fir];
+/* ---- the pine, one unit high: a trunk, and small flat pieces that carry a picture of a branch.
+   In the pieces the colour numbers mean: place in the picture (two), how much light gets there, 1 = a branch. */
+function pine(rich) {
+  const bark = [.36, .31, .26], fir = new Shape(); fir.tube([0, -.03, 0], [0, .84, 0], .021, bark, 5, .004); for (let i = 9; i < fir.d.length; i += 10) fir.d[i] = 0;
+  const piece = (sh, c, x, y, n, shade) => { for (const [a, b] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { const p = c.map((v, i) => v + x[i] * a + y[i] * b), l = Math.hypot(...n); sh.d.push(...p, n[0] / l, n[1] / l, n[2] / l, (a + 1) / 2, (1 - b) / 2, shade(p), 1); } };
+  const L = rich ? 13 : 7; for (let k = 0; k < L; k++) { const h = k / (L - 1), n = rich ? 7 : 5, len = .235 * (1 - h) ** .85 + .035, y0 = .12 + .78 * h; for (let i = 0; i < n; i++) { const a = 6.283 * (i + .5 * (k % 2)) / n + .5 * hash(k, i + 60), l = len * (.85 + .35 * hash(i, k + 61)), o = [Math.cos(a), Math.sin(a)], drop = -.34 + .75 * h, tilt = (i % 2 ? 1 : -1) * (.55 + .5 * h + .3 * hash(i, k + 62)), flat = Math.sqrt(1 - Math.min(.9, tilt * tilt * .8)), w = l * .42 + .012, y = [o[0] * l * .5, drop * l * .5, o[1] * l * .5], x = [-o[1] * w * flat, tilt * w * .9, o[0] * w * flat]; piece(fir, [o[0] * l * .48, y0 + drop * l * .48, o[1] * l * .48], x, y, [o[0] * .8, .62, o[1] * .8], p => clamp(.38 + 2.6 * Math.hypot(p[0], p[2]) + .25 * h, .3, 1)); } }
+  for (const a of [0, 1.05, 2.1]) piece(fir, [0, .90, 0], [.055 * Math.cos(a), 0, .055 * Math.sin(a)], [0, .10, 0], [Math.sin(a), .6, Math.cos(a)], () => .95);
+  return fir;
+}
+/* a picture of one branch */
+function branch() {
+  const n = 256, cv = document.createElement('canvas'); cv.width = cv.height = n; const c = cv.getContext('2d', {willReadFrequently: true});
+  c.lineCap = 'round'; const twig = (x, y, a, l, w) => { c.strokeStyle = '#4a4a4a'; c.lineWidth = w; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); for (let i = 0; i < l; i += 3.4) for (const s of [-1, 1]) { const g = 110 + 130 * hash(i + x, s + y), b = a + s * (.75 + .25 * hash(i, x)), q = (7 + 6 * hash(x, i + s)) * (1 - .45 * i / l), px = x + Math.cos(a) * i, py = y + Math.sin(a) * i; c.strokeStyle = `rgb(${g},${g},${g})`; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py); c.lineTo(px + Math.cos(b) * q, py + Math.sin(b) * q); c.stroke(); } };
+  const up = -Math.PI / 2; for (let i = 0; i < 8; i++) for (const s of [-1, 1]) twig(128, 232 - i * 25 - (s > 0 ? 11 : 0), up + s * (1.0 - .05 * i), Math.min(112, 24 + 15 * (8 - i)) * (i < 1 ? .75 : 1) * (.85 + .3 * hash(i, s + 3)), 2.6); twig(128, 250, up, 232, 5);
+  const im = c.getImageData(0, 0, n, n), d = new Uint8Array(im.data.buffer); for (let i = 0; i < d.length; i += 4) if (d[i + 3] < 8) d[i] = d[i + 1] = d[i + 2] = 150; return d;
 }
 /* ---- pictures as numbers for the graphics chip */
 function maps() {
@@ -96,12 +98,22 @@ function hillShade(sun, out) {
   for (let q = 0; q < n; q++) { const a = dir > 0 ? n - 1 - q : q, p = a + dir; for (let b = 0; b < n; b++) { if (p < 0 || p >= n) { S[idx(a, b)] = -1e3; continue; } const t = b + minor, i = Math.floor(t), f = t - i, i0 = clamp(i, 0, n - 1), i1 = clamp(i + 1, 0, n - 1), s = S[idx(p, i0)] * (1 - f) + S[idx(p, i1)] * f, h = high(p, i0) * (1 - f) + high(p, i1) * f; S[idx(a, b)] = Math.max(s, h) - drop; } }
   return S;
 }
-/* ---- clouds: heaps of soft balls over a pattern that repeats every 28.8 km */
-const SPAN = 28800;
-function clouds(cover) {
-  const list = [], want = Math.round(210 * Math.pow(cover, 1.25)); for (let k = 0; k < want; k++) { const x = SPAN * hash(k, 901), z = SPAN * hash(k, 902), big = (260 + 620 * hash(k, 903) ** 1.6) * (.75 + .6 * cover), n = 5 + Math.round(big / 95); for (let i = 0; i < n; i++) { const a = 6.283 * hash(k * 31 + i, 5), r = big * Math.sqrt(hash(k * 31 + i, 6)) * .95, e = 1 - (r / big) ** 2, size = big * (.24 + .24 * hash(k * 31 + i, 7)) * (.55 + .6 * e), up = (hash(k * 31 + i, 8) * .75 * e + .10) * big * .62; list.push([x + Math.cos(a) * r, size * .42 + up, z + Math.sin(a) * r * .8, size, Math.cos(a) * r / big * .7, clamp(up / (big * .40) - .55, -1, 1), Math.sin(a) * r / big * .7, hash(k, i + 40)]); } }
-  const n = 256, m = new Float32Array(n * n), q = SPAN / n; for (const c of list) { const r = c[3] * .92 / q, i0 = c[0] / q, j0 = c[2] / q; for (let i = Math.floor(i0 - r); i <= i0 + r; i++) for (let j = Math.floor(j0 - r); j <= j0 + r; j++) { const e = 1 - ((i - i0) ** 2 + (j - j0) ** 2) / (r * r); if (e > 0) { const p = ((j % n + n) % n) * n + (i % n + n) % n; m[p] = Math.max(m[p], Math.min(1, e * 1.7)); } } }
-  const deck = smooth(.72, .97, cover), pic = new Uint8Array(n * n); for (let i = 0; i < pic.length; i++) pic[i] = 255 * Math.max(m[i], deck); return {list, pic};
+/* ---- clouds: where they are (a pattern that repeats every 28.8 km) and what they are made of (a block of noise) */
+const spread = (f, lo, hi) => { const s = Float32Array.from(f).sort(), a = s[Math.floor(s.length * lo)], b = s[Math.floor(s.length * hi)]; return v => clamp((v - a) / (b - a), 0, 1); };
+function cloudPlan() {                                          // first number: rank of the place, so that "30 % covered" really covers 30 %; second: how tall
+  const n = 256, f = new Float32Array(n * n), g = new Float32Array(n * n); const add = (o, p, amp, seed) => { const r = new Float32Array(p * p); for (let i = 0; i < r.length; i++) r[i] = hash(i + 7.7 * seed, p + seed); for (let i = 0; i < n; i++) { const y = i * p / n, a = y | 0, v = y - a, sv = v * v * (3 - 2 * v), r0 = a * p, r1 = (a + 1) % p * p; for (let j = 0; j < n; j++) { const x = j * p / n, b = x | 0, u = x - b, su = u * u * (3 - 2 * u), b1 = (b + 1) % p; o[i * n + j] += amp * ((r[r0 + b] * (1 - su) + r[r0 + b1] * su) * (1 - sv) + (r[r1 + b] * (1 - su) + r[r1 + b1] * su) * sv); } } };
+  add(f, 4, .5, 1); add(f, 9, .7, 2); add(f, 20, .55, 3); add(f, 44, .28, 4); add(g, 12, 1, 5); add(g, 26, .6, 6);
+  const heaps = 330; for (let k = 0; k < heaps; k++) { const x = n * hash(k, 901), y = n * hash(k, 902), r = 5 + 11 * hash(k, 903) ** 2, amp = .55 + .5 * hash(k, 904); for (let i = Math.floor(x - r); i <= x + r; i++) for (let j = Math.floor(y - r); j <= y + r; j++) { const e = 1 - ((i - x) ** 2 + (j - y) ** 2) / (r * r); if (e > 0) { const q = (i % n + n) % n * n + (j % n + n) % n; f[q] = Math.max(f[q], f[q] * .6 + amp * e + .35); } } }
+  const o = new Uint8Array(n * n * 2), rank = Uint32Array.from(f.keys()).sort((a, b) => f[a] - f[b]); rank.forEach((q, i) => { o[q * 2] = 255 * i / (n * n - 1); }); const h = spread(g, .03, .97); for (let i = 0; i < g.length; i++) o[i * 2 + 1] = 255 * h(g[i]); return o;
+}
+function cloudBlock() {                                         // 64 x 64 x 64 points, repeats without a seam: big billows, and small ones to fray the edges
+  const n = 64, big = new Float32Array(n ** 3), small = new Float32Array(n ** 3);
+  const balls = (o, p, amp, seed) => {                          // distance to the nearest of scattered points, turned over: round lumps
+    const P = new Float32Array(p ** 3 * 3); for (let i = 0; i < P.length; i++) P[i] = hash(i + 3.3 * seed, seed); const at = new Int32Array(n), fr = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i * p / n; at[i] = x | 0; fr[i] = x - at[i]; } const wrap = Array.from({length: p + 2}, (_, i) => (i + p - 1) % p);
+    for (let z = 0, k = 0; z < n; z++) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++, k++) { let m = 9; for (let c = -1; c < 2; c++) { const cz = wrap[at[z] + c + 1] * p * p, dz0 = c - fr[z]; for (let b = -1; b < 2; b++) { const cy = cz + wrap[at[y] + b + 1] * p, dy0 = b - fr[y]; for (let a = -1; a < 2; a++) { const q = (cy + wrap[at[x] + a + 1]) * 3, dx = a - fr[x] + P[q], dy = dy0 + P[q + 1], dz = dz0 + P[q + 2], d = dx * dx + dy * dy + dz * dz; if (d < m) m = d; } } } o[k] += amp * (1 - Math.sqrt(m)); }
+  };
+  balls(big, 4, 1, 1); balls(big, 9, .55, 2); balls(big, 18, .28, 3); balls(small, 6, 1, 4); balls(small, 13, .6, 5); balls(small, 25, .3, 6);
+  const a = spread(big, .02, .99), b = spread(small, .02, .98), o = new Uint8Array(n ** 3 * 2); for (let i = 0; i < big.length; i++) { o[i * 2] = 255 * a(big[i]); o[i * 2 + 1] = 255 * b(small[i]); } return o;
 }
 function tufts(n, R) { const a = new Float32Array(n * 4); for (let i = 0; i < n; i++) { a[i * 4] = 2 * R * hash(i, 31); a[i * 4 + 1] = 2 * R * hash(i, 32); a[i * 4 + 2] = hash(i, 33); a[i * 4 + 3] = hash(i, 34); } return a; }
 const BLADES = (() => { const d = []; for (let i = 0; i < 4; i++) { const a = i * 1.7, c = Math.cos(a), s = Math.sin(a), w = .075, l = .30 + .1 * i; d.push(-s * w + c * .05, 0, c * w + s * .05, s * w + c * .05, 0, -c * w + s * .05, c * l, .75 + .08 * i, s * l); } return new Float32Array(d); })();
@@ -126,5 +138,5 @@ function simple(v) {
 }
 function propeller(v) { const p = new Shape(.4), R = v.propD / 2, n = v.blades; p.tube([.20, 0, 0], [-.12, 0, 0], .04, COAL, 10, .16); for (let i = 0; i < n; i++) { const t = i * 2 * Math.PI / n, e = [Math.cos(t), Math.sin(t)], g = [-e[1], e[0]], pt = (r, w, x) => [x, r * e[0] + w * g[0], r * e[1] + w * g[1]]; p.quad(pt(.1, -.05, .05), pt(R * .88, -.05, .01), pt(R * .88, .05, -.01), pt(.1, .08, -.05), COAL).quad(pt(R * .88, -.05, .01), pt(R, -.02, 0), pt(R, .02, 0), pt(R * .88, .05, -.01), RED); } return p; }
 function disc(R) { const p = new Shape(.2); for (let i = 0; i < 40; i++) { const a = i / 20 * Math.PI, b = (i + 1) / 20 * Math.PI; p.tri([0, 0, 0], [0, R * Math.cos(a), R * Math.sin(a)], [0, R * Math.cos(b), R * Math.sin(b)], [.25, .25, .25]); } return p; }
-root.X1Scenery = {Shape, houses, things, treeShapes, maps, noisePicture, hillShade, clouds, tufts, BLADES, simple, propeller, disc, SPAN, RED};
+root.X1Scenery = {Shape, houses, things, pine, branch, maps, noisePicture, hillShade, cloudPlan, cloudBlock, tufts, BLADES, simple, propeller, disc, RED};
 })(window);

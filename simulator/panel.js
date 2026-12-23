@@ -73,8 +73,8 @@ class Panel {
   spare(p) { const P = this.pages.spare, c = P.c; this.horizon(c, 0, 0, P.w, P.h, p, 4); const kt = p.V < 2 ? 0 : p.ias / KT; c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(0, 96, 48, 32); c.fillRect(P.w - 58, 96, 58, 32); this.text(c, kt.toFixed(0), 24, 113, 24, INK, 700); this.text(c, (p.x[1] + p.o.elevation).toFixed(0), P.w - 29, 113, 21, INK, 700); this.send(P); }
   /* ---- called for every picture while you sit in the cabin; the screens take turns, about 12 pictures a second each */
   update(p, w, dt, L) {
-    this.g += (p.gforce - this.g) * Math.min(1, 7 * dt); this.climb += (p.v[1] - this.climb) * Math.min(1, 3 * dt); const hot = p.turns < 200 ? 20 : 62 + 32 * p.rpm + p.o.dT * .5; this.oil += (hot - this.oil) * Math.min(1, dt / 70); this.print(p.a, w.ref); this.needles(p, w);
-    this.time += dt; if (this.time > .027 || !this.first) { this.time = 0; const k = this.turn++ % 3; if (!this.first || k === 0) this.flight(p, w.ref, L); if (!this.first || k === 1) this.spare(p); if (!this.first || (k === 2 && this.turn % 6 === 0)) this.map(p, L); this.first = true; }
+    this.g += (p.gforce - this.g) * Math.min(1, 7 * dt); this.climb += (p.v[1] - this.climb) * Math.min(1, 3 * dt); const hot = p.turns < 200 ? 20 : 62 + 32 * p.rpm + p.o.dT * .5; this.oil += (hot - this.oil) * Math.min(1, dt / 70); this.print(p.a, w.ref); this.time += dt / (w.speed || 1); if (this.time < .027 || !this.first) this.needles(p, w);     // needles and screens take turns, so that no picture has to wait for both
+    if (this.time > .027 || !this.first) { this.time = 0; const k = this.turn++ % 3; if (!this.first || k === 0) this.flight(p, w.ref, L); if (!this.first || k === 1) this.spare(p); if (!this.first || (k === 2 && this.turn % 6 === 0)) this.map(p, L); if (k === 2 && this.turn % 6) this.needles(p, w); this.first = true; }
   }
 }
 root.X1Panel = Panel; root.X1PanelColours = {ink: [.92, .91, .87], soft: [.45, .47, .48], amber: [.91, .64, .23], red: [.90, .15, .10], green: [.35, .95, .45], off: [.07, .08, .08]};
