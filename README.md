@@ -51,7 +51,7 @@ If a number changes, the tests name the sentences in the plan that are out of da
 
 ## The flight simulator
 
-Open `simulator/index.html` in a browser. Take off, fly and land on seven kinds of ground, in the weather you choose. It uses the model's figures for every version. Not for flight training.
+Open `simulator/index.html` in a browser. Take off, fly and land on 13 strips, by day or night, in the weather you choose. Some strips slope, one lies in a forest and one in a mountain village at 2,000 m. It uses the model's figures for every version. Not for flight training.
 
 ## How to work on it
 

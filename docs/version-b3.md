@@ -152,11 +152,21 @@ Two small doors close under the folded wheel, and a closed box is meant to keep 
 
 ## Flight simulator
 
-The folder [`simulator`](../simulator) holds a small flight simulator that runs in a browser: open `index.html`. It has seven strips, wind, gusts, rain, fog, heat and altitude, and every version of the aircraft.
+The folder [`simulator`](../simulator) holds a small flight simulator that runs in a browser: open `index.html`. It has every version of the aircraft.
 
-A test pilot in the code flies each version. Take-off runs agree with this model within 15 to 25 %, climb within 5 %, landing runs within 30 %. How it turns, bounces and reacts to gusts is a simplified guess. It is for comparing versions, not for flight training.
+**The land.** Plains with fields, hills, a lake, a river and mountains up to 3,400 m. There are 13 strips. Seven lie on the plains: grass, dirt, two beaches, gravel, wet meadow and pavement. Six are wild: a hill pasture (7 % slope), a steep track (13 %), a ridge, a forest clearing, a high meadow at 1,250 m, and a village at 2,000 m with a 460 m gravel strip that slopes 8 %. On sloping strips you land uphill and take off downhill.
 
-It draws the parts of the 3D model, with moving flaps, tail, wheel arms and tail wheel. Version B2 is still a simple sketch. Ten instruments include a load meter: 3.8 g is the plan's limit. The needle of the speed dial shows the push of the air; the small number is the true speed, which the plan quotes. At 2,440 m, 114 kt true reads about 101 on the needle. A test keeps the simulator within 3 % of the plan's speed. The sounds are calculated from the flight and are not recordings.
+**Time and weather.** Any time of day, with sun, moon and stars. Cloud amount and height, wind, gusts, rain, snow, fog, heat and altitude. The headlight switch works the wing lamps, the light bar and the belly light.
+
+**The aircraft.** B3 is the detailed 3D model with the lighter parts, reduced to 113,000 triangles by `make_b3.py`. B3 Plus uses the same shape, as it is the same kit. In the cabin, the dials, the flight screen, the map and the spare horizon show the real state of the flight. Stick, pedals, throttle and flap lever move. Version B2 is still a simple sketch.
+
+**The physics.** The wing works in six sections, so one side can stall first. The propeller pulls to the left at full power. Air rises in front of a hill and sinks behind it. Wheels feel the slope. Trees and houses can be hit. Load limits differ by version: 4.4 g for B3, 4.15 g for B3 Plus.
+
+**How far to trust it.** A test pilot in the code flies each version. Take-off runs agree with this model within 15 to 25 %, climb within 5 %, landing runs within 30 % and speed within 3 %. The same pilot takes off and lands B3 on all 13 strips. How it turns, bounces and reacts to gusts is a simplified guess. It is for comparing versions, not for flight training.
+
+The needle of the speed dial shows the push of the air; the number marked "true" is the true speed, which the plan quotes. At 2,440 m, 112 kt true reads about 100 on the needle. The sounds are calculated from the flight and are not recordings.
+
+The picture adjusts its detail by itself and aims for 60 pictures a second. This has not been measured on a real graphics card yet.
 
 ## What B3 still needs
 

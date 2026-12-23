@@ -81,6 +81,7 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-76 | 2026-12-23 | Teardrop tails behind all struts, never bare round tubes | **Proposed, drawn** | Bare tubes would nearly double the drag. The drawing had missed this | Shaped tubes of the right strength are found |
 | D-77 | 2026-12-23 | No slats | **Proposed** | Parked at 13 degrees the wing cannot reach most of their lift. Cost: up to 67 nm and 8 kt | A special short-field version with longer legs |
 | D-78 | 2026-12-23 | Every finished beam is loaded to the highest flight load before it is used | **Proposed** | The wood alone can no longer carry the flight loads | None |
+| D-79 | 2026-12-23 | The simulator gets mountains, sloping strips, a village at 2,000 m, night, clouds and a working cabin, with the lighter B3 | **Decided** | Owner's request | None |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

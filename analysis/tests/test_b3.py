@@ -54,5 +54,8 @@ def test_fin_is_large_enough(results):
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
 def test_simulator_agrees_with_the_model():
-    r = subprocess.run(["node", "test.js"], cwd=ROOT / "simulator", capture_output=True, text=True)
-    assert r.returncode == 0, r.stdout
+    names = ["land", "B2", "B3", "B3, simple propeller", "B3 Plus", "B3-X"]
+    runs = [subprocess.Popen(["node", "test.js", n], cwd=ROOT / "simulator", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for n in names]
+    for n, r in zip(names, runs):
+        out = r.communicate()[0]
+        assert r.returncode == 0 and "ok " in out, n + "\n" + out

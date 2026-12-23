@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Portage flight simulator</title>
-<meta name="claude:search" content="A small 3D flight simulator for Portage, a home-built bush plane concept. Take off, fly and land on grass, dirt, gravel, sand, mud or pavement, with wind, gusts, rain, fog, heat and altitude. Controls for engine, flaps, brakes, tail wheel and load, and a log that compares aircraft versions.">
+<meta name="claude:search" content="A small 3D flight simulator for Portage, a home-built bush plane concept. Take off, fly and land on 13 strips: grass, dirt, gravel, sand, mud, pavement, sloping hill strips, a ridge, a forest clearing and a mountain village at 2,000 m. Day and night, headlights, clouds, wind, rain, fog, heat and altitude. Working cabin instruments, controls for engine, flaps, brakes and load, and a log that compares aircraft versions.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap">
 <style>
@@ -27,8 +27,8 @@ h1{font-size:20px;line-height:1.1;margin:0;font-weight:700}
 #presets{scroll-margin-top:70px}
 #facts{align-self:flex-end;margin-right:12px;font-size:14px;text-align:right;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums}
 #msg{position:fixed;left:50%;top:32%;transform:translateX(-50%);max-width:min(520px,92vw);padding:12px 18px;background:var(--panel);border-left:0;border-radius:8px;font-size:18px;text-align:center;display:none}
-#dials{position:fixed;height:auto;left:50%;transform:translateX(-50%);bottom:12px;width:min(540px,calc(100vw - 510px));aspect-ratio:5/2;display:none;pointer-events:none}body.dials #dials{display:block}
-@media(max-width:1000px){#dials{bottom:304px;width:min(96vw,560px)}body.dials #facts{display:none}}
+#dials{position:fixed;height:auto;left:calc(50% - 74px);transform:translateX(-50%);bottom:12px;width:min(540px,calc(100vw - 510px));aspect-ratio:5/2;display:none;pointer-events:none}body.dials #dials{display:block}body.cabin #dials,body.cabin #gauges,body.bare #dials,body.bare #pad,body.bare #feet,body.bare #levers,body.bare #facts{display:none!important}
+@media(max-width:1000px){#dials{left:50%;bottom:304px;width:min(96vw,560px)}body.dials #facts{display:none}}
 @media(min-width:721px) and (max-width:1000px),(max-height:620px) and (min-width:721px){#dials{bottom:auto;top:112px;width:min(96vw,900px);aspect-ratio:10/1}body.dials #gauges{display:none}}
 #msg.on{display:block}
 #pad{position:fixed;left:14px;bottom:14px;width:150px;height:150px;border-radius:12px;background:var(--panel);border:1px solid var(--line);touch-action:none}
@@ -48,15 +48,18 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 #bar{position:sticky;top:-16px;margin:-16px -16px 0;padding:8px 16px;background:#1c1f21;display:flex;justify-content:space-between;align-items:center;z-index:1;border-bottom:1px solid var(--line)}#bar h2{margin:0}
 @media(max-width:720px){#gauges b{font-size:19px}#gauges div{padding:4px 9px}#top h1{flex-basis:100%;font-size:17px}#top{gap:5px;padding:6px 6px 0}#top button{font-size:14px;padding:0 8px}#pad{width:128px;height:128px}#feet{bottom:150px}#feet button{width:61px}#levers{width:calc(100vw - 168px)}#top button{padding:0 9px}}
 @media(max-height:560px){#facts{display:none}#feet{left:172px;bottom:14px}}
+#wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--coal);font-size:18px;z-index:4}
+#rate{position:fixed;left:12px;top:64px;font-size:14px;text-shadow:0 1px 4px #000;font-variant-numeric:tabular-nums;pointer-events:none}
+.row.four{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:8px}
 #msg{z-index:2}#setup{z-index:3}
 </style>
 </head>
 <body>
 <canvas id="view" aria-label="View of the aircraft and the landscape"></canvas>
 <div id="hud"><div id="top"><h1>Portage flight simulator</h1>
-<button id="bPause" aria-pressed="false">Pause</button><button id="bCam">View: behind</button><button id="bReset">Restart</button><button id="bFinal">Start on approach</button><button id="bCruise">Start in cruise</button><button id="bDials" aria-pressed="true">Instruments</button><button id="bSound" aria-pressed="true">Sound on</button><button id="bSetup" aria-expanded="false">Aircraft and weather</button></div>
+<button id="bPause" aria-pressed="false">Pause</button><button id="bCam">View: behind</button><button id="bReset">Restart</button><button id="bFinal">Start on approach</button><button id="bCruise">Start in cruise</button><button id="bLights" aria-pressed="false">Headlights</button><button id="bBare" aria-pressed="false">Hide controls</button><button id="bDials" aria-pressed="true">Instruments</button><button id="bSound" aria-pressed="true">Sound on</button><button id="bSetup" aria-expanded="false">Aircraft and weather</button></div>
 <div id="gauges"><div id="gS"><b>0</b><span>speed, kt</span></div><div><b id="gA">0</b><span>height, m</span></div><div><b id="gC">0</b><span>climb, m/s</span></div><div><b id="gH">0</b><span>heading</span></div><div id="gW"><b>0</b><span>load, g</span></div></div>
-<div id="facts"></div></div><div id="msg" role="status"></div>
+<div id="facts"></div></div><div id="rate" hidden></div><div id="wait" role="status">Making the land. This takes a few seconds.</div><div id="msg" role="status"></div>
 <canvas id="dials" role="img" aria-label="Instruments: speed, horizon, height, climb, heading, load in g, engine speed, inlet pressure, fuel flow, fuel and stall margin"></canvas>
 <div id="feet"><button id="rL" aria-label="Rudder left">Left foot</button><button id="rR" aria-label="Rudder right">Right foot</button></div>
 <div id="pad" aria-label="Control stick"><em>nose down</em><i></i><em>nose up</em></div>
@@ -69,16 +72,20 @@ table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:ta
 <div id="load"></div>
 <h2>Where you start</h2><label for="strip">Strip</label><select id="strip"></select>
 <label for="elev" style="margin-top:8px">Height of the valley <output id="oE"></output></label><input id="elev" type="range" min="0" max="3000" step="100" value="0">
+<h2>Time and clouds</h2><div class="row four" id="times"></div><div id="sky"></div><div class="row"><button id="bClock" aria-pressed="false">Let the time run: 1 hour a minute</button></div>
+<h2>Headlights</h2><p>The switch is at the top of the screen, or key L. Choose here which lamps it turns on.</p><div class="row"><button id="lLand" aria-pressed="true">Wing lamps</button><button id="lBar" aria-pressed="true">Light bar</button><button id="lBelly" aria-pressed="false">Belly light</button></div><div id="beam"></div>
 <h2>Weather</h2><div class="row" id="presets"></div><div id="wx"></div>
 <h2>Handling</h2><div class="row"><button id="bEasy" aria-pressed="true">Easy: helps you</button></div>
 <p>Easy handling holds the nose where you leave it, levels the wings and keeps you away from the stall. Switch it off to fly the bare aircraft, which is much harder.</p>
+<h2>Picture</h2><div class="row four" id="qual"></div><p>Automatic aims for 60 pictures a second. It lowers the detail when your computer is too slow and raises it again when there is room.</p><div class="row"><button id="bRate" aria-pressed="false">Show pictures a second</button></div>
 <h2>Sound</h2><label for="volume">Loudness <output id="volumeo"></output></label><input id="volume" type="range" min="0" max="1" step="0.05">
 <p>The sounds are made live from the flight itself: engine speed, propeller, airspeed, flaps, wind, rain, ground and stall horn. They are not recordings of a real aircraft.</p>
 <h2>Your take-offs and landings</h2><div class="scroll"><table id="log"></table></div><div class="row" style="margin-top:8px"><button id="bClear">Clear the list</button></div>
-<h2>Keys</h2><p><kbd>↑</kbd> <kbd>↓</kbd> nose down, nose up. <kbd>←</kbd> <kbd>→</kbd> bank. <kbd>A</kbd> <kbd>D</kbd> feet. <kbd>W</kbd> <kbd>S</kbd> engine. <kbd>F</kbd> <kbd>R</kbd> flaps down, up. <kbd>B</kbd> hold to brake, <kbd>Space</kbd> brakes on or off. <kbd>T</kbd> tail wheel. <kbd>H</kbd> hold height. <kbd>C</kbd> view. <kbd>I</kbd> instruments. <kbd>M</kbd> sound. <kbd>P</kbd> pause.</p>
+<h2>Keys</h2><p><kbd>↑</kbd> <kbd>↓</kbd> nose down, nose up. <kbd>←</kbd> <kbd>→</kbd> bank. <kbd>A</kbd> <kbd>D</kbd> feet. <kbd>W</kbd> <kbd>S</kbd> engine. <kbd>F</kbd> <kbd>R</kbd> flaps down, up. <kbd>B</kbd> hold to brake, <kbd>Space</kbd> brakes on or off. <kbd>T</kbd> tail wheel. <kbd>H</kbd> hold height. <kbd>L</kbd> headlights. <kbd>C</kbd> view, drag to look around, wheel to zoom, <kbd>V</kbd> to look straight again. <kbd>I</kbd> instruments. <kbd>U</kbd> hide the controls on the screen. <kbd>M</kbd> sound. <kbd>P</kbd> pause.</p>
+<h2>Hills and mountains</h2><p>On the sloping strips you land uphill and take off downhill, whatever the wind does. The start buttons place you that way. Uphill the ground rises to meet you, so add a little engine and pull more before the wheels touch. Afterwards keep the brakes on, or you roll back down.</p><p>The village strip is at 2,000 m. The air is thinner there: you need more distance and you move faster over the ground than the needle shows. A mountain stands above the village, so there is no going around late in the approach. With wind, air rises in front of a hill and sinks behind it.</p>
 <h2>First flight</h2><p>Flaps 20, engine to 100, brakes off. At about 20 kt push gently so the tail rises. At about 45 kt pull gently. Climb at about 60 kt and raise the flaps. To land, use flaps 40 and about 50 kt, cut the engine close to the ground, and pull slowly until the wheels touch.</p>
-<h2>Speed, and how to go fast</h2><p>Raise the flaps to 0, fold the tail wheel, set the engine to 100 and press Hold height. Give it a minute or two. Flaps at 20 cost about 20 kt.</p><p>There are two speeds. The needle shows the push of the air, as in a real aircraft. The number marked “true” is how fast you move through the air. Thin air high up pushes less, so at 2,440 m the needle reads about 13 kt too low. The cruise speed in the plan is the true speed at that height. Press Start in cruise to see it. Wind adds to or takes from your speed over the ground.</p><h2>The load meter</h2><p>1 g is level flight. Tight turns and hard pulls raise it. The aircraft is planned for 3.8 g up and 1.5 g down. The thin yellow needles keep the highest and lowest values of the flight. Beyond 5.7 g the simulator breaks the wing.</p>
+<h2>Speed, and how to go fast</h2><p>Raise the flaps to 0, fold the tail wheel, set the engine to 100 and press Hold height. Give it a minute or two. Flaps at 20 cost about 20 kt.</p><p>There are two speeds. The needle shows the push of the air, as in a real aircraft. The number marked “true” is how fast you move through the air. Thin air high up pushes less, so at 2,440 m the needle reads about 13 kt too low. The cruise speed in the plan is the true speed at that height. Press Start in cruise to see it. Wind adds to or takes from your speed over the ground.</p><h2>The load meter</h2><p>1 g is level flight. Tight turns and hard pulls raise it. The B3 is planned for 4.4 g up, the B3 Plus for 4.15 and the B2 for 3.8. The thin yellow needles keep the highest and lowest values of the flight. Beyond one and a half times the planned load the simulator breaks the wing.</p>
 <h2>What this is</h2><p>The engine, drag, lift and ground figures come from the project's own estimates. How it turns, bounces and reacts to gusts is a simplified guess. Good for comparing versions and learning the ideas. Not for flight training, and no proof of how the real aircraft would fly.</p>
 </aside>
-<script src="versions.js"></script><script src="physics.js"></script><script src="model.js"></script><script src="model-plus.js"></script><script src="model-x.js"></script><script src="world.js"></script><script src="sound.js"></script><script src="gauges.js"></script><script src="app.js"></script>
+<script src="versions.js"></script><script src="physics.js"></script><script src="model.js"></script><script src="model-x.js"></script><script src="terrain.js"></script><script src="shaders.js"></script><script src="scenery.js"></script><script src="panel.js"></script><script src="world.js"></script><script src="sound.js"></script><script src="gauges.js"></script><script src="app.js"></script>
 </body></html>

@@ -1,25 +1,33 @@
 /* Controls, weather, camera and log. */
 {
-const {Plane, KT, clamp} = window.X1Physics, {STRIPS, surfaceAt, heightAt, waterAt, View, D} = window.X1World, {versions, refs} = window.X1Versions;
+const {Plane, KT, clamp} = window.X1Physics, {STRIPS, View, D, LEVELS} = window.X1World, {surfaceAt, heightAt, slopeAt, waterAt, hits} = window.X1Land, {versions, refs} = window.X1Versions;
 const $ = id => document.getElementById(id), KEY = 'portage-sim-1';
-const st = {ver: 1, strip: 0, people: 140, bags: 20, fuel: 70, elev: 0, dT: 0, wind: 0, from: 0, gust: 0, vis: 40, wet: false, easy: true, cam: 0, log: [], sound: true, volume: .7, dials: innerWidth > 760};
+const st = {ver: 1, strip: 0, people: 140, bags: 20, fuel: 70, elev: 0, dT: 0, wind: 0, from: 0, gust: 0, vis: 40, wet: false, easy: true, cam: 0, log: [], sound: true, volume: .7, dials: innerWidth > 760, hour: 10, cover: .25, base: 1400, lights: false, land: true, bar: true, belly: false, aim: 0, quality: 3, rate: false, clock: false, tier: innerWidth > 760 ? 4 : 2};
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* no storage: start fresh */ }
 Object.assign(st, window.claude?.hot?.data ?? {}); st.ver = versions[st.ver] ? st.ver : 0; st.strip = STRIPS[st.strip] ? st.strip : 0;
 window.claude?.hot?.snapshot(() => st);
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* fine */ } };
-let view, dials, p, paused = false, msgT = 0, orbit = [0, .16], zoom = 1, eye = null, keys = {}, pad = null, foot = 0, sound = null, was = {};
+let slowFrames = 0, goodTime = 0, frames = [], tier = 1, blockUp = 0, shownRate = 0, head = [0, 0, 0], view, dials, p, paused = false, msgT = 0, orbit = [0, .16], zoom = 1, eye = null, keys = {}, pad = null, foot = 0, sound = null, was = {};
 const say = (t, s = 6) => { $('msg').textContent = t; $('msg').classList.toggle('on', !!t); msgT = s; };
 const slider = (id, label, min, max, step, key, show, hard) => `<label for="${id}">${label} <output id="${id}o"></output></label><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" data-k="${key}" data-hard="${hard ? 1 : ''}">`;
-const fmt = {people: v => v + ' kg', bags: v => v + ' kg', fuel: v => v + ' L', elev: v => v + ' m', volume: v => Math.round(v * 100) + ' %', dT: v => (v > 0 ? '+' : '') + v + ' °C against normal', wind: v => v + ' kt', from: v => String(v).padStart(3, '0') + '°', gust: v => v ? '± ' + v + ' kt' : 'none', vis: v => v + ' km'};
+const fmt = {people: v => v + ' kg', bags: v => v + ' kg', fuel: v => v + ' L', elev: v => v + ' m', volume: v => Math.round(v * 100) + ' %', dT: v => (v > 0 ? '+' : '') + v + ' °C against normal', wind: v => v + ' kt', from: v => String(v).padStart(3, '0') + '°', gust: v => v ? '± ' + v + ' kt' : 'none', vis: v => v + ' km', hour: v => String(Math.floor(v)).padStart(2, '0') + ':' + String(Math.round(v % 1 * 60)).padStart(2, '0'), cover: v => v <= .02 ? 'none' : v < .3 ? 'a few' : v < .6 ? 'many' : v < .85 ? 'mostly covered' : 'fully covered', base: v => v + ' m above the plains', aim: v => v + '°'};
 $('load').innerHTML = slider('people', 'People', 50, 220, 5, 'people', 0, 1) + slider('bags', 'Bags', 0, 70, 5, 'bags', 0, 1) + slider('fuel', 'Fuel', 10, 130, 5, 'fuel', 0, 1);
+$('sky').innerHTML = slider('hour', 'Time of day', 0, 23.75, .25, 'hour') + slider('cover', 'Clouds', 0, 1, .05, 'cover') + slider('base', 'Height of the clouds', 300, 4000, 100, 'base');
+$('beam').innerHTML = slider('aim', 'Belly light, up and down', -15, 15, 1, 'aim');
 $('wx').innerHTML = slider('dT', 'Heat', -20, 30, 5, 'dT') + slider('wind', 'Wind', 0, 30, 1, 'wind') + slider('from', 'Wind comes from', 0, 350, 10, 'from') + slider('gust', 'Gusts', 0, 15, 1, 'gust') + slider('vis', 'You can see', 1, 40, 1, 'vis') + '<div class="row"><button id="wet" aria-pressed="false">Rain, wet ground</button></div>';
 $('elev').dataset.k = 'elev'; $('oE').id = 'elevo'; $('volume').dataset.k = 'volume';
-const PRESETS = {'Calm': {dT: 0, wind: 0, gust: 0, vis: 40, wet: false, elev: 0}, 'Crosswind': {wind: 14, gust: 4, vis: 40, wet: false, side: 90}, 'Desert heat': {dT: 25, elev: 600, wind: 6, gust: 5, vis: 40, wet: false, side: 20}, 'High and hot': {dT: 20, elev: 2000, wind: 0, gust: 2, vis: 40, wet: false}, 'Rain': {dT: -5, wind: 12, gust: 6, vis: 5, wet: true, side: 40}, 'Fog': {dT: -5, wind: 0, gust: 0, vis: 1, wet: true}};
+const TIMES = {Dawn: 6.25, Day: 11, Sunset: 17.75, Night: 23}; $('times').innerHTML = Object.keys(TIMES).map(k => `<button>${k}</button>`).join(''); $('qual').innerHTML = ['Low', 'Medium', 'High', 'Automatic'].map((k, i) => `<button data-q="${i}">${k}</button>`).join('');
+const PRESETS = {'Calm': {dT: 0, wind: 0, gust: 0, vis: 40, wet: false, elev: 0, cover: .2, base: 1400}, 'Crosswind': {wind: 14, gust: 4, vis: 40, wet: false, side: 90}, 'Desert heat': {dT: 25, elev: 600, wind: 6, gust: 5, vis: 40, wet: false, side: 20}, 'High and hot': {dT: 20, elev: 2000, wind: 0, gust: 2, vis: 40, wet: false}, 'Rain': {dT: -5, wind: 12, gust: 6, vis: 6, wet: true, side: 40, cover: 1, base: 700}, 'Fog': {dT: -5, wind: 0, gust: 0, vis: 1, wet: true, cover: .6}, 'Snow clouds': {dT: -15, wind: 8, gust: 4, vis: 9, wet: true, side: 60, cover: 1, base: 2600}, 'Mountain wind': {dT: 0, wind: 18, gust: 6, vis: 40, wet: false, side: 60, cover: .45, base: 2800}};
 $('presets').innerHTML = Object.keys(PRESETS).map(k => `<button>${k}</button>`).join('');
 $('ver').innerHTML = versions.map((v, i) => `<option value="${i}">${v.name}</option>`).join(''); $('strip').innerHTML = STRIPS.map((s, i) => `<option value="${i}">${s.name}</option>`).join('');
 const weather = () => { if (!p) return; Object.assign(p.o, {elevation: st.elev, dT: st.dT, wind: st.wind * KT, windFrom: st.from * D, gust: st.gust * KT, wet: st.wet, easy: st.easy}); };
+const cabin = () => document.body.classList.toggle('cabin', CAMS[st.cam] === 'pilot' && view.kind === 'b3');
+const pressed = (id, v) => $(id).setAttribute('aria-pressed', !!v);
 function sync() {
+  const full = versions[st.ver].tank; $('fuel').max = full; st.fuel = Math.min(st.fuel, full);
+  pressed('bLights', st.lights); pressed('lLand', st.land); pressed('lBar', st.bar); pressed('lBelly', st.belly); pressed('bRate', st.rate); pressed('bClock', st.clock); $('rate').hidden = !st.rate; for (const b of $('qual').children) b.setAttribute('aria-pressed', +b.dataset.q === st.quality);
   for (const e of document.querySelectorAll('[data-k]')) { e.value = st[e.dataset.k]; $(e.id + 'o').textContent = fmt[e.dataset.k](st[e.dataset.k]); }
+  pressed('bBare', st.bare); document.body.classList.toggle('bare', !!st.bare); cabin();
   $('ver').value = st.ver; $('strip').value = st.strip; $('wet').setAttribute('aria-pressed', st.wet); $('bEasy').setAttribute('aria-pressed', st.easy); $('bSound').setAttribute('aria-pressed', st.sound); $('bSound').textContent = st.sound ? 'Sound on' : 'Sound off'; $('bDials').setAttribute('aria-pressed', st.dials); document.body.classList.toggle('dials', st.dials); $('bEasy').textContent = st.easy ? 'Easy: helps you' : 'Bare aircraft';
   const v = versions[st.ver], m = v.empty + st.people + st.bags + st.fuel * v.fuelDensity, r = refs[v.name];
   $('verNote').textContent = `${v.engine}. Weighs ${m.toFixed(0)} kg now, ${v.mtow} allowed${m > v.mtow ? ': too heavy by ' + (m - v.mtow).toFixed(0) + ' kg' : ''}. Plan at full weight: ${r.grass.toFixed(0)} m of grass to take off, stall at ${r.stall_ld.toFixed(0)} kt with landing flaps, cruise ${r.kt75.toFixed(0)} kt true speed at 2,440 m.`;
@@ -28,7 +36,7 @@ function sync() {
 }
 const levers = () => { const c = p.c; $('oT').textContent = Math.round(c.throttle * 100) + ' %'; $('thr').value = c.throttle * 100; $('oF').textContent = Math.round(c.flap) + '°'; $('flp').value = c.flap; $('oR').textContent = Math.round(c.trim * 100); $('trm').value = c.trim * 100; $('bBrake').setAttribute('aria-pressed', c.brake > 0); $('bTail').setAttribute('aria-pressed', c.tailDown); $('bTail').textContent = c.tailDown ? 'Tail wheel down' : 'Tail wheel folded'; $('bHold').setAttribute('aria-pressed', c.hold !== null); };
 function cruise() {
-  restart(false); const s = STRIPS[st.strip], h = s.hdg * D; p.place(s.x, s.z, h, Math.max(300, 2440 - st.elev), 55); Object.assign(p.c, {throttle: 1, flap: 0, brake: 0, tailDown: false, hold: p.x[1]}); p.flap = 0; p.tail = p.tailPart = 0; p.rpm = 1; levers();
+  restart(false); const s = STRIPS[st.strip], h = s.hdg * D; p.place(s.x, s.z, h, Math.max(300, 2440 - st.elev - heightAt(s.x, s.z)), 55); Object.assign(p.c, {throttle: 1, flap: 0, brake: 0, tailDown: false, hold: p.x[1]}); p.flap = 0; p.tail = p.tailPart = 0; p.rpm = 1; levers();
   say(st.easy ? 'Cruise at 2,440 m, height held for you. The plan expects ' + refs[versions[st.ver].name].kt75.toFixed(0) + ' kt true speed here.' : 'Cruise at 2,440 m. Holding the height needs Easy handling.', 9);
 }
 // says once per flight what keeps the aircraft slow
@@ -38,10 +46,12 @@ function slow() {
   else if (!was.fold && p.V > 42 && c.flap === 0 && c.tailDown) { was.fold = true; say('Fold the tail wheel for about 2 kt more.'); }
 }
 function restart(approach) {
-  const v = versions[st.ver], s = STRIPS[st.strip], h = s.hdg * D; p = new Plane(v, {people: st.people, bags: st.bags, fuel: st.fuel, surfaceAt, heightAt, waterAt, seed: 1 + Math.floor(Math.random() * 1e6)}); weather();
-  const far = approach ? s.len / 2 + 1500 : s.len / 2 - 12; p.place(s.x - Math.cos(h) * far, s.z - Math.sin(h) * far, h, approach ? 115 : 0, approach ? 28 : 0);
+  const v = versions[st.ver], s = STRIPS[st.strip], h = s.hdg * D; st.fuel = Math.min(st.fuel, v.tank); p = new Plane(v, {people: st.people, bags: st.bags, fuel: st.fuel, surfaceAt, heightAt, slopeAt, waterAt, hits, seed: 1 + Math.floor(Math.random() * 1e6)}); weather();
+  // on a slope you take off downhill and land uphill, as pilots do in the mountains
+  const down = s.down && !approach, far = approach ? s.len / 2 + 1500 : s.len / 2 - 12, k = down ? 1 : -1, x0 = s.x + k * Math.cos(h) * far, z0 = s.z + k * Math.sin(h) * far, from = s.h - s.slope * s.len / 2;
+  p.place(x0, z0, down ? h + Math.PI : h, approach ? Math.max(40, from + s.app - heightAt(x0, z0)) : 0, approach ? 28 : 0);
   Object.assign(p.c, {throttle: approach ? .32 : 0, flap: approach ? 40 : 20, brake: approach ? 0 : 1}); p.flap = p.c.flap; p.rpm = p.c.throttle; eye = null; view.setAircraft(v); levers(); was = {};
-  say(approach ? 'You are lined up. Hold about 50 kt and aim for the start of the strip.' : 'Engine to 100, then let the brakes go.', 7);
+  say(approach ? (s.down ? 'You are lined up to land uphill. Hold about 50 kt, and keep some engine on: the ground rises to meet you.' : 'You are lined up. Hold about 50 kt and aim for the start of the strip.') : down ? 'You are at the top, pointing downhill. Engine to 100, then let the brakes go.' : 'Engine to 100, then let the brakes go.', 8);
 }
 const cond = () => [st.wind ? st.wind + ' kt wind' : 'calm', st.elev ? st.elev + ' m' : '', st.dT ? (st.dT > 0 ? '+' : '') + st.dT + ' °C' : '', st.wet ? 'wet' : ''].filter(Boolean).join(', ');
 function events() {
@@ -50,17 +60,20 @@ function events() {
     if (e.type === 'lift') { say(`Flying. You used ${e.run.toFixed(0)} m of ${e.surface} and left at ${e.kt.toFixed(0)} kt.`); row('Take-off', e.run.toFixed(0) + ' m', e.surface); }
     if (e.type === 'over15') say(`15 m high after ${e.dist.toFixed(0)} m. Now gain speed, then raise the flaps.`);
     if (e.type === 'touch') sound?.touch(e.sink, e.surface, p.V / KT);
-    if (e.type === 'touch') say(e.sink < 1 ? `Soft touch: ${e.sink.toFixed(1)} m/s.` : e.sink < 3.2 ? `Touch at ${e.sink.toFixed(1)} m/s. The legs are planned for 3.2.` : `Hard: ${e.sink.toFixed(1)} m/s. The legs are planned for 3.2, so check them.`);
+    if (e.type === 'touch') say(e.sink < 1 ? `Soft touch: ${e.sink.toFixed(1)} m/s.` : e.sink < p.a.sink ? `Touch at ${e.sink.toFixed(1)} m/s. The legs are planned for ${p.a.sink}.` : `Hard: ${e.sink.toFixed(1)} m/s. The legs are planned for ${p.a.sink}, so check them.`);
     if (e.type === 'stopped') { say(`Stopped ${e.run.toFixed(0)} m after touching ${e.surface}.`); row('Landing', e.run.toFixed(0) + ' m', e.surface); }
   }
 }
 const CAMS = ['behind', 'pilot', 'side', 'ground'];
-let near = false;
+const n0 = () => CAMS[st.cam] === 'pilot'; let near = false;
 function camera(dt) {
   near = false;
   const u = p.R[1], x = p.x, n = CAMS[st.cam];
-  if (n === 'pilot') { const e = p.toWorld(view.A.eye).map((v, i) => v + x[i]), a = orbit[0], b = -orbit[1] + .10, d = p.toWorld([Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]); return {eye: e, to: e.map((v, i) => v + d[i]), up: u, inside: true, near: true, fov: 68}; }
-  if (n === 'ground') { const s = STRIPS[st.strip], h = s.hdg * D; return {eye: [s.x - Math.sin(h) * 45, 3, s.z + Math.cos(h) * 45], to: x, up: [0, 1, 0], fov: clamp(4200 / Math.hypot(x[0] - s.x, x[2] - s.z, 60), 8, 60)}; }
+  if (n === 'pilot') {
+    // the head sways a little with the forces, and the view leans into where you look
+    const pull = [clamp(-(p.gforce - 1) * .012, -.03, .03), clamp(p.be * .10, -.03, .03)]; head[0] += (pull[0] - head[0]) * Math.min(1, 5 * dt); head[1] += (pull[1] - head[1]) * Math.min(1, 4 * dt); const a = orbit[0] + .06, b = clamp(-orbit[1] - .03 - (p.onGround ? .75 * p.theta : 0), -1.3, 1.1), side = Math.sin(a), q = view.eye, e = p.toWorld([q[0] + .06 * (1 - Math.cos(a)), q[1] + head[0], q[2] + side * .10 + head[1]]).map((v, i) => v + x[i]), d = p.toWorld([Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]); return {eye: e, to: e.map((v, i) => v + d[i]), up: u, inside: true, near: true, fov: clamp(66 * zoom, 28, 92)};
+  }
+  if (n === 'ground') { const s = STRIPS[st.strip], h = s.hdg * D; const gx = s.x - Math.sin(h) * (s.wide / 2 + 22), gz = s.z + Math.cos(h) * (s.wide / 2 + 22); return {eye: [gx, heightAt(gx, gz) + 2.6, gz], to: x, up: [0, 1, 0], fov: clamp(4200 / Math.hypot(x[0] - s.x, x[2] - s.z, 60), 8, 60)}; }
   const a = p.hdg + orbit[0] + (n === 'side' ? Math.PI / 2 : Math.PI), r = 13 * zoom, b = clamp(orbit[1], -.05, 1.4), want = [x[0] + r * Math.cos(b) * Math.cos(a), x[1] + r * Math.sin(b) + .8, x[2] + r * Math.cos(b) * Math.sin(a)];
   if (!eye) eye = want; const k = 1 - Math.exp(-dt * 5), off = eye.map((v, i) => v - (want[i])); eye = want.map((v, i) => v + off[i] * (1 - k)); eye = eye.map((v, i) => clamp(v, want[i] - 4, want[i] + 4)); near = true; eye[1] = Math.max(eye[1], heightAt(eye[0], eye[2]) + .7); return {eye, to: [x[0], x[1] + .5, x[2]], up: [0, 1, 0], near};
 }
@@ -73,8 +86,19 @@ function inputs(dt) {
 }
 function gauges() {
   $('gS').firstElementChild.textContent = p.V < 1.5 ? 0 : (p.ias / KT).toFixed(0); $('gA').textContent = Math.max(0, p.onGround ? 0 : p.agl).toFixed(p.agl < 10 ? 1 : 0); $('gC').textContent = Math.abs(p.v[1]) < .05 ? '0.0' : p.v[1].toFixed(1); $('gH').textContent = String(Math.round((p.hdg / D + 360) % 360)).padStart(3, '0');
-  $('gW').firstElementChild.textContent = p.gforce.toFixed(1); $('gW').classList.toggle('warn', p.load > 3.8 || p.load < -1.5); $('gS').classList.toggle('warn', !p.onGround && p.V > 8 && p.stall - p.al < 4 * D);
+  $('gW').firstElementChild.textContent = p.gforce.toFixed(1); $('gW').classList.toggle('warn', p.load > p.a.limitG || p.load < -p.a.minG); $('gS').classList.toggle('warn', !p.onGround && p.V > 8 && p.stall - p.al < 4 * D);
   $('facts').innerHTML = [`${versions[st.ver].name}`, p.onGround ? 'on ' + p.surface : 'flying', `engine ${p.power.toFixed(0)} kW at ${(Math.round(p.turns / 10) * 10)} rpm`, `${p.a.auto ? 'automatic' : 'simple'} propeller`, p.V > 8 ? `true speed ${(p.V / KT).toFixed(0)} kt` : '', `fuel ${p.fuel.toFixed(0)} L, weight ${p.mass.toFixed(0)} kg`, `wind ${(Math.hypot(p.wind[0], p.wind[2]) / KT).toFixed(0)} kt`, !p.touch && p.onGround ? `run ${Math.hypot(p.x[0] - p.start[0], p.x[2] - p.start[1]).toFixed(0)} m` : ''].filter(Boolean).join('<br>');
+}
+/* keeps the picture smooth: when pictures come too late it first draws fewer points, then less detail; when all is well for a while it tries more again */
+const setTier = t => { st.tier = tier = clamp(t, 0, 8); const level = [0, 0, 0, 1, 1, 1, 2, 2, 2][tier], shrink = [.6, .78, 1, .78, .9, 1, .8, .9, 1][tier]; view.quality(level); view.shrink = shrink; };
+const applyQuality = () => { if (st.quality < 3) { view.quality(st.quality); view.shrink = 1; } else setTier(st.tier); frames = []; };
+function pace(now) {
+  if (frames.length && now - frames[frames.length - 1] > 1500) frames = [];             // the tab was away
+  frames.push(now); if (frames.length < 50 && (frames.length < 7 || now - frames[0] < 1500)) return; const gaps = frames.slice(1).map((v, i) => v - frames[i]).sort((a, b) => a - b), mean = (frames[frames.length - 1] - frames[0]) / gaps.length, worst = gaps[Math.floor(gaps.length * .9)]; frames = [];
+  if (now - shownRate > 400) { shownRate = now; if (st.rate) $('rate').textContent = Math.round(1000 / mean) + ' pictures a second, ' + LEVELS[view.level].name + ' detail, ' + Math.round(view.stats.tris / 1000) + ' thousand triangles'; }
+  if (st.quality !== 3 || document.hidden) return;
+  if (mean > 18.2 || worst > 27) { goodTime = 0; if (++slowFrames >= 2 || mean > 28) { blockUp = now + 45000 * (tier > 3 ? 1 : 2); setTier(tier - (mean > 34 ? 3 : mean > 24 ? 2 : 1)); slowFrames = 0; } }
+  else { slowFrames = 0; if (++goodTime >= 5 && now > blockUp && tier < 8) { goodTime = 0; setTier(tier + 1); } }
 }
 let last = 0, drawn = 0, acc = 0, over = false;
 function loop(now) {
@@ -82,9 +106,10 @@ function loop(now) {
   if (!paused && !p.crash) { inputs(dt); acc += dt; while (acc > 0) { p.step(1 / 240); acc -= 1 / 240; } events(); slow(); over = false; }
   if (p.crash && !over) { over = true; sound?.crash(); say(p.crash + ' Press Restart to try again.', 1e9); }
   if (msgT > 0 && !paused && (msgT -= dt) <= 0) say('', 0);
-  if (!was.g && p.gMax > 3.8) { was.g = true; say(`${p.gMax.toFixed(1)} g: more than the 3.8 the aircraft is planned for. A real one would need an inspection.`); }
+  if (!was.g && p.gMax > p.a.limitG) { was.g = true; say(`${p.gMax.toFixed(1)} g: more than the ${p.a.limitG.toFixed(1)} the aircraft is planned for. A real one would need an inspection.`); }
   if (sound && was.tail !== undefined && was.tail !== p.tail && (p.tail === 0 || p.tail === 1)) sound.clunk(); was.tail = p.tail;
-  const cam = camera(dt), still = paused || p.crash; view.frame(p, cam, {vis: st.vis, wet: st.wet, strip: STRIPS[st.strip]}, still ? 0 : dt); if (now - drawn > 45) { gauges(); if (st.dials) dials.frame(p, refs[versions[st.ver].name], (now - drawn) / 1000); drawn = now; }
+  const cam = camera(dt), still = paused || p.crash; if (st.clock && !still) { st.hour = (st.hour + dt / 60) % 24; if (now - shownRate > 900) $('houro').textContent = fmt.hour($('hour').value = st.hour); }
+  view.frame(p, cam, {vis: st.vis, wet: st.wet, strip: STRIPS[st.strip], hour: st.hour, cover: st.cover, base: st.base, ref: refs[versions[st.ver].name], lamps: {on: st.lights, land: st.land, bar: st.bar, belly: st.belly, aim: st.aim}}, still ? 0 : dt); pace(now); if (now - drawn > 90) { gauges(); if (st.dials) dials.frame(p, refs[versions[st.ver].name], (now - drawn) / 1000); drawn = now; }
   if (sound) { const d = Math.hypot(...cam.eye.map((v, i) => v - p.x[i])) || 1; sound.frame(p, {on: st.sound, paused, inside: !!cam.inside, distance: d, away: cam.near ? 0 : cam.eye.reduce((q, v, i) => q + (p.x[i] - v) * p.v[i], 0) / d, wet: st.wet, volume: st.volume}, dt); }
   requestAnimationFrame(loop);
 }
@@ -92,24 +117,28 @@ function loop(now) {
 function wake() { if (!st.sound) return; try { sound ??= new window.X1Sound(); if (sound.x.state === 'suspended') sound.x.resume(); } catch (e) { sound = null; } }
 for (const t of ['pointerdown', 'keydown']) addEventListener(t, wake);
 document.addEventListener('visibilitychange', () => { if (sound) document.hidden ? sound.x.suspend() : sound.x.resume(); });
-const toggle = { bPause() { paused = !paused; $('bPause').setAttribute('aria-pressed', paused); }, bCam() { st.cam = (st.cam + 1) % 4; orbit = [0, .16]; eye = null; $('bCam').textContent = 'View: ' + CAMS[st.cam]; save(); }, bReset: () => restart(false), bFinal: () => restart(true), bCruise: cruise, bHold() { const c = p.c; if (c.hold === null && !st.easy) return say('Holding the height needs Easy handling. It is under Aircraft and weather.'); if (c.hold === null && p.onGround) return say('Take off first, then hold the height.'); c.hold = c.hold === null ? p.x[1] : null; levers(); },
+const toggle = { bPause() { paused = !paused; $('bPause').setAttribute('aria-pressed', paused); }, bCam() { st.cam = (st.cam + 1) % 4; orbit = [0, n0() ? 0 : .16]; zoom = 1; eye = null; $('bCam').textContent = 'View: ' + CAMS[st.cam]; sync(); }, bReset: () => restart(false), bFinal: () => restart(true), bCruise: cruise, bHold() { const c = p.c; if (c.hold === null && !st.easy) return say('Holding the height needs Easy handling. It is under Aircraft and weather.'); if (c.hold === null && p.onGround) return say('Take off first, then hold the height.'); c.hold = c.hold === null ? p.x[1] : null; levers(); },
   bSetup() { const o = $('setup').classList.toggle('on'); $('bSetup').setAttribute('aria-expanded', o); }, close() { toggle.bSetup(); $('bSetup').focus(); }, bBrake() { p.c.brake = p.c.brake ? 0 : 1; levers(); }, bTail() { p.c.tailDown = !p.c.tailDown; levers(); }, bEasy() { st.easy = !st.easy; weather(); sync(); },
-  wet() { st.wet = !st.wet; weather(); sync(); }, bClear() { st.log = []; sync(); }, bSound() { st.sound = !st.sound; wake(); sync(); }, bDials() { st.dials = !st.dials; sync(); } };
+  wet() { st.wet = !st.wet; weather(); sync(); }, bClear() { st.log = []; sync(); }, bLights() { st.lights = !st.lights; if (st.lights && !st.land && !st.bar && !st.belly) st.land = true; sync(); }, lLand() { st.land = !st.land; sync(); }, lBar() { st.bar = !st.bar; sync(); }, lBelly() { st.belly = !st.belly; sync(); }, bBare() { st.bare = !st.bare; sync(); }, bRate() { st.rate = !st.rate; sync(); }, bClock() { st.clock = !st.clock; sync(); }, bSound() { st.sound = !st.sound; wake(); sync(); }, bDials() { st.dials = !st.dials; sync(); } };
 for (const [id, fn] of Object.entries(toggle)) $(id).addEventListener('click', e => { fn(); if (e.detail) e.currentTarget.blur(); });
 document.querySelectorAll('[data-k]').forEach(e => { e.addEventListener('input', () => { st[e.dataset.k] = +e.value; weather(); sync(); }); if (e.dataset.hard) e.addEventListener('change', () => restart(false)); });
-$('ver').addEventListener('change', e => { st.ver = +e.target.value; sync(); restart(false); }); $('strip').addEventListener('change', e => { st.strip = +e.target.value; sync(); restart(false); });
+$('ver').addEventListener('change', e => { st.ver = +e.target.value; restart(false); sync(); }); $('strip').addEventListener('change', e => { st.strip = +e.target.value; sync(); restart(false); });
 $('presets').addEventListener('click', e => { const q = PRESETS[e.target.textContent]; if (!q) return; const {side, ...rest} = q; Object.assign(st, rest); if (side !== undefined) st.from = Math.round((STRIPS[st.strip].hdg + side) / 10) * 10 % 360; weather(); sync(); });
+$('times').addEventListener('click', e => { const h = TIMES[e.target.textContent]; if (h === undefined) return; st.hour = h; if (h > 20 && !st.lights) { st.lights = true; } sync(); }); $('qual').addEventListener('click', e => { if (e.target.dataset.q === undefined) return; st.quality = +e.target.dataset.q; applyQuality(); sync(); });
 $('thr').addEventListener('input', e => { p.c.throttle = e.target.value / 100; levers(); }); $('flp').addEventListener('input', e => { p.c.flap = +e.target.value; levers(); }); $('trm').addEventListener('input', e => { p.c.trim = e.target.value / 100; levers(); });
 for (const [id, s] of [['rL', -1], ['rR', 1]]) { $(id).addEventListener('pointerdown', e => { foot = s; e.currentTarget.setPointerCapture(e.pointerId); }); for (const t of ['pointerup', 'pointercancel']) $(id).addEventListener(t, () => { foot = 0; }); }
 const stick = e => { const r = $('pad').getBoundingClientRect(), q = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1].map(v => clamp(v / .72, -1, 1)); pad = q.map(v => Math.sign(v) * Math.abs(v) ** 1.5); };
 $('pad').addEventListener('pointerdown', e => { $('pad').setPointerCapture(e.pointerId); stick(e); }); $('pad').addEventListener('pointermove', e => { if (pad) stick(e); }); for (const t of ['pointerup', 'pointercancel']) $('pad').addEventListener(t, () => { pad = null; });
-let drag = null; $('view').addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; $('view').setPointerCapture(e.pointerId); }); $('view').addEventListener('pointermove', e => { if (!drag) return; orbit[0] += (e.clientX - drag[0]) * .006; orbit[1] = clamp(orbit[1] + (e.clientY - drag[1]) * .005, -.6, 1.4); drag = [e.clientX, e.clientY]; }); $('view').addEventListener('pointerup', () => { drag = null; }); $('view').addEventListener('wheel', e => { zoom = clamp(zoom * Math.exp(e.deltaY * .001), .5, 6); }, {passive: true});
+let drag = null; $('view').addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; $('view').setPointerCapture(e.pointerId); }); $('view').addEventListener('pointermove', e => { if (!drag) return; orbit[0] += (e.clientX - drag[0]) * .006; orbit[1] = clamp(orbit[1] + (e.clientY - drag[1]) * .005, n0() ? -1 : -.6, 1.4); drag = [e.clientX, e.clientY]; }); $('view').addEventListener('pointerup', () => { drag = null; }); $('view').addEventListener('wheel', e => { zoom = clamp(zoom * Math.exp(e.deltaY * .001), .5, 6); }, {passive: true});
 addEventListener('keydown', e => {
   if (e.target.matches('select,input') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (k === ' ' && e.target.matches('button')) return; if (/^Arrow/.test(k) || k === ' ') e.preventDefault(); if (e.repeat && !/^Arrow|[adws]/.test(k)) return; keys[k] = true;
-  if (k === 'f') p.c.flap = Math.min(40, p.c.flap + 10); if (k === 'r') p.c.flap = Math.max(0, p.c.flap - 10); if (k === 't') p.c.tailDown = !p.c.tailDown; if (k === ' ') p.c.brake = p.c.brake ? 0 : 1; if (k === 'b') p.c.brake = 1; if (k === 'c') toggle.bCam(); if (k === 'p') toggle.bPause(); if (k === 'i') toggle.bDials(); if (k === 'm') toggle.bSound(); if (k === 'h') toggle.bHold(); levers();
+  if (k === 'f') p.c.flap = Math.min(40, p.c.flap + 10); if (k === 'r') p.c.flap = Math.max(0, p.c.flap - 10); if (k === 't') p.c.tailDown = !p.c.tailDown; if (k === ' ') p.c.brake = p.c.brake ? 0 : 1; if (k === 'b') p.c.brake = 1; if (k === 'c') toggle.bCam(); if (k === 'p') toggle.bPause(); if (k === 'i') toggle.bDials(); if (k === 'm') toggle.bSound(); if (k === 'h') toggle.bHold(); if (k === 'l') toggle.bLights(); if (k === 'u') toggle.bBare(); if (k === 'v') { orbit = [0, n0() ? 0 : .16]; zoom = 1; eye = null; } levers();
 });
 addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[k] = false; if (k === 'b') { p.c.brake = 0; levers(); } }); addEventListener('blur', () => { keys = {}; });
-try { view = new View($('view')); dials = new window.X1Gauges($('dials')); restart(false); $('bCam').textContent = 'View: ' + CAMS[st.cam]; sync(); requestAnimationFrame(loop); window.portage = {get plane() { return p; }, get sound() { return sound; }, view, st, sync, restart, weather}; }
-catch (e) { say('This browser cannot show 3D here. Try another browser or device.', 1e9); console.error(e); }
+// the land is made when the page opens; let the message appear first
+setTimeout(() => {
+try { view = new View($('view')); dials = new window.X1Gauges($('dials')); orbit = [0, n0() ? 0 : .16]; applyQuality(); restart(false); $('bCam').textContent = 'View: ' + CAMS[st.cam]; sync(); $('wait').remove(); requestAnimationFrame(loop); $('view').addEventListener('webglcontextlost', () => { paused = true; say('The graphics chip stopped. Please reload the page.', 1e9); }); window.portage = {get plane() { return p; }, get sound() { return sound; }, get tier() { return tier; }, setTier, view, st, sync, restart, weather, applyQuality, look(a, b, z = 1) { orbit = [a, b]; zoom = z; eye = null; }}; }
+catch (e) { $('wait')?.remove(); say('This browser cannot show 3D here. Try another browser or device.', 1e9); console.error(e); }
+}, 30);
 }
