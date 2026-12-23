@@ -55,16 +55,45 @@ The full weight rises from 930 to 940 kg, which the wing is already sized for.
 | The same, 20 kg heavier | 660 kg | 73 |
 | B3 as it is, 20 kg heavier | 629 kg | 93 |
 
-The detailed 3D model of B3 came out 15 to 25 kg above its plan, so the rows with 20 kg more matter. They are also why the 180 hp engine is not the first choice: it needs weight saved first.
+The parts of the drawing now add up to the plan, see below. The rows with 20 kg more still matter, because nothing has been weighed. They are also why the 180 hp engine is not the first choice.
 
 ## What the 3D model showed
 
 - **The tanks fit,** between the two spars, out to the fifth rib. Inside volume is about 136 L each, so 130 L leaves some air. Three inner walls are meant to slow sloshing.
 - **They take the place of a drag strut and its wires.** Plywood of 1.5 mm above and below the tank is meant to keep that part of the wing square instead. **An engineer must check this first.**
-- **Nothing shares space** in the strict check with everything at rest. A simpler check of each moving part through its travel found one contact, known from B3: the tail doors hit the wheel if they are shut while it is down. Nothing prevents that yet.
+- **Nothing shares space** in the strict check with everything at rest, done group by group after the lighter parts were drawn. A simpler check of each moving part through its travel found one contact, known from B3: the tail doors hit the wheel if they are shut while it is down. Nothing prevents that yet.
 - **The flap rods** did not follow their arms partway through the travel, in B3 too. They are now drawn as a real linkage.
-- **The weight is still uncertain.** The guessed weights of all other parts leave about 7 kg for the body panels, and 20 to 30 kg is more likely. That is the 20 kg we need to find.
-- **Not drawn yet:** the wire of the backup battery, and a tuned exhaust.
+- **The first drawing was about 20 kg too heavy.** The next chapter shows where the weight went.
+- **Not drawn yet:** the wire of the backup battery.
+
+## Finding 20 kg
+
+Every part was counted from its drawn shape instead of a first guess, with 5 % more for glue, clips and other things that are not drawn. Counted this way the first drawing weighed about 640 kg empty, and the plan is 618. The parts below made up most of the difference. After the changes the count is about 618 kg.
+
+| Part | First guess | As first drawn | Now | Change |
+|---|---|---|---|---|
+| Steel cage | 42.0 kg | 47.0 kg | 47.0 kg | none |
+| Engine mount | 7.0 kg | 4.0 kg | 4.0 kg | none |
+| Body panels | 15.8 kg | 23.7 kg | 20.8 kg | rear body in fabric on wooden strips instead of panels, 2.8 m2 |
+| Windows, windscreen and their frames | 22.6 kg | 14.2 kg | 14.2 kg | none |
+| Engine cover | 9.0 kg | 5.4 kg | 5.4 kg | none |
+| Floor | 9.0 kg | 6.0 kg | 6.0 kg | none |
+| Parachute with straps | 34.1 kg | 31.0 kg | 31.0 kg | none |
+| Ribs | 7.9 kg | 12.6 kg | 9.7 kg | 26 of the 38 ribs in 4 mm plywood instead of 6 mm |
+| False spars | 4.4 kg | 5.7 kg | 4.7 kg | round holes between the brackets |
+| Wing fabric | 16.0 kg | 10.0 kg | 10.0 kg | none |
+| Wing nose | 10.0 kg | 9.5 kg | 7.8 kg | 2 mm plywood instead of 3 mm away from the body |
+| Wing tanks | 20.0 kg | 22.6 kg | 19.8 kg | 1.3 mm aluminium instead of 1.5 mm |
+| Plywood over the tanks | 4.2 kg | 4.9 kg | 4.9 kg | none |
+| Tailplane frame | 3.4 kg | 6.4 kg | 4.0 kg | thinner spars and ribs |
+| Two seats | 14.0 kg | 14.0 kg | 9.0 kg | stretched cloth on a light tube frame instead of thick foam |
+| Starter and alternator | 9.0 kg | 9.0 kg | 6.8 kg | light models |
+
+- **Some first guesses were too high** (windows, floor, engine cover, wing fabric), others too low (cage, body panels, ribs).
+- **Not touched:** spars, struts, wheel arms, cage. The new seats still need a strength and crash check.
+- **Thinner ribs, false spars and tail parts need an engineer's check,** like every size here. Fabric on the rear body can tear, but it is easy to patch.
+- **Published weights used:** [alternator 6.1 lb](https://www.aircraftspruce.com/catalog/eppages/L40alt.php), [starter 7.8 lb](https://www.aircraftspruce.com/catalog/eppages/flywtstarter.php).
+- **Nothing has been weighed.** The count can easily be 10 kg wrong either way.
 
 ## More power from the 160 hp engine
 
@@ -78,6 +107,7 @@ The detailed 3D model of B3 came out 15 to 25 kg above its plan, so the rows wit
 | 180 hp engine (O-360) | 6.7 m/s | 4.2 m/s | 114 m | 212 m |
 
 - **Exhaust first.** On a test stand, one 160 hp O-320 gave [133 hp with its ordinary exhaust and 157 with a tuned one](https://www.aviationconsumer.com/industry-news/better-breathing/). It is one test, linked to a product, but it matters: **our plan assumes the full 160 hp.** With 133 the climb falls from 5.7 to 4.4 m/s.
+- **Drawn: four pipes of 1.00 to 1.03 m** into one collector, muffler and cabin heater. One builder [uses 40 inches](https://www.kitplanes.com/headlong-for-headers/), 1.02 m. A bought system for this engine is said to weigh [only 1.7 lb more](https://aviationconsumer.com/?p=3570) than the ordinary one, so the weight stays at 8.5 kg. The pipes pass 12 to 15 mm from the engine cover in places, so it needs a heat shield there. Slip joints and hangers are not drawn. The gain must be measured on a test stand.
 - **Then higher compression and smoother ports.** Builders [report much more](https://backcountrypilot.org/forum/high-hp-o-320s-24207), we count on about 170 hp. It likely ends the use of ordinary car petrol and leaves less margin against knocking, which can destroy an engine.
 - **A turbo that only replaces thin air** adds nothing at sea level. In the mountains it is strong: the hot take-off falls from 238 to 178 m, and the climb there rises from 3.5 to 5.5 m/s. It costs about 20 kg, range, heat under the cover and money.
 - **A turbo with extra boost** gives the best numbers and the worst risk. The engine was not designed for it: knocking, hot valves, higher crankshaft loads. Not recommended for a first aircraft.

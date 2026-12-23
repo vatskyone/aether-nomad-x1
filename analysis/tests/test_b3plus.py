@@ -37,3 +37,10 @@ def test_weight_and_balance(results):
     b = results["b3plus"]
     assert b["cases"][0]["all_musts"] >= 0.90 and b["cases"][1]["all_musts"] >= 0.90 and b["wing_limit_g"] >= 3.8
     assert all(x["static_margin_pct"] > 5 and x["behind_wheels_deg"] > 16 and x["mass"] <= b["mtow"] + 0.5 for x in b["balance"].values())
+
+
+def test_weight_count(results):
+    from concept import weights
+    w, text = weights.study(), PAGE.read_text()
+    assert abs(w["now_all"] - results["b3plus"]["empty"]) < 5 and w["before_all"] - w["now_all"] > 15
+    assert all(f"| {g['name']} | {g['first']:.1f} kg | {g['before']:.1f} kg | {g['now']:.1f} kg |" in text for g in w["groups"])

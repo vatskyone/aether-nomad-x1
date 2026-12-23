@@ -60,7 +60,8 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-55 | 2026-12-23 | Engine cover wide enough for a real O-320 of 82 cm, with room for cooling air. In B3 and B3-X | Accepted, drawn in B3 | Found while drawing the engine | Measuring the bought engine |
 | D-56 | 2026-12-23 | B3-X: 940 kg full weight and an ignition that saves fuel, because the 3D model comes out at 638 kg | Proposed | 80 of 100 cases at 930 kg, 86 at 940 kg, 93 with the ignition too | Real parts come out lighter, or no approved ignition |
 | D-57 | 2026-12-23 | [B3 Plus](../version-b3-plus.md): fuel tanks of 2 x 130 L, longer flaps, electronic ignition, full weight 940 kg, 160 hp engine | Proposed, drawn in 3D | Tanks are the owner's idea. Beats a Bearhawk Patrol on landing and on range with light loads | 20 kg cannot be saved, or the tail cannot hold the larger flaps |
-| D-58 | 2026-12-23 | Tuned exhaust on the 160 hp engine, normal compression, no turbo | Proposed | One test gave 133 hp with an ordinary exhaust and 157 with a tuned one. The plan assumes 160 | Mountain flying becomes the main use |
+| D-58 | 2026-12-23 | Tuned exhaust on the 160 hp engine, normal compression, no turbo | Proposed, drawn in 3D | One test gave 133 hp with an ordinary exhaust and 157 with a tuned one. The plan assumes 160 | Mountain flying becomes the main use |
+| D-59 | 2026-12-23 | Lighter parts in B3 Plus: fabric rear body, sling seats, thinner ribs, tail frame, tanks and outer wing nose | Proposed, drawn in 3D | The drawn parts added up to about 640 kg, the plan is 618 | An engineer finds a part too thin, or the first parts are weighed |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them
