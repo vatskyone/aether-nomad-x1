@@ -41,7 +41,7 @@ The hot mountain strip, 2,000 m up and 20 °C warmer than normal, is no longer t
 The 3D model now has the steel tube frame, wing frame, engine, fuel system, controls, brakes and 113 bolts at the main joints. Drawing them brought up five things to solve:
 
 1. **It is probably heavier than planned.** With our guessed weight for every drawn part, only 10 kg of the 609 kg remain for the body panels. They will more likely need 25 to 35 kg. So expect about 15 to 25 kg more until real parts are weighed. At 20 kg more, B3 still meets all limits in about 94 cases of 100, and B3-X in about 78.
-2. **The engine cover is too narrow.** A real O-320 is about 82 cm wide. The model has about 74 cm. The cover has to grow at the front cylinders.
+2. **The engine cover was too narrow, now widened.** A real O-320 is about 82 cm wide, and the first model had 74 cm. Engine and cover are redrawn: at the front cylinders the cover is now about 93 cm wide, with about 5 cm of free space beside them. It still fits inside the width of the cabin. The cooling itself is not calculated yet.
 3. **The wing tanks hold slightly under 65 L each** and need a little more depth or length.
 4. **The door link must change its length** by about 9 mm while the door folds.
 5. **Small clashes at the end of travel:** flap rod, aileron rod at full flap, folding link with the doors fully open, pedals and stick with the feet and legs of the seated figures.
