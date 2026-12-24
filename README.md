@@ -51,7 +51,7 @@ If a number changes, the tests name the sentences in the plan that are out of da
 
 ## The flight simulator
 
-Open `simulator/index.html` in a browser. Take off, fly and land on 13 strips, by day or night, in the weather you choose. Some strips slope, one lies in a forest and one in a mountain village at 2,000 m. There are rocky mountains, pine forests, snow and blizzards. The ground and sky photos come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Not for flight training.
+Open `simulator/index.html` in a browser. Take off, fly and land on 14 strips, by day or night, in the weather you choose. The land is a 33 by 33 km valley with lakes and rivers inside a ring of summits up to 4,380 m. Some strips slope, one lies in a forest, one at a turquoise mountain lake and one in a ski village at 2,000 m. There are pine forests, snow and blizzards. The ground and sky photos come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Not for flight training.
 
 ## How to work on it
 

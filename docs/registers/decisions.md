@@ -83,6 +83,7 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-78 | 2026-12-23 | Every finished beam is loaded to the highest flight load before it is used | **Proposed** | The wood alone can no longer carry the flight loads | None |
 | D-79 | 2026-12-23 | The simulator gets mountains, sloping strips, a village at 2,000 m, night, clouds and a working cabin, with the lighter B3 | **Decided** | Owner's request | None |
 | D-80 | 2026-12-23 | The simulator gets clouds with depth, rocky mountains with real photos, pine trees only, snow and blizzard, time up to 16 times faster and a clean full-screen look | **Decided** | Owner's request | Check the frame rate on a real graphics card |
+| D-81 | 2026-12-24 | The simulator's land becomes a valley of 33 by 33 km inside a ring of summits up to 4,380 m, with natural lakes, a turquoise mountain lake and a ski village; camera and film looks; wheel marks in snow; a new way to keep 60 pictures a second | **Decided** | Owner's request | Check the frame rate on a real graphics card |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

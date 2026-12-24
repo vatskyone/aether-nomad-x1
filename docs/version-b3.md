@@ -154,23 +154,23 @@ Two small doors close under the folded wheel, and a closed box is meant to keep 
 
 The folder [`simulator`](../simulator) holds a small flight simulator that runs in a browser: open `index.html`. It has every version of the aircraft.
 
-**The land.** Plains with fields, hills, a lake, a river, pine forests and mountains up to about 4,000 m. The mountains have crests, gullies cut by simulated rain, and crags the wheels can touch. The ground and the cliffs carry real photos from [Poly Haven](https://polyhaven.com) (public domain). There are 13 strips. Seven lie on the plains: grass, dirt, two beaches, gravel, wet meadow and pavement. Six are wild: a hill pasture (7 % slope), a steep track (13 %), a ridge, a forest clearing, a high meadow at 1,250 m, and a village at 2,000 m with a 460 m gravel strip that slopes 8 %. On sloping strips you land uphill and take off downhill.
+**The land.** An invented place of 33 by 33 km in the manner of British Columbia. Valleys shaped like those of old glaciers meet in a wide basin with lakes and rivers, and a closed ring of summits stands around it. The highest summit is at 4,380 m. Beyond the ring the mountains continue as a mirror image. The mountains have crests, gullies cut by simulated rain, streams, and crags the wheels can touch. High lakes are turquoise. The ground and the cliffs carry real photos from [Poly Haven](https://polyhaven.com) (public domain).
 
-**Time and weather.** Any time of day, with sun, moon and stars. Clouds with real depth that you can fly through, with high clouds and the Milky Way taken from sky photos. Wind, gusts, rain, falling snow, snow on the ground, blizzard, fog, heat and altitude. Time can run up to 16 times faster in the air; it returns to normal near the ground. The headlight switch works the wing lamps, the light bar and the belly light.
+There are 14 strips. Seven lie low in the valley: grass, dirt, two beaches, gravel, wet meadow and pavement. Seven are wild: a hill pasture (7 % slope), a steep track (13 %), a ridge, a forest clearing, a high meadow at 1,250 m, gravel at the turquoise lake at 1,630 m, and a ski village at 2,000 m with a 460 m gravel strip that slopes 8 %. The village has Swiss-style houses, two lifts with moving cabins and groomed runs. On sloping strips you land uphill and take off downhill.
+
+**Time and weather.** Any time of day, with sun, moon and stars. Clouds with real depth that you can fly through, with high clouds and the Milky Way taken from sky photos. Wind, gusts, rain, falling snow, snow on the ground that takes the marks of the wheels, blizzard, fog, heat and altitude. Time can run up to 16 times faster in the air; it returns to normal near the ground. The headlight switch works the wing lamps, the light bar and the belly light.
 
 **The aircraft.** B3 is the detailed 3D model with the lighter parts, reduced to 113,000 triangles by `make_b3.py`. B3 Plus uses the same shape, as it is the same kit. In the cabin, the dials, the flight screen, the map and the spare horizon show the real state of the flight. Stick, pedals, throttle and flap lever move. Version B2 is still a simple sketch.
 
 **The physics.** The wing works in six sections, so one side can stall first. The propeller pulls to the left at full power. Air rises in front of a hill and sinks behind it. Wheels feel the slope. Trees and houses can be hit. Load limits differ by version: 4.4 g for B3, 4.15 g for B3 Plus.
 
-**The screen.** Flight figures at the bottom left, slim levers at the bottom right, and a row of icons at the top that fades away. The Esc key opens the menu and stops the flight.
+**The screen.** Flight figures at the bottom left, slim levers at the bottom right, and a row of icons at the top that fades away. The Esc key opens the menu and stops the flight. A Look page works like a camera and a film lab: contrast, colours, lens, sun flare, movement blur and more, with seven ready-made looks.
 
-**Speed of the picture.** Automatic detail aims for 60 pictures a second. The earlier version ran mostly smoothly on the owner's computer. The frame rate of this version is not measured on a real graphics card yet.
+**Speed of the picture.** The simulator aims for 60 pictures a second. It watches how long the graphics chip works and lowers the sharpness a little before pictures come late. The previous version sometimes fell to 30 to 40 a second on the owner's computer. In a software test this version draws up to 17 % faster at Medium detail, but its frame rate is not measured on a real graphics card yet.
 
-**How far to trust it.** A test pilot in the code flies each version. Take-off runs agree with this model within 15 to 25 %, climb within 5 %, landing runs within 30 % and speed within 3 %. The same pilot takes off and lands B3 on all 13 strips. How it turns, bounces and reacts to gusts is a simplified guess. It is for comparing versions, not for flight training.
+**How far to trust it.** A test pilot in the code flies each version. Take-off runs agree with this model within 15 to 25 %, climb within 5 %, landing runs within 30 % and speed within 3 %. The same pilot takes off and lands B3 on all 14 strips. How it turns, bounces and reacts to gusts is a simplified guess. It is for comparing versions, not for flight training.
 
 The needle of the speed dial shows the push of the air; the number marked "true" is the true speed, which the plan quotes. At 2,440 m, 112 kt true reads about 100 on the needle. The sounds are calculated from the flight and are not recordings.
-
-The picture adjusts its detail by itself and aims for 60 pictures a second. This has not been measured on a real graphics card yet.
 
 ## What B3 still needs
 
