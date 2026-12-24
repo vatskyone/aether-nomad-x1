@@ -2,7 +2,7 @@
    before pictures come late. Only when that is not enough does it change the detail. */
 (function (root) {
 'use strict';
-const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), LEAST = .56;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), LEAST = .64;
 class Pace {
   constructor(level = 1, share = .9, fixed = false) { this.want = 11.5; this.block = 0; this.fails = 0; this.set(level, share, fixed); }
   set(level, share, fixed) { this.level = clamp(Math.round(level) || 0, 0, 2); this.share = clamp(share || .9, LEAST, 1); this.fixed = fixed; this.rest(); }

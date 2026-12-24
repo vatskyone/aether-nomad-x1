@@ -89,6 +89,17 @@ def group(cells, k):
     return out
 
 
+def hull(alpha):
+    """The smallest frame with five corners around a tree: half width at the foot, at the widest place and where that is, how high the point is, where the foot is."""
+    a = alpha[::-1] > .16; ys = np.nonzero(a.sum(1) > 1)[0]; lo, hi = ys[0] / H, (ys[-1] + 1) / H; v = (np.arange(H) + .5) / H; half = np.array([np.sort(np.abs(np.nonzero(q)[0] + .5 - W / 2))[-1 if q.sum() < 12 else -2] / W + 1.5 / W if q.any() else 0 for q in a]); best = None
+    for mid in np.linspace(lo, hi - .1, 26):
+        for top in np.linspace(hi + .004, hi + .5, 26):
+            up = v > mid; m = float(np.max(half[up & (v < hi)] * (top - mid) / (top - v[up & (v < hi)]))); down = (v >= lo) & (v <= mid); k = (mid - v[down]) / max(mid - lo, 1e-6); far = k > .02; f = max(.01, float(np.max((half[down][far] - m * (1 - k[far])) / k[far]))) if far.any() else m; m = max(m, float(half[down].max()) if down.any() and not far.any() else 0)
+            area = (f + m) * (mid - lo) + m * (top - mid)
+            if m <= .62 and f <= .62 and (best is None or area < best[0]): best = (area, f, m, mid, top, lo)
+    return [round(float(x), 4) for x in best[1:]]
+
+
 def tree(job):
     which, turns = job; pts = points(which, FILL[which]); return [[picture(*pts, t, u) for u in UP] for t in turns]
 
@@ -104,17 +115,9 @@ if __name__ == '__main__':
         for r, p in zip(rows[len(UP):], group(cells, k)): r.append(p)
     all_ = np.concatenate([np.concatenate(r, 1) for r in rows]); byte = lambda v: (np.clip(v, 0, 1) * 255 + .5).astype(np.uint8)
     colour = Image.fromarray(np.dstack([byte(all_[..., :3] ** (1 / 2.2)), byte(all_[..., 3])]), 'RGBA'); shape = Image.fromarray(np.dstack([byte(all_[..., 4:6] * .5 + .5), byte(all_[..., 7])]), 'RGB')
-    # the narrowest trapezium that holds each row of pictures: half width at the foot and at the top, and where it starts and ends
-    fit = []
-    for r in range(2 * len(UP)):
-        a = all_[r * H:(r + 1) * H, :, 3].reshape(H, -1, W).max(1)[::-1] > .06; ys = np.nonzero(a.any(1))[0]; lo, hi = ys[0] / H, (ys[-1] + 1) / H; half = np.minimum(.5, np.array([np.abs(np.nonzero(q)[0] + .5 - W / 2).max() / W + 1.5 / W if q.any() else 0 for q in a])); v = (np.arange(H) + .5) / H; best = None
-        for t in np.linspace(.01, .5, 50):          # the top this wide: how wide must the foot be
-            k = np.clip((v - lo) / (hi - lo), 0, .999); b = min(.5, float(np.max((half - t * k) / (1 - k)))); short = np.max(half - (b * (1 - k) + t * k)); area = b + t
-            if short < .012 and (best is None or area < best[0]): best = (area, b, t)
-        fit.append([round(float(x), 4) for x in (best[1], best[2], lo, hi)])
+    cells = [all_[r * H:(r + 1) * H, k * W:(k + 1) * W] for r in range(2 * len(UP)) for k in range(len(SIDES))]
     parts = {}
     for name, im, q in (('colour', colour, 82), ('shape', shape, 78)):
         b = io.BytesIO(); im.save(b, 'WEBP', quality=q, method=5, alpha_quality=85); parts[name] = base64.b64encode(b.getvalue()).decode(); print(name, im.size, len(b.getvalue()) // 1024, 'KB')
-    Path(__file__).with_name('trees.js').write_text('/* Pictures of six firs from four heights, made by make_trees.py from "Fir Tree 01" of Poly Haven (CC0). */\n(typeof window !== \'undefined\' ? window : globalThis).X1TREES = ' + json.dumps({'w': W, 'h': H, 'sides': len(SIDES), 'up': UP, 'rows': 2 * len(UP), 'tall': TALL, 'fit': fit, **parts}) + ';\n')
-    print(fit)
+    Path(__file__).with_name('trees.js').write_text('/* Pictures of six firs from four heights, made by make_trees.py from "Fir Tree 01" of Poly Haven (CC0). */\n(typeof window !== \'undefined\' ? window : globalThis).X1TREES = ' + json.dumps({'w': W, 'h': H, 'sides': len(SIDES), 'up': UP, 'living': len(SIDES), 'groups': len(SIDES), 'across': len(SIDES), 'count': len(cells), 'wide': 1.18, 'tall': TALL, 'fit': [hull(q[..., 3]) for q in cells], **parts}) + ';\n')
     if len(sys.argv) > 2: q = np.asarray(colour).astype(np.float32); q[..., :3] *= (.25 + .95 * np.asarray(shape)[..., 2:] / 255) ** .6; colour = Image.fromarray(np.clip(q, 0, 255).astype(np.uint8), 'RGBA'); g = Image.new('RGB', colour.size, (150, 175, 200)); g.paste(colour, mask=colour.getchannel('A')); g.resize((g.width * 5 // 8, g.height * 5 // 8)).save(sys.argv[2])

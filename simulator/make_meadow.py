@@ -32,6 +32,8 @@ def recolour(kind, c, y, up, side, rnd):          # c: colours (linear), y: 0 at
     if kind == 'fresh': k = np.clip(y, 0, 1)[:, None] ** 1.5 * (.5 + .5 * up); return c * (np.array([.92, 1.0, .72], np.float32) * (1 - .35 * k) + np.array([1.35, 1.12, .80], np.float32) * .35 * k) * (1.02 + .22 * own[0] * .6)
     if kind == 'pale': return c * .8
     if kind == 'willow': return (lum[:, None] * np.array([.70, 1.0, .42], np.float32) * .75 + c * .30)
+    if kind in ('red', 'gold', 'grey', 'salal'):          # shrubs of the forest floor, each leaf a little different
+        a, b = {'red': ((.150, .045, .026), (.100, .092, .030)), 'gold': ((.205, .135, .032), (.120, .125, .036)), 'grey': ((.120, .130, .092), (.085, .105, .062)), 'salal': ((.040, .072, .026), (.065, .088, .030))}[kind]; t = np.clip(.5 + .45 * np.sin(y * 9 + up * 40) + .25 * jit, 0, 1)[:, None]; return (np.array(a, np.float32) * t + np.array(b, np.float32) * (1 - t)) * (.40 + .60 * lum / max(1e-3, lum.mean()))[:, None]
     if kind == 'berry': return c * np.array([1.1, .9, .8], np.float32)
     return c
 
@@ -60,7 +62,10 @@ def plan():
         ('aster', scatter(r, [('flower_ursinia', 1), ('flower_ursinia', 2), ('flower_ursinia', 0)], 5, .60, 1.1, 'aster') + low(.7, 6)),
         ('fern', scatter(r, [('fern_02', 0), ('fern_02', 2)], 2, .5, 1., 'fresh')), ('fern', scatter(r, [('fern_02', 1), ('fern_02', 3)], 3, .7, 1., 'fresh')),
         ('berries', scatter(r, s, 8, .60, .62, 'herb') + scatter(r, [('weed_plant_02', i) for i in range(5)], 5, .6, 1.7, 'berry') + low(.7, 4)), ('berries', scatter(r, s, 9, .65, .75, 'herb') + scatter(r, [('fern_02', 1)], 2, .5, .5, 'fresh') + low(.7, 4)),
-        ('willow', scatter(r, [('shrub_02', i) for i in (0, 1, 3, 2)], 11, 1.1, 1., 'willow')), ('willow', scatter(r, [('shrub_02', i) for i in (2, 1, 0, 3)], 13, 1.5, .95, 'willow'))]
+        ('willow', scatter(r, [('shrub_02', i) for i in (0, 1, 3, 2)], 11, 1.1, 1., 'willow')), ('willow', scatter(r, [('shrub_02', i) for i in (2, 1, 0, 3)], 13, 1.5, .95, 'willow')),
+        ('huckleberry', scatter(r, [('shrub_02', i) for i in (0, 1, 3, 2)], 12, .95, .52, 'red')), ('golden shrub', scatter(r, [('shrub_02', i) for i in (3, 1, 0, 2)], 12, .95, .62, 'gold')),
+        ('young fir', 5), ('young fir', 0),
+        ('grey shrub', scatter(r, [('shrub_02', i) for i in (2, 0, 3, 1)], 14, .95, .45, 'grey')), ('salal', scatter(r, s, 13, .9, .80, 'salal') + scatter(r, [('shrub_02', i) for i in (1, 0)], 4, .8, .5, 'salal'))]
 
 
 def load(a, cache={}):
@@ -75,7 +80,11 @@ def spin(q): x, y, z, w = q; return np.array([[1 - 2 * (y * y + z * z), 2 * (x *
 
 
 def picture(job):
-    name, plants, seed = job; rnd = np.random.default_rng(seed); parts = []
+    name, plants, seed = job
+    if isinstance(plants, int):          # a young fir: one of the owner's tree pictures, 1.5 m high
+        import make_trees_photo as T
+        T.F = here; a, c, n, foot, top = T.cut_out('live', T.LIVE[plants]); c = T.grade(c, a, False) * 1.15; x0, x1 = T.LIVE[plants][:2]; a, c = a[:, x0:x1], c[:, x0:x1]; h, w = a.shape; k = int(w * N / h); f = np.dstack([np.asarray(Image.fromarray((v * a).astype(np.float32)).resize((k, N), Image.BOX)) for v in (c[..., 0], c[..., 1], c[..., 2], np.ones_like(a))]); full = np.zeros((N, N, 4), np.float32); x = (N - k) // 2; full[:, x:x + k] = f; mean = full[..., :3].sum((0, 1)) / full[..., 3].sum(); keep = np.where(full[..., 3:] > .05, full[..., :3] / np.maximum(full[..., 3:], 1e-3), mean); return name, 1.5, 1.5, mean, np.concatenate([keep, full[..., 3:]], 2)
+    rnd = np.random.default_rng(seed); parts = []
     for a, node, x, z, scale, turn, colour in plants:
         g, get, col, al = load(a); n = g['nodes'][node]; c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
         for p in g['meshes'][n['mesh']]['primitives']:

@@ -8,6 +8,8 @@ Sources, all free to use with credit:
 - forest, ice and lakes: ESA WorldCover 10 m 2021 v200, CC BY 4.0, (c) ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium
 
 What is worked out here and not measured: the depth of all water, streams narrower than about 10 m (from the way water runs over the heights), the height of the forest (13 m, taken off the height model).
+Invented for the look: the smaller bends of the rivers (up to some tens of metres beside the real bed) and the short pieces that join rivers with gaps in the data. Lakes, strips, houses and the edge of the map stay where they are.
+flow.c works out which way all water runs. `make_bc.py WORKFOLDER flow` makes only the water again.
 """
 import sys, os, io, time, heapq, zlib, base64, struct, ctypes, subprocess, tempfile, urllib.request, concurrent.futures as cf
 from pathlib import Path

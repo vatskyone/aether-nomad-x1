@@ -150,7 +150,7 @@ def main(mesh, seen):
         mark[corner[ok]] = True
         t = t[ok | mark[corner].all(1)]
         colour, shine, tol = look(name)
-        tol *= 1.9 if tol > .5 else 1.2
+        tol *= (1.35 if not inner else 1.6) if tol > .5 else 1.0
         mid = t.mean(1)
         if name in ("round_dials", "flight_screen", "tablet", "backup_instrument"):          # their faces are live
             top = {"round_dials": 7.05, "flight_screen": 9.05, "tablet": 7.05, "backup_instrument": 9.05}[name]
