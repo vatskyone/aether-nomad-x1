@@ -362,7 +362,7 @@ void main(){float N=float(gl_InstanceID)+1.;vec3 r=h3(N),r2=h3(N+7919.);float bi
  float t=eye.w;vec3 gust=vec3(sin(at.z*.071+t*.83)+.6*sin(at.x*.19-t*1.31),.55*sin(at.x*.11+at.z*.09+t*1.07),cos(at.x*.063-t*.71)+.6*sin(at.z*.21+t*1.57))*sky_.x;          // eddies: neighbours go the same way, others another way
  vec3 dance=box.z*(vec3(sin(t*(.7+1.6*r2.z)+r.x*40.),.35*sin(t*(1.2+r2.y)+r.y*50.),cos(t*(.6+1.5*r2.x)+r.z*45.))*(.10+.32*r2.y));vec3 p=w0+gust*mix(.25,.9,box.z)+dance;float d=length(p);
  float thick=.5+.5*sin(at.x*.043+t*.11)*sin(at.z*.037-t*.09)+.25*sin(at.x*.17-at.z*.13+t*.23);if(r2.z>clamp(sky_.y*(.35+1.1*thick),0.,1.)){gl_Position=vec4(0.,0.,2.,1.);uv=vec2(0.);v=vec3(0.);k=0.;kind=vec4(0.);return;}          // it falls in curtains, denser here and thinner there
- float s=box.y*mix(.40+2.1*big,.55+1.3*big,1.-box.z),w=max(s,.62*d/px);vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vec3 e=p/max(d,.01),go=rel;go.y=rel.y*slow;go+=gust*1.6;vec3 a=go*box.w*(.6+.8*r2.y);a-=e*dot(a,e);float l=length(a);
+ float s=box.y*mix(.40+2.1*big,.55+1.3*big,1.-box.z),w=max(s+box.z*.011*(1.-smoothstep(5.,32.,d)),mix(.62,1.45,box.z)*d/px);vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vec3 e=p/max(d,.01),go=rel;go.y=rel.y*slow;go+=gust*1.6;vec3 a=go*box.w*(.6+.8*r2.y);a-=e*dot(a,e);float l=length(a);
  float turn=(r.x*6.283+t*(r2.y-.5)*3.)*step(l,w*1.5);vec3 y=l>1e-4?a/l:U,x=normalize(cross(y,e));y=normalize(cross(e,x));vec2 g=vec2(cos(turn),sin(turn));vec3 X=x*g.x+y*g.y,Y=y*g.x-x*g.y;
  float tilt=mix(1.,.35+.65*abs(sin(t*(1.+2.*r2.x)+r.y*20.)),box.z*step(.004,s));uv=q;v=p+X*q.x*w*tilt+Y*q.y*(w+l*.5);k=pow(min(1.,s/w),.55)*(1.-smoothstep(box.x*.34,box.x*.5,d))*smoothstep(.35,.9,d)*pow(w/(w+l*mix(.16,.30,box.z)),.7);
  kind=vec4(floor(r2.y*4.),r.z*6.283,smoothstep(3.,9.,s/d*px),r2.x);gl_Position=VP*vec4(v,1.);}`;
@@ -370,12 +370,12 @@ const FLAKE_F = HEAD + `in vec2 uv;in vec3 v;in float k;flat in vec4 kind;out ve
 vec3 screen(vec3 c){c*=cam.x;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 vec3 lamps(vec3 v){vec3 c=vec3(0.);if(cam.w<.5)return c;for(int i=0;i<4;i++){if(lc[i].w<.5)continue;vec3 d=v-lp[i].xyz;float r=length(d);d/=r;float a=dot(d,ld[i].xyz);if(a<ld[i].w)continue;c+=lc[i].rgb*smoothstep(ld[i].w,mix(ld[i].w,1.,.85),a)/(r*r*.35+240.);}return c;}
 void main(){float z=texture(depthT,gl_FragCoord.xy*view_.xy).r;if(z<=0.)discard;z=2.*lens.x*lens.y/(lens.y+lens.x-(2.*z-1.)*(lens.y-lens.x));float mine=1./gl_FragCoord.w,a=clamp((z-mine)*3.,0.,1.);if(a<=0.)discard;
- float r=length(uv),m;if(box.z>.5){float t=atan(uv.y,uv.x)+kind.y,soft_=1.-smoothstep(.15,1.,r);
+ float r=length(uv),m;if(box.z>.5){float t=atan(uv.y,uv.x)+kind.y,soft_=1.-smoothstep(0.,1.,r);soft_*=soft_*1.25;
   if(kind.x<1.)m=1.-smoothstep(.55,.8,r+.28*(texture(noiseT,uv*.11+kind.w).r-.5)*2.);          // a torn clump of flakes
   else if(kind.x<2.){float s=abs(cos(t*3.));m=(1.-smoothstep(.0,.30,(1.-pow(s,6.))*r*1.6))*(1.-smoothstep(.85,1.,r))+.5*(1.-smoothstep(.2,.35,r))+.45*(1.-smoothstep(.03,.10,abs(r-.55)))*step(.75,s);}          // a star with six arms
   else if(kind.x<3.)m=1.-smoothstep(.45,.75,length(uv*vec2(1.,1.5+kind.w)));          // a small plate seen at a slant
   else m=1.-smoothstep(.35,.62,r);          // a round grain
-  m=mix(soft_,m*(.7+.3*kind.w),kind.z);}
+  m=mix(soft_,m*(.7+.3*kind.w)*(1.-.5*r),kind.z*.28);}          // close flakes are out of focus, as in a photo: mostly a soft spot, with only a hint of their shape
  else m=pow(max(0.,1.-abs(uv.x)),1.5)*(1.-uv.y*uv.y)*(.65+.35*smoothstep(-1.,1.,-uv.y));
  vec3 c=mix(vec3(.95,1.02,1.10),vec3(.92,.95,1.),box.z)*(amb.rgb*1.2+sunC.rgb*(.35+.35*pow(max(0.,dot(normalize(v),sun.xyz)),4.))+lamps(v)*3.);m*=k*a*mix(1.25,.95,box.z);m=min(m,1.);if(m<.004)discard;o=vec4(screen(c),m);}`;
 /* instrument faces and screens: a picture that also shines by itself */

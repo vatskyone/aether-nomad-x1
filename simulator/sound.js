@@ -28,15 +28,15 @@ class Sound {
   touch(sink, surface, kt) { this.hit(this.brown, 170, clamp(.35 + .35 * sink, 0, 1.4), .35); if (surface === 'paved' && kt > 15) this.hit(this.white, 1500, .35, .22, 'bandpass'); }
   crash() { this.hit(this.brown, 300, 1.6, 1.1); this.hit(this.white, 900, .6, .7); }
   clunk() { this.hit(this.brown, 420, .5, .14); }
-  frame(p, o, dt) {                                           // o: on, inside, distance, closing speed away in m/s, wet, volume
+  frame(p, o, dt) {                                           // o: on, inside, distance, closing speed away in m/s, rain 0 to 1, volume
     const live = o.on && !o.paused && !p.crash; this.out.gain.setTargetAtTime(o.on ? (p.crash ? .35 : o.paused ? 0 : 1) * o.volume : 0, this.x.currentTime, .08); if (!o.on) return;
     const n = p.turns / 2400, load = p.rpm, away = clamp(343 / (343 + o.away), .75, 1.35), near = o.inside ? 1 : clamp(14 / Math.max(10, o.distance), 0, 1.2), far = o.inside ? 1500 : clamp(9000 * near + 500, 500, 9000), run = p.fuel > 0 && !p.crash ? 1 : 0, V = p.V, q = (V / 45) ** 2;
     this.set(this.engine, run * near * (.20 + .55 * load), Math.min(far, 420 + 2600 * load), Math.max(.2, n) * away); this.set(this.valves, run * near * (o.inside ? .05 : .035), far, Math.max(.2, n) * away); this.set(this.blades, run * near * (.05 + .50 * load) * n * n, Math.min(far, 500 + 1500 * load), Math.max(.2, n) * away * (p.a.blades || 3) / 3);
     const wind = Math.hypot(p.wind[0], p.wind[2]), quiet = o.inside ? 1 : .45 * near + .05; this.set(this.air, live * quiet * .55 * q, 260 + 15 * V * (1 + Math.abs(p.be) * 2)); this.set(this.hiss, live * quiet * .06 * q * q); this.set(this.buffet, live * quiet * (.9 * p.flap / 40 * q + (V > 14 && !p.onGround ? clamp(1 - (p.stall - p.al) / .10, 0, 1) : 0) + .06 * Math.abs(p.gforce - 1)), 90 + 70 * q);
-    const gust = 1 + .5 * Math.sin(p.t * .7) + .35 * Math.sin(p.t * 1.9 + 1); this.set(this.breeze, live * (o.inside ? .3 : 1) * clamp((wind * gust / 14) ** 1.4, 0, .9), 180 + 28 * wind); this.set(this.rain, live * (o.wet ? (o.inside ? .30 + .30 * Math.min(1.5, q) : .20) : 0), o.inside ? 2600 : 6500);
+    const gust = 1 + .5 * Math.sin(p.t * .7) + .35 * Math.sin(p.t * 1.9 + 1); this.set(this.breeze, live * (o.inside ? .3 : 1) * clamp((wind * gust / 14) ** 1.4, 0, .9), 180 + 28 * wind); this.set(this.rain, live * (o.rain ? (o.inside ? .30 + .30 * Math.min(1.5, q) : .20) * (.18 + 1.65 * o.rain) : 0), (o.inside ? 3300 : 7600) * (1 - .42 * (o.rain || 0)));
     const gs = Math.hypot(p.v[0], p.v[2]), roll = (p.contact & 3) && gs > .5 ? Math.min(1, gs / 20) : 0, rough = {'paved': .25, 'short grass': .5, 'long grass': .6, 'gravel': .8, 'rough dirt track': 1, 'firm sand': .4, 'soft wet ground': .6, 'soft sand': .5, 'snow': .35}[p.surface] || .5; this.set(this.tyres, live * near * roll * rough * .9, 120 + 14 * gs, .6 + gs / 30); this.set(this.stones, live * near * roll * (p.surface === 'gravel' ? .5 : p.surface === 'rough dirt track' ? .18 : 0), 700, .6 + gs / 25);
     const margin = (p.stall - p.al) * 57.3; this.horn.gain.setTargetAtTime(live && !p.onGround && V > 9 && margin < 4 ? .13 * (o.inside ? 1 : .4) : 0, this.x.currentTime, .03);
-    if (live && !o.wet && !o.snow && p.agl < 40 && wind < 6 && (this.bird -= dt) < 0) { this.bird = 2 + 7 * Math.random(); if (p.turns < 1300) this.chirp(); }
+    if (live && !o.rain && !o.snow && p.agl < 40 && wind < 6 && (this.bird -= dt) < 0) { this.bird = 2 + 7 * Math.random(); if (p.turns < 1300) this.chirp(); }
   }
 }
 root.X1Sound = Sound;
