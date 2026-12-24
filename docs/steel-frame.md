@@ -16,7 +16,7 @@ What changed besides thicker tubes:
 
 - **The upper bolt of each damper is now held on both sides.** Before, it stuck out from one plate.
 - **The bars under the seats** are 28 mm instead of 16 mm.
-- **Tubes now meet in one point** at the strut feet, wheel arms and dampers. A tube that ends beside a corner bends it.
+- **Tubes now meet in one point** at the strut feet, wheel arms and dampers. A tube that ends beside a corner bends it. In the 3D model a few thin tubes sit 2 to 6 mm beside that point, to clear cables and pipes. The calculation does not count this yet.
 - **Two thin tubes cross behind the windscreen,** one on each side. You will see them from the seats. They save about 7 kg.
 - **The floats need no extra tubes any more.** The frame already covers their loads.
 
