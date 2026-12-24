@@ -9,11 +9,12 @@ Sources, all free to use with credit:
 
 What is worked out here and not measured: the depth of all water, streams narrower than about 10 m (from the way water runs over the heights), the height of the forest (13 m, taken off the height model).
 """
-import sys, os, io, time, heapq, zlib, base64, struct, urllib.request, concurrent.futures as cf
+import sys, os, io, time, heapq, zlib, base64, struct, ctypes, subprocess, tempfile, urllib.request, concurrent.futures as cf
+from pathlib import Path
 import numpy as np
 from PIL import Image
 LAT, LON = 51.623674, -124.970856
-WORK = sys.argv[1]; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bc.js'); os.makedirs(WORK, exist_ok=True); os.chdir(WORK)
+WORK = sys.argv[1]; HERE = Path(__file__).resolve().parent; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bc.js'); os.makedirs(WORK, exist_ok=True); os.chdir(WORK)
 
 class Tif:
     def __init__(s, src):
@@ -229,8 +230,52 @@ def build():          # water, streams, forest
     fm=rgb[tree].mean(0); say('forest colour',fm,'rock',rgb[wc==60].mean(0),'grass',rgb[wc==30].mean(0),'wood share',(wood>.4).mean())
     lush=down(np.where(V<.3,0,np.clip((ndvi-.25)/.60,0,1)).astype('f4')); moist=(nir-sw)/(nir+sw+1e-4); damp=down(np.clip((moist+.10)/.55,0,1).astype('f4')); print('lush',np.percentile(lush,[10,50,90]).round(2),'damp',np.percentile(damp,[10,50,90]).round(2))          # near infrared: how strongly plants grow; short-wave infrared: how much water is in them
     np.savez('built.npz',lush=lush,damp=damp,H=Hn,W=W,V=V,wood=wood,ice=down(ice&(V>.5)),tree=tree)
+def flow(src='built.npz'):          # which way the water runs, how fast and how steeply: out of the heights, with flow.c
+    lib=str(Path(tempfile.mkdtemp())/'flow.so'); subprocess.run(['gcc','-O3','-shared','-fPIC',str(HERE/'flow.c'),'-o',lib,'-lm'],check=True); C=ctypes.CDLL(lib); ptr=lambda a:a.ctypes.data_as(ctypes.c_void_p)
+    z=np.load(src); V=z['V']; n=3072; c=32768/n; g=np.maximum(z['H'],z['W']).astype('f4'); wet=(V<-.05)          # what is drawn as water
+    p=np.clip((np.arange(n)+.5)*c/32,0,1023.999); i=p.astype(int); f=(p-i).astype('f4'); B=g[i]*(1-f)[:,None]+g[i+1]*f[:,None]; G=np.ascontiguousarray(B[:,i]*(1-f)+B[:,i+1]*f).astype('f4')
+    def blur(A,r):
+        for ax in (0,1): A=np.moveaxis(A,ax,0); q=np.cumsum(np.pad(A,((r+1,r),(0,0)),mode='edge'),0,dtype='f8'); A=np.moveaxis((q[2*r+1:]-q[:-2*r-1])/(2*r+1),0,ax)
+        return np.ascontiguousarray(A).astype('f4')
+    near=np.empty((n,n),'f4'); C.inside(ptr(np.ascontiguousarray(~wet).astype('u1')),n,ptr(near)); to=np.empty(n*n,'i4'); area=np.empty(n*n,'f4'); C.flood(ptr(np.ascontiguousarray(G-26*wet-6*np.clip(-V,0,2)-22*np.clip(1-near*c/330,0,1)*(G<1600)).astype('f4')),n,ptr(to),ptr(area)); m=np.ascontiguousarray(wet).astype('u1')
+    # rivers must not stop on their way: where trees or gravel hide them from the satellite, they go on along the lowest way
+    big=area.reshape(n,n)*(c*c/1e6); ice=np.repeat(np.repeat(z['ice'],3,0),3,1)[:n,:n]>.4; join=np.zeros((n,n),'u1'); print('pieces joined',C.bridges(ptr(m),ptr(to),ptr(area),ctypes.c_float(.9e6/c/c),n,ptr(join))); size=np.where((join>0)&~ice&(G<1700),np.clip(.80+.40*np.log10(np.maximum(big,1.6)/1.6),.8,1.7),0).astype('f4'); line=size>0; far=np.empty((n,n),'f4'); C.inside(ptr(np.ascontiguousarray(~line).astype('u1')),n,ptr(far))
+    wide=size.copy()
+    for a,b in ((0,1),(1,0),(0,-1),(-1,0))*3: wide=np.maximum(wide,np.roll(wide,(a,b),(0,1)))
+    add=blur(blur(np.minimum(far,9),1),1)*c*.12-.62-blur(wide,1); V=np.where(wide>0,np.minimum(V,add),V).astype('f4'); was=wet.mean(); wet=(V<.1); m=np.ascontiguousarray(wet).astype('u1'); print('rivers joined: water from',was,'to',wet.mean())
+    ins=np.empty((n,n),'f4'); C.inside(ptr(m),n,ptr(ins)); core=np.empty((n,n),'f4'); C.inside(ptr(np.ascontiguousarray(ins*c<62).astype('u1')),n,ptr(core)); t=np.clip((core*c-95)/60,0,1); lake=1-t*t*(3-2*t)          # wide water is a lake, right up to its shore
+    dx,dy,fall=(np.empty((n,n),'f4') for _ in range(3)); C.ways(ptr(to),ptr(m),ptr(G),n,9,ptr(dx),ptr(dy),ptr(fall)); l=np.maximum(np.hypot(dx,dy),1e-3); w=wet.astype('f4'); q=[dx/l*w,dy/l*w,fall/c*w]; k=w
+    for _ in range(2): q=[blur(a,2) for a in q]; k=blur(k,2)          # smooth, and a little out over the banks
+    q=[np.where(k>1e-3,a/np.maximum(k,1e-3),0) for a in q]; l=np.maximum(np.hypot(q[0],q[1]),1e-3); fall=np.clip(q[2],0,1)*(1-lake); run=np.clip(.30+4.2*np.sqrt(fall),0,1)*(1-lake)+.02*lake; run*=np.clip(l*1.6,0,1); out=np.stack([128+127*q[0]/l*run,128+127*q[1]/l*run,255*np.sqrt(fall)],2)
+    a=k[::2,::2]+k[1::2,::2]+k[::2,1::2]+k[1::2,1::2]; out=[(out[x::2,y::2]*k[x::2,y::2][...,None]) for x in (0,1) for y in (0,1)]; out=np.where(a[...,None]>1e-3,sum(out)/np.maximum(a,1e-3)[...,None],np.array([128,128,0])); out=np.clip(np.round(out),0,255).astype('u1'); out[...,:2]=out[...,:2]//4*4; out[...,2]=out[...,2]//6*6
+    np.savez_compressed('flow.npz',flow=out,to=to.reshape(n,n),area=area.reshape(n,n),lake=lake,V=V); print('flow: water',wet.mean(),'lake',(lake>.5)[wet].mean())
+KEEP = [[2487,3954,360],[1012,3208,270],[9959,10381,260],[11590,10951,260],[12814,15070,310],[8763,8589,210],[3328,-3479,270],[15452,3466,270],[4946,-7751,270],[14149,-4846,230],[-4177,-3827,260],[-8024,6226,310],[2356,3964,190],[1826,3027,190],[1977,3076,190],[1751,3184,190],[1615,3618,190],[16072,19969,190],[16735,20196,190],[16700,20421,190],[16577,20168,190],[15569,20142,190],[15506,19982,190]]          # x, z, radius in metres: runways and houses, where nothing may move
+def bend():          # rivers that look alive: near the valley floor everything (heights, water, colours, trees) is shifted a little to and fro, so the rivers wind and no straight piece is left. Not measured, only for the look
+    n=3072; c=32768/n; z=dict(np.load('built.npz')); f=np.load('flow.npz'); V=f['V']; r=np.load('img.npz')['rgb']; rng=np.random.default_rng(11); H=np.maximum(z['H'],z['W']).astype('f4')
+    def big(a): return np.asarray(Image.fromarray(a.astype('f4'),'F').resize((n,n),Image.BICUBIC))
+    def noise(wave): k=int(32768/wave*2); a=big(rng.standard_normal((k,k))); return a/a.std()
+    def blur(A,q):
+        for ax in (0,1): A=np.moveaxis(A,ax,0); t=np.cumsum(np.pad(A,((q+1,q),(0,0)),mode='edge'),0,dtype='f8'); A=np.moveaxis((t[2*q+1:]-t[:-2*q-1])/(2*q+1),0,ax)
+        return A.astype('f4')
+    g=blur(H,3); sl=np.hypot(*np.gradient(g,32.)); flat=big(np.clip((.16-sl)/.13,0,1)); still=blur((f['lake']>.3).astype('f4'),5); w=np.clip(1-3.5*blur(still,4),0,1)
+    y=np.arange(n)*c-16384+c/2; wk=np.ones((n,n),'f4')
+    for x,q,R in KEEP: i=slice(*np.clip([int((x-3520-R-320+16384)/c),int((x-3520+R+320+16384)/c)],0,n)); j=slice(*np.clip([int((q-4512-R-320+16384)/c),int((q-4512+R+320+16384)/c)],0,n)); d=np.hypot(y[i][:,None]-(x-3520),y[j][None]-(q-4512)); wk[i,j]=np.minimum(wk[i,j],np.clip((d-R)/300,0,1))
+    w=w*wk*np.minimum(1,np.minimum.outer(np.minimum(y+16384,16384-y),np.minimum(y+16384,16384-y))/500); D=[]
+    for _ in (0,1): D.append(w*((26+20*flat)*noise(820)+(11+11*flat)*noise(330)+(4.5+2.5*flat)*noise(135)+1.8*noise(60))/c)
+    Y,X=np.mgrid[0:n,0:n].astype('f4'); Y+=D[0]; X+=D[1]; print('bent: shift in metres, middle and largest',float(np.median(np.hypot(*D))*c),float(np.hypot(*D).max()*c))
+    def pick(A,Y,X):
+        m=A.shape[0]; Y=np.clip(Y,0,m-1.001); X=np.clip(X,0,m-1.001); a=Y.astype('i4'); b=X.astype('i4'); u=Y-a; v=X-b
+        if A.ndim>2: u=u[...,None]; v=v[...,None]
+        return (A[a,b]*(1-u)+A[a+1,b]*u)*(1-v)+(A[a,b+1]*(1-u)+A[a+1,b+1]*u)*v
+    V=pick(V,Y,X); soft=np.clip(1-np.abs(V)/2.2,0,1)*w; V=V+soft*(.17*noise(95)+.13*noise(48)); z['V']=V.astype('f4'); np.savez('bent.npz',rgb=np.clip(np.round(pick(r.astype('f4'),Y,X)),0,255).astype('u1'))
+    k=np.clip((np.arange(1025)*32)/c-.5,0,n-1); i=np.round(k).astype(int); dy,dx=(blur(q,1)[np.ix_(i,i)]*c/32 for q in D); a,b=np.mgrid[0:1025,0:1025].astype('f4'); lake=z['W']>-999
+    for q in ('H','wood','ice','lush','damp'): o=z[q]; t=pick(o.astype('f4'),a+dy,b+dx); z[q]=np.where(lake,o,t)
+    m=z['W'].copy(); s=np.where(lake,m,-9e3)
+    for p in (-1,0,1):
+        for q in (-1,0,1): s=np.maximum(s,np.roll(np.where(lake,m,-9e3),(p,q),(0,1)))
+    z['H']=np.where((s>-999)&~lake,np.maximum(z['H'],s+.25),z['H']); np.savez('built2.npz',**z)
 def pack():
-    z=np.load('built.npz'); q=np.load('img.npz'); H,W,V=z['H'],z['W'],z['V']; r=q['rgb'].astype('f4')/255; wc=q['wc']
+    z=np.load('built2.npz'); q=np.load('img.npz'); H,W,V=z['H'],z['W'],np.load('flow.npz')['V']; r=np.load('bent.npz')['rgb'].astype('f4')/255; wc=q['wc']
     R,G,B=r.transpose(2,0,1); wet=V<.3; t=np.clip((B/np.maximum(R,.02)-1.06)/.35,0,1)*((wc==60)|(wc==70)|(wc==100))*~wet; l=r.mean(2)*(1+.75*t); r=np.where(t[...,None]>0,r*(1-t[...,None])+l[...,None]*np.array([.97,1.,1.03])*t[...,None],r)
     im=Image.fromarray((np.sqrt(np.clip(r,0,1))*255).astype('u1')); b=io.BytesIO(); im.save(b,'JPEG',quality=84,subsampling=2,optimize=True); jpg=b.getvalue()
     def delta(a):                                     # what is left after a guess from three neighbours: small numbers pack well
@@ -238,10 +283,11 @@ def pack():
     def z_(a): return base64.b64encode(zlib.compress(a,9)).decode()
     def planes(d): b=d.view('u1').reshape(-1,2); return b[:,0].tobytes()+b[:,1].tobytes()
     h=np.round((H-700)*4); w=np.where(W>-999,np.round((W-700)*4),-9999); v=np.clip(np.round(128+16*V),0,255).astype('u1')
-    P=dict(h=z_(planes(delta(h))),w=z_(planes(delta(w))),v=z_(v.tobytes()),wood=z_((z['wood']*255).astype('u1').tobytes()),ice=z_((z['ice']*255).astype('u1').tobytes()),lush=z_((np.round(z['lush']*31)*8).astype('u1').tobytes()),damp=z_((np.round(z['damp']*31)*8).astype('u1').tobytes()),photo='data:image/jpeg;base64,'+base64.b64encode(jpg).decode())
+    P=dict(h=z_(planes(delta(h))),w=z_(planes(delta(w))),v=z_(v.tobytes()),wood=z_((z['wood']*255).astype('u1').tobytes()),ice=z_((z['ice']*255).astype('u1').tobytes()),lush=z_((np.round(z['lush']*31)*8).astype('u1').tobytes()),damp=z_((np.round(z['damp']*31)*8).astype('u1').tobytes()),flow=z_(np.load('flow.npz')['flow'].transpose(2,0,1).tobytes()),photo='data:image/jpeg;base64,'+base64.b64encode(jpg).decode())
     print({k:round(len(s)/1e6,2) for k,s in P.items()})
     open(OUT,'w').write("/* A real place: 20 x 20 miles around 51.623674 N, 124.970856 W in British Columbia. Made by make_bc.py. See there for the sources and their licences. */\nwindow.X1BC = {"+',\n'.join(f"{k}: '{s}'" for k,s in P.items())+"};\nif (typeof module !== 'undefined') module.exports = window.X1BC;\n")
 if not os.path.exists('wc.npz'): fetch('wc')
 for d,s,b,k in (('20210811','S2B','TCI,B08,B11,SCL',1),('20190807','S2A','TCI,B08',1),('20220809','S2B','TCI,B08',0),('20220910','S2A','TCI,B08',0)):
     if not os.path.exists(f's2_{d}.npz'): fetch(f'{d}/{s}/{b}/{k}')
-heights(); resample(); build(); pack()
+if 'flow' not in sys.argv: heights(); resample(); build()
+flow(); bend(); flow('built2.npz'); pack()          # with the word flow: only the water again

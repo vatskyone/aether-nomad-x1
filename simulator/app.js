@@ -87,8 +87,11 @@ function camera(dt) {
     const pull = [clamp(-(p.gforce - 1) * .012, -.03, .03), clamp(p.be * .10, -.03, .03)]; head[0] += (pull[0] - head[0]) * Math.min(1, 5 * dt); head[1] += (pull[1] - head[1]) * Math.min(1, 4 * dt); const a = orbit[0] + .06, b = clamp(-orbit[1] - .03 - (p.onGround ? .75 * p.theta : 0), -1.3, 1.1), side = Math.sin(a), q = view.eye, e = p.toWorld([q[0] + .06 * (1 - Math.cos(a)), q[1] + head[0], q[2] + side * .10 + head[1]]).map((v, i) => v + x[i]), d = p.toWorld([Math.cos(a) * Math.cos(b), Math.sin(b), Math.sin(a) * Math.cos(b)]); return {eye: e, to: e.map((v, i) => v + d[i]), up: u, inside: true, near: true, fov: clamp(66 * zoom, 28, 92)};
   }
   if (n === 'ground') { const s = STRIPS[st.strip], h = s.hdg * D; const gx = s.x - Math.sin(h) * (s.wide / 2 + 22), gz = s.z + Math.cos(h) * (s.wide / 2 + 22); return {eye: [gx, heightAt(gx, gz) + 2.6, gz], to: x, up: [0, 1, 0], fov: clamp(4200 / Math.hypot(x[0] - s.x, x[2] - s.z, 60), 8, 60)}; }
-  const a = p.hdg + orbit[0] + (n === 'side' ? Math.PI / 2 : Math.PI), r = 13 * zoom, b = clamp(orbit[1], -.05, 1.4), want = [x[0] + r * Math.cos(b) * Math.cos(a), x[1] + r * Math.sin(b) + .8, x[2] + r * Math.cos(b) * Math.sin(a)];
-  if (!eye) eye = want; const k = 1 - Math.exp(-dt * 5), off = eye.map((v, i) => v - (want[i])); eye = want.map((v, i) => v + off[i] * (1 - k)); eye = eye.map((v, i) => clamp(v, want[i] - 4, want[i] + 4)); near = true; eye[1] = Math.max(eye[1], heightAt(eye[0], eye[2]) + .7); return {eye, to: [x[0], x[1] + .5, x[2]], up: [0, 1, 0], near};
+  // the camera hangs on a soft spring behind the aircraft: a gust moves the aircraft in the picture, not the whole world. Worked out exactly, so it does not depend on how long a picture takes
+  const v = p.v, W0 = 6, turn = (q, t) => Math.atan2(Math.sin(t - q), Math.cos(t - q)); if (!eye) eye = {e: [0, 0, 0], v: [...v], yaw: p.hdg, up: 0}; const E = Math.exp(-W0 * dt);
+  for (let i = 0; i < 3; i++) { const e = eye.e[i], w = eye.v[i] - v[i], m = w + W0 * e; eye.e[i] = (e + m * dt) * E; eye.v[i] = v[i] + (w - W0 * m * dt) * E; } const far = Math.hypot(...eye.e); if (far > 2.5) eye.e = eye.e.map(q => q * 2.5 / far); eye.yaw += turn(eye.yaw, p.hdg) * (1 - Math.exp(-dt * 3.2));
+  const a = eye.yaw + orbit[0] + (n === 'side' ? Math.PI / 2 : Math.PI), r = 13 * zoom, b = clamp(orbit[1], -.05, 1.4), at = x.map((q, i) => q + eye.e[i]), to = [at[0] + r * Math.cos(b) * Math.cos(a), at[1] + r * Math.sin(b) + .8, at[2] + r * Math.cos(b) * Math.sin(a)];
+  const need = Math.max(0, heightAt(to[0], to[2]) + .9 - to[1]); eye.up += (need - eye.up) * (1 - Math.exp(-dt * (need > eye.up ? 14 : 2.5))); to[1] += Math.max(eye.up, need - .5); near = true; return {eye: to, to: [at[0], at[1] + .5, at[2]], up: [0, 1, 0], near};
 }
 function inputs(dt) {
   const c = p.c, k = keys, to = (key, want, rate) => { c[key] += clamp(want - c[key], -rate * dt, rate * dt); };
@@ -110,19 +113,33 @@ function pace(now, gap) {
   count++; spent += gap; if (now - shownRate > 500) { if (st.rate) $('rate').textContent = Math.round(1000 * count / spent) + ' pictures a second, ' + LEVELS[view.level].name + ' detail, ' + Math.round(view.shrink * 100) + ' % sharp' + (pacer.last ? ', graphics chip ' + pacer.load.toFixed(1) + ' ms' : ''); shownRate = now; count = spent = 0; }
   const chip = view.chip || 0; view.chip = 0; if (chip) pacer.last = chip; if (document.hidden) return; if (pacer.tick(now, gap, chip)) { applyPace(); if (!pacer.fixed) st.fit = {level: pacer.level, share: pacer.share}; }
 }
-let last = 0, drawn = 0, acc = 0, over = false;
+let last = 0, drawn = 0, acc = 0, over = false, before = null, beats = [], beat = 0, owed = 0;
+/* The flight is worked out 240 times a second, pictures come when the screen wants them. So the picture shows the place between the last two steps; without this the world trembles */
+const keep = () => { before = {p, x: [...p.x], v: [...p.v], R: p.R.map(r => [...r]), hdg: p.hdg, theta: p.theta}; };
+function between(show) {
+  const f = clamp(1 + acc * 240, 0, 1), b = before; if (!b || b.p !== p || f >= 1 || Math.hypot(...p.x.map((q, i) => q - b.x[i])) > 3) return show();
+  const now = {x: p.x, v: p.v, R: p.R, hdg: p.hdg, theta: p.theta}, on = (u, w) => u.map((q, i) => q + (w[i] - q) * f), unit = u => { const l = Math.hypot(...u); return u.map(q => q / l); }, F = unit(on(b.R[0], p.R[0])), U0 = on(b.R[1], p.R[1]), k = F.reduce((q, w, i) => q + w * U0[i], 0), U = unit(U0.map((q, i) => q - k * F[i]));
+  Object.assign(p, {x: on(b.x, p.x), v: on(b.v, p.v), R: [F, U, [F[1] * U[2] - F[2] * U[1], F[2] * U[0] - F[0] * U[2], F[0] * U[1] - F[1] * U[0]]], hdg: b.hdg + Math.atan2(Math.sin(p.hdg - b.hdg), Math.cos(p.hdg - b.hdg)) * f, theta: b.theta + (p.theta - b.theta) * f}); try { return show(); } finally { Object.assign(p, now); }
+}
+// the time between pictures jumps about by a millisecond or two although the screen is regular: count whole beats of the screen and pay back the rest slowly
+function steady(gap) {
+  if (!(gap > 0) || gap > 100) { owed = 0; return gap; } beats.push(gap); if (beats.length > 40) beats.shift(); if (beats.length % 8 === 0 || !beat) beat = [...beats].sort((a, b) => a - b)[beats.length >> 1];
+  const n = Math.max(1, Math.round(gap / beat)), t = Math.abs(gap - n * beat) < .3 * beat ? n * beat : gap; owed += gap - t; const back = clamp(owed * .1, -.04 * beat, .04 * beat); owed -= back; return t + back;
+}
 function loop(now) {
-  const gap = now - last, dt = Math.min(.05, gap / 1000 || 0); last = now;
-  if (!paused && !menu && !p.crash) { inputs(dt); if (speed > 1 && low()) { setSpeed(1); say('Close to the ground: back to normal speed.'); } acc += dt * speed; while (acc > 0 && !p.crash) { p.step(1 / 240); acc -= 1 / 240; if (speed > 1 && p.agl < 30) { acc = 0; } } events(); slow(); over = false; }
+  const gap = now - last, dt = Math.min(.05, steady(gap) / 1000 || 0); last = now;
+  if (!paused && !menu && !p.crash) { inputs(dt); if (speed > 1 && low()) { setSpeed(1); say('Close to the ground: back to normal speed.'); } acc += dt * speed; while (acc > 0 && !p.crash) { keep(); p.step(1 / 240); acc -= 1 / 240; if (speed > 1 && p.agl < 30) { acc = 0; } } events(); slow(); over = false; }
   if (p.crash && !over) { over = true; sound?.crash(); say(p.crash + ' Press Enter, or the round arrow at the top, to try again.', 1e9); }
   if (msgT > 0 && !paused && !menu && (msgT -= dt) <= 0) say('', 0);
   if (!was.g && p.gMax > p.a.limitG) { was.g = true; say(`${p.gMax.toFixed(1)} g: more than the ${p.a.limitG.toFixed(1)} the aircraft is planned for. A real one would need an inspection.`); }
   if (sound && was.tail !== undefined && was.tail !== p.tail && (p.tail === 0 || p.tail === 1)) sound.clunk(); was.tail = p.tail;
-  const cam = camera(dt), still = paused || menu || p.crash; const rush = Math.max(DAYS[st.day][1] * (st.day === 1 ? speed : 1), speed > 1 ? speed / 3600 : 0); if (rush && !still) { st.hour = (st.hour + dt * rush) % 24; if (now - shownRate > 450) $('houro').textContent = fmt.hour($('hour').value = st.hour); }
+  between(() => { picture(now, gap, dt); }); requestAnimationFrame(loop);
+}
+function picture(now, gap, dt) {
+  const cam = camera(paused || menu ? 0 : dt), still = paused || menu || p.crash; const rush = Math.max(DAYS[st.day][1] * (st.day === 1 ? speed : 1), speed > 1 ? speed / 3600 : 0); if (rush && !still) { st.hour = (st.hour + dt * rush) % 24; if (now - shownRate > 450) $('houro').textContent = fmt.hour($('hour').value = st.hour); }
   if (st.fall > 0 && st.white < 1 && !still) { st.white = Math.min(1, st.white + dt * speed * st.fall / 300); if (now - shownRate > 450) { $('white').value = st.white; $('whiteo').textContent = fmt.white(st.white); } }        // it settles while you fly
   view.frame(p, cam, {vis: st.vis, wet: st.wet, strip: STRIPS[st.strip], speed, hour: st.hour, cover: st.cover, base: st.base, fall: st.fall, white: st.white, ref: refs[versions[st.ver].name], lamps: {on: st.lights, land: st.land, bar: st.bar, belly: st.belly, aim: st.aim}}, still ? 0 : dt); pace(now, gap); if (now - drawn > 90) { gauges(); if (st.round) dials.frame(p, refs[versions[st.ver].name], (now - drawn) / 1000); drawn = now; }
   if (sound) { const d = Math.hypot(...cam.eye.map((v, i) => v - p.x[i])) || 1; sound.frame(p, {on: st.sound, paused: paused || menu, inside: !!cam.inside, distance: d, away: cam.near ? 0 : cam.eye.reduce((q, v, i) => q + (p.x[i] - v) * p.v[i], 0) / d, wet: st.wet && !st.fall, snow: st.fall > 0, volume: st.volume}, dt); }
-  requestAnimationFrame(loop);
 }
 // browsers allow sound only after a click or a key
 function wake() { if (!st.sound) return; try { sound ??= new window.X1Sound(); if (sound.x.state === 'suspended') sound.x.resume(); } catch (e) { sound = null; } }
