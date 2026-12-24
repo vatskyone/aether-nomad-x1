@@ -3,15 +3,17 @@
 'use strict';
 const HEAD = `#version 300 es
 precision highp float;precision highp int;precision highp sampler2DShadow;
-layout(std140) uniform Frame{mat4 VP;vec4 eye,sun,sunC,top,low,amb,gnd,fog,cloud,cam;mat4 shA,shB;vec4 lp[4],ld[4],lc[4];mat4 shC;vec4 more;};
+layout(std140) uniform Frame{mat4 VP;vec4 eye,sun,sunC,top,low,amb,gnd,fog,cloud,cam;mat4 shA,shB;vec4 lp[4],ld[4],lc[4];mat4 shC;vec4 more,bolt;};
 // eye.w time | sun.w 1 by day, 0 by night | fog: thickness, height, wet, night | cloud: drift x, drift z, cover, base | cam: exposure, wide shadows on, cabin light, lamps on
 // more: number of the picture, far shadows on, storm clouds, how flat the clouds are | low.w how high the cloud layer reaches | lp[0].w height of the heaps, lp[1].w thickness of the flat clouds | cam.z depth of the small shadow box
+// bolt: where lightning glows, seen from the camera, and how bright its light is now
 // amb.w snow on the ground | gnd.w snow blowing along the ground, sunC.w how far it has blown, top.w direction of the wind
 `;
+// screen: very bright light is pressed together before it becomes a colour, so the sky around the sun keeps its shades
 const LIGHT = `
 uniform sampler2DShadow shadeA,shadeB,shadeC;uniform sampler2D hillShade,cloudShade,noiseT;
-vec3 screen(vec3 c){c*=cam.x;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
-vec3 haze(vec3 d){float s=max(0.,dot(d,sun.xyz));return low.rgb+sunC.rgb*(pow(s,6.)*.05+pow(s,60.)*.10)*sun.w;}
+vec3 screen(vec3 c){c*=cam.x;float L=max(c.r,max(c.g,c.b));if(L>.55)c*=(.55+(L-.55)/(1.+(L-.55)/1.9))/L;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
+vec3 haze(vec3 d){float s=max(0.,dot(d,sun.xyz));return low.rgb*(1.-.22*pow(s,5.)*sun.w)+sunC.rgb*(pow(s,6.)*.035+pow(s,60.)*.10)*sun.w;}
 vec3 fogged(vec3 c,vec3 v){float d=length(v),h=v.y+eye.y,sea=smoothstep(.72,.97,cloud.z)*smoothstep(cloud.w+230.,cloud.w+420.,eye.y)*smoothstep(15000.,24000.,d);
  if(sea>0.&&h<cloud.w+260.){vec2 p=eye.xz+v.xz*min(1.,(eye.y-cloud.w-200.)/max(1.,-v.y))-cloud.xy;float a=texture(noiseT,p/5200.).r*.5+texture(noiseT,p/1900.+.3).g*.32+texture(noiseT,p/620.).b*.18;c=mix(c,amb.rgb*(.75+.5*a)+sunC.rgb*(.10+.42*a),sea*smoothstep(cloud.w+260.,cloud.w+120.,h));}   // a closed layer of cloud seen from above
  float k=fog.x*d*.5*(exp(-max(eye.y,0.)/fog.y)+exp(-max(h,0.)/fog.y));return mix(haze(v/max(d,.01)),c,exp(-k*vec3(.72,1.,1.42)));}
@@ -38,9 +40,10 @@ float sunlit(vec3 v,vec3 w,vec3 n){
  return s;}
 float lampK=1.;
 vec3 lamps(vec3 v,vec3 n){vec3 c=vec3(0.);if(cam.w<.5)return c;for(int i=0;i<4;i++){if(lc[i].w<.5)continue;vec3 d=v-lp[i].xyz;float r=length(d);d/=r;float a=dot(d,ld[i].xyz);if(a<ld[i].w)continue;float k=smoothstep(ld[i].w,mix(ld[i].w,1.,.85),a);c+=lc[i].rgb*k*(.25+.75*max(0.,dot(n,-d)))/(r*r*.35+240.);}return c*lampK;}
+vec3 flash(vec3 v,vec3 n){if(bolt.w<=0.)return vec3(0.);vec3 d=bolt.xyz-v;float r=length(d);return vec3(.74,.82,1.)*bolt.w*max(0.,dot(n,d/r))/(1.+r*r/1.2e7);}
 vec3 lit(vec3 k,vec3 n,vec3 v,vec3 w,float gloss,float ao){
  vec3 e=v/max(length(v),.01);float l=max(0.,dot(n,sun.xyz)),s=l>0.?sunlit(v,w,n):0.;
- vec3 c=k*(sunC.rgb*l*s+mix(gnd.rgb,amb.rgb,n.y*.5+.5)*ao+lamps(v,n));
+ vec3 c=k*(sunC.rgb*l*s+mix(gnd.rgb,amb.rgb,n.y*.5+.5)*ao+lamps(v,n)+flash(v,n)*ao);
  if(gloss>0.){vec3 r=reflect(e,n);float f=.04+.60*pow(1.-max(0.,-dot(e,n)),5.);c=mix(c,mix(gnd.rgb*.5,mix(low.rgb,top.rgb,max(0.,r.y)),smoothstep(-.12,.10,r.y)),f*gloss*ao);c+=sunC.rgb*s*gloss*(.35*pow(max(0.,dot(r,sun.xyz)),70.));}
  return c;}
 vec4 nz(vec2 p){return texture(noiseT,p);}
@@ -102,7 +105,8 @@ vec4 n1=texture(noiseT,p/47.),n2=vec4(.5),n3=vec4(.5),n0=texture(noiseT,p/190.);
   {float rk=texture(noiseT,bp/7.3+.4).g*.6+u2.r*.4,e_=smoothstep(.66,.70,rk);bed=mix(bed,vec3(.085,.083,.076)*(.6+.9*texture(noiseT,bp/1.7).r),e_*exp(-d/500.));bed*=1.-.45*smoothstep(.60,.66,rk)*(1.-e_)*exp(-d/500.);}          // large stones on the bottom, with a dark rim
   if(d<120.&&s>0.){vec2 cq=bp*.42;float ca=abs(texture(noiseT,cq/2.1+eye.w*.021).r-texture(noiseT,cq/2.4-eye.w*.017+.4).g);bed*=1.+s*exp(-dep*.55)*exp(-d/50.)*(1.6*pow(1.-min(1.,ca*5.),3.)-.25);}          // moving nets of light
   float path=way+dep;vec3 left=exp(-path*vec3(.501,.105,.096)),seen=space*vec3(.50,.80,.82),tint=mix(vec3(.004,.030,.050),vec3(.010,.058,.044),big.g),body=mix(tint*(1.-exp(-path*.30)),mix(seen,seen*vec3(.42,.72,1.02),smoothstep(3.2,8.5,dep)*.85*calm)*(1.-exp(-path*.55)),smoothstep(1.2,3.8,dep));bed*=vec3(.60,.63,.62);          // deep water has the colour that the satellite sees
-  vec3 c=(bed*left+body)*(amb.rgb+sunC.rgb*sun.y*s+lamps(v,n)*.5);c=mix(c,mix(low.rgb,top.rgb,pow(q.y,.6)),f);c+=sunC.rgb*s*pow(max(0.,dot(q,sun.xyz)),260.)*1.5;
+  vec3 c=(bed*left+body)*(amb.rgb+sunC.rgb*sun.y*s+lamps(v,n)*.5);c=mix(c,mix(low.rgb,top.rgb,pow(q.y,.6)),f);{float g=pow(max(0.,dot(q,sun.xyz)),170.),k=nz(w.xz*.083+eye.w*.021).r*.55+nz(w.zx*.27-eye.w*.037).g*.45;c+=sunC.rgb*s*g*(.10+1.7*smoothstep(.66-.20*g,.86-.20*g,k));}          // the sun on the water: many small glints instead of one white spot
+ 
   float white_=smoothstep(.025,.22,fall)*smoothstep(.50,.74,mix(texture(noiseT,q0/5.1).r,texture(noiseT,q1/5.1).r,m)*.62+n1.g*.30+.24*smoothstep(.08,.3,fall))*(.60-.25*smoothstep(.2,.5,fall))+.35*smoothstep(.10,.0,dep)*smoothstep(.45,.7,n2.r+.3*sin(eye.w*.7+n1.r*9.));c=mix(c,vec3(.60)*(amb.rgb+sunC.rgb*.35*s),min(.92,white_));c=mix(c,space*(amb.rgb+sunC.rgb*sun.y*s),.92*smoothstep(180.,900.,d)*smoothstep(2.2,.9,dep));o=vec4(screen(fogged(c,v)),1.);return;}          // small creeks under trees: from far away as the satellite sees them
  float dry;vec3 k=meadow(p,dry);float wood=B.x,rough=.9;vec4 R1=vec4(.5),R2=R1;{float m=smoothstep(.10,.30,steep);if(m>.01){R1=tap(rockT,p.yx/620.,px.yx/620.,pz.yx/620.,9.);R2=tap(rockT,p.yx/170.,px.yx/170.,pz.yx/170.,9.);vec2 e=-n.xz/n.y+m*((R1.xy-.5)*3.69+(R2.xy-.5)*3.36);n=normalize(vec3(-e.x,1.,-e.y));}}
  float soft_=(n1.r-.5)*.30*mid+(n2.g-.5)*.30*exp(-d/170.)+(n3.g-.5)*.62*exp(-d/38.),grain=soft_,grit=soft_+(n3.r-.5)*.12*near;k*=(1.+grain)*mix(vec3(1.),lawn,.85)*far_;
@@ -287,9 +291,11 @@ void main(){vec3 e=normalize(d);float scene=farness(uv,d),T=1.,tm=0.,wt=0.;
  o=c;o2=vec4(tm,scene,0.,1.);}`;
 /* lays the clouds over the picture at full size, without spilling over the edges of mountains */
 const COVER_F = HEAD + LIGHT + FARNESS + `
-in vec3 d;in vec2 uv;out vec4 o;uniform sampler2D cloudA,cloudB;uniform vec4 past;
+in vec3 d;in vec2 uv;out vec4 o;uniform sampler2D cloudA,cloudB;uniform vec4 past;uniform float flare;
 void main(){float z=farness(uv,d);vec2 q=uv*past.zw-.5,f=fract(q);ivec2 b=ivec2(floor(q)),m=ivec2(past.zw)-1;vec4 s=vec4(0.);float n=0.;
- for(int i=0;i<4;i++){ivec2 k=ivec2(i&1,i>>1),p=clamp(b+k,ivec2(0),m);vec2 a=mix(1.-f,f,vec2(k));float w=a.x*a.y+.002;w*=1./(.02+abs(texelFetch(cloudB,p,0).g-z)/z);s+=texelFetch(cloudA,p,0)*w;n+=w;}o=s/n;}`;
+ for(int i=0;i<4;i++){ivec2 k=ivec2(i&1,i>>1),p=clamp(b+k,ivec2(0),m);vec2 a=mix(1.-f,f,vec2(k));float w=a.x*a.y+.002;w*=1./(.02+abs(texelFetch(cloudB,p,0).g-z)/z);s+=texelFetch(cloudA,p,0)*w;n+=w;}o=s/n;
+ if(flare>0.&&o.a>.01){vec3 e=normalize(d);float t=clamp(abs(cloud.w+300.-eye.y)/(abs(e.y)+.02),300.,20000.),a=length(bolt.xyz),r=length(cross(e,bolt.xyz))+max(0.,-dot(e,bolt.xyz))*2.,z=(t-a)/11000.,l=dot(o.rgb,vec3(.3,.5,.2))/o.a,k=fog.x*t*.5*(exp(-max(eye.y,0.)/fog.y)+exp(-max(e.y*t+eye.y,0.)/fog.y));k=1.-exp(-k);
+  float g=(.95*exp(-r*r/2.6e6)+.40/(1.+r*r/1.8e7))*(.40+1.0*l)/(1.+z*z);vec3 hz=haze(e);o.rgb+=max(vec3(0.),screen(hz)-screen(max(vec3(0.),hz-vec3(.74,.82,1.)*bolt.w*.1375/(1.+a*a/3e7))))*k*o.a;o.rgb=mix(o.rgb,vec3(.84,.90,1.)*o.a,clamp(g*flare,0.,.93)*(1.-.75*k));}}`;          // lightning lights the cloud from inside, most near the strike
 const MOVE = `
 uniform highp sampler2D depthT;uniform vec4 lens;uniform mat4 was,ride,inBody;uniform vec3 shift,R,U,F;uniform vec4 frame_;   // near, far, part of the depth picture | frame_: height of the wheels, the aircraft is in view, how long the shutter is open, shape of the picture
 float far_(float z){return 2.*lens.x*lens.y/(lens.y+lens.x-(2.*z-1.)*(lens.y-lens.x));}
@@ -354,6 +360,8 @@ const DOT_F = `#version 300 es
 precision highp float;in vec4 k;out vec4 o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=exp(-r*r*18.)+.22*exp(-r*r*4.)-.004;if(a<=0.)discard;o=vec4(k.rgb+vec3(.6)*exp(-r*r*30.),a*k.a);}`;
 const RAW_V = HEAD + `layout(location=0) in vec3 a;layout(location=1) in vec4 c;layout(location=2) in vec2 t;out vec4 k;out vec3 v;out vec2 uv;void main(){v=a;k=c;uv=t;gl_Position=VP*vec4(a,1.);}`;
 const RAW_F = HEAD + LIGHT + `in vec4 k;in vec3 v;in vec2 uv;out vec4 o;void main(){float r=dot(uv,uv);if(r>1.)discard;vec3 c=k.rgb*(amb.rgb+sunC.rgb*.5+lamps(v,vec3(0.,1.,0.)));o=vec4(screen(fogged(c,v)),k.a*(1.-r));}`;
+/* the bolt itself: a thin white core in a soft blue glow */
+const BOLT_F = HEAD + `in vec4 k;in vec3 v;in vec2 uv;out vec4 o;void main(){float x=abs(uv.x),d=length(v),h=v.y+eye.y,f=exp(-.25*fog.x*d*.5*(exp(-max(eye.y,0.)/fog.y)+exp(-max(h,0.)/fog.y)));o=vec4((vec3(.45,.60,1.)*.42*pow(1.-x,3.)+vec3(1.,1.,1.)*smoothstep(k.y*1.3,k.y*.6,x))*k.x*f,1.);}`;
 /* rain and snow: every flake is worked out from its number, so nothing has to be sent for it. No two are alike: size, speed, shape, tumbling, and the gusts that carry whole clouds of them. Drawn last, on the finished picture */
 const FLAKE_V = HEAD + `uniform vec3 R,U,off,rel,fell;uniform vec4 box,sky_;uniform float px;out vec2 uv;out vec3 v;out float k;flat out vec4 kind;   // box: side, size, 1 snow, length of the streak | sky_: strength of the gusts, amount, speed of the wind
 vec3 h3(float n){vec3 p=fract(vec3(n)*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.xxy+p.yzz)*p.zyx);}
@@ -367,7 +375,7 @@ void main(){float N=float(gl_InstanceID)+1.;vec3 r=h3(N),r2=h3(N+7919.);float bi
  float tilt=mix(1.,.35+.65*abs(sin(t*(1.+2.*r2.x)+r.y*20.)),box.z*step(.004,s));uv=q;v=p+X*q.x*w*tilt+Y*q.y*(w+l*.5);k=pow(min(1.,s/w),.55)*(1.-smoothstep(box.x*.34,box.x*.5,d))*smoothstep(.35,.9,d)*pow(w/(w+l*mix(.16,.30,box.z)),.7);
  kind=vec4(floor(r2.y*4.),r.z*6.283,smoothstep(3.,9.,s/d*px),r2.x);gl_Position=VP*vec4(v,1.);}`;
 const FLAKE_F = HEAD + `in vec2 uv;in vec3 v;in float k;flat in vec4 kind;out vec4 o;uniform vec4 box,lens,view_;uniform highp sampler2D depthT;uniform sampler2D noiseT;
-vec3 screen(vec3 c){c*=cam.x;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
+vec3 screen(vec3 c){c*=cam.x;float L=max(c.r,max(c.g,c.b));if(L>.55)c*=(.55+(L-.55)/(1.+(L-.55)/1.9))/L;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 vec3 lamps(vec3 v){vec3 c=vec3(0.);if(cam.w<.5)return c;for(int i=0;i<4;i++){if(lc[i].w<.5)continue;vec3 d=v-lp[i].xyz;float r=length(d);d/=r;float a=dot(d,ld[i].xyz);if(a<ld[i].w)continue;c+=lc[i].rgb*smoothstep(ld[i].w,mix(ld[i].w,1.,.85),a)/(r*r*.35+240.);}return c;}
 void main(){float z=texture(depthT,gl_FragCoord.xy*view_.xy).r;if(z<=0.)discard;z=2.*lens.x*lens.y/(lens.y+lens.x-(2.*z-1.)*(lens.y-lens.x));float mine=1./gl_FragCoord.w,a=clamp((z-mine)*3.,0.,1.);if(a<=0.)discard;
  float r=length(uv),m;if(box.z>.5){float t=atan(uv.y,uv.x)+kind.y,soft_=1.-smoothstep(0.,1.,r);soft_*=soft_*1.25;
@@ -382,5 +390,5 @@ void main(){float z=texture(depthT,gl_FragCoord.xy*view_.xy).r;if(z<=0.)discard;
 const FACE_V = HEAD + `layout(location=0) in vec3 a;layout(location=1) in vec2 t;layout(location=2) in vec3 n;uniform mat4 M;out vec2 uv;out vec3 v,m;void main(){v=(M*vec4(a,1.)).xyz;uv=t;m=mat3(M)*n;gl_Position=VP*vec4(v,1.);}`;
 const FACE_F = HEAD + LIGHT + `in vec2 uv;in vec3 v,m;out vec4 o;uniform sampler2D card;uniform vec3 glow;uniform vec4 flat_;
 void main(){vec4 t=flat_.a>0.?vec4(flat_.rgb,1.):texture(card,uv);if(t.a<.05)discard;vec3 c=pow(t.rgb/max(t.a,.01),vec3(2.2));vec3 s=lit(c,normalize(m),v,v+eye.xyz,0.,.7)+c*glow;o=vec4(screen(s),t.a);}`;
-root.X1Shaders = {JOIN_F, SPEED_F, TREED_F, FLAKE_V, FLAKE_F, T_V, T_F, M_V, M_F, DEPTH_F, TREE_V, TREE_F, PLACE_V, PLACE_F, LEAF_V, LEAF_F, BLADE_V, BLADE_F, SKY_V, SKY_F, WIDE_V, CLOUD_F, COVER_F, GLOW_F, LAST_F, DOT_V, DOT_F, RAW_V, RAW_F, FACE_V, FACE_F};
+root.X1Shaders = {JOIN_F, SPEED_F, TREED_F, FLAKE_V, FLAKE_F, T_V, T_F, M_V, M_F, DEPTH_F, TREE_V, TREE_F, PLACE_V, PLACE_F, LEAF_V, LEAF_F, BLADE_V, BLADE_F, SKY_V, SKY_F, WIDE_V, CLOUD_F, COVER_F, GLOW_F, LAST_F, DOT_V, DOT_F, RAW_V, RAW_F, BOLT_F, FACE_V, FACE_F};
 })(window);
