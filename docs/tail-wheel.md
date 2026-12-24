@@ -38,12 +38,12 @@ It fits B3 and B3 Plus without any change to the cabin or the outside shape. It 
 |---|---|
 | Nose-up angle when parked | 12 degrees |
 | Wheel travel used when parked | 44 mm |
-| Wheel travel in a 4.4 m/s landing | 165 mm |
+| Wheel travel in a 4.4 m/s landing | 166 mm |
 | Highest force on the wheel in that landing | 9.1 kN |
-| Highest force on the damper | 19.5 kN |
+| Highest force on the damper | 19.6 kN |
 | Steel leg, hardest worked tube | 97 % of its limit |
-| Fork | 91 % of its limit |
-| Lock pin | 43 % of its limit |
+| Fork | 92 % of its limit |
+| Lock pin | 44 % of its limit |
 | Pull on the cable, at most | 230 N, about 5 kg of force on the crank |
 
 "100 % of its limit" already keeps the usual 1.5 times to breaking.
