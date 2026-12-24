@@ -105,3 +105,4 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 
 Tail wheel or nosewheel after a trial flight in a tailwheel aircraft. Hours per week.
 | D-97 | 2026-12-24 | B3 Plus may take off at 1,045 kg for long trips, 3.9 G there, with the same forces in the wing. Changes D-85 | **Proposed** | At 1,030 kg the heavier joints left only 971 nm with full bags, now 1,058. Only for normal airfields | Rescue parachute (D-86), tyres and brakes for 1,045 kg |
+| D-98 | 2026-12-24 | The simulator uses real recordings for weather, water, wheels and animals, only those in the public domain or under CC BY, with credits. The engine and the propeller stay calculated | **Decided** | Owner's request | A recording of the real engine, once there is one |

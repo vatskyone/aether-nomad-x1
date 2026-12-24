@@ -35,8 +35,8 @@ float sunlit(vec3 v,vec3 w,vec3 n){
  // the shadow of the aircraft is sharp near it and gets softer the further it falls, as the sun is not a point
  vec3 q=(shA*vec4(v+n*.02,1.)).xyz*.5+.5;float in_=rim(q);if(in_>0.){float wide=max(0.,(q.z-.5)*2.*cam.z-1.2)*.0006;q.z-=.0010+wide*.02;s*=mix(1.,soft(shadeA,q,min(.03,.0010+wide),TAPS),in_);}
  // shadows of trees and houses: a fine picture around the camera, a coarse one for the forest further away
- float near=0.;if(cam.y>.5){q=(shB*vec4(v+n*.25,1.)).xyz*.5+.5;near=rim(q);if(near>0.){q.z-=.0007;s*=mix(1.,soft(shadeB,q,.0011,TAPS),near);}}
- if(more.y>.5&&near<1.){q=(shC*vec4(v+n*1.2,1.)).xyz*.5+.5;float k=rim(q)*(1.-near);if(k>0.){q.z-=.0012;s*=mix(1.,soft(shadeC,q,.0012,min(TAPS,3)),k*.9);}}
+ float near=0.;if(cam.y>.4){q=(shB*vec4(v+n*.25,1.)).xyz*.5+.5;near=rim(q);if(near>0.){q.z-=.0007*cam.y;s*=mix(1.,soft(shadeB,q,.0011*cam.y,TAPS),near);}}
+ if(more.y>.3&&near<1.){q=(shC*vec4(v+n*1.2,1.)).xyz*.5+.5;float k=rim(q)*(1.-near);if(k>0.){q.z-=.0012*more.y;s*=mix(1.,soft(shadeC,q,.0012*more.y,min(TAPS,3)),k*.9);}}
  return s;}
 float lampK=1.;
 vec3 lamps(vec3 v,vec3 n){vec3 c=vec3(0.);if(cam.w<.5)return c;for(int i=0;i<4;i++){if(lc[i].w<.5)continue;vec3 d=v-lp[i].xyz;float r=length(d);d/=r;float a=dot(d,ld[i].xyz);if(a<ld[i].w)continue;float k=smoothstep(ld[i].w,mix(ld[i].w,1.,.85),a);c+=lc[i].rgb*k*(.25+.75*max(0.,dot(n,-d)))/(r*r*.35+240.);}return c*lampK;}
