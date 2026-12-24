@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-WHITE, DARK, BLACK, RED, GLASS, METAL, RUBBER = "dcd8cf", "46494d", "3a3c3f", "d3151b", "a9c3cf", "9aa1a6", "4a4f54"
+WHITE, DARK, BLACK, RED, GLASS, METAL, RUBBER = "dcd8cf", "2d2e30", "242527", "d3151b", "a9c3cf", "9aa1a6", "2c2d2e"
 
 
 def group(names, colour, cell, zero=None, where="body"):
@@ -40,7 +40,7 @@ B3 = SHARED | {
 }
 B3X = SHARED | {
     **group("light_bar belly_pod tail_pod wing_covers_r side_hatch_r step_r small_antennas mark_dark_r", DARK, 5), **group("mark_r fin_red_line_r", RED, 3), **group("small_parts_r", METAL, 6), **group("door_frame_up_r door_frame_low_r", BLACK, 6),
-    **group("wing_nose_light_r wing_tip_corner_r", "6b7075", 6, ROOT, "wing"), **group("lamp_glass_r", "fff3c4", 2, ROOT, "wing"), **group("rudder_cap", DARK, 3, (6830, 0, 1400), "rudder"),
+    **group("wing_nose_light_r wing_tip_corner_r", "2d2e30", 6, ROOT, "wing"), **group("lamp_glass_r", "fff3c4", 2, ROOT, "wing"), **group("rudder_cap", DARK, 3, (6830, 0, 1400), "rudder"),
     **group("arm_r", METAL, 8, (1650, 400, 735), "arm"), **group("damper_r", METAL, 7, (1680, 604, 975), "damper"), **group("damper_rod_r", METAL, 7, (1680, 836, 392), "rod"),
     **group("tail_leg tail_fork tail_axle", DARK, 7, (6450, 0, 1352), "tail_leg"), **group("tail_brace_up_r tail_brace_low_r", DARK, 7, None, "tail_brace"), **group("tail_cover_r", DARK, 3, (5850, 84, 1287), "cover"), **group("prop_tips[0]", RED, 9, (0, 0, 0), "propeller"),
 }

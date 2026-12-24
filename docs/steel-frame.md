@@ -18,6 +18,7 @@ What changed besides thicker tubes:
 - **The bars under the seats** are 28 mm instead of 16 mm.
 - **Tubes now meet in one point** at the strut feet, wheel arms and dampers. A tube that ends beside a corner bends it. In the 3D model a few thin tubes sit 2 to 6 mm beside that point, to clear cables and pipes. The calculation does not count this yet.
 - **No tube crosses the view ahead.** An earlier version had two slanted tubes behind the windscreen. The owner asked to remove them. They carried real load: without them, and with nothing in their place, the frame would need about 13 kg more. Now each windscreen post has a second tube beside it, 90 mm further in, joined by two short pieces, with a small brace in each corner. This costs about 5 kg against the slanted tubes.
+- **Pad the roof tubes above the seats.** In the 3D model the windscreen posts are more than 45 cm from both heads, but the nearest roof tube is only 16 cm from the pilot's head and 19 cm from the passenger's.
 - **The floats need no extra tubes any more.** The frame already covers their loads.
 
 ## How it was done

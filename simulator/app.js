@@ -1,6 +1,6 @@
 /* Controls, weather, camera and log. */
 {
-const {Plane, KT, clamp} = window.X1Physics, {View, D, LEVELS} = window.X1World, {surfaceAt, heightAt, slopeAt, waterAt, deepAt, hits, now: land, PLACES} = window.X1Land, Land = window.X1Land, {versions, refs} = window.X1Versions;
+const {Plane, KT, clamp} = window.X1Physics, {View, D, LEVELS} = window.X1World, {surfaceAt, heightAt, slopeAt, waterAt, deepAt, flowAt, hits, now: land, PLACES} = window.X1Land, Land = window.X1Land, {versions, refs} = window.X1Versions;
 const $ = id => document.getElementById(id), KEY = 'portage-sim-1';
 // the look of the film: name, label, least, most
 const FX = [['fContrast', 'Contrast', -50, 100], ['fColour', 'Colour strength', -100, 100], ['fWarm', 'Cooler or warmer', -100, 100], ['fHue', 'Hue', -50, 50], ['fHigh', 'Bright parts', -100, 100], ['fDark', 'Dark parts', -100, 100], ['fSplit', 'Warm lights, cool shadows', 0, 100], ['fCorner', 'Darker corners', 0, 100], ['fLens', 'Lens bend', 0, 100], ['fFringe', 'Colour edges at the sides', 0, 100], ['fSoft', 'Soft edges', 0, 100], ['fFlare', 'Sun flare', 0, 100], ['fMotion', 'Movement blur', 0, 100], ['fGrain', 'Film grain', 0, 100]];
@@ -64,7 +64,7 @@ function slow() {
 const ground = (x, z) => { const s = surfaceAt(x, z); return st.white > .3 && s !== 'paved' ? 'snow' : s; };        // the paved runway is kept clear
 function restart(approach) {
   const v = versions[st.ver]; if (!!PLACES[st.strip].water !== !!v.floats) { st.strip = v.floats ? PLACES.findIndex(q => q.water) : 0; sync(); }          // floats start on a lake, wheels on a strip
-  const s = PLACES[st.strip], h = s.hdg * D; st.fuel = Math.min(st.fuel, v.tank); p = new Plane(v, {people: st.people, bags: st.bags, fuel: st.fuel, surfaceAt: ground, heightAt, slopeAt, waterAt, deepAt, hits, seed: 1 + Math.floor(Math.random() * 1e6)}); weather();
+  const s = PLACES[st.strip], h = s.hdg * D; st.fuel = Math.min(st.fuel, v.tank); p = new Plane(v, {people: st.people, bags: st.bags, fuel: st.fuel, surfaceAt: ground, heightAt, slopeAt, waterAt, deepAt, flowAt, hits, seed: 1 + Math.floor(Math.random() * 1e6)}); weather();
   // on a slope you take off downhill and land uphill, as pilots do in the mountains
   const down = (s.down || s.back) && !approach, far = approach ? s.len / 2 + 1500 : s.len / 2 - 12, k = down ? 1 : -1, x0 = s.x + k * Math.cos(h) * far, z0 = s.z + k * Math.sin(h) * far, from = s.h - s.slope * s.len / 2;
   p.place(x0, z0, down ? h + Math.PI : h, approach ? Math.max(40, from + s.app - heightAt(x0, z0)) : 0, approach ? 28 : 0);

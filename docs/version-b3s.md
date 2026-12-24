@@ -42,19 +42,19 @@ A test pilot in the code flew B3-S from flat water. The simulator works out lift
 
 | Take-off run on calm water, full weight | Plan | Simulator |
 |---|---|---|
-| Sea level | 193 m | 196 m |
-| Lake at 1,500 m | 397 m | 399 m |
-| Lake at 1,500 m, 20 °C warmer | 695 m | 587 m |
+| Sea level | 193 m | 225 m |
+| Lake at 1,500 m | 397 m | 426 m |
+| Lake at 1,500 m, 20 °C warmer | 695 m | 627 m |
 
-Both use the same tank measurements for the water drag. In the third case they disagree. Trust the longer figure.
+Both use the same tank measurements for the water drag. They differ by up to 17 %. Trust the longer figure.
 
 - **On the two lakes of the simulator, at 700 m,** it lifts off after about 300 m and stops within about 100 m.
 
 - **Hard touch-downs:** at up to 3 m/s and between 3 degrees nose down and 8 degrees nose up the floats held and the aircraft stayed upright, on calm water.
-- **Side wind:** landings went well up to 8 m/s (16 kt) straight from the side. At 10 m/s a wing tip touched the water.
+- **Side wind, with gusts:** 40 of 40 landings went well up to 9 m/s (17 kt) straight from the side, if the pilot leans the aircraft into the wind. At 10 m/s a wing tip touched the water in 3 of 40. Without leaning into the wind it already happened in 12 of 40 landings at 8 m/s.
 - **Full power and full pedal together lean it far over.** Turn with little power.
 
-The water has waves from the wind, a wake, foam and spray, and the lakes are now up to 40 m deep in the middle. The depths are invented.
+The water has waves from the wind, a wake, foam and spray. Streams carry the aircraft along. The lakes are up to 40 m deep in the middle. The depths, the plants and the animals are invented.
 
 ## Open questions
 

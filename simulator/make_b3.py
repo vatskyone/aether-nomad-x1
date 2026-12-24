@@ -31,7 +31,7 @@ LOOK = [
     (r"float_bottom|float_bow|float_fin", DARK, PAINT, 1.2), (r"float_line", RED, PAINT, .8), (r"float_deck|front_legs|rear_legs|float_cross|water_rudder", WHITE, PAINT, 1.0), (r"float_", ALU, METAL, 1.2),
     (r"prop_blades", BLACK, PAINT, 1.2), (r"spinner", BLACK, GLOSSY, 1.2), (r"prop_hub", "8f9498", METAL, 1.4),
     (r"pilot", "5f7f96", CLOTH, 5), (r"passenger", "b98d62", CLOTH, 5),
-    (r"cage|screen_frame|crank_posts", TUBE, PAINT, .8), (r"window_frame|tail_leg|tail_fork|tail_skid|small_brackets", BLACK, PAINT, 1.0),
+    (r"screen_frame", BLACK, PAINT, .8), (r"cage|crank_posts", TUBE, PAINT, .8), (r"window_frame|tail_leg|tail_fork|tail_skid|small_brackets", BLACK, PAINT, 1.0),
     (r"exhaust", "a08d7c", METAL, 1.6), (r"arm_|damper|leg_cover|push_tube|pedals|stick_bear|door_quad|hinge_pin", ALU, METAL, 1.2),
     (r"floor$", "c9b48c", MATT, .8), (r"floor_mats|side_pocket|door_pocket|seat_belt|tablet_holder", "2f3438", MATT, .8), (r"wall_foam", "8d9298", MATT, .8), (r"roof_lining", "a9adb0", MATT, .8),
     (r"panel$", "4a4d50", CLOTH, .3), (r"round_dials|flight_screen|tablet|backup_instrument|compass|landing_lights|light_bar|work_light$|demist", "232527", PAINT, .4), (r"engine_levers", ALU, METAL, .3),

@@ -51,7 +51,7 @@ If a number changes, the tests name the sentences in the plan that are out of da
 
 ## The flight simulator
 
-Open `simulator/index.html` in a browser. Take off, fly and land on 12 strips, or on two lakes with the float version B3-S, by day or night, in the weather you choose. The land is a real place of 20 by 20 miles in the Coast Mountains of British Columbia: heights, lakes, rivers, forest, farms and colours come from satellites (Copernicus DEM GLO-30, Copernicus Sentinel-2, ESA WorldCover 2021). The strips are invented. The ground and sky photos and the scanned plants come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Its tests are `node simulator/test.js` and `node simulator/test-water.js`. Not for flight training.
+Open `simulator/index.html` in a browser. Take off, fly and land on 13 strips, one of them beside a village at 1,930 m, or on two lakes with the float version B3-S, by day or night, in the weather you choose. The land is a real place of 20 by 20 miles in the Coast Mountains of British Columbia: heights, lakes, rivers, forest, farms and colours come from satellites (Copernicus DEM GLO-30, Copernicus Sentinel-2, ESA WorldCover 2021). The strips, the village, the lake cabins and the life in the water are invented. The ground and sky photos and the scanned plants come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Its tests are `node simulator/test.js`, `node simulator/test-water.js` and `node simulator/test-land.js`. Not for flight training.
 
 ## How to work on it
 

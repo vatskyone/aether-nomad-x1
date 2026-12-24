@@ -5,7 +5,7 @@
 const G = 9.80665, RHO = 1000, D = Math.PI / 180, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const interp = (x, X, Y) => { if (x <= X[0]) return Y[0]; for (let i = 1; i < X.length; i++) if (x <= X[i]) return Y[i - 1] + (Y[i] - Y[i - 1]) * (x - X[i - 1]) / (X[i] - X[i - 1]); return Y[Y.length - 1]; };
 /* ---- small waves of the wind: the same sums are in the picture (WAVES in shaders.js). dir: turn against the wind, len: metres, part of the height */
-const WAVES = [[.10, 1.00, .46], [-.42, .62, .27], [.55, .43, .17], [-.95, .29, .10]];
+const WAVES = [[.10, 1.00, .40], [-.42, .62, .24], [.55, .43, .15], [-.95, .29, .09], [.28, .77, .20], [-.16, .36, .11]];
 /* height of the waves for a wind in m/s over a lake a few kilometres long, crest to trough, and the longest wave */
 const sea = wind => { const u = Math.max(0, wind); return {high: u < 1.5 ? 0 : Math.min(.55, .023 * (u - 1.5) * Math.sqrt(Math.min(1, u / 8))), long: 1.2 + .62 * u}; };
 function chop(x, z, t, wind, from) {                  // height of the water against still water, and its slope
@@ -34,9 +34,9 @@ class Floats {
     if (cv <= 3.5) return load * hump * interp(cv, [0, .8, 1.4, 2, 2.6, 3.1, 3.5], [0, .04, .22, .72, .97, 1, 1]);
     const x = Math.sqrt(c) / cv, a = interp(x, f.planeX, f.plane6), p = interp(x, f.planeX, f.plane8), fast = 1 / Math.max(.02, a + (p - a) * (clamp(trim, 4, 10) - 6) / 2), y = Math.min(1, (cv - 3.5) / 1.3); return load * ((1 - y) * hump + y * fast);
   }
-  /* p: the aircraft. Adds to the forces F and moments M in body axes. Returns the load on the water */
+  /* p: the aircraft. Adds to the forces F and moments M in body axes. Returns the load on the water. All speeds count against the water, so a stream carries the aircraft along (flowAt) */
   push(p, F, M, dt, cmd) {
-    const f = this.f, o = p.o, dx = this.dx, R = p.R, v = p.v, W = p.toWorld(p.w), wind = o.wind + .3 * o.gust, from = o.windFrom; this.marks.length = 0; this.hit *= Math.exp(-dt * 3); const hit = this.hit; this.ground = 0;
+    const f = this.f, o = p.o, dx = this.dx, R = p.R, cur = o.flowAt ? o.flowAt(p.x[0], p.x[2]) : [0, 0], v = [p.v[0] - cur[0], p.v[1], p.v[2] - cur[1]], W = p.toWorld(p.w), wind = o.wind + .3 * o.gust, from = o.windFrom; this.marks.length = 0; this.hit *= Math.exp(-dt * 3); const hit = this.hit; this.ground = 0;
     let load = 0, lift = 0, aft = 0; const hx = Math.cos(p.hdg), hz = Math.sin(p.hdg), u = v[0] * hx + v[2] * hz; this.wet = [0, 0]; const add = (at, fw) => { const b = p.toBody(fw); F[0] += b[0]; F[1] += b[1]; F[2] += b[2]; M[0] += at[1] * b[2] - at[2] * b[1]; M[1] += at[2] * b[0] - at[0] * b[2]; M[2] += at[0] * b[1] - at[1] * b[0]; };
     const nose = p.theta - f.set * D, trim = nose / D; this.trim = trim; this.speed = Math.max(0, u);
     for (const side of [0, 1]) {
@@ -45,8 +45,8 @@ class Floats {
         const q = this.S[i], at = [this.at[i][0], this.at[i][1], z], r = p.toWorld(at), wx = p.x[0] + r[0], wz = p.x[2] + r[2], y = p.x[1] + r[1], over = o.deepAt(wx, wz), still = o.heightAt(wx, wz); if (q.front !== (i && this.S[i - 1].front)) before = 0;
         const pv = [v[0] + W[1] * r[2] - W[2] * r[1], v[1] + W[2] * r[0] - W[0] * r[2], v[2] + W[0] * r[1] - W[1] * r[0]];
         if (over > -.02 || still - y > 2.5) {               // the keel is over land
-          const pen = still - y; if (pen > 0) { const n = Math.max(0, 40000 * pen - 6000 * pv[1]), s = Math.hypot(pv[0], pv[2]) || 1, k = -.5 * n * Math.min(1, s / .15) / s; add(at, [k * pv[0], n, k * pv[2]]); load += n; this.ground += n; } before = 0; continue; }
-        const calm = smooth(-.3, -2.5, over), [wy] = wind > 1.5 ? chop(wx, wz, p.t, wind * calm, from) : [0], d = still + wy - y, bed = still + over; if (bed > y) { const n = Math.max(0, 40000 * (bed - y) - 6000 * pv[1]), s = Math.hypot(pv[0], pv[2]) || 1, k = -.45 * n * Math.min(1, s / .15) / s; add(at, [k * pv[0], n, k * pv[2]]); load += n; this.ground += n; }
+          const pen = still - y; if (pen > 0) { const n = Math.max(0, 40000 * pen - 6000 * pv[1]), gx = pv[0] + cur[0], gz = pv[2] + cur[1], s = Math.hypot(gx, gz) || 1, k = -.5 * n * Math.min(1, s / .15) / s; add(at, [k * gx, n, k * gz]); load += n; this.ground += n; } before = 0; continue; }
+        const calm = smooth(-.3, -2.5, over), [wy] = wind > 1.5 ? chop(wx, wz, p.t, wind * calm, from) : [0], d = still + wy - y, bed = still + over; if (bed > y) { const n = Math.max(0, 40000 * (bed - y) - 6000 * pv[1]), gx = pv[0] + cur[0], gz = pv[2] + cur[1], s = Math.hypot(gx, gz) || 1, k = -.45 * n * Math.min(1, s / .15) / s; add(at, [k * gx, n, k * gz]); load += n; this.ground += n; }
         const [A, hw] = this.area(q, d); if (d <= 0) { before = 0; continue; }
         const c = Math.min(q.half, hw * 1.5), ma = RHO * 1.3 * c * c, sink = -pv[1], vn = Math.max(0, u * Math.sin(Math.max(-.1, nose - (q.front ? 0 : f.tailUp * D) + (q.front && i < 4 ? .10 * (4 - i) : 0))) + .55 * sink);          // water pushed down by this slice
         let n = RHO * G * A * dx; const dry = q.front ? 1 : 1 - .75 * smooth(4, 9, u) ; n *= dry;          // behind the step the water leaves a hollow at speed

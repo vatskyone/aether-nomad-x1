@@ -27,6 +27,14 @@ Portage, 24 December 2026. **A first calculation, not a proof.** Every number is
 - **Wing struts.** Five bolts at each end of the front strut, three in the rear one, in steel ends. The wooden beams get aluminium bushes, so that bolts do not crush the wood.
 - **Bolts.** Aircraft bolts from the usual [AN list](https://www.pegasusautoracing.com/2021/096.pdf): 11 mm at wing and struts, 13 and 16 mm at the wheel dampers, 16 mm in the wheel arms, 10 mm at the engine mount.
 
+## Small fins on the wing
+
+Vortex generators are rows of fins about 1 cm high near the front of the wing. They stir the air so that it follows the wing for longer at low speed. The aircraft can then fly a little slower before the wing stalls, and the ailerons keep working.
+
+- **Others have measured a gain of a few knots.** See [AVweb](https://avweb.com/features/vortex-generators-50-years-of-performance-benefits/), [an owner's test on a Glasair Sportsman](https://glasair-owners.com/glastar-sportsman/mods-glastar-sportsman/vortex-generators-on-a-sportsman/) and [AOPA](https://www.aopa.org/news-and-media/all-news/2007/may/01/positive-force).
+- **They cost about 0.4 kg** and can be glued on after the first flights, row by row, with tufts of wool to see what the air does.
+- **The 97 of 100 depends on them.** Without them I get about 92 of 100. The effect on this wing is an estimate until it is measured.
+
 ## How it was done
 
 - The loads come from the 41 load cases of the [steel frame](steel-frame.md).

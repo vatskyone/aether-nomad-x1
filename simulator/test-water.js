@@ -12,11 +12,13 @@ function takeoff(o = {}) {
     p.step(dt); if (talk() && k++ % 240 === 0) console.log(t.toFixed(0), 's V', p.V.toFixed(1), 'nose', nose.toFixed(1), 'bank', (p.phi / D).toFixed(1), 'load', (p.floats.water / p.mass / G).toFixed(2), 'drag', p.floats.drag.toFixed(0), 'T', p.thrustN.toFixed(0), 'agl', p.agl.toFixed(2), 'stick', c.stick.toFixed(2), 'v', p.v[1].toFixed(2));
   } p.most = most; return p;
 }
+/* side wind, as pilots do it: lean into the wind so that the aircraft does not drift, keep the nose along the path with the pedals, on the water keep the wings level */
+function hands(p) { const c = p.c, lean = p.onGround ? 0 : bound(-.06 * p.v[2], -.14, .14), turn = Math.atan2(Math.sin(p.hdg), Math.cos(p.hdg)); c.roll = bound(5 * (lean - p.phi) - 1.2 * p.w[0], -1, 1); c.rudder = bound(2.5 * turn - 1.2 * p.w[1], -1, 1); }
 function land(o = {}, sinkRate = .25) {
   const p = new Plane(v, {...load, ...lake, ...o}), c = p.c; p.place(0, 0, 0, 60, 27); c.flap = 40; p.flap = 40; c.waterRudder = false; const vs = Math.sqrt(2 * p.mass * G / (1.225 * v.s * v.clLd)), va = 1.35 * vs; let k = 0;
   for (let t = 0; t < 120 && !p.crash && !(p.touch && Math.hypot(p.v[0], p.v[2]) < 2.5); t += dt) {
     if (!p.onGround) { const want = p.agl > 18 ? -.075 * p.V : -(sinkRate + .09 * p.agl); c.throttle = p.agl < 1.5 && !p.touch ? 0 : p.touch ? 0 : bound(.22 + .15 * (va - p.V), 0, 1); c.stick = bound(4 * (want - p.v[1]) / p.V - 1.6 * p.w[2], -1, 1); }
-    else { c.throttle = 0; c.stick = p.V > 8 ? bound(.3 * (6 - (p.theta / D - v.floats.set)), -.5, .7) : .8; } p.step(dt); if (talk() && k++ % 240 === 0) console.log(t.toFixed(0), 's V', p.V.toFixed(1), 'nose', (p.theta / D - 3).toFixed(1), 'load', (p.floats.water / p.mass / G).toFixed(2), 'agl', p.agl.toFixed(2), 'v', p.v[1].toFixed(2));
+    else { c.throttle = 0; c.stick = p.V > 8 ? bound(.3 * (6 - (p.theta / D - v.floats.set)), -.5, .7) : .8; } if (o.windFrom) hands(p); p.step(dt); if (talk() && k++ % 240 === 0) console.log(t.toFixed(0), 's V', p.V.toFixed(1), 'nose', (p.theta / D - 3).toFixed(1), 'load', (p.floats.water / p.mass / G).toFixed(2), 'agl', p.agl.toFixed(2), 'v', p.v[1].toFixed(2));
   } return p;
 }
 /* thrown at the water: speed, sink rate, nose of the floats in degrees */
@@ -26,7 +28,7 @@ function drop(V, sink, nose, o = {}) {
 }
 /* the two real lakes: float, turn round, take off, land, and look how deep they are */
 async function lakes() {
-  globalThis.window ||= {}; const L = require('./terrain.js'); L.lay(await L.unpack(require('./bc.js'))); const real = {surfaceAt: L.surfaceAt, heightAt: L.heightAt, slopeAt: L.slopeAt, waterAt: L.waterAt, deepAt: L.deepAt, elevation: L.now.floor};
+  globalThis.window ||= {}; const L = require('./terrain.js'); L.lay(await L.unpack(require('./bc.js'))); const real = {surfaceAt: L.surfaceAt, heightAt: L.heightAt, slopeAt: L.slopeAt, waterAt: L.waterAt, deepAt: L.deepAt, flowAt: L.flowAt, elevation: L.now.floor};
   for (const s of L.PLACES.slice(L.STRIPS.length)) {
     const deep = [], h = Math.atan2(s.s, s.c), at = (k, side = 0) => [s.x + s.c * k - s.s * side, s.z + s.s * k + s.c * side]; for (let k = -s.len / 2; k <= s.len / 2; k += 20) deep.push(-L.deepAt(...at(k))); const mid = deep[deep.length >> 1];
     say(Math.min(...deep) > .8 && mid > 10, s.name + ': depth along the run', Math.min(...deep).toFixed(1), 'to', Math.max(...deep).toFixed(1), 'm, in the middle', mid.toFixed(1), 'm');
@@ -44,6 +46,7 @@ if (require.main === module) {
   const broke = []; for (const V of [19, 23]) for (const s of [.5, 1.2, 2, 3]) for (const n of [-3, 0, 4, 8]) { p = drop(V, s, n); if (p.crash) broke.push([V, s, n, p.crash].join(' ')); } say(!broke.length, 'hard touch-downs: 32 with up to 3 m/s, from 3 degrees nose down to 8 up', broke.join(' | '));
   p = drop(23, 6, 4); say(p.crash, 'far too hard, 6 m/s:', p.crash);
   for (const w of [5, 8]) for (const from of [0, 90]) { const o = {wind: w, windFrom: from * D, gust: w / 4}, a = rest(o), b = takeoff(o), c = land(o); say(!a.crash && b.lift && !b.crash && c.touch && !c.crash, 'wind of', w, 'm/s from', from ? 'the side:' : 'ahead:', 'floats, takes off in', b.lift ? b.lift.toFixed(0) : '-', 'm, lands', a.crash || b.crash || c.crash || ''); }
+  { let good = 0; for (let k = 0; k < 20; k++) { const p = land({wind: 8, gust: 2, windFrom: (k % 2 ? 90 : -90) * D, seed: 1 + 7 * k}); good += !!p.touch && !p.crash; } say(good === 20, 'gusty 8 m/s from the side:', good, 'of 20 landings fine'); }
   for (const [gas, foot] of [[.15, 1], [.3, -1], [1, 1]]) { p = new Plane(v, {...load, ...lake}); let lean = 0; for (let t = 0; t < 20 && !p.crash; t += dt) { p.c.throttle = gas; p.c.rudder = foot; p.step(dt); lean = Math.max(lean, Math.abs(p.phi / D)); } const round = Math.hypot(p.v[0], p.v[2]) / Math.abs(p.w[1]); say(!p.crash && lean < 15 && (gas > .5 || round < 25), 'turning with', 100 * gas, '% power and full pedal: circle of', (2 * round).toFixed(0), 'm, leans', lean.toFixed(0), 'degrees', p.crash || ''); }
   lakes().then(() => { if (bad) { console.log(bad + ' checks failed'); process.exitCode = 1; } });
 }
