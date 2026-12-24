@@ -51,7 +51,7 @@ If a number changes, the tests name the sentences in the plan that are out of da
 
 ## The flight simulator
 
-Open `simulator/index.html` in a browser. Take off, fly and land on 14 strips, by day or night, in the weather you choose. The land is a 33 by 33 km valley with lakes and rivers inside a ring of summits up to 4,380 m. Some strips slope, one lies in a forest, one at a turquoise mountain lake and one in a ski village at 2,000 m. There are pine forests, snow and blizzards. The ground and sky photos come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Not for flight training.
+Open `simulator/index.html` in a browser. Take off, fly and land on 12 strips, by day or night, in the weather you choose. The land is a real place of 20 by 20 miles in the Coast Mountains of British Columbia: heights, lakes, rivers, forest, farms and colours come from satellites (Copernicus DEM GLO-30, Copernicus Sentinel-2, ESA WorldCover 2021). The strips are invented. The ground and sky photos and the scanned plants come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Not for flight training.
 
 ## How to work on it
 

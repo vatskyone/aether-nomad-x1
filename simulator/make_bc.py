@@ -1,0 +1,247 @@
+"""Makes bc.js: a real place of 20 x 20 miles around 51.623674 N, 124.970856 W in British Columbia, for the simulator.
+
+python3 make_bc.py WORKFOLDER        needs numpy, Pillow and access to the hosts below. Downloads about 300 MB the first time.
+
+Sources, all free to use with credit:
+- heights: Copernicus DEM GLO-30, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved
+- colours and water: Copernicus Sentinel-2 L2A, days 2019-08-07, 2021-08-11, 2022-08-09 and 2022-09-10 (before the forest fire); contains modified Copernicus Sentinel data 2019-2022
+- forest, ice and lakes: ESA WorldCover 10 m 2021 v200, CC BY 4.0, (c) ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium
+
+What is worked out here and not measured: the depth of all water, streams narrower than about 10 m (from the way water runs over the heights), the height of the forest (13 m, taken off the height model).
+"""
+import sys, os, io, time, heapq, zlib, base64, struct, urllib.request, concurrent.futures as cf
+import numpy as np
+from PIL import Image
+LAT, LON = 51.623674, -124.970856
+WORK = sys.argv[1]; OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bc.js'); os.makedirs(WORK, exist_ok=True); os.chdir(WORK)
+
+class Tif:
+    def __init__(s, src):
+        s.src=src; s.head=s.get(0,65536) if src.startswith('http') else open(src,'rb').read(65536); h=s.head; assert h[:2]==b'II',h[:4]; s.big=h[2]==43
+        p=struct.unpack_from('<Q' if s.big else '<I',h,8 if s.big else 4)[0]; s.ifds=[]
+        while p and p<len(h): t,p=s.ifd(p); s.ifds.append(t)
+    def get(s,a,n):
+        if not s.src.startswith('http'):
+            with open(s.src,'rb') as f: f.seek(a); return f.read(n)
+        for k in range(4):
+            try:
+                r=urllib.request.Request(s.src,headers={'Range':f'bytes={a}-{a+n-1}'}); return urllib.request.urlopen(r,timeout=40).read()
+            except Exception as e: err=e
+        raise err
+    def ifd(s,p):
+        n=struct.unpack_from('<Q' if s.big else '<H',s.at(p,8),0)[0]; p+=8 if s.big else 2; L=20 if s.big else 12; b=s.at(p,n*L+8); t={}
+        for i in range(n):
+            tag,ty=struct.unpack_from('<HH',b,i*L); c=struct.unpack_from('<Q' if s.big else '<I',b,i*L+4)[0]; f,z={1:('B',1),2:('s',1),3:('H',2),4:('I',4),5:('II',8),11:('f',4),12:('d',8),13:('I',4),16:('Q',8),17:('q',8)}.get(ty,('B',1)); o=i*L+(12 if s.big else 8); size=c*z
+            raw=b[o:o+size] if size<=(8 if s.big else 4) else s.at(struct.unpack_from('<Q' if s.big else '<I',b,o)[0],size); t[tag]=raw if f=='s' else struct.unpack('<'+f*c,raw)
+        return t,struct.unpack_from('<Q' if s.big else '<I',b,n*L)[0]
+    def at(s,p,n): return s.head[p:p+n] if p+n<=len(s.head) else s.get(p,n)
+    def window(s,r0,c0,r1,c1,level=0):
+        full=[t for t in s.ifds if t.get(262,(1,))[0]!=4]; t=full[level]; W,H=t[256][0],t[257][0]; tw,th=t[322][0],t[323][0]; b=t.get(277,(1,))[0]; bits=t[258][0]; fmt=t.get(339,(1,))[0]; pred=t.get(317,(1,))[0]; comp=t[259][0]; planar=t.get(284,(1,))[0]; assert comp in(8,32946) and (planar==1 or b==1),(comp,planar)
+        dt={(8,1):'u1',(16,1):'<u2',(16,2):'<i2',(32,3):'<f4'}[bits,fmt]; ax=-(-W//tw); out=np.zeros((r1-r0,c1-c0,b),dt)
+        def one(q):
+            i,j=q; k=i*ax+j; n=t[325][k]
+            if not n: return
+            raw=np.frombuffer(zlib.decompress(s.get(t[324][k],n)),'u1'); by=bits//8
+            if pred==3: a=np.cumsum(raw.reshape(th,-1).reshape(th,tw*by,b),1,dtype='u1').reshape(th,by,tw*b)[:,::-1]; a=np.ascontiguousarray(a.transpose(0,2,1)).view(dt).reshape(th,tw,b)
+            else:
+                a=raw.view(dt).reshape(th,tw,b)
+                if pred==2: a=np.cumsum(a,1,dtype=dt)
+            y,x=i*th,j*tw; A,B=max(r0,y),min(r1,y+th); C,D=max(c0,x),min(c1,x+tw); out[A-r0:B-r0,C-c0:D-c0]=a[A-y:B-y,C-x:D-x]
+        todo=[(i,j) for i in range(r0//th,(r1-1)//th+1) for j in range(c0//tw,(c1-1)//tw+1)]
+        with cf.ThreadPoolExecutor(8) as ex: list(ex.map(one,todo))
+        return out
+    def geo(s): t=s.ifds[0]; sx,sy=t[33550][:2]; q=t[33922]; return q[3]-q[0]*sx,q[4]+q[1]*sy,sx,sy
+class tm:
+    a=6378137.;f=1/298.257223563;n=f/(2-f);A=a/(1+n)*(1+n*n/4+n**4/64);e=(f*(2-f))**.5
+    al=[n/2-2*n*n/3+5*n**3/16,13*n*n/48-3*n**3/5,61*n**3/240];be=[n/2-2*n*n/3+37*n**3/96,n*n/48+n**3/15,17*n**3/480];de=[2*n-2*n*n/3-2*n**3,7*n*n/3-8*n**3/5,56*n**3/15]
+    @staticmethod
+    def fwd(lat,lon,lon0,k=1.):
+        e,A=tm.e,tm.A;p=np.radians(lat);l=np.radians(np.asarray(lon)-lon0);s=np.sin(p);t=np.sinh(np.arctanh(s)-e*np.arctanh(e*s));x=np.arctan2(t,np.cos(l));y=np.arcsinh(np.sin(l)/np.hypot(t,np.cos(l)));N=x+0;E=y+0
+        for j,c in enumerate(tm.al,1):N=N+c*np.sin(2*j*x)*np.cosh(2*j*y);E=E+c*np.cos(2*j*x)*np.sinh(2*j*y)
+        return k*A*N,k*A*E
+    @staticmethod
+    def inv(N,E,lon0,k=1.):
+        A=tm.A;x0=np.asarray(N)/(k*A);y0=np.asarray(E)/(k*A);x=x0+0;y=y0+0
+        for j,c in enumerate(tm.be,1):x=x-c*np.sin(2*j*x0)*np.cosh(2*j*y0);y=y-c*np.cos(2*j*x0)*np.sinh(2*j*y0)
+        q=np.arcsin(np.sin(x)/np.cosh(y));lat=q+0
+        for j,c in enumerate(tm.de,1):lat=lat+c*np.sin(2*j*q)
+        return np.degrees(lat),lon0+np.degrees(np.arctan2(np.sinh(y),np.cos(x)))
+
+def fetch(what):          # only the square that is needed
+    if what=='wc':
+        t=Tif('https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51W126_Map.tif'); x,y,sx,sy=t.geo(); r0,r1=int((y-51.79)/sy),int((y-51.46)/sy); c0,c1=int((-125.23-x)/sx),int((-124.71-x)/sx); a=t.window(r0,c0,r1,c1)[...,0]; np.savez_compressed('wc.npz',a=a,g=[x+c0*sx,y-r0*sy,sx,sy]); print(a.shape,dict(zip(*np.unique(a,return_counts=True))))
+    else:
+        N,E=tm.fwd(LAT,LON,-123.,.9996); E+=500000; day,sat=what.split('/')[:2]; base=f'https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/CC/{int(day[:4])}/{int(day[4:6])}/{sat}_10UCC_{day}_{what.split('/')[3]}_L2A/'; o={}
+        for b in what.split('/')[2].split(','):
+            t=Tif(base+b+'.tif'); x,y,sx,sy=t.geo(); r0,r1=int((y-N-17200)/sy),int((y-N+17200)/sy); c0,c1=int((E-17200-x)/sx),int((E+17200-x)/sx); a=t.window(r0,c0,r1,c1); o[b]=a; o[b+'_g']=np.array([x+c0*sx,y-r0*sy,sx,sy])
+        np.savez_compressed(f's2_{day}.npz',**o); print(day,{k:v.shape for k,v in o.items() if '_g' not in k},a.mean())
+def heights():
+    for l in (125,126):
+        if not os.path.exists(f'dem{l}.tif'): q=f'Copernicus_DSM_COG_10_N51_00_W{l}_00_DEM'; urllib.request.urlretrieve(f'https://copernicus-dem-30m.s3.amazonaws.com/{q}/{q}.tif',f'dem{l}.tif')
+
+def resample():          # everything on one square grid, x north, z east
+    N0,_=tm.fwd(LAT,LON,LON)
+    def grid(n,cell): c=(np.arange(n)-(n-1)/2)*cell; X,Z=np.meshgrid(c,c,indexing='ij'); return tm.inv(N0+X,Z,LON)
+    def cub(a,r,c):                                   # Catmull-Rom
+        i=np.floor(r).astype(int);j=np.floor(c).astype(int);u=r-i;v=c-j;w=lambda t:[.5*(-t**3+2*t*t-t),.5*(3*t**3-5*t*t+2),.5*(-3*t**3+4*t*t+t),.5*(t**3-t*t)]
+        U,V=w(u),w(v);o=0
+        for p in range(4):
+            for q in range(4): o=o+a[np.clip(i+p-1,0,a.shape[0]-1),np.clip(j+q-1,0,a.shape[1]-1)].astype(float)*((U[p]*V[q])[...,None] if a.ndim==3 else U[p]*V[q])
+        return o
+    d=[Tif(f'dem{l}.tif') for l in (126,125)]; g=[t.geo() for t in d]; print('dem',g,[t.ifds[0][256] for t in d])
+    big=np.concatenate([t.window(0,0,t.ifds[0][257][0],t.ifds[0][256][0])[...,0] for t in d],1); x0,y0,sx,sy=g[0]
+    la,lo=grid(1025,32); H=cub(big,(y0-la)/sy-.5,(lo-x0)/sx-.5); np.save('H.npy',H.astype('f4')); print('heights',H.min(),H.max(),'middle',H[512,512],'corners lat',la[0,0],la[-1,-1])
+    ii=np.unravel_index(H.argmax(),H.shape);print('top at',la[ii],lo[ii])
+    la,lo=grid(3072,32768/3072)
+    Nn,E=tm.fwd(la,lo,-123.,.9996);E=E+500000
+    P=[]
+    for k in ('20210811','20190807','20220809','20220910'):
+        z=np.load(f's2_{k}.npz');gx,gy,sx,sy=z['TCI_g'];r=(gy-Nn)/sy-.5;c=(E-gx)/sx-.5;ri,ci=np.clip(np.round(r).astype(int),0,3439),np.clip(np.round(c).astype(int),0,3439);P.append((z['TCI'][ri,ci],z['B08'][ri,ci,0]))
+        if k=='20210811':sw=z['B11'][np.clip(ri//2,0,1719),np.clip(ci//2,0,1719),0];sc=z['SCL'][np.clip(ri//2,0,1719),np.clip(ci//2,0,1719),0]
+    rgb=np.median(np.stack([p[0] for p in P]),0).astype('u1');nir=np.median(np.stack([p[1] for p in P]),0)
+    w=np.load('wc.npz');gx,gy,sx,sy=w['g'];wc=w['a'][np.round((gy-la)/sy-.5).astype(int),np.round((lo-gx)/sx-.5).astype(int)]
+    np.savez('img.npz',rgb=rgb,nir=nir.astype('f4'),swir=sw,scl=sc,wc=wc)
+def build():          # water, streams, forest
+    t0=time.time(); say=lambda *a:print(round(time.time()-t0,1),*a,flush=True)
+    z=np.load('img.npz'); rgb=z['rgb'].astype('f4')/255*.3558; nir=z['nir']/1e4; sw=z['swir']/1e4; wc=z['wc']; H=np.load('H.npy').astype('f8'); n=3072; N=1025; c=32768/n
+    def up(A):
+        p=np.clip((np.arange(n)+.5)*c/32,0,1023.999); i=p.astype(int); f=(p-i).astype('f4'); A=A.astype('f4'); B=A[i]*(1-f)[:,None]+A[i+1]*f[:,None]; return B[:,i]*(1-f)+B[:,i+1]*f
+    def down(A):                                      # mean of the 32 m square around each point of the coarse grid
+        P=np.pad(A.astype('f4'),2,mode='edge'); q=np.zeros((N,N),'f4')
+        for a,wa in ((0,.5),(1,1),(2,1),(3,.5)):
+            for b,wb in ((0,.5),(1,1),(2,1),(3,.5)): q+=wa*wb*P[a:a+3*N,b:b+3*N][::3,::3]
+        return q/9
+    def blur(A,r):
+        for ax in (0,1):
+            P=np.cumsum(np.pad(A,[(r+1,r) if k==ax else (0,0) for k in (0,1)],mode='edge'),ax,dtype='f8'); A=((P[2*r+1:]-P[:-2*r-1]) if ax==0 else (P[:,2*r+1:]-P[:,:-2*r-1]))/(2*r+1)
+        return A
+    # the height model sees the tops of the trees: take the forest off, softly
+    _r=rgb; _v=(nir-_r[...,0])/(nir+_r[...,0]+1e-4); can=down(((wc==10)&(_v>.42)).astype('f4')*np.clip((.115-_r.mean(2))/.055,.35,1)); H=H-13*blur(can,1); print('forest height taken off, mean',13*can.mean())
+    gx,gz=np.gradient(H,32.); sl=np.hypot(up(gx),up(gz)); R,G,B=rgb.transpose(2,0,1); ndwi=(G-nir)/(G+nir+1e-4); ndvi=(nir-R)/(nir+R+1e-4)
+    sure=((wc==80)&(sl<.12)&(ndwi>.1))|((ndwi>.30)&(sl<.10)&(nir<.10)); may=(ndwi>.12)&(nir<.17)&(sl<.45)&(rgb.max(2)<.33)
+    milk=(wc==80)&(ndwi>.15)&(sl<.09); sure|=milk; may|=milk
+    # grow the sure water into what may be water, then drop small spots
+    w=sure&may
+    for _ in range(14):
+        q=w.copy(); q[1:]|=w[:-1]; q[:-1]|=w[1:]; q[:,1:]|=w[:,:-1]; q[:,:-1]|=w[:,1:]; w=q&may
+    lab=np.zeros((n,n),'i4'); sizes=[0]; Y,X=np.nonzero(w)
+    for y,x in zip(Y.tolist(),X.tolist()):
+        if lab[y,x]: continue
+        k=len(sizes); lab[y,x]=k; Q=[(y,x)]; m=0
+        while Q:
+            a,b=Q.pop(); m+=1
+            for d in (-1,0,1):
+                for e in (-1,0,1):
+                    p,r=a+d,b+e
+                    if 0<=p<n and 0<=r<n and w[p,r] and not lab[p,r]: lab[p,r]=k; Q.append((p,r))
+        sizes.append(m)
+    sizes=np.array(sizes); hi=up(H); 
+    mean=lambda A:np.bincount(lab.ravel(),A.ravel(),len(sizes))/np.maximum(1,np.bincount(lab.ravel(),minlength=len(sizes)))
+    mw,mn,ms=mean(ndwi),mean(nir),mean(sl); real=(mw>.42)|(mean(milk)>.7)|((mn<.035)&(ms<.12)); sizes=np.where(real,sizes,0)
+    for k in np.argsort(-np.array(sizes))[:0]: pass
+    keep=sizes>=22; w=keep[lab]&w; say('water spots',keep.sum(),'pixels',w.sum())
+    f=np.clip((ndwi+.05)/.5,0,1)
+    def dist(m,K):                                    # distance in metres to the pixels in m, up to K steps
+        d=np.where(m,0,1e4).astype('f4')
+        for _ in range(K):
+            for a,b,s in ((1,0,1),(-1,0,1),(0,1,1),(0,-1,1),(1,1,1.414),(1,-1,1.414),(-1,1,1.414),(-1,-1,1.414)):
+                A=(slice(max(a,0),n+min(a,0)),slice(max(b,0),n+min(b,0))); C=(slice(max(-a,0),n+min(-a,0)),slice(max(-b,0),n+min(-b,0))); np.minimum(d[A],d[C]+s*c,out=d[A])
+        return d
+    loc=ndwi-blur(ndwi,6); flat=sl<.075; low=hi<1250; thin=(loc>.16)&flat&low&(ndwi>-.62)&(nir<.26)&~w&(hi>0); 
+    q=blur(thin.astype('f4'),9); lab2=np.zeros((n,n),'i4'); Y,X=np.nonzero(thin); ext=[(0,0)]
+    for y,x in zip(Y.tolist(),X.tolist()):
+        if lab2[y,x]: continue
+        k=len(ext); lab2[y,x]=k; Q=[(y,x)]; a0=a1=y; b0=b1=x; m=0
+        while Q:
+            a,b=Q.pop(); m+=1; a0=min(a0,a);a1=max(a1,a);b0=min(b0,b);b1=max(b1,b)
+            for d in (-2,-1,0,1,2):
+                for e in (-2,-1,0,1,2):
+                    p,r=a+d,b+e
+                    if 0<=p<n and 0<=r<n and thin[p,r] and not lab2[p,r]: lab2[p,r]=k; Q.append((p,r))
+        ext.append((max(a1-a0,b1-b0),m))
+    ext=np.array(ext); long_=(ext[:,0]>28); thin=thin&long_[lab2]; say('thin rivers',long_.sum(),thin.sum())
+    out=dist(w,14); ins=dist(~w,14); V=np.where(w,-np.minimum(8,.45+(ins-c*.5)*.115),(out-c*.6)*.12); tout=dist(thin,30); tin=dist(~thin,3); V=np.minimum(V,np.where(thin,-(.35+.05*tin),(tout-c*.55)*.10)); say('distances')
+    # ---- where the water runs: fill the hollows, follow the way out, add up the land that drains there
+    wl=down(w)>.34; Hb=H-14*(down(w)>.12)-10*wl-9*(down(thin)>.10); h=Hb.ravel().tolist(); seen=bytearray(N*N); order=[]; to=[-1]*(N*N); hp=[]
+    for i in range(N):
+        for k in {i,i*N,i*N+N-1,(N-1)*N+i}:
+            if not seen[k]: seen[k]=1; heapq.heappush(hp,(h[k],k))
+    nb=(N,-N,1,-1,N+1,N-1,1-N,-N-1)
+    while hp:
+        v,k=heapq.heappop(hp); order.append(k); i,j=divmod(k,N)
+        if i in (0,N-1) or j in (0,N-1): nn=[k+a for a in nb if 0<=k+a<N*N and abs((k+a)%N-j)<2]
+        else: nn=[k+a for a in nb]
+        for m in nn:
+            if not seen[m]: seen[m]=1; to[m]=k; u=h[m]; u=v+1e-4 if u<=v else u; h[m]=u; heapq.heappush(hp,(u,m))
+    A=np.ones(N*N); 
+    for k in reversed(order):
+        if to[k]>=0: A[to[k]]+=A[k]
+    say('flow, largest area km2',A.max()*1024/1e6)
+    km=A*1024/1e6; stream=km>1.6; fill=np.array(h)
+    # ---- lines of the streams, smoothed, drawn on the fine grid
+    ups=np.zeros(N*N,'i4'); 
+    for k in order:
+        if stream[k] and to[k]>=0: ups[to[k]]+=1
+    heads=[k for k in order if stream[k] and ups[k]==0]; done=set(); lines=[]
+    for k in sorted(heads,key=lambda k:-km[k]):
+        L=[k]; done.add(k)
+        while to[k]>=0:
+            k=to[k]; L.append(k)
+            if k in done: break
+            done.add(k)
+        if len(L)>4: lines.append(L)
+    level=np.full(N*N,np.nan); dd=np.full((n,n),1e3,'f4'); rng=np.random.default_rng(5)
+    for L in lines:
+        L=np.array(L); P=np.stack([L//N,L%N],1).astype('f8'); a=km[L]
+        y=np.minimum.accumulate(H.ravel()[L]); r=5; ys=np.convolve(np.pad(y,r,mode='edge'),np.ones(2*r+1)/(2*r+1),'valid'); ys=np.minimum.accumulate(np.minimum(ys,y+1.5)); level[L]=np.where(np.isnan(level[L]),ys,level[L])
+        Q=P.copy(); 
+        for _ in range(3): Q[1:-1]=.5*Q[1:-1]+.25*(Q[:-2]+Q[2:])
+        t=np.arange(0,len(Q)-1,.12); i=t.astype(int); u=(t-i)[:,None]; q=(Q[i]*(1-u)+Q[i+1]*u)*3-.5; d0=np.clip(.78+.50*np.log10(a[i]/1.6),.78,2.1); fall_=np.abs(np.gradient(ys))[i] if len(ys)>1 else 0*t; q+=np.stack([np.sin(t*1.1+7*P[0,0])+.6*np.sin(t*.47+P[0,1]),np.cos(t*.83+3*P[0,1])+.6*np.sin(t*.39+P[0,0])],1)*np.clip(1.25-fall_*.25,.45,1.25)[:,None]
+        for (py,px),d in zip(q,d0):
+            iy,ix=int(round(py)),int(round(px))
+            y0,y1,x0,x1=max(iy-2,0),min(iy+3,n),max(ix-2,0),min(ix+3,n)
+            if y0>=y1 or x0>=x1: continue
+            yy,xx=np.ogrid[y0:y1,x0:x1]; e=np.hypot(yy-py,xx-px)*c*.12-d; np.minimum(dd[y0:y1,x0:x1],e,out=dd[y0:y1,x0:x1])
+    say('streams',len(lines),'lines')
+    ice=(rgb.min(2)>.24)|(wc==70); dd=np.where(ice&(hi>1700),1e3,dd)          # no open stream on a glacier
+    nearw=out<45; dd=np.where(nearw&~w,np.maximum(dd,V*.6),dd); seenr=blur((tout<60).astype('f4'),16)>.30; dd=np.where(seenr&(hi<1250),np.maximum(dd,V),dd)          # beside a river that the photo shows, the photo decides
+    V=np.minimum(V,dd); 
+    # ---- heights: lakes level, rivers without bumps
+    W=np.full((N,N),-9999.); Hn=H.copy(); big=np.nonzero(sizes>=90)[0]; li=lab[np.clip(np.arange(N)*3-1,0,n-1)][:,np.clip(np.arange(N)*3-1,0,n-1)]; names=[]
+    for k in big:
+        m=li==k
+        if m.sum()<4: continue
+        ys=H[m]; 
+        if np.percentile(ys,90)-np.percentile(ys,10)<6: q=float(np.percentile(ys,30)); W[m]=q; Hn[m]=q; names.append((int(sizes[k]),round(q),*[round(float(v)) for v in ((np.nonzero(m)[0].mean()-512)*32,(np.nonzero(m)[1].mean()-512)*32)]))
+    print('lakes',sorted(names,reverse=True)[:16])
+    lv=level.reshape(N,N); hasl=~np.isnan(lv)&(W<-999); num=np.where(hasl,lv,0.); den=hasl.astype('f8'); target=np.zeros((N,N)); wt=np.zeros((N,N))
+    for r,g in ((0,1.),(1,.8),(2,.35)):
+        a=blur(num,r) if r else num; b=blur(den,r) if r else den; ok=(b>1e-9)&(wt==0); target[ok]=(a[ok]/b[ok]); wt[ok]=g
+    wt[W>-999]=0; cut=np.minimum(Hn,Hn*(1-wt)+target*wt); Hn=np.where((wt>0),np.maximum(cut,Hn-14),Hn)
+    for m in [(W>-999)]:                              # the shore is never lower than the lake
+        lvl=np.where(m,W,-9e3); s=lvl.copy()
+        for a in (-1,0,1):
+            for b in (-1,0,1): s=np.maximum(s,np.roll(lvl,(a,b),(0,1)))
+        Hn=np.where((s>-999)&~m,np.maximum(Hn,s+.25),Hn)
+    dep=np.minimum(-down(np.minimum(V,0)),8); Hn=np.where(W>-999,W-np.maximum(dep,.4),Hn)
+    # ---- forest
+    lum=rgb.mean(2); tree=(wc==10)&(ndvi>.42); den_=tree*np.clip((.115-lum)/.055,.3,1); wood=down(den_); wood=np.clip((wood-.06)*1.12,0,1); dry=down((V>.9)); wood*=np.clip(dry*1.3-.3,0,1)
+    fm=rgb[tree].mean(0); say('forest colour',fm,'rock',rgb[wc==60].mean(0),'grass',rgb[wc==30].mean(0),'wood share',(wood>.4).mean())
+    lush=down(np.where(V<.3,0,np.clip((ndvi-.25)/.60,0,1)).astype('f4')); moist=(nir-sw)/(nir+sw+1e-4); damp=down(np.clip((moist+.10)/.55,0,1).astype('f4')); print('lush',np.percentile(lush,[10,50,90]).round(2),'damp',np.percentile(damp,[10,50,90]).round(2))          # near infrared: how strongly plants grow; short-wave infrared: how much water is in them
+    np.savez('built.npz',lush=lush,damp=damp,H=Hn,W=W,V=V,wood=wood,ice=down(ice&(V>.5)),tree=tree)
+def pack():
+    z=np.load('built.npz'); q=np.load('img.npz'); H,W,V=z['H'],z['W'],z['V']; r=q['rgb'].astype('f4')/255; wc=q['wc']
+    R,G,B=r.transpose(2,0,1); wet=V<.3; t=np.clip((B/np.maximum(R,.02)-1.06)/.35,0,1)*((wc==60)|(wc==70)|(wc==100))*~wet; l=r.mean(2)*(1+.75*t); r=np.where(t[...,None]>0,r*(1-t[...,None])+l[...,None]*np.array([.97,1.,1.03])*t[...,None],r)
+    im=Image.fromarray((np.sqrt(np.clip(r,0,1))*255).astype('u1')); b=io.BytesIO(); im.save(b,'JPEG',quality=84,subsampling=2,optimize=True); jpg=b.getvalue()
+    def delta(a):                                     # what is left after a guess from three neighbours: small numbers pack well
+        a=a.astype('i4'); d=a.copy(); d[1:]-=a[:-1]; d[:,1:]-=a[:,:-1]; d[1:,1:]+=a[:-1,:-1]; return d.astype('<i2')
+    def z_(a): return base64.b64encode(zlib.compress(a,9)).decode()
+    def planes(d): b=d.view('u1').reshape(-1,2); return b[:,0].tobytes()+b[:,1].tobytes()
+    h=np.round((H-700)*4); w=np.where(W>-999,np.round((W-700)*4),-9999); v=np.clip(np.round(128+16*V),0,255).astype('u1')
+    P=dict(h=z_(planes(delta(h))),w=z_(planes(delta(w))),v=z_(v.tobytes()),wood=z_((z['wood']*255).astype('u1').tobytes()),ice=z_((z['ice']*255).astype('u1').tobytes()),lush=z_((np.round(z['lush']*31)*8).astype('u1').tobytes()),damp=z_((np.round(z['damp']*31)*8).astype('u1').tobytes()),photo='data:image/jpeg;base64,'+base64.b64encode(jpg).decode())
+    print({k:round(len(s)/1e6,2) for k,s in P.items()})
+    open(OUT,'w').write("/* A real place: 20 x 20 miles around 51.623674 N, 124.970856 W in British Columbia. Made by make_bc.py. See there for the sources and their licences. */\nwindow.X1BC = {"+',\n'.join(f"{k}: '{s}'" for k,s in P.items())+"};\nif (typeof module !== 'undefined') module.exports = window.X1BC;\n")
+if not os.path.exists('wc.npz'): fetch('wc')
+for d,s,b,k in (('20210811','S2B','TCI,B08,B11,SCL',1),('20190807','S2A','TCI,B08',1),('20220809','S2B','TCI,B08',0),('20220910','S2A','TCI,B08',0)):
+    if not os.path.exists(f's2_{d}.npz'): fetch(f'{d}/{s}/{b}/{k}')
+heights(); resample(); build(); pack()
