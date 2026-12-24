@@ -17,6 +17,8 @@ The changes to B3:
 
 The full weight rises from 930 to 940 kg.
 
+**Newer:** 970 kg, and 1,030 kg for long trips, since the [steel frame is calculated](steel-frame.md).
+
 **Correction, 23 December 2026:** the wing spars and front strut as drawn are too weak for this weight and must change. See [stronger B3](stronger-b3.md).
 
 | Each at its own full weight | Bearhawk Patrol | B3 | B3 Plus |

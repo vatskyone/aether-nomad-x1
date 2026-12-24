@@ -18,7 +18,7 @@ def quotes(t):
         yield f"| {v:.1f} m/s | {a['peak']:.1f} times{', hits the end' if a['bottoms'] else ''} | {b['peak']:.1f} times{', hits the end' if b['bottoms'] else ''} |"
     yield f"about {s['wood_alone_g']:.1f} G"
     yield f"about {s['drawn_breaks_g']:.1f} G"
-    yield f"{t['long_g']:.1f} G at 1,000 kg"
+    yield f"{t['long_g']:.1f} G at 1,030 kg"
     yield f"from about {t['gust']['now']:.0f} to {t['gust']['new']:.0f} kt"
     yield f"below about {t['gust']['new_strong']:.0f} kt"
     yield f"from about {t['side']['now']:.0f} to {t['side']['new']:.0f} kt"
@@ -33,7 +33,7 @@ def quotes(t):
     for name, a, b in tough.more_range():
         yield f"| {name} | {a:.0f} nm | {b:.0f} nm |"
     yield f"{100 * t['cases'][0]['all_musts']:.0f} of 100 cases for B3"
-    yield f"{100 * t['cases'][2]['all_musts']:.0f} of 100 at 1,000 kg"
+    yield f"{100 * t['cases'][2]['all_musts']:.0f} of 100 at 1,030 kg"
     for item, kg in t["steps"]:
         yield f"| {item} | {kg:+.1f} kg |"
 

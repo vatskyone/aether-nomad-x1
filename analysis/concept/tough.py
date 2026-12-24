@@ -118,7 +118,10 @@ STRIPS = {"wood": (0.021, 0.021), "aluminium": (0.0043, 0.0041), "carbon": (0.00
 STRIP_L = 4.2                                           # m of each spar half that gets strips, from the body outwards
 GEAR_NOW = dict(up=0.18, down=0.0, spring=35e3, preload=940 / 2 * G, damp=3e3, blow=8e3, stop_len=0.05, stop_k=60e3)
 GEAR_NEW = dict(up=0.18, down=0.11, spring=25e3, preload=940 / 2 * G - 25e3 * 0.11, damp=5e3, blow=12e3, stop_len=0.07, stop_k=150e3)
-LONG_MASS = 1000.0                                      # kg, take-off only, for B3 Plus with full wing tanks
+STRONG_MASS = 940.0                                     # kg, the mass all strength numbers are made for, together with LIMIT_G
+FULL = 970.0                                            # kg, full weight of B3 since the frame was calculated (D-85): the same forces, so the limit is FULL_G
+FULL_G = LIMIT_G * STRONG_MASS / FULL
+LONG_MASS = 1030.0                                      # kg, take-off only, for B3 Plus with full wing tanks
 
 
 def spars() -> dict:
@@ -195,13 +198,16 @@ LIGHTER = [("Wing beams with bought carbon rods at the edges and a birch plywood
            ("Teardrop tails of light foam behind the wing struts", 2.8)]
 STRUT_DRAG = 0.019         # m2 on top of the 0.040 in sizing.py: 12 m of 50 and 44 mm tube and the helper struts, all with tails; own estimate, see light.py
 LIGHTER_AT = [(-12.3, 2.35, 2.24), (-3.5, 2.15, 1.5), (-1.6, 2.35, 1.5), (2.8, 2.25, 1.5)]
+FRAME_WELDED = 82.6        # kg, result of frame.py with weld metal and plates. Already in the lists, with growth: 47 kg planned, about 4 kg of the stronger corners above, and 2.3 kg of the belt bar, seat bars and frame seams in DRAWN
+FRAME = [("Steel frame with calculated tube sizes instead of a first guess", round(FRAME_WELDED / b2.GROWTH - 47 - 4 - 2.3, 1))]
+FRAME_AT = [(FRAME[0][1], 2.94, 1.31)]
 LEAN = 0.95            # fuel burned with injection and lean running, against without: own cautious estimate
 TANKS = plus.STEPS[1][1]
-CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER)
+CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME)
 PLUS_EMPTY = plus.EMPTY + b2.GROWTH * CHANGE
 BASE_EMPTY = PLUS_EMPTY - b2.GROWTH * TANKS
 ENGINE = replace(plus.ENGINE, bsfc=LEAN * plus.ENGINE.bsfc)
-BASE = replace(plus.AIRCRAFT, name="Portage B3, stronger", engine=ENGINE, f0=plus.AIRCRAFT.f0 + STRUT_DRAG)
+BASE = replace(plus.AIRCRAFT, name="Portage B3, stronger", mtow=FULL, engine=ENGINE, f0=plus.AIRCRAFT.f0 + STRUT_DRAG)
 PLUS = replace(BASE, name="Portage B3 Plus, long range", mtow=LONG_MASS)
 CREWS = plus.LOADS
 
@@ -218,22 +224,22 @@ def head_wind(ac, empty, tank, load, wind=15.0, kt=90.0) -> float:
 
 def study(pool) -> dict:
     kw = dict(payload=b2.REQ.payload, targets=b2.TARGETS, high=True, n=800)
-    cases = [("B3, stronger", BASE, BASE_EMPTY, b2.TANK_L), ("B3 Plus, long range, at 940 kg", replace(PLUS, mtow=940.0), PLUS_EMPTY, plus.TANK_L), ("B3 Plus, long range, at 1,000 kg", PLUS, PLUS_EMPTY, plus.TANK_L)]
-    jobs = [pool.submit(spread, aircraft=a, empty=e, mtow=a.mtow, tank_l=t, **kw) for _, a, e, t in cases]
+    cases = [("B3, stronger", BASE, BASE_EMPTY, b2.TANK_L), ("B3 Plus, long range, at 970 kg", replace(PLUS, mtow=FULL), PLUS_EMPTY, plus.TANK_L), ("B3 Plus, long range, at 1,030 kg", PLUS, PLUS_EMPTY, plus.TANK_L)]
+    jobs = [pool.submit(spread, aircraft=a, empty=e, mtow=a.mtow, tank_l=t, **(kw if i else kw | dict(n=4000))) for i, (_, a, e, t) in enumerate(cases)]          # more draws for the base model, whose goal is 95 of 100
     sinks = (3.2, 4.0, 4.5, 5.0)
     balance = {}
     for name, (crew, bags, fuel) in {"two people, full bags, full tanks": (140, 40, TANK_KG), "tall pilot alone, full tanks": (90, 0, TANK_KG), "light pilot alone, full tanks": (50, 0, TANK_KG), "light pilot alone, little fuel": (50, 0, 12)}.items():
-        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT + LIGHTER_AT
+        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT + LIGHTER_AT + FRAME_AT
         items = b3.balance_items(b3.PROPELLER_KG["light"]) + [(b2.GROWTH * s[1], s[2], s[3]) for s in plus.STEPS] + extra + b3.load_items(crew, bags, fuel)
         balance[name] = b3.centre(items) | dict(mass=sum(i[0] for i in items))
     over = dict(base=flight(BASE, BASE_EMPTY + 20, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY + 20, plus.TANK_L))
     return dict(spars=spars(), long_g=long_g(), strut=dict(now=strut(b2.STRUT_Y, 1.5, False), long_bare=strut(STRUT_Y, 0.4 * LIMIT_G, False), long_jury=strut(STRUT_Y, 0.4 * LIMIT_G, True)),
-                gear=dict(now=[drop(v, 940, **GEAR_NOW) for v in sinks], new=[drop(v, 940, **GEAR_NEW) for v in sinks], new_no_stop=[drop(v, 940, **{**GEAR_NEW, "stop_len": 0.0}) for v in sinks],
+                gear=dict(now=[drop(v, 940, **GEAR_NOW) for v in sinks], new=[drop(v, FULL, **GEAR_NEW) for v in sinks], new_no_stop=[drop(v, FULL, **{**GEAR_NEW, "stop_len": 0.0}) for v in sinks],
                           new_heavy=[drop(v, LONG_MASS, **GEAR_NEW) for v in sinks], damper_mm=1000 * G_BODY * (GEAR_NEW["up"] + GEAR_NEW["down"])),
                 gust=dict(full_110=gust(110, 15.24, 940), light_110=gust(110, 15.24, 690), strong_full_90=gust(90, 20.1, 940), now=rough_speed(15.24, 940, 3.8), new=rough_speed(15.24, 940, LIMIT_G), new_strong=rough_speed(20.1, 940, LIMIT_G)),
                 side=dict(now=side_wind(0.235, 24), new=side_wind(0.30, 28)), base=flight(BASE, BASE_EMPTY, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY, plus.TANK_L), over=over,
-                plus_940=flight(replace(PLUS, mtow=940.0), PLUS_EMPTY, plus.TANK_L), before=flight(plus.AIRCRAFT, plus.EMPTY, plus.TANK_L), wind=head_wind(PLUS, PLUS_EMPTY, plus.TANK_L, 180),
-                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
+                plus_970=flight(replace(PLUS, mtow=FULL), PLUS_EMPTY, plus.TANK_L), before=flight(plus.AIRCRAFT, plus.EMPTY, plus.TANK_L), wind=head_wind(PLUS, PLUS_EMPTY, plus.TANK_L, 180),
+                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
 
 
 def more_range() -> list:

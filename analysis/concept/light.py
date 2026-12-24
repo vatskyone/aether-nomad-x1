@@ -138,12 +138,12 @@ def slat_study() -> list:
     for name, ac, kg in (("No slats", t.BASE, 0.0), ("Fixed slats", slatted(t.BASE), SLAT_KG["fixed"]), ("Fixed slats and longer legs", slatted(t.BASE, tall=True), SLAT_KG["fixed"] + 4), ("Slats that slide out by themselves", slatted(t.BASE, "moving"), SLAT_KG["moving"])):
         empty = t.BASE_EMPTY + kg
         pair = empty + 140 + 0.72 * 60
-        rows.append(dict(name=name, kg=kg, stall=stall_speed(ac, ac.cl_ld) / KT, full=takeoff(ac)["run"] / 0.3048, pair=takeoff(ac, m=pair)["run"] / 0.3048, fast=speed_at_power(ac, 0.75 * ac.engine.p_mc, 2440, 0.95 * 940) / KT,
+        rows.append(dict(name=name, kg=kg, stall=stall_speed(ac, ac.cl_ld) / KT, full=takeoff(ac)["run"] / 0.3048, pair=takeoff(ac, m=pair)["run"] / 0.3048, fast=speed_at_power(ac, 0.75 * ac.engine.p_mc, 2440, 0.95 * t.FULL) / KT,
                          nm=t.plus.range_nm(ac, empty, b2.TANK_L, 180)[1]))
     return rows
 
 
-LOADS = (("Full weight, 940 kg", None), ("Two people, no bags, 60 L", 140 + 0.72 * 60), ("Tall pilot alone, 40 L", 90 + 0.72 * 40), ("Light pilot alone, 25 L", 50 + 0.72 * 25))
+LOADS = (("Full weight, 970 kg", None), ("Two people, no bags, 60 L", 140 + 0.72 * 60), ("Tall pilot alone, 40 L", 90 + 0.72 * 40), ("Light pilot alone, 25 L", 50 + 0.72 * 25))
 
 
 def short_runs() -> list:
@@ -152,7 +152,7 @@ def short_runs() -> list:
     turbo = lambda a: replace(a, engine=replace(a.engine, p_to=0.7457 * TURBO_HP))
     wing, s = slatted(t.BASE), SLAT_KG["fixed"]
     for name, load in LOADS:
-        m = lambda extra: 940.0 if load is None else t.BASE_EMPTY + load + extra
+        m = lambda extra: t.FULL if load is None else t.BASE_EMPTY + load + extra
         run = lambda a, kg, **k: takeoff(a, m=m(kg), **k)["run"] / 0.3048
         rows.append(dict(name=name, before=run(t.BASE, 0.0 if load is None else -t.b2.GROWTH * sum(k for _, k in t.LIGHTER)), now=run(t.BASE, 0), wind=run(t.BASE, 0, headwind=10 * KT), turbo=run(turbo(t.BASE), TURBO_KG), turbo_wind=run(turbo(t.BASE), TURBO_KG, headwind=10 * KT),
                          slats=run(wing, s), both=run(turbo(wing), s + TURBO_KG), best=run(turbo(wing), s + TURBO_KG, headwind=10 * KT, k_lof=1.0)))
@@ -160,4 +160,4 @@ def short_runs() -> list:
 
 
 def study() -> dict:
-    return dict(front=check("front"), rear=check("rear"), front_long=check("front", t.LONG_MASS, 4.1, t.TANK_KG), struts=struts(), strut_drag=strut_drag(), slats=slat_study(), runs=short_runs())
+    return dict(front=check("front"), rear=check("rear"), front_long=check("front", t.LONG_MASS, t.long_g(), t.TANK_KG), struts=struts(), strut_drag=strut_drag(), slats=slat_study(), runs=short_runs())

@@ -21,6 +21,12 @@ const STRIPS = [
   {name: 'South shoulder, 400 m, at 2,120 m', surface: 'gravel', x: -7697, z: -8339, hdg: 184, len: 400, wide: 20, h: 2124, slope: .086, col: [.50, .46, .40], near: 'mountains', wild: true},
   {name: 'Snowfield, 500 m, at 2,380 m', surface: 'snow', x: -11544, z: 1714, hdg: 56, len: 500, wide: 30, h: 2376, slope: .079, col: [.80, .83, .88], near: 'mountains', wild: true}];
 for (const s of STRIPS) { s.x += OX; s.z += OZ; s.h -= FLOOR; s.slope = s.slope || 0; s.app = s.app || 115; s.c = Math.cos(s.hdg * D); s.s = Math.sin(s.hdg * D); s.down = s.slope > .025; }
+/* straight stretches of open water for the version on floats, found by looking for the longest one on each lake. hdg: direction to land; back: take-off goes the other way, where the ground stays low */
+const WATERS = [
+  {name: 'Upper lake, 4 km of open water', surface: 'water', x: 5404, z: 2962, hdg: 40, len: 1600, wide: 80, h: 794, near: 'mountains', water: true, app: 115},
+  {name: 'Lower lake, 2 km of open water', surface: 'water', x: -4577, z: -2822, hdg: 220, len: 1200, wide: 80, h: 753.5, near: 'mountains', water: true, back: true, app: 130}];
+for (const s of WATERS) { s.x += OX; s.z += OZ; s.h -= FLOOR; s.slope = 0; s.c = Math.cos(s.hdg * D); s.s = Math.sin(s.hdg * D); s.down = false; }
+const PLACES = [...STRIPS, ...WATERS];
 const LAKES = [{name: 'Upper lake', x: 5684 + OX, z: 3058 + OZ}, {name: 'Lower lake', x: -4528 + OX, z: -2752 + OZ}];          // for the chart. The names are mine
 const local = (s, x, z) => { const dx = x - s.x, dz = z - s.z; return [dx * s.c + dz * s.s, -dx * s.s + dz * s.c]; }, world = (s, a, b) => [s.x + a * s.c - b * s.s, s.z + a * s.s + b * s.c];
 const inStrip = (s, x, z, grow = 0) => { const [a, b] = local(s, x, z); return Math.abs(a) < s.len / 2 + grow && Math.abs(b) < s.wide / 2 + grow; };
@@ -65,7 +71,8 @@ function craggy(x, z) { const p = (x - OX) / CELL + HALF, q = (z - OZ) / CELL + 
 function heightAt(x, z) { const h = read(G, x, z), [a, b] = slopeAt(x, z); if (a * a + b * b < .06) return h; const m = craggy(x, z); return m > 0 ? h + relief(x, z) * m : h; }
 function slopeAt(x, z) { const p = (x - OX) / CELL + HALF, q = (z - OZ) / CELL + HALF, i = Math.floor(p), j = Math.floor(q), a = at(G, i, j), b = at(G, i + 1, j), c = at(G, i, j + 1), d = at(G, i + 1, j + 1); return p - i + q - j < 1 ? [(b - a) / CELL, (c - a) / CELL] : [(d - c) / CELL, (d - b) / CELL]; }
 /* water: how high the ground lies above the water, in metres. Below 0 it is wet */
-const deepAt = (x, z) => { const i = Math.floor(((x - OX) / (2 * EDGE) + .5) * FINE), j = Math.floor(((z - OZ) / (2 * EDGE) + .5) * FINE); return i < 0 || j < 0 || i >= FINE || j >= FINE ? 9 : (now.deep[i * FINE + j] - 128) / 16; };
+const LEVEL = Float32Array.from({length: 256}, (_, b) => { const s = 96 - b; return b >= 96 ? (b - 128) / 16 : -2 - s / 16 - .00355 * s * s; });          // see coded() in make_bc.py
+const deepAt = (x, z) => { const i = Math.floor(((x - OX) / (2 * EDGE) + .5) * FINE), j = Math.floor(((z - OZ) / (2 * EDGE) + .5) * FINE); return i < 0 || j < 0 || i >= FINE || j >= FINE ? 9 : LEVEL[now.deep[i * FINE + j]]; };
 const waterAt = (x, z) => deepAt(x, z) < -.05;
 const surfaceAt = (x, z) => { for (const s of STRIPS) if (inStrip(s, x, z)) return s.surface; const i = Math.round((x - OX) / CELL + HALF), j = Math.round((z - OZ) / CELL + HALF), k = clamp(i, 0, N - 1) * N + clamp(j, 0, N - 1); return now.ice[k] > 128 ? 'snow' : deepAt(x, z) < 1.3 ? 'gravel' : wood[k] > .15 || G[k] < 900 ? 'long grass' : 'rough dirt track'; };
 /* ---- houses: x, z, turn, width, length, wall height, kind. Kinds: 0 wooden house, 2 barn, 3 hangar */
@@ -129,6 +136,6 @@ function lay(d) {
   for (const h of HOUSES) clear(h.x, h.z, h.l / 2 + 5, h.l / 2 + 5); for (const [x, z, a, b] of YARDS) clear(x + OX, z + OZ, a, b); for (const [x, z, a, b] of GROVES) clear(x + OX, z + OZ, a, b, full); for (const l of LANES) for (let i = 1; i < l.length; i++) { const [p, q] = [l[i - 1], l[i]], n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 4); for (let k = 0; k <= n; k++) clear(p[0] + (q[0] - p[0]) * k / n + OX, p[1] + (q[1] - p[1]) * k / n + OZ, 4, 4); }
   for (const l of LANES) for (let i = 1; i < l.length; i++) ROADS.push([[l[i - 1][0] + OX, l[i - 1][1] + OZ], [l[i][0] + OX, l[i][1] + OZ], l[0][0] > 0 ? 2.6 : 2.1]);
 }
-const api = {STRIPS, HOUSES, ROADS, LAKES, CELL, N, HALF, EDGE, OX, OZ, TILE, D, H, W, G, wood, heightAt, slopeAt, waterAt, surfaceAt, inStrip, local, world, noise, hash, trees, grow, hits, free, rock, ROCK, ROCKS, smooth, clamp, mix, now, unpack, lay, deepAt};
+const api = {STRIPS, WATERS, PLACES, HOUSES, ROADS, LAKES, CELL, N, HALF, EDGE, OX, OZ, TILE, D, H, W, G, wood, heightAt, slopeAt, waterAt, surfaceAt, inStrip, local, world, noise, hash, trees, grow, hits, free, rock, ROCK, ROCKS, smooth, clamp, mix, now, unpack, lay, deepAt};
 root.X1Land = api; if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

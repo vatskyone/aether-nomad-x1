@@ -276,6 +276,16 @@ def bend():          # rivers that look alive: near the valley floor everything 
     for p in (-1,0,1):
         for q in (-1,0,1): s=np.maximum(s,np.roll(np.where(lake,m,-9e3),(p,q),(0,1)))
     z['H']=np.where((s>-999)&~lake,np.maximum(z['H'],s+.25),z['H']); np.savez('built2.npz',**z)
+def depths(V,lake):          # lakes get deeper toward the middle: a shallow shelf along the shore, a steep side, a wide floor. Nobody measured it; wide lakes in valleys carved by ice are usually deep. Rivers keep their depth
+    n=3072; c=32768/n; lib=str(Path(tempfile.mkdtemp())/'flow.so'); subprocess.run(['gcc','-O3','-shared','-fPIC',str(HERE/'flow.c'),'-o',lib,'-lm'],check=True); C=ctypes.CDLL(lib); wet=np.ascontiguousarray(V<-.05).astype('u1'); d=np.empty((n,n),'f4'); C.inside(wet.ctypes.data_as(ctypes.c_void_p),n,d.ctypes.data_as(ctypes.c_void_p)); d*=c
+    k=16; m=n//k; wide=d.reshape(m,k,m,k).max((1,3))          # half the width of the lake around here, in metres
+    for a,b in ((0,1),(1,0),(0,-1),(-1,0))*4: wide=np.maximum(wide,.93*np.roll(wide,(a,b),(0,1)))
+    for a in (0,1): wide=(np.roll(wide,1,a)+wide+np.roll(wide,-1,a))/3
+    up=lambda a:np.asarray(Image.fromarray(a.astype('f4'),'F').resize((n,n),Image.BICUBIC)); rng=np.random.default_rng(5); noise=lambda w:up(rng.standard_normal((int(32768/w*2),)*2))
+    wide=np.maximum(up(wide),8); most=np.minimum(.17*wide**.9,39)*(1+.10*noise(420)+.05*noise(150)); shelf=np.clip(9+7*noise(260),3,30); s=np.clip((d-shelf)/np.maximum(.62*wide-shelf,14),0,1); bowl=np.minimum(d*.10,1.6)+most*np.sin(s*np.pi/2)**1.25
+    e=np.clip((np.clip(lake,0,1)-.25)/.5,0,1)*np.clip((-V-.5)/1.5,0,1); return np.where(wet>0,-np.clip(-V*(1-e)+np.maximum(bowl,.6)*e,.05,40),V)
+def coded(V):          # one byte: above the water and down to 2 m in steps of 6 cm, further down in steps that grow, to 40 m. depth() in terrain.js and shaders.js reads it back
+    d=np.maximum(-V-2,0); a=.00355; s=np.where(d>0,(-.0625+np.sqrt(.0625**2+4*a*d))/(2*a),0); return np.clip(np.round(np.where(V>-2,128+16*V,96-s)),0,255).astype('u1')
 def pack():
     z=np.load('built2.npz'); q=np.load('img.npz'); H,W,V=z['H'],z['W'],np.load('flow.npz')['V']; r=np.load('bent.npz')['rgb'].astype('f4')/255; wc=q['wc']
     R,G,B=r.transpose(2,0,1); wet=V<.3; t=np.clip((B/np.maximum(R,.02)-1.06)/.35,0,1)*((wc==60)|(wc==70)|(wc==100))*~wet; l=r.mean(2)*(1+.75*t); r=np.where(t[...,None]>0,r*(1-t[...,None])+l[...,None]*np.array([.97,1.,1.03])*t[...,None],r)
@@ -284,7 +294,7 @@ def pack():
         a=a.astype('i4'); d=a.copy(); d[1:]-=a[:-1]; d[:,1:]-=a[:,:-1]; d[1:,1:]+=a[:-1,:-1]; return d.astype('<i2')
     def z_(a): return base64.b64encode(zlib.compress(a,9)).decode()
     def planes(d): b=d.view('u1').reshape(-1,2); return b[:,0].tobytes()+b[:,1].tobytes()
-    h=np.round((H-700)*4); w=np.where(W>-999,np.round((W-700)*4),-9999); v=np.clip(np.round(128+16*V),0,255).astype('u1')
+    h=np.round((H-700)*4); w=np.where(W>-999,np.round((W-700)*4),-9999); deep=depths(V,np.load('flow.npz')['lake']); v=coded(deep); print('deepest water',deep.min(),'lakes, middle',np.median(deep[deep<-3])); np.save('deep.npy',deep)
     P=dict(h=z_(planes(delta(h))),w=z_(planes(delta(w))),v=z_(v.tobytes()),wood=z_((z['wood']*255).astype('u1').tobytes()),ice=z_((z['ice']*255).astype('u1').tobytes()),lush=z_((np.round(z['lush']*31)*8).astype('u1').tobytes()),damp=z_((np.round(z['damp']*31)*8).astype('u1').tobytes()),flow=z_(np.load('flow.npz')['flow'].transpose(2,0,1).tobytes()),photo='data:image/jpeg;base64,'+base64.b64encode(jpg).decode())
     print({k:round(len(s)/1e6,2) for k,s in P.items()})
     open(OUT,'w').write("/* A real place: 20 x 20 miles around 51.623674 N, 124.970856 W in British Columbia. Made by make_bc.py. See there for the sources and their licences. */\nwindow.X1BC = {"+',\n'.join(f"{k}: '{s}'" for k,s in P.items())+"};\nif (typeof module !== 'undefined') module.exports = window.X1BC;\n")
@@ -292,4 +302,5 @@ if not os.path.exists('wc.npz'): fetch('wc')
 for d,s,b,k in (('20210811','S2B','TCI,B08,B11,SCL',1),('20190807','S2A','TCI,B08',1),('20220809','S2B','TCI,B08',0),('20220910','S2A','TCI,B08',0)):
     if not os.path.exists(f's2_{d}.npz'): fetch(f'{d}/{s}/{b}/{k}')
 if 'flow' not in sys.argv: heights(); resample(); build()
-flow(); bend(); flow('built2.npz'); pack()          # with the word flow: only the water again
+if 'pack' not in sys.argv: flow(); bend(); flow('built2.npz')
+pack()          # with the word flow: only the water again, with the word pack: only the depth of the lakes and the file

@@ -8,7 +8,7 @@ A plan for a private, non-commercial, home-built bush plane: two seats, room to 
 
 ## Read in this order
 
-1. **[The plan](docs/PLAN.md)**: the aircraft, the costs, the phases, the next steps. Then **[version B3](docs/version-b3.md)**, the current design with its [interior](docs/interior.md) and [lighter wing parts](docs/lighter-b3.md), and the proposed **[B3 Plus](docs/version-b3-plus.md)**, compared with a Bearhawk Patrol. Newest: **[stronger B3 and long-range B3 Plus](docs/stronger-b3.md)**. B3 is the base model, B3 Plus the long-range one. First study of the floats: **[B3-S](docs/version-b3s.md)**.
+1. **[The plan](docs/PLAN.md)**: the aircraft, the costs, the phases, the next steps. Then **[version B3](docs/version-b3.md)**, the current design with its [interior](docs/interior.md) and [lighter wing parts](docs/lighter-b3.md), and the proposed **[B3 Plus](docs/version-b3-plus.md)**, compared with a Bearhawk Patrol. Newest: **[stronger B3 and long-range B3 Plus](docs/stronger-b3.md)**. B3 is the base model, B3 Plus the long-range one. The **[steel frame](docs/steel-frame.md)** is now calculated. B3 on floats: **[B3-S](docs/version-b3s.md)**.
 2. **[Your ideas, tested one by one](docs/founder-ideas.md)** (on the earlier amphibian): big wheels and suspension, side skis, sealed hull, engine, propeller, boosters, batteries.
 3. **[Building X1 for less](docs/cheaper-build.md)** (on the earlier amphibian): engines, materials, prices.
 4. **[Phase 1 guide](docs/guides/phase-1.md)**: the cabin mock-up, test pieces and models, step by step.
@@ -26,7 +26,7 @@ Install the two packages it uses:
 pip install numpy pytest
 ```
 
-Recalculate every number and chart (about a minute and a half):
+Recalculate every number and chart (about five minutes):
 
 ```bash
 cd analysis && python3 run_all.py
@@ -51,7 +51,7 @@ If a number changes, the tests name the sentences in the plan that are out of da
 
 ## The flight simulator
 
-Open `simulator/index.html` in a browser. Take off, fly and land on 12 strips, by day or night, in the weather you choose. The land is a real place of 20 by 20 miles in the Coast Mountains of British Columbia: heights, lakes, rivers, forest, farms and colours come from satellites (Copernicus DEM GLO-30, Copernicus Sentinel-2, ESA WorldCover 2021). The strips are invented. The ground and sky photos and the scanned plants come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Not for flight training.
+Open `simulator/index.html` in a browser. Take off, fly and land on 12 strips, or on two lakes with the float version B3-S, by day or night, in the weather you choose. The land is a real place of 20 by 20 miles in the Coast Mountains of British Columbia: heights, lakes, rivers, forest, farms and colours come from satellites (Copernicus DEM GLO-30, Copernicus Sentinel-2, ESA WorldCover 2021). The strips are invented. The ground and sky photos and the scanned plants come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Its tests are `node simulator/test.js` and `node simulator/test-water.js`. Not for flight training.
 
 ## How to work on it
 

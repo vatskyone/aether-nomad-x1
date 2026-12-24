@@ -23,7 +23,7 @@ def test_page_quotes_weights_runs_and_landing():
 
 def test_page_quotes_balance():
     text, s = PAGE.read_text(), b3s.stability()
-    name = "two people, full bags, fuel to 940 kg"
+    name = "two people, full bags, fuel to 970 kg"
     assert f"falls to {s['margins'][name]:.1f} %" in text and f"it is {s['margins'][name + ', 20 kg of it in the floats']:.1f} %" in text
     assert f"({s['fin']:.2f} m²)" in text
 

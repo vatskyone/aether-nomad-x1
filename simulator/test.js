@@ -42,12 +42,12 @@ async function mountains() {
     // lands uphill from the approach start
     p = new Plane(v, {...load, ...land, elevation: high}); c = p.c; const x0 = s.x - s.c * (s.len / 2 + 1500), z0 = s.z - s.s * (s.len / 2 + 1500), base = s.h - s.slope * s.len / 2; p.place(x0, z0, h, Math.max(40, base + s.app - L.heightAt(x0, z0)), 28); c.flap = 40; p.flap = 40; c.throttle = .32; const sl = Math.sqrt(2 * p.mass * G / (density(s.h + high, 0) * v.s * v.clLd));
     for (let t = 0; t < 160 && !p.crash && !(p.touch && p.touch.done); t += dt) { const [a, b] = L.local(s, p.x[0], p.x[2]), togo = -s.len / 2 + 45 - a, V = Math.hypot(p.v[0], p.v[2]), up = Math.atan(s.slope), aim = p.x[1] - (base + 1.3); const want = Math.max(-1, Math.min(1, -.010 * b - .06 * (p.v[0] * -s.s + p.v[2] * s.c) )); c.roll = p.onGround ? 0 : Math.max(-.6, Math.min(.6, want)); c.rudder = p.onGround ? Math.max(-1, Math.min(1, -.05 * b - 1.5 * turn(p.hdg - h))) : 0;
-      if (!p.onGround) { const flare = p.agl < (s.tight ? 13 : 7) + 90 * s.slope, sink = flare ? V * s.slope - (.35 + .11 * p.agl) : -V * Math.max(-.02, aim - 3) / Math.max(60, togo), va = (flare && s.slope > .03 ? 1.12 + 1.2 * s.slope : 1.35 + 1.1 * s.slope) * sl; c.throttle = Math.max(0, Math.min(1, (flare ? (s.slope > .03 ? .08 + 2.4 * s.slope : 0) : .22) + .15 * (va - p.V) * (flare ? .5 : 1))); if (flare && p.agl < (s.slope > .03 ? .9 : 1.5)) c.throttle = 0; c.stick = Math.max(-1, Math.min(1, 10 * (sink - p.v[1]) / p.V)); }
+      if (!p.onGround) { const flare = p.agl < (s.tight ? 13 : 7) + 90 * s.slope, sink = flare ? V * s.slope - (.35 + .11 * p.agl) : -V * Math.max(-.02, aim - 3) / Math.max(60, togo), va = (flare && s.slope > .03 ? 1.12 + 1.2 * s.slope : 1.35 + 1.1 * s.slope) * sl; c.throttle = Math.max(0, Math.min(1, (flare ? (s.slope > .03 ? .08 + 2.4 * s.slope : 0) : .22) + .15 * (va - p.V) * (flare ? .5 : 1))); if (flare && p.agl < (s.slope > .03 ? .9 : 1.5)) c.throttle = 0; c.stick = Math.max(-1, Math.min(1, 10 * (sink - p.v[1]) / p.V - 1.6 * p.w[2])); }
       else { c.throttle = 0; c.stick = p.V > 19 ? .15 : 1; c.brake = p.V > 19 ? 0 : .9; } p.step(dt); }
     const e = L.local(s, p.x[0], p.x[2]); say(p.touch && p.touch.done && Math.abs(e[0]) < s.len / 2 + 5 && Math.abs(e[1]) < s.wide / 2 + 3, '   landing: touched at', p.touch ? p.touch.sink.toFixed(1) : '-', 'm/s, stopped after', p.touch && p.touch.run ? p.touch.run.toFixed(0) : '-', 'm,', (s.len / 2 - e[0]).toFixed(0), 'm of strip left', p.crash || '');
   }
 }
-if (!process.argv[2] || process.argv[2] === 'land') mountains();
+if (!process.argv[2] || process.argv[2] === 'land') mountains().then(() => { if (bad) process.exitCode = 1; });
 for (const v of versions) {
   const r = refs[v.name];
   if (process.argv[2] && process.argv[2] !== v.name) continue;

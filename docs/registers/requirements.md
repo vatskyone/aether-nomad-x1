@@ -31,7 +31,7 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-18 | Fuel at 90 kt, no more than | 15 L/100 km | 13 L/100 km | 14.4 L/100 km |
 | L-19 | Useful load, at least | 235 kg | 260 kg | 266 kg |
 | L-20 | Range with L-01 and 45 minutes of reserve, at least | 300 nm | 400 nm | 359 nm |
-| L-21 | Structure sized for | 940 kg | | used in the weight estimate |
+| L-21 | Structure sized for | 940 kg at 4.4 G, the same forces as 970 kg at 4.3 G | | used in the weight estimate |
 
 ## Toughness and safety
 

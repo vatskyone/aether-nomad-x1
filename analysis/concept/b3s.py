@@ -14,7 +14,7 @@ import numpy as np
 from . import b3, b3plus as plus, land as b2, tough as t
 from .core import G, KT, climb_rate, drag, isa_density, speed_at_power, stall_speed, thrust
 
-M = 940.0                                    # full weight on floats: the wing and frame are planned for it
+M = 970.0                                    # full weight on floats, the same as on wheels: see FULL in tough.py
 WATER = 1000.0                               # kg/m3, lake
 # ---------------------------------------------------------------- the tested float, all lengths in beams b (over the spray strips)
 FORE, AFT, DEPTH, STEP, RISE, TAIL_UP = 4.18, 3.37, 0.9156, 0.068, 25.0, 7.0
@@ -182,7 +182,7 @@ def drawn_gear() -> float:
 OFF = dict(wheels=(drawn_gear(), 1.62, 0.45), steps=(b2.GROWTH * 2.8, 2.36, 0.65))
 # kg, x, z. Two floats of foam and glass, 900 L each. A bought composite pair of 1,010 L each weighs 120 kg with all fittings
 ON = {"two floats with bows, lids and pump caps": (73.2, STEP_X - 0.35, 0.0), "legs, cross tubes, wires, deck fittings": (36.5, 2.1, 0.45), "water rudders and cables": (5.4, 3.9, 0.1),
-      "attachment parts": (1.4, 3.15, 0.72), "small fin under the tail": (1.4, 6.35, 1.2), "stronger frame at the rear points": (5.0, 3.2, 0.78)}
+      "attachment parts": (1.4, 3.15, 0.72), "small fin under the tail": (1.4, 6.35, 1.2)}
 FLOAT_SET = sum(v[0] for v in ON.values())
 EMPTY = t.BASE_EMPTY - sum(v[0] for v in OFF.values()) + FLOAT_SET
 
@@ -194,7 +194,7 @@ def balance() -> dict:
     floats = wheels + [(-k, x, z) for k, x, z in OFF.values()] + list(ON.values())
     out = dict(empty_wheels=point(wheels), empty_floats=point(floats), loads={})
     full = b2.TANK_L * t.ENGINE.fuel_density
-    for name, (crew, bags, fuel) in {"two people, full bags, fuel to 940 kg": (140, 40, None), "two people, no bags, full tanks": (140, 0, full), "tall pilot alone, little fuel": (90, 0, 12),
+    for name, (crew, bags, fuel) in {"two people, full bags, fuel to 970 kg": (140, 40, None), "two people, no bags, full tanks": (140, 0, full), "tall pilot alone, little fuel": (90, 0, 12),
                                      "light pilot alone, little fuel": (50, 0, 12), "light pilot alone, full tanks": (50, 0, full), "two people, full bags, little fuel": (140, 40, 12)}.items():
         fuel = min(full, M - EMPTY - crew - bags) if fuel is None else fuel
         p = point(floats + b3.load_items(crew, bags, fuel))
@@ -325,7 +325,7 @@ def step_factor(m=M) -> float:
 # where the frame of the floats meets the body: four points, two in front and two behind the doors
 FRONT, REAR = (1.150, 0.420, 0.720), (3.150, 0.330, 0.720)
 FEET = (0.70, 1.85, 3.35)                    # x of the three feet on each float
-BODY_SHARE = 1 - 107 / 940                   # the floats carry their own weight, so the body fittings get this share of the push
+BODY_SHARE = 1 - 107 / M                     # the floats carry their own weight, so the body fittings get this share of the push
 ALU = dict(e=69e9, g=26e9, rho=2700.0, strong=240e6)      # 6061-T6 tube, yield
 LEGS_Z, TIE_Z = dict(F=0.613, R=0.664), dict(F=0.612, R=0.663)      # heights at which the legs and the cross tubes meet
 PLATES = dict(a=9.6e-4, i=2.9e-7, j=4e-7, d=0.060, kg=7.5)          # steel joint pieces; stiffness counted as aluminum, so a third of the real one
@@ -430,7 +430,8 @@ def frame(tubes=TUBES) -> dict:
                 used = max(stress, 1.5 * max(0.0, -axial) / euler + 1.5 * bend * sec["d"] / 2 / sec["i"] / ALU["strong"])
             if used > worst.get(kind, (0,))[0]:
                 worst[kind] = (used, name, axial / 1000, bend)
-        out["cases"][name] = dict(front_kn=fit["F"], rear_kn=fit["R"], up=up)
+        push_kn = {q + "lr"[s > 0]: [float(-v) * BODY_SHARE / 1000 for v in reach[6 * index[(q, s)]:6 * index[(q, s)] + 3]] for q in "FR" for s in (-1, 1)}
+        out["cases"][name] = dict(front_kn=fit["F"], rear_kn=fit["R"], up=up, push_kn=push_kn)     # push_kn: aft, right, up on the body
     out["worst"] = {k: dict(used=v[0], case=v[1], axial_kn=v[2], bend_nm=v[3]) for k, v in worst.items()}
     out["kg"] = sum(sec["kg"] * l for kind, _, _, sec, _, _, l, _ in store if kind != "float")
     pin = math.pi / 4 * 0.016**2 * 2 * 0.6 * 860e6 / 1000                                # 16 mm bolt, held on both sides

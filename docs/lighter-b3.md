@@ -4,9 +4,9 @@ Portage, 23 December 2026. Every number is our own *estimate* from hand formulas
 
 ## The result
 
-**B3 now weighs 636 kg empty instead of 652, and meets all limits in 97 % of 800 random cases.** The aim was 95, and it was 86 before. A longer run of 3,000 cases gives 96 as well. The limits cover performance and useful load. They say nothing about strength, handling or cost.
+**These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md) it is now 662 kg empty, at 970 kg full weight, and meets all limits in 95 % of 4,000 random cases.** The aim was 95, so there is nothing to spare. The limits cover performance and useful load. They say nothing about strength, handling or cost.
 
-B3 Plus uses the same parts and weighs 647 kg. With two people and 40 kg of bags it now flies about 1,004 nm, just over the aim of 1,000. There is no room in that: 20 kg too heavy means about 876 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 90 % of cases at 940 kg and 78 % at 1,000 kg.
+B3 Plus uses the same parts and weighs 672 kg. With two people and 40 kg of bags it now flies about 1,022 nm, just over the aim of 1,000. There is no room in that: 20 kg too heavy means about 896 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 89 % of cases at 970 kg and 32 % at 1,030 kg.
 
 | Change, for both models | Weight |
 |---|---|
@@ -50,12 +50,12 @@ A slat is a small extra wing along the front edge. It lets the wing fly slower w
 
 | | Weight | Stall, full weight | Take-off, full | Two people, no bags | Fast cruise | Range, full bags |
 |---|---|---|---|---|---|---|
-| No slats | +0 kg | 36.7 kt | 412 ft | 311 ft | 112 kt | 525 nm |
-| Fixed slats | +10 kg | 34.9 kt | 381 ft | 295 ft | 105 kt | 458 nm |
-| Fixed slats and longer legs | +14 kg | 34.9 kt | 352 ft | 274 ft | 105 kt | 457 nm |
-| Slats that slide out by themselves | +15 kg | 34.9 kt | 378 ft | 294 ft | 111 kt | 511 nm |
+| No slats | +0 kg | 37.3 kt | 442 ft | 331 ft | 112 kt | 519 nm |
+| Fixed slats | +10 kg | 35.5 kt | 407 ft | 310 ft | 105 kt | 453 nm |
+| Fixed slats and longer legs | +14 kg | 35.5 kt | 374 ft | 293 ft | 105 kt | 453 nm |
+| Slats that slide out by themselves | +15 kg | 35.5 kt | 404 ft | 313 ft | 111 kt | 505 nm |
 
-**Recommendation: no slats.** They shorten the run by 17 to 34 ft and slow the stall by about 2 kt. In return fixed slats cost about 8 kt and 67 nm, and only 72 of 100 cases would meet all limits. Slats that slide out by themselves cost less speed, but their weight brings the 100 cases down to 85, and they can stick, freeze or open on one side only. Owners see the same: [removing fixed slats from a CH 750](https://zenith.aero/forum/topics/half-slats) gave several knots.
+**Recommendation: no slats.** They shorten the run by 18 to 36 ft and slow the stall by about 2 kt. In return fixed slats cost about 8 kt and 66 nm, and only 72 of 100 cases would meet all limits. Slats that slide out by themselves cost less speed, but their weight brings the 100 cases down to 85 (both counted before the heavier steel frame, so now it is fewer), and they can stick, freeze or open on one side only. Owners see the same: [removing fixed slats from a CH 750](https://zenith.aero/forum/topics/half-slats) gave several knots.
 
 The small vortex fins already planned on the wing do part of the same job for almost no weight. If a gentler stall is wanted after the first flights, fixed slots only in front of the ailerons are the next thing to study.
 
@@ -67,16 +67,16 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 
 | Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
 |---|---|---|---|---|---|
-| Full weight, 940 kg | 412 | 359 | 266 | 381 | 164 |
-| Two people, no bags, 60 L | 311 | 293 | 194 | 295 | 134 |
-| Tall pilot alone, 40 L | 265 | 250 | 161 | 249 | 113 |
-| Light pilot alone, 25 L | 230 | 221 | 138 | 219 | 98 |
+| Full weight, 970 kg | 442 | 383 | 285 | 407 | 174 |
+| Two people, no bags, 60 L | 331 | 310 | 208 | 310 | 142 |
+| Tall pilot alone, 40 L | 281 | 267 | 175 | 268 | 121 |
+| Light pilot alone, 25 L | 246 | 234 | 151 | 234 | 106 |
 
 ## Where else weight can go
 
 | Idea | Could save | Advice |
 |---|---|---|
-| Steel frame, sizes set by an engineer | 3 to 6 kg | Yes, in the engineer's round. It can also go the other way |
+| Steel frame | none | Done: the calculation made it about 25 kg heavier. See [the steel frame](steel-frame.md) |
 | Wheel arms, after the drop test | 2 to 4 kg | Only after the test |
 | Ribs with foam cores | 2 to 3 kg | Later, with test pieces. Plywood ribs are easier to repair |
 | Smaller screen, fewer round dials | 1 to 2 kg | Your choice. Less backup if the screen fails |

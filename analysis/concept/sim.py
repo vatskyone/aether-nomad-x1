@@ -5,11 +5,19 @@ import json
 from dataclasses import replace
 from pathlib import Path
 
-from . import b3, b3plus, b3x, land as b2, tough as t
+from . import b3, b3plus, b3s, b3x, land as b2, tough as t
 
 FILE = Path(__file__).parents[2] / "simulator" / "versions.js"
 OLD = dict(limitG=3.8, minG=1.5, sink=3.2, rudder=24.0, rudderPart=0.235, blades=3)
-NEW = dict(limitG=t.LIMIT_G, minG=0.4 * t.LIMIT_G, sink=4.5, rudder=28.0, rudderPart=0.30, blades=2)
+FULL_G = round(t.LIMIT_G * 940 / t.FULL, 2)                                    # the wing is sized for LIMIT_G at 940 kg
+NEW = dict(limitG=FULL_G, minG=0.4 * FULL_G, sink=4.4, rudder=28.0, rudderPart=0.30, blades=2)
+
+
+def floats() -> dict:
+    """The two floats of B3-S. stepAt: keel at the step, seen from the centre of mass, forward and up."""
+    h = b3s.heights()
+    return dict(beam=b3s.BEAM, fore=b3s.FORE, aft=b3s.AFT, depth=b3s.DEPTH, step=b3s.STEP, rise=b3s.RISE, tailUp=b3s.TAIL_UP, volume=b3s.VOLUME, gap=b3s.GAP, set=b3s.SET, rest=b3s.rest(b3s.M)["trim"],
+                draft=b3s.rest(b3s.M)["water"], stepAt=[b3s.CG_X - b3s.STEP_X, -b3s.cg_height()], worse=b3s.WATER_FACTOR, planeX=list(b3s.PLANE_X), plane6=list(b3s.PLANE_6), plane8=list(b3s.PLANE_8))
 
 
 def fleet() -> dict:
@@ -17,12 +25,19 @@ def fleet() -> dict:
     lighter = b2.GROWTH * (b3.PROPELLER_KG["light"] - b3.PROPELLER_KG["simple"])
     long_g = round(t.long_g(), 2)
     rows = [("B2", b2.AIRCRAFT, b2.EMPTY, b2.S_V, b3.SIDE_B2, b2.TANK_L, OLD), ("B3", t.BASE, t.BASE_EMPTY, b3.S_V, b3.SIDE_B3, b2.TANK_L, NEW), ("B3, simple propeller", simple, t.BASE_EMPTY - lighter, b3.S_V, b3.SIDE_B3, b2.TANK_L, NEW),
-            ("B3 Plus", t.PLUS, t.PLUS_EMPTY, b3.S_V, b3.SIDE_B3, b3plus.TANK_L, NEW | dict(limitG=long_g, minG=0.4 * long_g)), ("B3-X", b3x.AIRCRAFT, b3x.EMPTY, b3.S_V, b3x.SIDE, b2.TANK_L, OLD)]
+            ("B3 Plus", t.PLUS, t.PLUS_EMPTY, b3.S_V, b3.SIDE_B3, b3plus.TANK_L, NEW | dict(limitG=long_g, minG=0.4 * long_g, sink=4.3)), ("B3-X", b3x.AIRCRAFT, b3x.EMPTY, b3.S_V, b3x.SIDE, b2.TANK_L, OLD)]
     versions, refs = [], {}
     for name, ac, empty, fin, side, tank, more in rows:
         kw = dict(tail=b3x.TAIL_WHEEL, wing_z=b3x.WING_Z) if name == "B3-X" else {}
         versions.append(b3.export(name, ac, empty, fin, side, **kw) | dict(tank=tank) | more)
         refs[name] = b3.reference(ac)
+    sea = b3s.aircraft()
+    row = b3.export("B3-S", sea, b3s.EMPTY, b3.S_V, b3.SIDE_B3) | dict(tank=b2.TANK_L) | NEW | dict(sink=2.5, tailDrag=0.0, floats=floats())
+    row["cg"] = [b3s.CG_X, 1.22]                                             # the floats bring the centre of mass down
+    row["cnBeta"] = b3s.stability()["yaw_wheels"]                   # the small fin under the tail brings back what the floats take
+    versions.append(row)
+    runs = {k: b3s.run(**v) for k, v in dict(calm={}, lake=dict(h=1500), hot=dict(h=1500, hot=20)).items()}
+    refs["B3-S"] = b3.reference(sea) | dict(water={k: v["run"] for k, v in runs.items()}, waterOver=runs["calm"]["over"], waterLanding=b3s.stop()["run"])
     return dict(versions=versions, refs=refs)
 
 

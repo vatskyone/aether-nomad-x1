@@ -2,7 +2,7 @@
 
 Version 5, 23 December 2026. **The current design is [version B3](version-b3.md)**: lighter, cleaner, a slim tail, two-part doors. With its automatic propeller it meets all limits in about 99 cases of 100, at a full weight of 930 kg, for about 14,000 dollars more than the costs in section 11. Sections 1 to 8 below still describe B2, which B3 starts from.
 
-**Newest step:** [lighter wing beams with carbon rods, aluminium struts and lighter doors](lighter-b3.md). B3 is now 636 kg empty at 940 kg full weight and meets all limits in about 97 cases of 100. Slats were studied and are not recommended.
+**Newest step:** [the steel frame is calculated](steel-frame.md). It was much too thin before. B3 is now 662 kg empty at 970 kg full weight and meets all limits in about 95 cases of 100. Before that came [lighter wing beams with carbon rods, aluminium struts and lighter doors](lighter-b3.md). Slats were studied and are not recommended.
 
 **The step before:** a full [interior, balloon tyres, foot steps, one central stick and an internet antenna](interior.md). They added 27 kg. The likely cost is now about 164,000 dollars with the lighter wing, or about 116,000 in a thrifty build. These replace the older figures on this page.
 
@@ -164,7 +164,7 @@ Float kits for this size exist, and one of them could also be home-made in foam 
 | Bought floats with small wheels | 710 kg | 230 kg | 215 to 295 m | about 30,000 |
 | Either one, with an automatic propeller | 11 kg more | 11 kg less | 155 to 195 m | about 10,000 more |
 
-- Weight on floats is limited to 940 kg, so the structure is planned for that from the start.
+- The structure is planned for the float loads from the start. Full weight on floats is now 970 kg, as on wheels.
 - Each float needs a volume of about 850 litres. That gives the [80 % reserve](http://www.pilotfriend.com/FARS/7/Sec.%2023.751.htm) and four watertight compartments of the old US rule for certified aircraft.
 - **High lakes need the automatic propeller.** At 1,500 m on a hot day, the simple one may not get off a normal lake at all.
 - Floats sit lower at the back and reach further forward, so they change the balance and the stability. They may need a small extra fin. A first calculation is in [version B3](version-b3.md).

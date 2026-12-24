@@ -3,6 +3,7 @@
    For exploring ideas only. It is not a training device and does not show how the real aircraft would handle. */
 (function (root) {
 'use strict';
+const {Floats} = root.X1Floats || require('./floats.js');
 const G = 9.80665, RHO0 = 1.225, KT = 0.514444, D = Math.PI / 180;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
 const MU = {'paved': .03, 'short grass': .05, 'long grass': .10, 'gravel': .06, 'rough dirt track': .06, 'firm sand': .08, 'soft wet ground': .18, 'soft sand': .22, 'snow': .10};
@@ -43,10 +44,11 @@ function polar(a, al, deg, height) {
 const PANELS = [[-5 / 6, .115, -1.07], [-.5, .18, 0], [-1 / 6, .205, .6], [1 / 6, .205, .6], [.5, .18, 0], [5 / 6, .115, -1.07]];
 class Plane {
   constructor(version, o = {}) {
-    this.a = version; this.o = Object.assign({people: 140, bags: 40, fuel: 90, surfaceAt: () => 'short grass', heightAt: () => 0, slopeAt: () => [0, 0], hits: () => null, waterAt: () => false, elevation: 0, dT: 0,
+    this.a = version; this.o = Object.assign({people: 140, bags: 40, fuel: 90, surfaceAt: () => 'short grass', heightAt: () => 0, slopeAt: () => [0, 0], hits: () => null, waterAt: () => false, deepAt: () => 9, elevation: 0, dT: 0,
       wind: 0, windFrom: 0, gust: 0, wet: false, easy: true, seed: 5}, o);
-    this.fuel = this.o.fuel; this.c = {stick: 0, roll: 0, rudder: 0, throttle: 0, flap: 0, brake: 0, tailDown: true, trim: 0, hold: null};
-    this.flap = 0; this.tail = 1; this.tailPart = 1; this.rpm = 0; this.t = 0; this.gustV = [0, 0, 0, 0]; this.grip = [[0, 0], [0, 0], [0, 0]]; this.lee = [0, 1]; this.n = 0; this.rnd = this.o.seed; this.ev = []; this.wasAir = false; this.crash = null; this.assist = {theta: null, hdg: null, dir: null, i: 0};
+    this.fuel = this.o.fuel; this.c = {stick: 0, roll: 0, rudder: 0, throttle: 0, flap: 0, brake: 0, tailDown: true, trim: 0, hold: null, waterRudder: true};
+    this.floats = version.floats ? new Floats(version.floats) : null;
+    this.flap = 0; this.tail = this.tailPart = version.floats ? 0 : 1; this.c.tailDown = !version.floats; this.rpm = 0; this.t = 0; this.gustV = [0, 0, 0, 0]; this.grip = [[0, 0], [0, 0], [0, 0]]; this.lee = [0, 1]; this.n = 0; this.rnd = this.o.seed; this.ev = []; this.wasAir = false; this.crash = null; this.assist = {theta: null, hdg: null, dir: null, i: 0};
     Object.assign(this, {V: 0, agl: 0, al: 0, be: 0, stall: .22, cl: 0, thrustN: 0, gforce: 1, wind: [0, 0, 0], ias: 0, onGround: true, contact: 7, compress: [0, 0, 0], lph: 0, power: 0, surface: 'short grass', dt: 1 / 240, moved: {stick: 0, roll: 0, rudder: 0}, turns: 750, inlet: 12, load: 1, gMax: 1, gMin: 1, pull: 0, twist: 0});
     this.place(0, 0, 0);
   }
@@ -55,14 +57,18 @@ class Plane {
   geometry() {
     const a = this.a, X = x => a.cg[0] - x, Y = z => z - a.cg[1];
     const down = [X(a.tail[0]), Y(a.tail[1])], up = [X(6.72), Y(1.31)];          // folded: the skid is the lowest point
-    return {main: [X(a.mainX), Y(0), a.track / 2], tail: [mix(up[0], down[0], this.tail), mix(up[1], down[1], this.tail)], prop: [X(a.prop[0]), Y(a.prop[1])], tip: [X(2.4), Y(a.wing[1] + .15), a.b / 2]};
+    return {main: a.floats ? [a.floats.stepAt[0], a.floats.stepAt[1], a.floats.gap / 2] : [X(a.mainX), Y(0), a.track / 2], tail: [mix(up[0], down[0], this.tail), mix(up[1], down[1], this.tail)], prop: [X(a.prop[0]), Y(a.prop[1])], tip: [X(2.4), Y(a.wing[1] + .15), a.b / 2]};
   }
   place(x, z, hdg, height = 0, speed = 0) {              // hdg: radians, 0 = +x, positive to the right
     const g = this.geometry(), [gx, gz] = this.o.slopeAt(x, z), hill = height > 0 ? 0 : Math.atan(gx * Math.cos(hdg) + gz * Math.sin(hdg)), nose = height > 0 ? .03 : hill + Math.atan2(g.tail[1] - g.main[1], g.main[0] - g.tail[0]);
     this.x = [x, this.o.heightAt(x, z) + (height || (-(g.main[1] * Math.cos(nose - hill) + g.main[0] * Math.sin(nose - hill)) - .05) / Math.cos(hill)), z];
     this.v = [speed * Math.cos(hdg), 0, speed * Math.sin(hdg)]; this.w = [0, 0, 0];
     const cy = Math.cos(-hdg / 2), sy = Math.sin(-hdg / 2), cz = Math.cos(nose / 2), sz = Math.sin(nose / 2);
-    this.q = [cy * cz, sy * sz, sy * cz, cy * sz]; this.start = [x, z]; this.lift = null; this.over15 = null; this.touch = null; this.wasAir = height > 0; this.airT = height > 0 ? 9 : 0; this.matrix();
+    this.q = [cy * cz, sy * sz, sy * cz, cy * sz]; if (this.floats) this.settle(height, hdg); this.start = [x, z]; this.lift = null; this.over15 = null; this.touch = null; this.wasAir = height > 0; this.airT = height > 0 ? 9 : 0; this.matrix();
+  }
+  settle(height, hdg) {                                  // on the water: at the height and nose angle at which it floats
+    const f = this.a.floats, n = height > 0 ? .03 : (f.set + f.rest) * D; this.q = [Math.cos(-hdg / 2) * Math.cos(n / 2), Math.sin(-hdg / 2) * Math.sin(n / 2), Math.sin(-hdg / 2) * Math.cos(n / 2), Math.cos(-hdg / 2) * Math.sin(n / 2)];
+    if (!height) this.x[1] = this.o.heightAt(this.x[0], this.x[2]) - (f.stepAt[0] * Math.sin(n) + f.stepAt[1] * Math.cos(n)) - f.draft * Math.sqrt(this.mass / this.a.mtow);
   }
   matrix() {
     const [w, x, y, z] = this.q;                          // columns: forward, up, right
@@ -92,8 +98,9 @@ class Plane {
       let e = this.hdg - s.hdg; e = Math.atan2(Math.sin(e), Math.cos(e));
       if (Math.abs(rudder) <= .02) rudder = clamp(-4 * e + 2.2 * wy + this.pull, -1, 1); else rudder = clamp(rudder + this.pull, -1, 1);
       roll = clamp(roll - 3 * this.phi - .8 * this.w[0], -1, 1);
+      if (this.floats) { if (Math.abs(c.rudder) > .02) rudder *= 1 - .72 * clamp((this.V - 4.5) / 4, 0, 1); const nose = this.theta / D - this.a.floats.set, calm = -1.6 * this.w[2], free = Math.abs(c.stick) < .05 && this.V > 6; if (free) stick = c.trim + .22 * ((this.V < 21 ? 6.5 : 5.5) - nose); stick = Math.min(stick + calm, .30 * (10.5 - nose)); stick = Math.max(stick, .30 * (1.5 - nose)); }          // on the water it keeps the bows out and the tail dry, and stops rocking
     } else {
-      s.hdg = null; if (s.theta === null) s.theta = this.theta;
+      s.hdg = null; if (s.theta === null) s.theta = this.floats && this.airT < 1 ? Math.min(this.theta, 7 * D) : this.theta;
       if (c.hold !== null && Math.abs(c.stick) < .03) {      // hold height: gentle climb or descent back to it; stick moves set a new height
         const up = clamp(.12 * (c.hold - this.x[1]), -3, 3); stick = clamp(2.5 * (up - this.v[1]) / Math.max(20, this.V), -.4, .4);
       } else if (c.hold !== null) c.hold = this.x[1] + 2 * this.v[1];
@@ -147,7 +154,7 @@ class Plane {
     const turnsNow = Math.max(60, this.turns) / 60 * 2 * Math.PI, twistM = pw * 1000 / turnsNow; this.twist = clamp(twistM / Math.max(500, qb * a.s * a.b * .040) - .025, -.3, .3);
     const cmd = this.helped(al, be, P.stall, qb), wheelM = (a.blades === 2 ? 4.2 : 6.5) * turnsNow;
     this.moved = cmd;
-    M[2] += a.s * a.chord * (-.7 * qb * (al - 2.5 * D) + .30 * qt * cmd.stick) - 16 * qb * a.s * a.chord ** 2 * half * this.w[2];
+    M[2] += a.s * a.chord * (-.7 * qb * (al - 2.5 * D) + .30 * (qb + .5 * wash) * cmd.stick) - 16 * qb * a.s * a.chord ** 2 * half * this.w[2];
     M[0] += qb * a.s * a.b * (.040 * (cmd.roll + .025) - .06 * be) + rollM - twistM;
     M[1] -= qb * a.s * a.b * (a.cnBeta * be) + qt * a.s * a.b * foot * (cmd.rudder - this.pull + .045) - qb * a.s * a.b * .006 * cmd.roll + .11 * qb * a.s * a.b ** 2 * half * this.w[1] - yawM + wheelM * this.w[2]; M[2] += wheelM * this.w[1];
     // ground
@@ -155,7 +162,8 @@ class Plane {
     const [hx, hz] = o.slopeAt(this.x[0], this.x[2]), nose = this.theta - Math.atan(hx * Math.cos(this.hdg) + hz * Math.sin(this.hdg)), hold = o.easy ? clamp((nose - 2 * D) / (6 * D), 0, 1) : 1;      // easy handling: brakes ease off while the tail is high
     let load = 0, contact = 0; this.compress = [0, 0, 0]; const [sx, sz] = o.slopeAt(this.x[0], this.x[2]), vsink = -(this.v[1] - this.v[0] * sx - this.v[2] * sz) / Math.hypot(1, sx, sz);
     this.surface = o.surfaceAt(this.x[0], this.x[2]);
-    pts.forEach((p, i) => {
+    if (this.floats) { load = this.floats.push(this, F, M, dt, cmd); contact = load > 0 ? 7 : 0; this.surface = this.o.deepAt(this.x[0], this.x[2]) < 0 ? 'water' : this.surface; }
+    else pts.forEach((p, i) => {
       const r = this.toWorld(p), wx = this.x[0] + r[0], wz = this.x[2] + r[2], surf = o.surfaceAt(wx, wz), b = BUMP[surf];
       const h = o.heightAt(wx, wz) + b * (Math.sin(wx * 1.3 + i) * Math.sin(wz * 1.7) + .5 * Math.sin(wx * 3.1 + 2 * i)), [gx, gz] = o.slopeAt(wx, wz), up = 1 / Math.hypot(gx, 1, gz), N = [-gx * up, up, -gz * up], d = (h - (this.x[1] + r[1])) * up, s = this.grip[i];
       if (d <= 0) { s[0] = s[1] = 0; return; }
@@ -189,7 +197,7 @@ class Plane {
   watch(dt, sink, g) {
     const gs = Math.hypot(this.v[0], this.v[2]), dist = p => Math.hypot(this.x[0] - p[0], this.x[2] - p[1]);
     if (this.onGround) {
-      if (this.wasAir && this.airT > 1.2) { this.touch = {at: [this.x[0], this.x[2]], sink, kt: this.V / KT, surface: this.surface, done: false}; this.ev.push({type: 'touch', sink, surface: this.surface}); if (sink > this.a.sink + 1.5) this.crash = 'The legs broke: you came down at ' + sink.toFixed(1) + ' m/s.'; }
+      if (this.wasAir && this.airT > 1.2) { this.touch = {at: [this.x[0], this.x[2]], sink, kt: this.V / KT, surface: this.surface, done: false}; this.ev.push({type: 'touch', sink, surface: this.surface}); if (sink > this.a.sink + 1.5) this.crash = (this.floats ? 'The floats broke: you hit the water at ' : 'The legs broke: you came down at ') + sink.toFixed(1) + ' m/s.'; }
       this.airT = 0; this.wasAir = false;
       if (this.touch && !this.touch.done && gs < .8) { this.touch.done = true; this.touch.run = dist(this.touch.at); this.ev.push({type: 'stopped', ...this.touch}); this.start = [this.x[0], this.x[2]]; this.lift = null; this.over15 = null; }
       if (!this.touch && gs < .3 && this.c.throttle < .1) this.start = [this.x[0], this.x[2]];
@@ -200,10 +208,11 @@ class Plane {
     }
     if (this.onGround) { this.liftAt = dist(this.start); this.liftSurface = this.surface; }
     const low = b => { const r = this.toWorld(b); return this.x[1] + r[1] - this.o.heightAt(this.x[0] + r[0], this.x[2] + r[2]); };
-    if (low([g.prop[0], g.prop[1] - this.a.propD / 2, 0]) < 0) this.crash = 'The propeller hit the ground. Pull back gently when you brake.';
-    for (const s of [-1, 1]) if (low([g.tip[0], g.tip[1], s * g.tip[2]]) < 0) this.crash = 'A wing tip hit the ground.';
+    if (low([g.prop[0], g.prop[1] - this.a.propD / 2, 0]) < 0) this.crash = this.floats && this.surface === 'water' ? 'The propeller hit the water. Keep the nose a little higher.' : 'The propeller hit the ground. Pull back gently when you brake.';
+    for (const s of [-1, 1]) if (low([g.tip[0], g.tip[1], s * g.tip[2]]) < 0) this.crash = this.surface === 'water' ? 'A wing tip hit the water.' : 'A wing tip hit the ground.';
     if (low([0, -.6, 0]) < 0) this.crash = 'You hit the ground.';
-    if (this.agl < .1 && this.o.waterAt(this.x[0], this.x[2])) this.crash = 'You are in the water. This version has no floats yet.';
+    if (this.floats) { if (this.floats.ground > 0 && gs > 5) this.crash = this.o.deepAt(this.x[0], this.x[2]) < .3 ? 'The floats hit the bottom or the shore too fast.' : 'Floats need water. This version has no wheels.'; }
+    else if (this.agl < .1 && this.o.waterAt(this.x[0], this.x[2])) this.crash = 'You are in the water. Choose B3-S, the version on floats, for the lakes.';
     if (this.agl < 24 && this.n % 6 === 0) for (const q of [[0, 0, 0], [g.prop[0], g.prop[1], 0], [g.tip[0], g.tip[1], g.tip[2]], [g.tip[0], g.tip[1], -g.tip[2]], [g.tip[0], g.tip[1], g.tip[2] / 2], [g.tip[0], g.tip[1], -g.tip[2] / 2], [g.tail[0], .3, 0]]) { const r = this.toWorld(q), hit = this.o.hits(this.x[0] + r[0], this.x[1] + r[1], this.x[2] + r[2]); if (hit) { this.crash = hit === 'tree' ? 'You hit a tree.' : 'You hit a building.'; break; } }
   }
 }

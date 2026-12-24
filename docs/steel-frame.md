@@ -1,0 +1,73 @@
+# The steel frame, calculated
+
+Portage, 24 December 2026. **A first sizing by our own program, not a proof.** Every number is an *estimate* from `analysis/concept/frame.py`. An aircraft engineer has to redo it, and a real frame has to pass a load test, before anyone flies.
+
+## The result
+
+**The frame as first drawn was much too thin.** Its sizes were guesses, and a hard landing would have bent it. The new frame weighs 82.6 kg with plates and weld metal, about 25 kg more than planned.
+
+| Place in the first drawing | Load against what it can carry |
+|---|---|
+| Upright beside the damper | up to 36 times too high |
+| Brace of the damper mount | 14 times too high |
+| Tubes next to the wheel arms | 9 to 15 times too high |
+
+What changed besides thicker tubes:
+
+- **The upper bolt of each damper is now held on both sides.** Before, it stuck out from one plate.
+- **The bars under the seats** are 28 mm instead of 16 mm.
+- **Tubes now meet in one point** at the strut feet, wheel arms and dampers. A tube that ends beside a corner bends it.
+- **Two thin tubes cross behind the windscreen,** one on each side. You will see them from the seats. They save about 7 kg.
+- **The floats need no extra tubes any more.** The frame already covers their loads.
+
+## How it was done
+
+- The frame is worked out as 309 pieces of tube in 90 groups. Every size is in the list of [one large aircraft supplier](https://www.aircraftspruce.eu/metals---plastics/steel/4130-round-tubing/4130-alloy-steel-round-seamless.html), 16 to 38 mm across. The thinnest walls are 0.7 mm: a dropped tool can dent them, so look at them often.
+- 37 load cases. In each one the weights of engine, people, fuel, wing and frame push back, so nothing is held by an imaginary wall.
+- Two checks for every tube: at the hardest load in use no joint may bend for good, and at 1.5 times that load nothing may break or fold.
+- Steel next to a weld counts with 552 MPa, as in the old US handbook for welded aircraft tubes, not with the 655 MPa of the tube itself.
+- A program made the frame lighter step by step until every group was close to its limit.
+
+| Kind of load | What was used |
+|---|---|
+| Landing on wheels | touch-down at 4.5 m/s at 940 kg: on both wheels, on one, tail low, drifting sideways, one wheel against a rock |
+| Flight | pull-up to 4.4 G, slow, fast and rolling, and rough air pushing down |
+| Tail | full elevator, full rudder, both together |
+| Ground | full brakes, one brake, a sideways slide, tail wheel over a bump |
+| Emergency | 9 G forward into the belts, lying on the wing at 3 G, parachute opening at 6 G |
+| Floats | both steps, bows into a wave, sterns first, one float first |
+
+| Result | |
+|---|---|
+| Tubes alone | 73.1 kg |
+| With plates, lugs and weld metal | 82.6 kg |
+| Hardest worked tube | 100 % of its limit |
+| The whole frame folds at | more than 4 times the load in use, and 1.5 is needed |
+
+**"100 % of its limit" means there is no spare left beyond the usual 1.5 times.** The program was told to go right up to it. An engineer may ask for more in some places.
+
+## Full weight is now 970 kg
+
+B3 weighs 662 kg empty with this frame, against 636 before. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 970 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
+
+| | Full weight | Highest load | Touch-down the frame is sized for |
+|---|---|---|---|
+| B3 | 970 kg | 4.3 G | 4.4 m/s |
+| B3, when flown at | 940 kg | 4.4 G | 4.5 m/s |
+| B3 Plus | 1,030 kg | 4.0 G | 4.3 m/s |
+
+All stay inside your aims of 3.8 to 4.0 G and 4 to 5 m/s. The numbers for performance are in [stronger B3](stronger-b3.md).
+
+## What it does not cover
+
+- **Welds, plates and bolts.** Only tubes are calculated. Joints are where such frames usually crack first.
+- **Repeated load.** Rough strips shake the frame many thousand times. That needs its own study.
+- **The tail wheel leg.** The drawing has no lock or strut yet that holds it down. It has to be designed before the rear of the frame is final.
+- **Heat near the firewall, rust inside the tubes and shrinking from welding.**
+- Weights and places of the heavy parts are our own estimates.
+
+## Next steps
+
+1. An aircraft engineer checks the load cases first, then the tubes.
+2. Weld and break three test corners: damper mount, wheel arm, strut foot.
+3. Load the finished bare frame to the highest load in use before anything is mounted on it.

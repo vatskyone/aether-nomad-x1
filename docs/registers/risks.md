@@ -60,7 +60,7 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-34 | Take-off tried from a strip too high and hot | Thin air takes power and lift | Written table for height, heat and weight | Go light, go early | Measured runs |
 | H-35 | People trapped with the aircraft on its back | Doors that fold up are blocked by the ground or bent | Hinge pins pulled from inside, or a second way out. **Not solved yet.** | Cutting tool and hammer within reach | Mock-up turned over |
 | H-36 | Door tears loose or slams | Gust, propeller wash, opened in flight | Latches with a visible check, stay that holds both parts | Doors shut before the engine starts | Mock-up, then fan test |
-| H-37 | Cage weak around the doors | Openings cut the side tubes | Sill tube and brace on each side | Inspection | Engineer's report, load test |
+| H-37 | Cage weak around the doors, dampers and seats | Openings cut the side tubes; first tube sizes were guesses and far too thin | [Tubes calculated for 37 load cases](../steel-frame.md), braces, dampers held on both sides | Inspection | Engineer's report, broken test corners, load test |
 | H-38 | Engine overspeeds, less pull | Oil pressure lost, governor fails | Maker's approved propeller and governor, oil line protected | Power back, slow down, land; check it before every take-off | Ground runs, first test flights |
 | H-39 | Propeller blade fails from vibration | Wrong mix of engine, pistons, ignition and propeller | Written approval from the propeller maker for this exact engine | Respect forbidden engine speeds | Maker's vibration data |
 | H-26 | Tips onto its tail when parked | Empty, with about 35 kg of snow or a person on the tail | Tail stand | Fit the stand before leaving, brush off snow | Weighing |
