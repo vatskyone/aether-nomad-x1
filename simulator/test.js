@@ -71,5 +71,9 @@ for (const v of versions) {
   }
   p = new Plane(v, {...full(v), easy: false}); p.place(0, 0, 0, 500, 40); p.c.throttle = .5; for (let t = 0; t < 60; t += dt) p.step(dt);
   if (p.crash || Math.abs(p.theta) > .5) { bad++; console.log('BAD hands-off flight without help', p.crash, p.theta); } else console.log('ok  hands-off flight without help, bank', (p.phi * 57.3).toFixed(0));
+  if (v.tailGear) {        // the green lamp: dark when folded, dark when lowered too fast, lit once slower, dark again after folding
+    p = new Plane(v, full(v)); p.place(0, 0, 0, 500, 52); Object.assign(p.c, {throttle: 1, tailDown: false, hold: 500}); const seen = [], fly = s => { for (let t = 0; t < s; t += dt) p.step(dt); seen.push(+p.lamp); };
+    fly(5); p.c.tailDown = true; fly(5); p.c.throttle = .15; fly(25); p.c.tailDown = false; fly(1); const right = seen.join('') === '0010'; bad += !right; console.log(right ? 'ok ' : 'BAD', 'lock lamp folded, too fast, slower, folding:', seen.join(' '));
+  }
 }
 if (bad) { console.log(bad + ' checks failed'); process.exit(1); }

@@ -93,6 +93,7 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-88 | 2026-12-24 | The tail wheel gets a spring and damper like the big wheels, a leg lock that closes by itself with a hook as second lock, and a hand winch to fold it | **Proposed, drawn** | Owner's request. See [the tail wheel](../tail-wheel.md) | Damper maker's answer, drop test, 500 folds |
 | D-89 | 2026-12-24 | A lock pin keeps the tail wheel straight for take-off and landing. A lever frees it for tight turns | **Proposed, drawn** | In the simulator a free wheel let the aircraft swing round | Taxi tests |
 | D-90 | 2026-12-24 | All frame tubes sized again with the new tail wheel: 80 kg instead of 83. Firewall from thin titanium sheet | **Proposed, drawn** | Pays for the weight of the tail wheel | An engineer's calculation |
+| D-91 | 2026-12-24 | Two switches on the tail wheel lock, in one line, light the green lamp on the dashboard | **Proposed, drawn** | Owner's choice. From the seat nobody could see whether the lock had closed | Dirt and ice test with the 500 folds |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

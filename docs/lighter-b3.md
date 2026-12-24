@@ -6,7 +6,7 @@ Portage, 23 December 2026. Every number is our own *estimate* from hand formulas
 
 **These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md) it is now 661 kg empty, at 970 kg full weight, and meets all limits in 95 % of 4,000 random cases.** The aim was 95, so there is nothing to spare. The limits cover performance and useful load. They say nothing about strength, handling or cost.
 
-B3 Plus uses the same parts and weighs 672 kg. With two people and 40 kg of bags it now flies about 1,026 nm, just over the aim of 1,000. There is no room in that: 20 kg too heavy means about 900 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 90 % of cases at 970 kg and 32 % at 1,030 kg.
+B3 Plus uses the same parts and weighs 672 kg. With two people and 40 kg of bags it now flies about 1,025 nm, just over the aim of 1,000. There is no room in that: 20 kg too heavy means about 899 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 90 % of cases at 970 kg and 32 % at 1,030 kg.
 
 | Change, for both models | Weight |
 |---|---|
@@ -53,7 +53,7 @@ A slat is a small extra wing along the front edge. It lets the wing fly slower w
 | No slats | +0 kg | 37.3 kt | 442 ft | 327 ft | 112 kt | 519 nm |
 | Fixed slats | +10 kg | 35.5 kt | 407 ft | 311 ft | 105 kt | 453 nm |
 | Fixed slats and longer legs | +14 kg | 35.5 kt | 374 ft | 289 ft | 105 kt | 453 nm |
-| Slats that slide out by themselves | +15 kg | 35.5 kt | 404 ft | 314 ft | 111 kt | 505 nm |
+| Slats that slide out by themselves | +15 kg | 35.5 kt | 404 ft | 313 ft | 111 kt | 505 nm |
 
 **Recommendation: no slats.** They shorten the run by 18 to 36 ft and slow the stall by about 2 kt. In return fixed slats cost about 8 kt and 66 nm, and only 72 of 100 cases would meet all limits. Slats that slide out by themselves cost less speed, but their weight brings the 100 cases down to 85 (both counted before the heavier steel frame, so now it is fewer), and they can stick, freeze or open on one side only. Owners see the same: [removing fixed slats from a CH 750](https://zenith.aero/forum/topics/half-slats) gave several knots.
 

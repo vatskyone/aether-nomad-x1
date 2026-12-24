@@ -126,7 +126,8 @@ class Plane {
     this.dt = dt; this.t += dt; this.n++;
     const a = this.a, o = this.o, c = this.c, m = this.mass, gnd = o.heightAt(this.x[0], this.x[2]), agl = this.x[1] - gnd + this.geometry().main[1];
     this.flap += clamp(c.flap - this.flap, -12 * dt, 12 * dt);
-    this.tailPart = clamp(this.tailPart + (c.tailDown ? 1 : -1) * dt / 2.5, 0, 1); this.tail = this.tailPart;
+    const T_ = a.tailGear, short = T_ && c.tailDown && this.tailPart < 1 && this.ias > T_.out;                       // too fast: the wind keeps the wheel just short of its lock
+    this.tailPart = short ? Math.min(.94, this.tailPart + dt / 2.5) : clamp(this.tailPart + (c.tailDown ? 1 : -1) * dt / 2.5, 0, 1); this.tail = this.tailPart; this.lamp = !!T_ && this.tailPart === 1; this.short = short && this.tailPart >= .93;
     if (this.n % 16 === 1) this.overHills(agl);
     for (let i = 0; i < 4; i++) this.gustV[i] += -this.gustV[i] * dt / 2.2 + o.gust * .5 * Math.sqrt(2 * dt / 2.2) * (this.random() + this.random() + this.random() - 1.5) * 2 * (i === 1 ? .6 : 1);
     this.rho = density(o.elevation + this.x[1], o.dT);

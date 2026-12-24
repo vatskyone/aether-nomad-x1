@@ -84,3 +84,8 @@ def test_page_quotes_the_calculation():
               f"| Wheel travel in a 4.4 m/s landing | {land['up']:.0f} mm |", f"| Highest force on the wheel in that landing | {land['wheel'] / 1000:.1f} kN |", f"| Highest force on the damper | {land['damper'] / 1000:.1f} kN |",
               f"**B3 stays at {t.BASE_EMPTY:.0f} kg empty.**"):
         assert q in text, q
+
+
+def test_the_lamp_page_quotes_the_fastest_speed_to_lock():
+    assert w.drop_out(w.fastest_to_lock()) >= 1 > w.drop_out(w.fastest_to_lock() + 1)
+    assert f"above about {w.fastest_to_lock() / .5144:.0f} knots" in PAGE.read_text().lower()

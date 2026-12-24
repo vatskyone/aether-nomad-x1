@@ -48,6 +48,13 @@ function cruise() {
   restart(false); const s = PLACES[st.strip], h = s.hdg * D; p.place(s.x, s.z, h, Math.max(300, 2440 - land.floor - heightAt(s.x, s.z)), 55); Object.assign(p.c, {throttle: 1, flap: 0, brake: 0, tailDown: false, hold: p.x[1]}); p.flap = 0; p.tail = p.tailPart = 0; p.rpm = 1; levers();
   say(st.easy ? 'Cruise at 2,440 m, height held for you. The plan expects ' + refs[versions[st.ver].name].kt75.toFixed(0) + ' kt true speed here.' : 'Cruise at 2,440 m. Holding the height needs Easy handling.', 9);
 }
+// the green lamp of the tail wheel lock, in words
+function lock() {
+  if (!p.a.tailGear || p.onGround) { was.lamp = p.lamp; was.short = false; return; }
+  if (p.short && !was.short) { was.short = true; say('Too fast: the tail wheel hangs just short of its lock. The green lamp stays dark until you slow down.'); }
+  if (p.lamp && was.lamp === false) { was.short = false; say('Green lamp: the tail wheel is down and locked.'); }
+  was.lamp = p.lamp;
+}
 // says once per flight what keeps the aircraft slow
 function slow() {
   const c = p.c; if (p.onGround || p.agl < 60 || c.throttle < .7) return;
@@ -131,7 +138,7 @@ function steady(gap) {
 }
 function loop(now) {
   const gap = now - last, dt = Math.min(.05, steady(gap) / 1000 || 0); last = now;
-  if (!paused && !menu && !p.crash) { inputs(dt); if (speed > 1 && low()) { setSpeed(1); say('Close to the ground: back to normal speed.'); } acc += dt * speed; while (acc > 0 && !p.crash) { keep(); p.step(1 / 240); acc -= 1 / 240; if (speed > 1 && p.agl < 30) { acc = 0; } } events(); slow(); over = false; }
+  if (!paused && !menu && !p.crash) { inputs(dt); if (speed > 1 && low()) { setSpeed(1); say('Close to the ground: back to normal speed.'); } acc += dt * speed; while (acc > 0 && !p.crash) { keep(); p.step(1 / 240); acc -= 1 / 240; if (speed > 1 && p.agl < 30) { acc = 0; } } events(); slow(); lock(); over = false; }
   if (p.crash && !over) { over = true; sound?.crash(); say(p.crash + ' Press Enter, or the round arrow at the top, to try again.', 1e9); }
   if (msgT > 0 && !paused && !menu && (msgT -= dt) <= 0) say('', 0);
   if (!was.g && p.gMax > p.a.limitG) { was.g = true; say(`${p.gMax.toFixed(1)} g: more than the ${p.a.limitG.toFixed(1)} the aircraft is planned for. A real one would need an inspection.`); }

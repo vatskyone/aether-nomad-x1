@@ -322,7 +322,7 @@ WHEEL_AREA = 0.045                                                            # 
 WEIGHTS = {                                                                   # kg; second: (x, z) of the parts that move with the leg
     "leg with hinge, head and lugs": (2.15, (6150.0, 1330.0)), "fork and swivel pin": (1.15, (6365.0, 1170.0)), "bearings, friction discs and lock pin of the swivel": (0.30, (6340.0, 1250.0)),
     "wheel, tyre and axle": (2.30, HUB), "link, stop, latch and spring": (0.60, (6275.0, 1310.0)), "damper with steel spring": (1.45, None),
-    "cable, pulleys and hand winch": (0.70, None), "lever and cable of the lock pin": (0.20, None), "tub around the folded wheel": (0.70, None), "two doors with spring and strap": (0.45, None), "tail skid, a tube": (0.40, None)}
+    "cable, pulleys and hand winch": (0.70, None), "lever and cable of the lock pin": (0.20, None), "two switches and wire of the lock lamp": (0.15, None), "tub around the folded wheel": (0.70, None), "two doors with spring and strap": (0.45, None), "tail skid, a tube": (0.40, None)}
 OLD_KG = 7.5                                                                  # kg of the parts these replace, as they were drawn: leg, wheel, axle, tub, doors, skid
 
 
@@ -392,6 +392,11 @@ def lock_closes() -> float:
 TWIST_MOST = 0.25 * PIN[0] / 1000 * math.pi * PIN[1]**2 * 0.6 * BAR_STRONG / 1e6 / 1.5           # Nm the pin may take, with 1.5 to breaking
 
 
+def fastest_to_lock() -> float:
+    """m/s: above this speed the wind holds the wheel back, so it hangs a little short of its lock."""
+    return max(v for v in np.arange(20, 80, .5) if drop_out(v) >= 1)
+
+
 def simulator() -> dict:
     """What the flight simulator needs: lowest point of the wheel with no weight on it, force and damping at the wheel every 10 mm of its travel, and the points of the linkage in metres."""
     w, s, _ = travel()
@@ -399,4 +404,4 @@ def simulator() -> dict:
     tilt = math.radians(TILT)
     return dict(point=[round((HUB[0] + RADIUS * math.sin(tilt)) / 1000, 4), round((HUB[1] - RADIUS * math.cos(tilt)) / 1000, 4)],
                 force=[round(float(np.interp(x, w, (PRELOAD + SPRING * s) * ratio))) for x in at], damp=[round(float(np.interp(x, w, DAMP * ratio**2))) for x in at], most=[round(float(np.interp(x, w, BLOW * ratio))) for x in at],
-                hinge=HINGE, top=TOP, elbow=ELBOW, knee=[round(float(v), 2) for v in KNEE], hub=HUB, swivel=SWIVEL_X, trail=(HUB[0] - SWIVEL_X) / 1000, hold=round(TWIST_MOST), damper=DAMPER, fold=round(math.degrees(FOLD), 2), link=110.2)
+                hinge=HINGE, top=TOP, elbow=ELBOW, knee=[round(float(v), 2) for v in KNEE], hub=HUB, swivel=SWIVEL_X, trail=(HUB[0] - SWIVEL_X) / 1000, hold=round(TWIST_MOST), damper=DAMPER, fold=round(math.degrees(FOLD), 2), out=float(fastest_to_lock()), link=110.2)
