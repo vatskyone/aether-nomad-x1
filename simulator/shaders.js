@@ -49,14 +49,14 @@ vec3 lit(vec3 k,vec3 n,vec3 v,vec3 w,float gloss,float ao){
 vec4 nz(vec2 p){return texture(noiseT,p);}
 `;
 const GROUND = `
-uniform highp sampler2D high;uniform sampler2D matA,matB,rockT;
+uniform highp sampler2D high;uniform sampler2D matA,matB,rockT,mapT;   // mapT: the photo from space (square roots of the light), and in the last number how high the ground lies above the water
 const vec2 MID=vec2(3520.,4512.);
 float node(ivec2 i){i=abs(i)%2048;return texelFetch(high,(1024-abs(1024-i)).yx,0).r;}      // beyond the border: the mirror image
 float ground(vec2 p){vec2 q=(p-MID)/32.+512.,f=fract(q);ivec2 i=ivec2(floor(q));float b=node(i+ivec2(1,0)),c=node(i+ivec2(0,1));return f.x+f.y<1.?(node(i)*(1.-f.x-f.y)+b*f.x+c*f.y):node(i+ivec2(1,1))*(f.x+f.y-1.)+c*(1.-f.x)+b*(1.-f.y);}
 float level(float q){float b=q*255.,s=max(0.,96.-b);return (b-128.)/16.-.00355*s*s;}          // how high the ground lies above the water, or below it. See coded() in make_bc.py
 vec2 muv(vec2 p){return ((p-MID)/32.+512.5).yx/1025.;}
 // rock that stands out of steep ground; the same sum as in terrain.js, so that the wheels touch what you see
-float crag(vec2 p,float c){vec2 n=(textureLod(matA,muv(p),0.).xy*255.-128.)/127.;float m=smoothstep(.10,.30,1.-sqrt(max(.05,1.-dot(n,n))));if(m<=0.)return 0.;float l=log2(c);return m*(44.*(textureLod(rockT,p.yx/620.,max(3.,l-.28)).b-.5)+11.*(textureLod(rockT,p.yx/170.,max(5.,l+1.59)).b-.5));}
+float crag(vec2 p,float c){vec2 n=(textureLod(matA,muv(p),0.).xy*255.-128.)/127.;float m=smoothstep(.10,.30,1.-sqrt(max(.05,1.-dot(n,n))));if(m<=0.)return 0.;m*=smoothstep(.55,.90,textureLod(mapT,(p-MID).yx/32768.+.5,2.).a);float l=log2(c);return m*(44.*(textureLod(rockT,p.yx/620.,max(3.,l-.28)).b-.5)+11.*(textureLod(rockT,p.yx/170.,max(5.,l+1.59)).b-.5));}
 `;
 const STRIPS = `
 layout(std140) uniform Places{vec4 sa[8],sb[8],sc[8],ra[28],rb[28];};   // strips: place, direction | half length, half width, kind, - | colour. roads: ends | half width
@@ -71,7 +71,6 @@ layout(location=0) in vec2 g;uniform vec4 lv;out vec3 v,w;
 void main(){vec2 p=lv.xy+g*lv.z,o=abs(p-eye.xz)/(lv.z*lv.w*.5);float m=clamp((max(o.x,o.y)-.70)/.2,0.,1.);p-=mod(g,2.)*lv.z*m;w=vec3(p.x,ground(p)+crag(p,lv.z*(1.+m)),p.y);v=w-eye.xyz;gl_Position=VP*vec4(v,1.);}`;
 const T_F = HEAD + LIGHT + GROUND + STRIPS + GRASS + `
 in vec3 v,w;out vec4 o;uniform float far3;
-uniform sampler2D mapT;   // the photo from space (square roots of the light), and in the last number how high the ground lies above the water
 uniform mediump sampler2DArray photoT;uniform sampler2D trackT,flowT,waveT;uniform vec4 marks,pool,sea,swell[4];   // pool: middle of the moving water picture, its size, 1 when on. sea: height of the waves of the wind, time | swell: direction, 2 pi / length, half height
    // what the wheels pressed into the ground: middle, on
 // a real photo of the ground. Two copies, shifted by an amount that changes from place to place, so that the repeat is not seen. 1 means no change
@@ -93,7 +92,7 @@ vec4 n1=texture(noiseT,p/47.),n2=vec4(.5),n3=vec4(.5),n0=texture(noiseT,p/190.);
  if(d<700.){n2=tap(noiseT,p/6.3,px/6.3,pz/6.3,8.);if(d<160.)n3=tap(noiseT,p/1.15,px/1.15,pz/1.15,8.);if(d<320.&&steep<.36)lawn=mix(vec3(1.),pics(2.,p,3.1,px,pz,pick),exp(-d/130.));if(d<360.&&(steep>.12||road||w.y>1700.||A.z<.62))pebble=mix(vec3(1.),pics(4.,p,3.4,px,pz,pick),exp(-d/150.));}
  if(d>60.&&steep<.36)far_=mix(vec3(1.),pics(8.,p,96.,px,pz,n0.g),smoothstep(60.,300.,d)*.75);
  float near=exp(-d/60.),mid=exp(-d/500.),deep=level(Q.a)+(n1.r-.5)*.22+(n2.g-.5)*.10*mid;
- if(deep<0.&&n.y>.80){                                    // water: you look through the surface to the stones on the bottom. Light fades on its way down and back, red first
+ if(deep<0.&&max(n.y,abs(normalize(cross(dFdx(v),dFdy(v))).y))>.80){                                    // water: you look through the surface to the stones on the bottom. Light fades on its way down and back, red first
   float dep=-deep*(.75+.5*n1.g),fall,run;vec4 big=texture(noiseT,p/430.+.17),part=texture(noiseT,p/97.+.61);vec4 way_=texture(flowT,(p-MID).yx/32768.+.5);vec2 fl=(way_.rg*255.-128.)/127.;fall=way_.b*way_.b;run=length(fl);fl/=max(run,.01);run=smoothstep(.05,.28,run);fl*=run*min(4.5,.7+12.*way_.b);{float hole=big.r*.75+part.g*.45+.12*n0.b;dep*=mix(1.,.30+1.55*hole*hole,(1.-run)*smoothstep(.9,2.6,dep)*smoothstep(14.,5.,dep));}vec3 e=v/d;vec2 g=vec2(cos(top.w),sin(top.w));          // the way the water runs was worked out for the whole map: from the mountains into the lakes and on
   float t=eye.w*.30,a=fract(t),b=fract(t+.5),m=abs(2.*a-1.);vec2 q0=p-fl*(a-.5)*3.3,q1=p-fl*(b-.5)*3.3+vec2(3.7,1.9),dr=g*eye.w*.55;          // the ripples travel with the stream, on lakes with the wind
   vec2 r=mix(texture(noiseT,(q0-dr*(1.-run))/9.).rg,texture(noiseT,(q1-dr*(1.-run))/9.).rg,m)+texture(noiseT,(p.yx-dr*1.6)/23.).gb-1.;if(d<260.)r+=(mix(textureLod(noiseT,q0/2.3,size_(px,pz)+6.8).ba,textureLod(noiseT,q1/2.3,size_(px,pz)+6.8).ba,m)-.5)*exp(-d/90.)*(.6+run);
@@ -200,7 +199,7 @@ precision highp float;in vec3 uv;uniform mediump sampler2DArray firT;void main()
    Each plant keeps its place on the ground; the infrared of the satellites (matB: b growth, a water) and the photo decide whether it stands there and how tall it is */
 /* First every plant decides once where it stands, how large it is and its colours (PLACE_V, one point per plant, kept in a list). Then its corners only read that list (BLADE_V). size 0 = does not grow here */
 const PLACE_V = HEAD + GROUND + STRIPS + 'uniform sampler2D noiseT;' + GRASS + `
-layout(location=3) in vec4 i;uniform vec4 rng;uniform sampler2D mapT;uniform vec3 size[24];out vec4 P1,P2,P3,P4;          // P3 of a plant: which picture, width, how dry, how much it takes the colour of the photo
+layout(location=3) in vec4 i;uniform vec4 rng;uniform vec3 size[24];out vec4 P1,P2,P3,P4;          // P3 of a plant: which picture, width, how dry, how much it takes the colour of the photo
 void main(){gl_Position=vec4(0.,0.,2.,1.);float R=rng.y,kind=rng.x,h=i.w,r1=fract(i.z*57.31+h*3.7),r2=fract(i.z*13.17+h*91.7);vec2 p=mod(i.xy-eye.xz,2.*R)-R+eye.xz;float d=length(p-eye.xz),s=0.,k=0.,w=0.;P1=P2=P3=vec4(0.);P4=vec4(i.zw,0.,0.);if(d>R)return;
  vec4 A=textureLod(matA,muv(p),0.),B=textureLod(matB,muv(p),0.),Q=textureLod(mapT,(p-MID).yx/32768.+.5,0.);vec3 space=Q.rgb*Q.rgb*.30;vec2 nxz=(A.xy*255.-128.)/127.;
  float deep=level(Q.a),steep=1.-sqrt(max(.05,1.-dot(nxz,nxz))),green=clamp((space.g-max(space.r,space.b)*1.01)/max(space.g,.01)*7.,0.,1.),lum=dot(space,vec3(.333)),wood=B.x,fade=1.-smoothstep(R*.62,R,d),snow=1.-smoothstep(.1,.6,amb.w),strip=1.,edge=0.,ice=smoothstep(.20,.27,min(space.r,min(space.g,space.b)));
@@ -391,7 +390,7 @@ void main(){float N=float(gl_InstanceID)+1.;vec3 r=h3(N),r2=h3(N+7919.);float bi
  float t=eye.w;vec3 gust=vec3(sin(at.z*.071+t*.83)+.6*sin(at.x*.19-t*1.31),.55*sin(at.x*.11+at.z*.09+t*1.07),cos(at.x*.063-t*.71)+.6*sin(at.z*.21+t*1.57))*sky_.x;          // eddies: neighbours go the same way, others another way
  vec3 dance=box.z*(vec3(sin(t*(.7+1.6*r2.z)+r.x*40.),.35*sin(t*(1.2+r2.y)+r.y*50.),cos(t*(.6+1.5*r2.x)+r.z*45.))*(.10+.32*r2.y));vec3 p=w0+gust*mix(.25,.9,box.z)+dance;float d=length(p);
  float thick=.5+.5*sin(at.x*.043+t*.11)*sin(at.z*.037-t*.09)+.25*sin(at.x*.17-at.z*.13+t*.23);if(r2.z>clamp(sky_.y*(.35+1.1*thick),0.,1.)){gl_Position=vec4(0.,0.,2.,1.);uv=vec2(0.);v=vec3(0.);k=0.;kind=vec4(0.);return;}          // it falls in curtains, denser here and thinner there
- float s=box.y*mix(.40+2.1*big,.55+1.3*big,1.-box.z),w=max(s+box.z*.011*(1.-smoothstep(5.,32.,d)),mix(.62,1.45,box.z)*d/px);vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vec3 e=p/max(d,.01),go=rel;go.y=rel.y*slow;go+=gust*1.6;vec3 a=go*box.w*(.6+.8*r2.y);a-=e*dot(a,e);float l=length(a);
+ float s=box.y*mix(.40+2.1*big,.55+1.3*big,1.-box.z),w=max(s+mix(.0115,.011,box.z)*(1.-smoothstep(4.,32.,d)),mix(1.05,1.45,box.z)*d/px);vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vec3 e=p/max(d,.01),go=rel;go.y=rel.y*slow;go+=gust*1.6;vec3 a=go*box.w*(.6+.8*r2.y);a-=e*dot(a,e);float l=length(a);
  float turn=(r.x*6.283+t*(r2.y-.5)*3.)*step(l,w*1.5);vec3 y=l>1e-4?a/l:U,x=normalize(cross(y,e));y=normalize(cross(e,x));vec2 g=vec2(cos(turn),sin(turn));vec3 X=x*g.x+y*g.y,Y=y*g.x-x*g.y;
  float tilt=mix(1.,.35+.65*abs(sin(t*(1.+2.*r2.x)+r.y*20.)),box.z*step(.004,s));uv=q;v=p+X*q.x*w*tilt+Y*q.y*(w+l*.5);k=pow(min(1.,s/w),.55)*(1.-smoothstep(box.x*.34,box.x*.5,d))*smoothstep(.35,.9,d)*pow(w/(w+l*mix(.16,.30,box.z)),.7);
  kind=vec4(floor(r2.y*4.),r.z*6.283,smoothstep(3.,9.,s/d*px),r2.x);gl_Position=VP*vec4(v,1.);}`;
@@ -405,7 +404,7 @@ void main(){float z=texture(depthT,gl_FragCoord.xy*view_.xy).r;if(z<=0.)discard;
   else if(kind.x<3.)m=1.-smoothstep(.45,.75,length(uv*vec2(1.,1.5+kind.w)));          // a small plate seen at a slant
   else m=1.-smoothstep(.35,.62,r);          // a round grain
   m=mix(soft_,m*(.7+.3*kind.w)*(1.-.5*r),kind.z*.28);}          // close flakes are out of focus, as in a photo: mostly a soft spot, with only a hint of their shape
- else m=pow(max(0.,1.-abs(uv.x)),1.5)*(1.-uv.y*uv.y)*(.65+.35*smoothstep(-1.,1.,-uv.y));
+ else{float q=1.-uv.y*uv.y;m=(exp(-3.6*uv.x*uv.x)-.0273)*q*sqrt(q);}          // a drop smeared by its own speed: soft at the sides, fading out at both ends, wider and paler when it is close and out of focus
  vec3 c=mix(vec3(.95,1.02,1.10),vec3(.92,.95,1.),box.z)*(amb.rgb*1.2+sunC.rgb*(.35+.35*pow(max(0.,dot(normalize(v),sun.xyz)),4.))+lamps(v)*3.);m*=k*a*mix(1.25,.95,box.z);m=min(m,1.);if(m<.004)discard;o=vec4(screen(c),m);}`;
 /* instrument faces and screens: a picture that also shines by itself */
 const FACE_V = HEAD + `layout(location=0) in vec3 a;layout(location=1) in vec2 t;layout(location=2) in vec3 n;uniform mat4 M;out vec2 uv;out vec3 v,m;void main(){v=(M*vec4(a,1.)).xyz;uv=t;m=mat3(M)*n;gl_Position=VP*vec4(v,1.);}`;

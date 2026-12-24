@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-WHITE, DARK, BLACK, RED, GLASS, METAL, RUBBER = "f1f1ec", "555b61", "3c4146", "c93a2e", "a9c3cf", "9aa1a6", "4a4f54"
+WHITE, DARK, BLACK, RED, GLASS, METAL, RUBBER = "dcd8cf", "46494d", "3a3c3f", "d3151b", "a9c3cf", "9aa1a6", "4a4f54"
 
 
 def group(names, colour, cell, zero=None, where="body"):

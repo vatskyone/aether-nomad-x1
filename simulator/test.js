@@ -51,6 +51,7 @@ if (!process.argv[2] || process.argv[2] === 'land') mountains().then(() => { if 
 for (const v of versions) {
   const r = refs[v.name];
   if (process.argv[2] && process.argv[2] !== v.name) continue;
+  if (v.floats) continue;                                  // the version on floats has its own tests: test-water.js
   console.log('--', v.name);
   let p = takeoff(v, {}); check('take-off run, grass, m', p.lift || 999, r.grass, .20); console.log('   lifted off at', p.ev[0] && p.ev[0].kt.toFixed(0), 'kt, 15 m high after', p.over15 && p.over15.toFixed(0), 'm'); if (p.crash) console.log(p.crash);
   p = takeoff(v, {surfaceAt: () => 'soft sand'}); check('take-off run, soft sand, m', p.lift || 999, r.sand, .25); if (p.crash) console.log(p.crash);

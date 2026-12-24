@@ -14,7 +14,7 @@ import numpy as np
 from . import b3, b3plus as plus, land as b2, tough as t
 from .core import G, KT, climb_rate, drag, isa_density, speed_at_power, stall_speed, thrust
 
-M = 970.0                                    # full weight on floats, the same as on wheels: see FULL in tough.py
+M = t.FULL                                   # full weight on floats, the same as on wheels
 WATER = 1000.0                               # kg/m3, lake
 # ---------------------------------------------------------------- the tested float, all lengths in beams b (over the spray strips)
 FORE, AFT, DEPTH, STEP, RISE, TAIL_UP = 4.18, 3.37, 0.9156, 0.068, 25.0, 7.0
@@ -191,12 +191,12 @@ EMPTY = t.BASE_EMPTY - sum(v[0] for v in OFF.values()) + FLOAT_SET
 
 def balance() -> dict:
     g = b2.GROWTH
-    extra = [(g * 10, 2.35, 2.0), (g * 9, 1.45, 0.75), (g, 6.95, 2.2), (-g * 7, 2.6, 1.2), (-g, 2.4, 2.2), (g * 2, 0.75, 1.2)] + t.CABIN_AT + t.LIGHTER_AT + t.FRAME_AT + t.TAIL_AT
+    extra = [(g * 10, 2.35, 2.0), (g * 9, 1.45, 0.75), (g, 6.95, 2.2), (-g * 7, 2.6, 1.2), (-g, 2.4, 2.2), (g * 2, 0.75, 1.2)] + t.CABIN_AT + t.LIGHTER_AT + t.FRAME_AT + t.TAIL_AT + t.JOINTS_AT
     wheels = b3.balance_items(b3.PROPELLER_KG["light"]) + [(g * s[1], s[2], s[3]) for s in plus.STEPS if s is not plus.STEPS[1]] + extra
     floats = wheels + [(-k, x, z) for k, x, z in OFF.values()] + list(ON.values())
     out = dict(empty_wheels=point(wheels), empty_floats=point(floats), loads={})
     full = b2.TANK_L * t.ENGINE.fuel_density
-    for name, (crew, bags, fuel) in {"two people, full bags, fuel to 970 kg": (140, 40, None), "two people, no bags, full tanks": (140, 0, full), "tall pilot alone, little fuel": (90, 0, 12),
+    for name, (crew, bags, fuel) in {"two people, full bags, fuel to 980 kg": (140, 40, None), "two people, no bags, full tanks": (140, 0, full), "tall pilot alone, little fuel": (90, 0, 12),
                                      "light pilot alone, little fuel": (50, 0, 12), "light pilot alone, full tanks": (50, 0, full), "two people, full bags, little fuel": (140, 40, 12)}.items():
         fuel = min(full, M - EMPTY - crew - bags) if fuel is None else fuel
         p = point(floats + b3.load_items(crew, bags, fuel))

@@ -68,7 +68,11 @@ function read(A, x, z) { const p = (x - OX) / CELL + HALF, q = (z - OZ) / CELL +
 /* rock stands out of the steep ground */
 const node = (i, j) => { const x = (at(G, i + 1, j) - at(G, i - 1, j)) / (2 * CELL), z = (at(G, i, j + 1) - at(G, i, j - 1)) / (2 * CELL), u = 1 / Math.sqrt(1 + x * x + z * z); return [x * u, z * u]; };
 function craggy(x, z) { const p = (x - OX) / CELL + HALF, q = (z - OZ) / CELL + HALF, i = Math.floor(p), j = Math.floor(q), u = p - i, v = q - j, a = node(i, j), b = node(i + 1, j), c = node(i, j + 1), d = node(i + 1, j + 1), m = k => (a[k] * (1 - u) + b[k] * u) * (1 - v) + (c[k] * (1 - u) + d[k] * u) * v, X = m(0), Z = m(1); return smooth(.10, .30, 1 - Math.sqrt(Math.max(.05, 1 - X * X - Z * Z))); }
-function heightAt(x, z) { const h = read(G, x, z), [a, b] = slopeAt(x, z); if (a * a + b * b < .06) return h; const m = craggy(x, z); return m > 0 ? h + relief(x, z) * m : h; }
+function heightAt(x, z) { const h = read(G, x, z), [a, b] = slopeAt(x, z); if (a * a + b * b < .06) return h; const m = craggy(x, z); return m > 0 ? h + relief(x, z) * m * dryland(x, z) : h; }
+/* no rock relief at the water, or it would lift the edge of a lake: 0 at the water, 1 on dry land. The same sum as in crag() in shaders.js */
+let damp4 = null; const FOUR = FINE / 4;
+function dryland(x, z) { if (!damp4) return 1; const a = ((x - OX) / (2 * EDGE) + .5) * FOUR - .5, b = ((z - OZ) / (2 * EDGE) + .5) * FOUR - .5, i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, g = (p, q) => damp4[clamp(p, 0, FOUR - 1) * FOUR + clamp(q, 0, FOUR - 1)]; return smooth(.55, .90, (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v); }
+function dampness() { damp4 = new Float32Array(FOUR * FOUR); for (let p = 0; p < FINE * FINE; p++) damp4[((p / FINE | 0) >> 2) * FOUR + ((p % FINE) >> 2)] += now.deep[p] / 4080; }
 function slopeAt(x, z) { const p = (x - OX) / CELL + HALF, q = (z - OZ) / CELL + HALF, i = Math.floor(p), j = Math.floor(q), a = at(G, i, j), b = at(G, i + 1, j), c = at(G, i, j + 1), d = at(G, i + 1, j + 1); return p - i + q - j < 1 ? [(b - a) / CELL, (c - a) / CELL] : [(d - c) / CELL, (d - b) / CELL]; }
 /* water: how high the ground lies above the water, in metres. Below 0 it is wet */
 const LEVEL = Float32Array.from({length: 256}, (_, b) => { const s = 96 - b; return b >= 96 ? (b - 128) / 16 : -2 - s / 16 - .00355 * s * s; });          // see coded() in make_bc.py
@@ -126,10 +130,36 @@ async function bytes(s) { const b = atob(s), a = new Uint8Array(b.length); for (
 const sums = b => { const n = N * N, o = new Int32Array(n); for (let k = 0; k < n; k++) { const d = (b[k] | b[k + n] << 8) << 16 >> 16, i = k >= N, j = k % N > 0; o[k] = d + (i ? o[k - N] : 0) + (j ? o[k - 1] : 0) - (i && j ? o[k - N - 1] : 0); } for (let k = 0; k < n; k++) o[k] = o[k] << 16 >> 16; return o; };
 /* ---- unpacks the numbers of the place and puts them on the grid */
 async function unpack(d) { const [h, w, v, f, ice, lush, damp, way] = await Promise.all([d.h, d.w, d.v, d.wood, d.ice, d.lush, d.damp, d.flow].map(bytes)), n = way.length / 3, flow = new Uint8Array(n * 4); for (let k = 0; k < n; k++) { flow[k * 4] = way[k]; flow[k * 4 + 1] = way[k + n]; flow[k * 4 + 2] = way[k + 2 * n]; } return {flow, H: sums(h), W: sums(w), deep: v, wood: f, ice, lush, damp, photo: d.photo}; }
+/* water lies level. The grid is coarser than the shores, so without this a lake or stream would be pulled up the slope at its edge.
+   Lakes: every corner of the grid that touches the lake comes to its height. Streams: level from bank to bank, falling only along their way */
+function still() {
+  const M = FINE / (N - 1), D8 = now.deep, F = now.flow, half = FINE / 2, keep = new Uint8Array(N * N), WET = 128;
+  for (const s of STRIPS) each(s.x, s.z, s.len / 2 + 180, (k, x, z) => { const [a, b] = local(s, x, z); if (Math.abs(a) < s.len / 2 + 90 && Math.abs(b) < s.wide / 2 + 95) keep[k] = 1; });
+  const hAt = p => { const x = ((p / FINE | 0) + .5) / M, z = (p % FINE + .5) / M, i = Math.min(N - 2, x | 0), j = Math.min(N - 2, z | 0), u = x - i, v = z - j, k = i * N + j, a = G[k], b = G[k + N], c = G[k + 1], d = G[k + N + 1]; return u + v < 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v); };
+  const way = p => { const q = ((p / FINE | 0) >> 1) * half + ((p % FINE) >> 1); return [(F[q * 4] - 128) / 127, (F[q * 4 + 1] - 128) / 127]; }, runs = p => { const [a, b] = way(p); return a * a + b * b > .0025; };
+  const wet = []; for (let p = FINE; p < FINE * (FINE - 1); p++) if (D8[p] < WET) wet.push(p); const calm = new Int32Array(FINE * FINE), pools = [], flows = [];
+  for (const p of wet) if (runs(p)) flows.push(p); else calm[p] = -1;
+  // lakes and ponds, one piece at a time
+  for (const p of wet) { if (calm[p] !== -1) continue; const l = [p], id = pools.length + 1; calm[p] = id; for (let i = 0; i < l.length; i++) for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const q = l[i] + a * FINE + b; if (calm[q] === -1) { calm[q] = id; l.push(q); } } pools.push(l); }
+  const share = new Float32Array(N * N), sum = new Float32Array(N * N), spread = (l, f) => { const at_ = new Set(); for (const p of l) { const x = ((p / FINE | 0) + .5) / M, z = (p % FINE + .5) / M, i = Math.min(N - 2, x | 0), j = Math.min(N - 2, z | 0), u = x - i, v = z - j, h = f ? f(p) : 0; for (const [k, w] of [[i * N + j, (1 - u) * (1 - v)], [i * N + N + j, u * (1 - v)], [i * N + j + 1, (1 - u) * v], [i * N + N + j + 1, u * v]]) { share[k] += w; sum[k] += w * h; at_.add(k); } } return at_; };
+  const done = new Uint8Array(N * N);
+  for (const l of pools) {
+    const at_ = spread(l), seen = new Map(); let y = null, most = 0; for (const k of at_) if (W[k] > -999) { const n = (seen.get(W[k]) || 0) + share[k]; seen.set(W[k], n); if (n > most) { most = n; y = W[k]; } }
+    if (y === null) { const h = l.map(hAt).sort((a, b) => a - b); y = h[h.length * .3 | 0]; }
+    for (const k of at_) { if (!keep[k]) { G[k] = y; done[k] = 1; } share[k] = 0; sum[k] = 0; }
+  }
+  // streams: the lowest place between the banks counts for the whole width
+  for (let turn = 0; turn < 3; turn++) {
+    const low = p => { const [a, b] = way(p), m = Math.hypot(a, b), dx = -b / m, dz = a / m; let y = hAt(p); for (const s of [1, -1]) for (let n = 1; n < 9; n++) { const q = p + s * Math.round(dx * n) * FINE + s * Math.round(dz * n); if (!(D8[q] < WET)) break; y = Math.min(y, hAt(q)); } return y; };
+    const at_ = spread(flows, low); for (const k of at_) { const w = share[k] / (M * M), y = sum[k] / share[k]; if (w > .03 && !done[k] && !keep[k]) G[k] += Math.max(-14, Math.min(1, y - G[k])) * Math.min(1, w * 9); share[k] = 0; sum[k] = 0; }
+  }
+}
 function lay(d) {
   Object.assign(now, {deep: d.deep, ice: d.ice, lush: d.lush, damp: d.damp, flow: d.flow, photo: d.photo});
   for (let k = 0; k < H.length; k++) { H[k] = d.H[k] / 4; W[k] = d.W[k] < -9000 ? -9999 : d.W[k] / 4; wood[k] = d.wood[k] / 255; } level(); for (let k = 0; k < H.length; k++) G[k] = Math.max(H[k], W[k]);
+  still();
   for (const s of STRIPS) { each(s.x, s.z, s.len / 2 + 700, (k, x, z) => { if (!free(x, z)) wood[k] *= .1; }); for (let a = -s.len / 2 - 60; a <= s.len / 2 + 60; a += 5) for (let b = -s.wide / 2 - 10; b <= s.wide / 2 + 10; b += 5) { const [x, z] = world(s, a, b); now.deep[Math.floor(((x - OX) / (2 * EDGE) + .5) * FINE) * FINE + Math.floor(((z - OZ) / (2 * EDGE) + .5) * FINE)] = 255; } }          // no trees and no water on a strip
+  dampness();
   // one hangar of my own at the first strip, everything else where the photo shows it
   const [home] = STRIPS, [hx, hz] = world(home, -120, 54); HOUSES.push({x: hx, z: hz, turn: home.hdg * D, w: 14, l: 17, h: 4.6, kind: 3, roof: 'g'}); for (const [x, z, turn, l, w, h, kind, roof] of REAL) HOUSES.push({x: x + OX, z: z + OZ, turn: turn * D, w, l, h, kind, roof}); HOUSES.forEach((h, i) => h.seed = i); seat();
   const clear = (x, z, a, b, bare_ = bare) => { for (let i = -a; i <= a; i += 2) for (let j = -b; j <= b; j += 2) if (i * i / a / a + j * j / b / b <= 1) bare_.add(spot(x + i, z + j)); };

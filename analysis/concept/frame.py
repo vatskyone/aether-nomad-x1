@@ -25,14 +25,15 @@ FULL_HINGE = 1.27
 FIXITY = 1.5              # tube ends held by their neighbours. 1 is a hinge, ANC-5 allows 2 for welded frames
 FACTOR = 1.5
 M = 940.0
-MADE = 1.13               # the plates, lugs and hollow bushes that are drawn weigh 11.5 kg, weld metal about 1 kg; about 3 kg less where tubes and plates share the same place
+MADE = 1.17               # lugs, bushes and weld metal 6.9 kg after the check of the joints, corner plates 5.9 kg: see joints.py
 
 # tubes to buy, inches: outer diameter -> walls, from the list of a large aircraft supplier (Aircraft Spruce, 4130 round seamless, seen 24 December 2026)
 STOCK = {0.625: (.028, .035, .049, .058, .065), 0.75: (.028, .035, .049, .058, .065), 0.875: (.035, .049, .058, .065, .083, .095), 1.0: (.028, .035, .049, .058, .065, .083, .095),
          1.125: (.035, .049, .058, .065, .095), 1.25: (.035, .049, .058, .065, .083, .095, .120), 1.5: (.035, .049, .058, .065, .083)}
 INCH = 0.0254
 # the largest diameter that fits between the parts around it, where that is less than half an inch more than drawn
-ROOM = {"low cabin": 1.25, "low bags": 1.25, "top cabin": 1.0, "top bags": 1.0, "tail end": 0.875, "tail tip": 0.875, "tail brace": 0.875, "roof brace": 0.875, "roof brace back": 0.625, "belt front": 1.125, "tail post": 1.25, "strut foot": 0.875}
+ROOM = {"low cabin": 1.25, "low bags": 1.25, "top cabin": 1.0, "top bags": 1.0, "tail end": 0.875, "tail tip": 0.875, "tail brace": 0.875, "roof brace": 0.875, "roof brace back": 0.625, "belt front": 1.125, "top screen": 1.125, "screen post in": 1.0, "screen rung": 1.0, "corner brace": 0.75, "corner foot": 0.75, "cross top 1450": 1.25, "cross top 1935": 1.25,
+        "wing post": 1.125, "wing brace": 1.0, "tail post": 1.25, "strut foot": 0.875}
 
 # ---------------------------------------------------------------- geometry of the drawing: the long tubes on the right side, mm
 FLOOR = 786                # height of the tubes under the floor. 4 mm higher than first drawn, so that thicker tubes clear the belly skin
@@ -72,9 +73,21 @@ def tubes(old: bool = False) -> list:
         if both:
             out.append((group, [left(tuple(map(float, p))) for p in pts], d, new))
     N = on
+    # windscreen: beside each post runs a second one, 90 mm further in, tied to it by two short pieces and to the tubes across by a small brace in each corner.
+    # They replace two slanted tubes that crossed the view (owner's wish)
+    A, B = np.array(N("U", 1450)), np.array(N("U", 1935))
+    pillar = lambda u, gap=0: tuple(np.round(A + (B - A) * u - (0, gap, 0), 2))
+    RUNG, INNER = (1 / 3, 2 / 3), 90
+    TOP_IN, LOW_IN = (1935, 190, B[2]), (1450, 180, A[2])
     for line, name in (("L", "low"), ("U", "top")):
         cuts = [("front", 1118, 1450), ("screen", 1450, 1935), ("cabin", 1935, 3100), ("bags", 3100, 3600), ("tail", 3600, 5780)]
         for part, a, b in cuts:
+            if part == "screen" and name == "top" and not old:
+                add("top screen", *[pillar(u) for u in (0, *RUNG, 1)], d=1.0); add("screen post in", *[pillar(u, INNER) for u in (0, .17, *RUNG, .80, 1)], d=1.0, new=True)
+                for u in RUNG:
+                    add("screen rung", pillar(u), pillar(u, INNER), new=True)
+                add("corner brace", pillar(.80, INNER), TOP_IN, d=0.625, new=True); add("corner foot", pillar(.17, INNER), LOW_IN, d=0.625, new=True)
+                continue
             add(f"{name} {part}", *[N(line, x) for x in sorted({a, b, *[p[0] for p in LINES[line] if a < p[0] < b]})], d=1.0)
     add("tail end", N("L", 5780), N("L", 6490), N("L", 6680), N("L", 6846), d=0.625); add("tail end", N("U", 5780), N("U", 6490), d=0.625); add("tail tip", N("U", 6490), N("U", 6610), N("U", 6846), d=0.5)
     add("sill front", N("C", 1118), N("C", 1450), d=1.0); add("sill cabin", N("C", 1450), N("C", 3100), d=1.0); add("sill bags", N("C", 3100), N("C", 3600), d=1.0)
@@ -122,13 +135,13 @@ def tubes(old: bool = False) -> list:
         add("damper post", N("C", 1450), P, d=0.875, new=True); add("damper strut fore", N("C", 1118), P, d=0.875, new=True)
         add("strut foot", STRUT_FOOT, N("C", 1850), d=0.875, new=True); add("strut foot", STRUT_FOOT, N("C", 1990), d=0.875, new=True); add("strut tie", STRUT_FOOT, N("L", 1935), d=0.875, new=True)
         add("firewall brace", N("L", 1118), left(N("U", 1118)), both=False, new=True)
-        add("screen brace", (1935, 0, 2036.9), N("U", 1450), d=0.75, new=True)
         add("cross mid 1450", N("M", 1402), left(N("M", 1402)), both=False, new=True)          # just in front of the instruments
         add("roof brace back", N("U", 3100), left(N("U", 3600)), d=0.625, both=False, new=True)          # none over the antenna: it needs a free view of the sky
     for x in (1118, 1450, 1935, 2770, 3100, 3600):
         add(f"cross low {x}", N("L", x), left(N("L", x)), both=False)
     for x in (1118, 1450, 1935, 2770, 3100, 3600):
-        add(f"cross top {x}", N("U", x), left(N("U", x)), both=False)
+        inner = {1450: [pillar(0, INNER), LOW_IN], 1935: [pillar(1, INNER), TOP_IN]}.get(x, []) if not old else []
+        add(f"cross top {x}", N("U", x), *inner, *[left(q) for q in inner[::-1]], left(N("U", x)), both=False)
     for x in (4100, 4600, 5150, 5780):
         add("tail cross", N("L", x), left(N("L", x)), d=0.625, both=False); add("tail cross", N("U", x), left(N("U", x)), d=0.625, both=False)
     if old:
@@ -182,7 +195,9 @@ class Model:
             ids[p] = node(p)
         for p in JOINTS:                                # places on a tube where something is bolted on
             node(p); node(left(p))
+        self.seams = []                                                        # (member, end 0 or 1): where a tube ends and is welded to its neighbours. In between it runs on
         for g, pts, d, new in tube_list:
+            begin = len(self.members)
             for a, b in zip(pts, pts[1:]):
                 a, b = ids[a], ids[b]
                 if a == b:
@@ -199,6 +214,8 @@ class Model:
                         hit.append((s, i))
                 hit.sort()
                 self.members += [(g, i, j, d) for (_, i), (_, j) in zip(hit, hit[1:])]
+            if len(self.members) > begin:
+                self.seams += [(begin, 0), (len(self.members) - 1, 1)]
         self.p = np.array(self.x) / 1000
         self.n = len(self.x)
         self.dofs = np.array([[*range(6 * a, 6 * a + 6), *range(6 * b, 6 * b + 6)] for _, a, b, _ in self.members])
@@ -288,8 +305,14 @@ class Loads:
     def __init__(self, model):
         self.m, self.f = model, np.zeros(6 * model.n)
         self.sum, self.turn = np.zeros(3), np.zeros(3)                         # total force, and moment about the origin
+        self.log = {}                                                          # (what, place) -> force that goes through that bolt or group of bolts, for joints.py
 
-    def at(self, joint, point, force):
+    def note(self, what, place, force):
+        if what:
+            self.log[what, place] = self.log.get((what, place), 0) + np.array(force, float)
+
+    def at(self, joint, point, force, what=None):
+        self.note(what, 1 if point[1] > 0 else -1, force)
         i, force = self.m.near(joint), np.array(force, float)
         arm = np.array(point, float) - self.m.p[i]
         self.f[6 * i:6 * i + 3] += force
@@ -297,15 +320,17 @@ class Loads:
         self.sum += force
         self.turn += np.cross(np.array(point, float), force)
 
-    def shared(self, joints, point, force, moment=(0, 0, 0)):
+    def shared(self, joints, point, force, moment=(0, 0, 0), what=None):
         """The same force and moment, carried by several joints with the smallest forces that do it."""
         ids = [self.m.near(j) for j in joints]
         a = np.vstack([np.hstack([np.eye(3)] * len(ids)), np.hstack([cross(self.m.p[i] - np.array(point, float)) for i in ids])])
         q = (np.linalg.pinv(a) @ np.hstack([force, moment])).reshape(-1, 3)
         if np.abs(a @ q.ravel() - np.hstack([force, moment])).max() > 1:
             raise ValueError("these joints cannot carry this load")
-        for i, v in zip(ids, q):
+        for i, v, j in zip(ids, q, joints):
             self.f[6 * i:6 * i + 3] += v
+            self.note(what, tuple(j), v)
+        self.note(what, "all", np.hstack([force, np.cross(np.array(point, float), force) + np.array(moment, float)]))
         self.sum += np.array(force, float)
         self.turn += np.cross(np.array(point, float), force) + np.array(moment, float)
 
@@ -323,8 +348,9 @@ class Loads:
             pull = up * y / ((abs(end[1]) - abs(root[1])) * u[2] - (end[2] - root[2]) * abs(u[1]))
             couple = sign * s * y * force[0] / (xr - xf)                       # the wing pulled back or forward
             f = np.array([force[0] / 2, force[1] / 2 + couple, up]) - pull * u
-            self.at(lug if s > 0 else left(lug), root, f)
-            self.at(STRUT_FOOT if s > 0 else left(STRUT_FOOT), foot, pull * u)
+            name = "front" if sign > 0 else "rear"
+            self.at(lug if s > 0 else left(lug), root, f, "wing root " + name)
+            self.at(STRUT_FOOT if s > 0 else left(STRUT_FOOT), foot, pull * u, "strut " + name)
 
     def leg(self, s, up, aft=0.0, out=0.0, at_axle=False):
         """Ground force on one wheel. The arm turns freely about its hinge, so the damper and the two lugs follow from balance alone."""
@@ -343,10 +369,10 @@ class Loads:
         m = m - push * np.cross(low - mid, u)
         dy = inner[1] - outer[1]                                               # moments about x and z go into the two lugs as pairs
         fz, fx = m[0] / dy, -m[2] / dy
-        self.at(DAMPER_TOP if s > 0 else left(DAMPER_TOP), top, push * u)
+        self.at(DAMPER_TOP if s > 0 else left(DAMPER_TOP), top, push * u, "damper")
         for lug, sign in ((HINGE[0], 1), (HINGE[1], -1)):
             f = np.array([rest[0] / 2 + sign * fx, rest[1] / 2, rest[2] / 2 + sign * fz])
-            self.at(lug if s > 0 else left(lug), side(lug), f)
+            self.at(lug if s > 0 else left(lug), side(lug), f, "arm lug in" if sign > 0 else "arm lug out")
         return push
 
 
@@ -357,10 +383,10 @@ def weights(model, sizes, floats=False, people=True):
     for name, kg, c, js in WEIGHTS:
         if name == "bags" and not people:
             continue
-        out.append((kg, c, lambda L, f, c=c, js=both(js): L.shared(js, c, f)))
+        out.append((kg, c, lambda L, f, c=c, js=both(js), name=name: L.shared(js, c, f, what=name)))
     if people:
         for name, kg, c, s in PEOPLE:
-            out.append((kg, c, lambda L, f, c=c, s=s: L.shared([(x, s * y, z) for x, y, z in SEAT], c, f)))
+            out.append((kg, c, lambda L, f, c=c, s=s: L.shared([(x, s * y, z) for x, y, z in SEAT], c, f, what="seat")))
     for s in (1, -1):
         for share, y in WING_POINTS:
             c = (2.36, s * y, 2.22)
@@ -470,10 +496,10 @@ def cases() -> dict:
                 L.wing((x, s * LIFT_Y, 2.25), (-forward * wing * part, 0, wing * part))
             tail_up(L, tail)
             if torque or side:
-                L.shared([on("L", 1118), left(on("L", 1118)), on("U", 1118), left(on("U", 1118))], (0.62, 0, 1.32), (-2800.0, side * 180 * G, 0), (torque, 0, 0))
+                L.shared([on("L", 1118), left(on("L", 1118)), on("U", 1118), left(on("U", 1118))], (0.62, 0, 1.32), (-2800.0, side * 180 * G, 0), (torque, 0, 0), "engine and propeller")
         out[name] = (put, {})
     def tail_up(L, f, twist=0.0):
-        L.shared([(6845.8, 0, 1702), on("U", 6490), left(on("U", 6490))], (6.70, 0, 1.70), (0, 0, f), (twist, 0, 0))
+        L.shared([(6845.8, 0, 1702), on("U", 6490), left(on("U", 6490))], (6.70, 0, 1.70), (0, 0, f), (twist, 0, 0), "tailplane")
     g = t.LIMIT_G
     flight("pull-up, slow", g, 0.90, forward=0.20, torque=2 * 422)
     flight("pull-up, fast", g, 0.65)
@@ -487,7 +513,7 @@ def cases() -> dict:
                 L.wing((2.30, s * LIFT_Y, 2.25), (0, 0, M * G / 2))
             tail_up(L, f, twist)
             if fin:
-                L.shared([(6845.8, 0, 1702)] + [q for p in (on("U", 5780), on("U", 6490), on("L", 6490)) for q in (p, left(p))], (6.65, 0, 2.45), (0, fin, 0))
+                L.shared([(6845.8, 0, 1702)] + [q for p in (on("U", 5780), on("U", 6490), on("L", 6490)) for q in (p, left(p))], (6.65, 0, 2.45), (0, fin, 0), what="fin and rudder")
         out[name] = (put, {})
     h, v = 0.8 * Q_A * b2.S_H, 0.6 * Q_A * 2.4                                 # a short fin and 28 degrees of rudder reach about 0.6
     tail("elevator full up", -h); tail("elevator full down", h); tail("uneven load on the tail", -h * 0.825, twist=0.35 * h / 2 * 1.0)
@@ -496,9 +522,9 @@ def cases() -> dict:
         def put(L):
             q = tw.on_frame(angle, force, where)
             for s in (1, -1):
-                L.at(TAIL_HINGE if s > 0 else left(TAIL_HINGE), (TAIL_HINGE[0] / 1000, s * tw.HINGE_Y / 1000, TAIL_HINGE[2] / 1000), q["ends"][s])
+                L.at(TAIL_HINGE if s > 0 else left(TAIL_HINGE), (TAIL_HINGE[0] / 1000, s * tw.HINGE_Y / 1000, TAIL_HINGE[2] / 1000), q["ends"][s], "tail wheel hinge")
                 L.wing((2.30, s * LIFT_Y, 2.25), (0, 0, M * G / 3))
-            L.at(TAIL_BAR, (tw.TOP[0] / 1000, 0, tw.TOP[1] / 1000), q["top"])
+            L.at(TAIL_BAR, (tw.TOP[0] / 1000, 0, tw.TOP[1] / 1000), q["top"], "tail wheel damper")
         out["tail wheel: " + name] = (put, dict(first=first))
     for name, c in tw.cases().items():
         on_tail(name, *c)
@@ -506,7 +532,7 @@ def cases() -> dict:
     def crash(L):
         for name, kg, c, s in PEOPLE:
             f = 9 * G * kg / FACTOR
-            L.shared([(x, s * y, z) for x, y, z in SEAT], (2.30, s * 0.27, 0.90), (-0.6 * f, 0, 0))
+            L.shared([(x, s * y, z) for x, y, z in SEAT], (2.30, s * 0.27, 0.90), (-0.6 * f, 0, 0), what="seat")
             L.at((2770, s * 260, 1586.1), (2.77, s * 0.26, 1.586), (-0.4 * f, 0, 0))
         f = 9 * G * 40 / FACTOR
         L.shared([q for x in (3100, 3600) for q in (on("L", x), left(on("L", x)))], (3.2, 0, 0.90), (-f, 0, 0))
@@ -518,7 +544,7 @@ def cases() -> dict:
     def chute(L):
         for s in (1, -1):
             for x in (1980, 3100):
-                L.at((x, s * 445.2, 2076), (x / 1000, s * 0.43, 2.058), (0.35 * M * G, 0, M * G))
+                L.at((x, s * 445.2, 2076), (x / 1000, s * 0.43, 2.058), (0.35 * M * G, 0, M * G), f"parachute strap {x}")
     out["parachute opens, 6 G"] = (chute, {})
     for name, c in _floats().items():
         def put(L, c=c):
@@ -528,9 +554,9 @@ def cases() -> dict:
                 f = np.array(f) * 1000
                 if key[0] == "F":
                     for lug in HINGE:
-                        L.at(lug if s > 0 else left(lug), (1.150, s * lug[1] / 1000, 0.720), f / 2)
+                        L.at(lug if s > 0 else left(lug), (1.150, s * lug[1] / 1000, 0.720), f / 2, "arm lug in" if lug == HINGE[0] else "arm lug out")
                 else:
-                    L.at((3150, s * 330, FLOOR), (3.150, s * 0.330, 0.720), f)
+                    L.at((3150, s * 330, FLOOR), (3.150, s * 0.330, 0.720), f, "rear float point")
         out["floats: " + name] = (put, dict(floats=True))
     return out
 
@@ -544,12 +570,12 @@ def forces(model, sizes):
         put(L)
         more = {k: v for k, v in opt.items() if k != "first"}
         a, m, cg, spin = balance(model, L, sizes, **more)
-        info[name] = dict(g=a.tolist(), kg=float(m), cg=cg.tolist(), first=opt.get("first", 1.0))
+        info[name] = dict(g=a.tolist(), kg=float(m), cg=cg.tolist(), first=opt.get("first", 1.0), bolts=L.log)
         fs.append(L.f)
     return list(info), np.array(fs).T, info
 
 
-def solve(model, sizes, f, soft=None):
+def solve(model, sizes, f, soft=None, ends=False):
     """Forces in every tube: axial (pull positive) and the larger bending of its two ends, for each case. Also the movements of the joints."""
     k, parts = model.stiffness(sizes, soft)
     hold = [model.near(q) for q in (on("L", 1935), left(on("L", 1935)), on("U", 3100))]
@@ -561,7 +587,8 @@ def solve(model, sizes, f, soft=None):
     if left_over > 2.0:
         raise RuntimeError(f"not in balance: {left_over:.1f} N")
     e = np.einsum("mij,mjc->mic", parts, u[model.dofs])                         # member, 12 end forces, case
-    return e[:, 6], np.maximum(np.hypot(e[:, 4], e[:, 5]), np.hypot(e[:, 10], e[:, 11])), u
+    out = e[:, 6], np.maximum(np.hypot(e[:, 4], e[:, 5]), np.hypot(e[:, 10], e[:, 11])), u
+    return (*out, e) if ends else out                                          # e: x along the tube, first end then second
 
 
 def table(model, sizes):
@@ -580,17 +607,17 @@ def use(v, axial, bend):
 SOFTEST = 0.05
 
 
-def settle(model, sizes, f, rounds=10):
+def settle(model, sizes, f, rounds=10, ends=False):
     """Steel bends before it breaks: joints that reach their limit pass bending on to their neighbours. Any spread of forces that is in
     balance and stays below the strength everywhere is a cautious estimate (lower bound theorem). Returns the best one found."""
     v = table(model, sizes)
     soft = np.ones(len(model.members))
     best = None
     for _ in range(rounds):
-        axial, bend, u = solve(model, sizes, f, soft)
+        axial, bend, u, e = solve(model, sizes, f, soft, True)
         q = use(v, axial, bend)
         if best is None or q.max() < best[0].max():
-            best = (q, axial, bend)
+            best = (q, axial, bend, e) if ends else (q, axial, bend)
         room = np.maximum(0.08, 1 - FACTOR * np.where(axial >= 0, axial / STRONG, -axial / v["fold"]) / v["a"])
         need = (FACTOR * bend / v["z"] / PLASTIC / STRONG / room).max(1)
         if q.max() <= 0.97:
@@ -684,28 +711,29 @@ def trim(tube_list, sizes, seconds=60.0, seed=0):
 # found with size() and then trim(): many small random changes, a change stays when the frame gets lighter and still passes every case. Written down
 # here so that the drawing, the weights and the tests use the same numbers: outer diameter and wall, inches
 SIZES = {
-    "low front": (0.875, .035), "low screen": (0.875, .049), "low cabin": (1.25, .065), "low bags": (1.25, .065), "low tail": (1, .028),
-    "top front": (0.875, .035), "top screen": (0.875, .035), "top cabin": (1, .049), "top bags": (0.875, .035), "top tail": (1, .028),
-    "tail end": (0.875, .049), "tail tip": (0.875, .049), "sill front": (0.875, .035), "sill cabin": (1.5, .065), "sill bags": (1, .028),
-    "belt front": (1.125, .049), "belt back": (1, .028), "upright low 1118": (1.25, .095), "upright 1118": (1, .035),
-    "upright top 1118": (1.125, .049), "upright low 1450": (1.25, .058), "upright 1450": (0.625, .028), "upright top 1450": (1.25, .058),
-    "upright low 1935": (1.25, .083), "upright 1935": (1, .049), "upright top 1935": (1, .049), "upright low 2770": (1, .035),
-    "upright 2770": (0.625, .028), "upright top 2770": (1, .035), "upright low 3100": (1.25, .049), "upright 3100": (1, .035),
-    "upright top 3100": (1, .028), "upright low 3600": (1.25, .065), "upright 3600": (0.75, .028), "upright top 3600": (0.625, .035),
-    "side brace 1": (0.875, .049), "side brace 2": (1, .049), "door brace": (0.875, .035), "side brace 3": (0.75, .028),
-    "side brace 4": (0.625, .028), "sill brace 1": (1.125, .049), "sill brace 2": (0.875, .049), "tail side brace 1": (0.75, .028), "tail side brace 2": (0.75, .028), "tail side brace 3": (0.75, .028), "tail side brace 4": (0.875, .035),
-    "tail upright": (0.625, .028), "tail brace": (0.75, .028), "wing post": (1.125, .049), "wing brace": (1, .035), "wing cross front": (1.5, .065),
-    "wing cross rear": (1.125, .035), "arm tube": (1.25, .083), "arm tube in": (1.25, .095), "arm tie in": (0.875, .049),
-    "arm tie out": (1, .049), "arm post": (1.25, .049), "firewall post": (1, .028), "damper strut up": (1.125, .049),
-    "damper strut low": (1, .049), "damper post": (0.75, .058), "damper strut fore": (0.75, .035), "strut foot": (0.75, .028),
-    "strut tie": (0.875, .049), "firewall brace": (0.875, .035), "screen brace": (1, .028), "cross mid 1450": (1.125, .049),
-    "roof brace back": (0.625, .028), "cross low 1118": (1.25, .065), "cross low 1450": (0.625, .028), "cross low 1935": (1, .035),
-    "cross low 2770": (0.875, .035), "cross low 3100": (0.875, .049), "cross low 3600": (0.75, .035), "cross top 1118": (0.75, .035),
-    "cross top 1450": (0.75, .028), "cross top 1935": (0.75, .035), "cross top 2770": (0.625, .028), "cross top 3100": (0.625, .028),
-    "cross top 3600": (0.625, .028), "tail cross": (1, .035), "cross firewall": (0.75, .035), "floor brace": (0.875, .049),
-    "tail cross brace": (0.75, .028), "roof brace": (0.875, .049), "tail post": (1.25, .058), "fin post": (0.875, .035), "tail foot": (0.625, .028),
-    "seat bar": (1.125, .049), "chute bar": (0.625, .035), "belt bar": (1.125, .049), "strong point tie": (0.625, .028),
-    "rear point tie": (1.25, .049), "hinge brace": (0.625, .028), "tail wheel bar": (1.25, .083),
+    "low front": (0.875, .035), "low screen": (0.875, .049), "low cabin": (1.25, .065), "low bags": (1.125, .049), "low tail": (1, .028),
+    "top front": (0.875, .035), "top screen": (1, .058), "screen post in": (1, .058), "screen rung": (1, .049), "corner brace": (0.625, .028),
+    "corner foot": (0.75, .028), "top cabin": (1, .049), "top bags": (0.875, .035), "top tail": (1, .028), "tail end": (0.875, .049),
+    "tail tip": (0.875, .049), "sill front": (0.875, .035), "sill cabin": (1.5, .058), "sill bags": (1, .028), "belt front": (1.125, .049),
+    "belt back": (1, .028), "upright low 1118": (1.25, .065), "upright 1118": (1, .035), "upright top 1118": (1.125, .049),
+    "upright low 1450": (1.125, .065), "upright 1450": (0.625, .035), "upright top 1450": (1, .083), "upright low 1935": (1.25, .065),
+    "upright 1935": (1.125, .035), "upright top 1935": (1, .065), "upright low 2770": (1.125, .035), "upright 2770": (0.625, .028),
+    "upright top 2770": (1, .028), "upright low 3100": (1.25, .049), "upright 3100": (1, .049), "upright top 3100": (1, .035),
+    "upright low 3600": (1.25, .065), "upright 3600": (0.625, .028), "upright top 3600": (0.625, .028), "side brace 1": (0.75, .058),
+    "side brace 2": (1.125, .049), "door brace": (0.75, .049), "side brace 3": (0.75, .028), "side brace 4": (0.625, .028), "sill brace 1": (1, .065),
+    "sill brace 2": (0.875, .049), "tail side brace 1": (0.75, .028), "tail side brace 2": (0.625, .028), "tail side brace 3": (0.625, .028),
+    "tail side brace 4": (0.875, .035), "tail upright": (0.625, .028), "tail brace": (0.75, .028), "hinge brace": (0.625, .028),
+    "wing post": (1.125, .058), "wing brace": (1, .058), "wing cross front": (1.25, .095), "wing cross rear": (1.125, .035), "arm tube": (1.25, .083),
+    "arm tube in": (1.25, .083), "arm tie in": (0.875, .035), "arm tie out": (1, .058), "arm post": (1.125, .065), "firewall post": (1, .035),
+    "damper strut up": (1, .049), "damper strut low": (1, .049), "damper post": (0.75, .049), "damper strut fore": (0.75, .028),
+    "strut foot": (0.75, .028), "strut tie": (0.75, .065), "firewall brace": (0.875, .035), "cross mid 1450": (1.125, .049),
+    "roof brace back": (0.625, .028), "cross low 1118": (1.25, .065), "cross low 1450": (0.625, .028), "cross low 1935": (0.75, .035),
+    "cross low 2770": (0.75, .028), "cross low 3100": (0.875, .065), "cross low 3600": (0.75, .028), "cross top 1118": (0.875, .049),
+    "cross top 1450": (1.25, .083), "cross top 1935": (0.875, .095), "cross top 2770": (0.625, .028), "cross top 3100": (0.625, .028),
+    "cross top 3600": (0.625, .028), "tail cross": (1, .035), "tail wheel bar": (1.25, .095), "cross firewall": (0.75, .035),
+    "floor brace": (0.875, .058), "tail cross brace": (0.75, .028), "roof brace": (0.875, .049), "tail post": (1.25, .058), "fin post": (0.875, .035),
+    "tail foot": (0.625, .028), "seat bar": (1.125, .049), "chute bar": (0.625, .035), "belt bar": (1.125, .049), "strong point tie": (0.625, .028),
+    "rear point tie": (1.125, .065),
 }
 
 

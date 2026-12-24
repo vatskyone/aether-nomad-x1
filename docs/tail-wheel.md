@@ -41,7 +41,7 @@ It fits B3 and B3 Plus without any change to the cabin or the outside shape. It 
 | Wheel travel in a 4.4 m/s landing | 165 mm |
 | Highest force on the wheel in that landing | 9.1 kN |
 | Highest force on the damper | 19.5 kN |
-| Steel leg, hardest worked tube | 99 % of its limit |
+| Steel leg, hardest worked tube | 97 % of its limit |
 | Fork | 91 % of its limit |
 | Lock pin | 43 % of its limit |
 | Pull on the cable, at most | 230 N, about 5 kg of force on the crank |

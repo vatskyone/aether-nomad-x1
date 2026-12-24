@@ -4,9 +4,9 @@ Portage, 23 December 2026. Every number is our own *estimate* from hand formulas
 
 ## The result
 
-**These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md) it is now 661 kg empty, at 970 kg full weight, and meets all limits in 95 % of 4,000 random cases.** The aim was 95, so there is nothing to spare. The limits cover performance and useful load. They say nothing about strength, handling or cost.
+**These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md) and the [calculated joints](joints.md) it is now 669 kg empty, at 980 kg full weight, and meets all limits in 97 % of 4,000 random cases.** The aim was 95, so there is little to spare, and it depends on the small fins on the wing. The limits cover performance and useful load. They say nothing about strength, handling or cost.
 
-B3 Plus uses the same parts and weighs 672 kg. With two people and 40 kg of bags it now flies about 1,025 nm, just over the aim of 1,000. There is no room in that: 20 kg too heavy means about 899 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 90 % of cases at 970 kg and 32 % at 1,030 kg.
+B3 Plus uses the same parts and weighs 680 kg. With two people and 40 kg of bags it now flies about 1,058 nm, a little over the aim of 1,000. Coming out 20 kg too heavy would leave about 933 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 92 % of cases at 980 kg and 39 % at 1,045 kg.
 
 | Change, for both models | Weight |
 |---|---|
@@ -38,7 +38,7 @@ The limit for the web comes from [NACA report 344](https://ntrs.nasa.gov/api/cit
 
 ## Struts
 
-Aluminium tubes, 50 x 2 mm in front and 44 x 1.5 mm behind, replace steel. A steel tongue is bolted into each end. They use 65 % of their strength against bending when pushed and 53 % when pulled. Aluminium tires with repeated load, so the bolt holes need regular checks.
+Aluminium tubes, 50.8 x 1.65 mm in front and 38.1 x 1.65 mm behind, replace steel. These are common US sizes. A steel end is [held by three to five bolts](joints.md) in each tube. At 1.5 times the hardest load they use 73 % of their strength against bending when pushed and 63 % when pulled. Aluminium tires with repeated load, so the bolt holes need regular checks.
 
 **A mistake found on the way: the struts were drawn as bare round tubes.** The range had been calculated with little strut drag, as if they were teardrop-shaped. Bare tubes would add about 0.6 m² of drag and nearly double the total. Teardrop tails of light foam are now drawn behind all struts. Their weight and a bit more drag are in the numbers. They are not optional.
 
@@ -50,10 +50,10 @@ A slat is a small extra wing along the front edge. It lets the wing fly slower w
 
 | | Weight | Stall, full weight | Take-off, full | Two people, no bags | Fast cruise | Range, full bags |
 |---|---|---|---|---|---|---|
-| No slats | +0 kg | 37.3 kt | 442 ft | 327 ft | 112 kt | 519 nm |
-| Fixed slats | +10 kg | 35.5 kt | 407 ft | 311 ft | 105 kt | 453 nm |
-| Fixed slats and longer legs | +14 kg | 35.5 kt | 374 ft | 289 ft | 105 kt | 453 nm |
-| Slats that slide out by themselves | +15 kg | 35.5 kt | 404 ft | 313 ft | 111 kt | 505 nm |
+| No slats | +0 kg | 36.8 kt | 430 ft | 320 ft | 112 kt | 514 nm |
+| Fixed slats | +10 kg | 35.0 kt | 399 ft | 304 ft | 104 kt | 449 nm |
+| Fixed slats and longer legs | +14 kg | 35.0 kt | 370 ft | 287 ft | 104 kt | 449 nm |
+| Slats that slide out by themselves | +15 kg | 35.0 kt | 395 ft | 307 ft | 110 kt | 500 nm |
 
 **Recommendation: no slats.** They shorten the run by 18 to 36 ft and slow the stall by about 2 kt. In return fixed slats cost about 8 kt and 66 nm, and only 72 of 100 cases would meet all limits. Slats that slide out by themselves cost less speed, but their weight brings the 100 cases down to 85 (both counted before the heavier steel frame, so now it is fewer), and they can stick, freeze or open on one side only. Owners see the same: [removing fixed slats from a CH 750](https://zenith.aero/forum/topics/half-slats) gave several knots.
 
@@ -67,10 +67,10 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 
 | Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
 |---|---|---|---|---|---|
-| Full weight, 970 kg | 442 | 383 | 285 | 407 | 174 |
-| Two people, no bags, 60 L | 327 | 310 | 208 | 311 | 142 |
-| Tall pilot alone, 40 L | 281 | 264 | 175 | 265 | 121 |
-| Light pilot alone, 25 L | 246 | 234 | 149 | 234 | 106 |
+| Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
+| Two people, no bags, 60 L | 320 | 303 | 199 | 304 | 138 |
+| Tall pilot alone, 40 L | 274 | 261 | 170 | 262 | 117 |
+| Light pilot alone, 25 L | 239 | 231 | 147 | 232 | 104 |
 
 ## Where else weight can go
 

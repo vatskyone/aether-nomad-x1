@@ -4,7 +4,7 @@ Portage, 24 December 2026. **A first sizing by our own program, not a proof.** E
 
 ## The result
 
-**The frame as first drawn was much too thin.** Its sizes were guesses, and a hard landing would have bent it. The new frame weighs 79.9 kg with plates and weld metal, about 22 kg more than planned. (It was 82.6 kg at first. Then the new tail wheel was added and all sizes were searched again.)
+**The frame as first drawn was much too thin.** Its sizes were guesses, and a hard landing would have bent it. The new frame weighs 87.9 kg with plates and weld metal, about 30 kg more than planned. (It was 80 kg before. The [corner plates](joints.md) and the clear view ahead brought the rest.)
 
 | Place in the first drawing | Load against what it can carry |
 |---|---|
@@ -17,12 +17,12 @@ What changed besides thicker tubes:
 - **The upper bolt of each damper is now held on both sides.** Before, it stuck out from one plate.
 - **The bars under the seats** are 28 mm instead of 16 mm.
 - **Tubes now meet in one point** at the strut feet, wheel arms and dampers. A tube that ends beside a corner bends it. In the 3D model a few thin tubes sit 2 to 6 mm beside that point, to clear cables and pipes. The calculation does not count this yet.
-- **Two thin tubes cross behind the windscreen,** one on each side. You will see them from the seats. They save about 7 kg.
+- **No tube crosses the view ahead.** An earlier version had two slanted tubes behind the windscreen. The owner asked to remove them. They carried real load: without them, and with nothing in their place, the frame would need about 13 kg more. Now each windscreen post has a second tube beside it, 90 mm further in, joined by two short pieces, with a small brace in each corner. This costs about 5 kg against the slanted tubes.
 - **The floats need no extra tubes any more.** The frame already covers their loads.
 
 ## How it was done
 
-- The frame is worked out as 309 pieces of tube in 90 groups. Every size is in the list of [one large aircraft supplier](https://www.aircraftspruce.eu/metals---plastics/steel/4130-round-tubing/4130-alloy-steel-round-seamless.html), 16 to 38 mm across. The thinnest walls are 0.7 mm: a dropped tool can dent them, so look at them often.
+- The frame is worked out as 337 pieces of tube in 98 groups. Every size is in the list of [one large aircraft supplier](https://www.aircraftspruce.eu/metals---plastics/steel/4130-round-tubing/4130-alloy-steel-round-seamless.html), 16 to 38 mm across. The thinnest walls are 0.7 mm: a dropped tool can dent them, so look at them often.
 - 41 load cases. In each one the weights of engine, people, fuel, wing and frame push back, so nothing is held by an imaginary wall.
 - Two checks for every tube: at the hardest load in use no joint may bend for good, and at 1.5 times that load nothing may break or fold.
 - Steel next to a weld counts with 552 MPa, as in the old US handbook for welded aircraft tubes, not with the 655 MPa of the tube itself.
@@ -39,28 +39,28 @@ What changed besides thicker tubes:
 
 | Result | |
 |---|---|
-| Tubes alone | 70.7 kg |
-| With plates, lugs and weld metal | 79.9 kg |
+| Tubes alone | 75.2 kg |
+| With plates, lugs and weld metal | 87.9 kg |
 | Hardest worked tube | 100 % of its limit |
 | The whole frame folds at | more than 4 times the load in use, and 1.5 is needed |
 
 **"100 % of its limit" means there is no spare left beyond the usual 1.5 times.** The program was told to go right up to it. An engineer may ask for more in some places.
 
-## Full weight is now 970 kg
+## Full weight is now 980 kg
 
-B3 weighs 661 kg empty with this frame, against 636 before. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 970 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
+B3 weighs 669 kg empty with this frame, against 636 before the frame was calculated. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 980 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
 
 | | Full weight | Highest load | Touch-down the frame is sized for |
 |---|---|---|---|
-| B3 | 970 kg | 4.3 G | 4.4 m/s |
+| B3 | 980 kg | 4.2 G | 4.4 m/s |
 | B3, when flown at | 940 kg | 4.4 G | 4.5 m/s |
-| B3 Plus | 1,030 kg | 4.0 G | 4.3 m/s |
+| B3 Plus | 1,045 kg | 3.9 G | 4.2 m/s |
 
 All stay inside your aims of 3.8 to 4.0 G and 4 to 5 m/s. The numbers for performance are in [stronger B3](stronger-b3.md).
 
 ## What it does not cover
 
-- **Welds, plates and bolts.** Only tubes are calculated. Joints are where such frames usually crack first.
+- **Welds, plates and bolts** have their own calculation now: [welds and bolts](joints.md).
 - **Repeated load.** Rough strips shake the frame many thousand times. That needs its own study.
 - **The tail wheel leg** has its own calculation now: [the tail wheel](tail-wheel.md).
 - **Heat near the firewall, rust inside the tubes and shrinking from welding.**

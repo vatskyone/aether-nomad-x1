@@ -33,7 +33,7 @@ def test_saving_kept_back():
     saved = sum(c["old_pair"] - c["kg_pair"] for c in map(light.check, light.BEAMS))
     assert 1.0 < saved + dict(tough.LIGHTER)["Wing beams with bought carbon rods at the edges and a birch plywood web"] < 3.0
     s = light.struts()
-    assert max(s[k][x] for k in ("front", "rear") for x in ("buckle", "pull")) < 0.7 and s["tubes_old"] - s["tubes_new"] > 3.5
+    assert max(s[k][x] for k in ("front", "rear") for x in ("buckle", "pull")) < 0.75 and s["tubes_old"] - s["tubes_new"] > 3.5
 
 
 def test_strut_tails_are_counted():

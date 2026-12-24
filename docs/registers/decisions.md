@@ -94,8 +94,14 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-89 | 2026-12-24 | A lock pin keeps the tail wheel straight for take-off and landing. A lever frees it for tight turns | **Proposed, drawn** | In the simulator a free wheel let the aircraft swing round | Taxi tests |
 | D-90 | 2026-12-24 | All frame tubes sized again with the new tail wheel: 80 kg instead of 83. Firewall from thin titanium sheet | **Proposed, drawn** | Pays for the weight of the tail wheel | An engineer's calculation |
 | D-91 | 2026-12-24 | Two switches on the tail wheel lock, in one line, light the green lamp on the dashboard | **Proposed, drawn** | Owner's choice. From the seat nobody could see whether the lock had closed | Dirt and ice test with the 500 folds |
+| D-92 | 2026-12-24 | Every weld and bolt sized: 145 small corner plates in the frame, thicker bolts at the dampers, steel ends for the wing struts, bushes in the wooden beams, an engine mount with crossed tubes | **Proposed, drawn** | Several joints of the first drawing were too weak. See [welds and bolts](../joints.md) | An engineer's calculation, broken test corners |
+| D-93 | 2026-12-24 | The wheel arms are hardened as a whole after welding | **Proposed, drawn** | Saves 1.8 kg against the first drawing although they were too weak | Price and answer of a heat-treatment shop |
+| D-94 | 2026-12-24 | No tube crosses the view ahead: a second post beside each windscreen post instead, 90 mm further in. Full weight goes from 970 to 980 kg with the same forces in the wing (4.2 G) | **Decided** | Owner's request. Costs about 5 kg | Look at it in the mock-up |
+| D-95 | 2026-12-24 | Vortex generators: a row of small fins on top of the wing | **Proposed, drawn** | Pays for the heavier joints at take-off and landing. Counted carefully: 2 % less stall speed with flaps | Flight test with and without |
+| D-96 | 2026-12-24 | The paint follows the first reference picture on every version, in the 3D models and in the simulator. In the simulator the rain is softer, and lakes and streams lie level | **Decided** | Owner's request | None |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them
 
 Tail wheel or nosewheel after a trial flight in a tailwheel aircraft. Hours per week.
+| D-97 | 2026-12-24 | B3 Plus may take off at 1,045 kg for long trips, 3.9 G there, with the same forces in the wing. Changes D-85 | **Proposed** | At 1,030 kg the heavier joints left only 971 nm with full bags, now 1,058. Only for normal airfields | Rescue parachute (D-86), tyres and brakes for 1,045 kg |

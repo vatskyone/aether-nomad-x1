@@ -18,15 +18,15 @@ import numpy as np
 
 HERE = Path(__file__).parent
 MATT, CLOTH, PAINT, METAL, GLOSSY = 0, 10, 110, 170, 220          # how much a surface shines, 0 to 255
-WHITE, DARK, BLACK, RED = "e8e5de", "4a4a49", "3b3b3b", "d0241f"
+WHITE, DARK, BLACK, RED = "dcd8cf", "2d2e30", "242527", "d3151b"          # light warm grey, two charcoals and red, after the owner's first picture
 STEEL, TUBE, ALU = "a9b0b5", "6f7a80", "b8bcc0"
 # pattern of the part name: colour, shine, tolerance in mm
 LOOK = [
     (r"glass_|windscreen|side_window|door_glass", "5f6b70", GLOSSY, .8),
     (r"aileron_tip|elevator_tip|tail_tips|tip_bow|wing_nose|antenna$|rear_scoop|fin_front|strut|helper_struts|tail_braces|cowl_top", BLACK, PAINT, 1.0),
-    (r"body_low|cowl_low|door_sill|wing_bottom_dark|wing_top_dark|tail_cover|rudder_low|step_fairing", DARK, PAINT, 1.0),
-    (r"body_line|wing_band|rudder$|extinguisher|first_aid|beacon|floor_drain|door_catch", RED, PAINT, .8), (r"spring", RED, PAINT, 1.4),
-    (r"body$|body_rear|cowl$|fin$|tailplane$|door_lower|door_upper|flap_[lr]|aileron_[lr]|elevator_[lr]|wing_top|wing_bottom|wing_seam|trim_tab|chine|belly_panel|starlink|radio_window", WHITE, PAINT, 1.0),
+    (r"body_low|cowl_low|door_sill|wing_bottom_dark|wing_top_dark|tail_cover|rudder_low|rudder_cap|side_mark_dark|step_fairing", DARK, PAINT, 1.0),
+    (r"body_line|fin_red_line|prop_tip|side_mark$|wing_band|rudder$|extinguisher|first_aid|beacon|floor_drain|door_catch", RED, PAINT, .8), (r"spring", RED, PAINT, 1.4),
+    (r"body$|body_rear|cowl$|fin$|tailplane$|door_lower|door_upper|flap_[lr]|aileron_[lr]|elevator_[lr]|wing_top|wing_bottom|wing_seam|wing_fins|trim_tab|chine|belly_panel|starlink|radio_window", WHITE, PAINT, 1.0),
     (r"tyre|tail_wheel", "2c2d2e", MATT, 2.6), (r"tail_spring", RED, PAINT, .6), (r"tail_link|tail_pin$|tail_pin_lever", "d9a514", PAINT, .6), (r"tail_damper|tail_door_bar|tail_axle|tail_knee|tail_leg_fit", STEEL, METAL, .6), (r"tail_(winch|hook|cable|pin)", TUBE, METAL, .6), (r"rim", "333436", METAL, 1.6), (r"hub", "a9adb0", METAL, 1.6),
     (r"float_bottom|float_bow|float_fin", DARK, PAINT, 1.2), (r"float_line", RED, PAINT, .8), (r"float_deck|front_legs|rear_legs|float_cross|water_rudder", WHITE, PAINT, 1.0), (r"float_", ALU, METAL, 1.2),
     (r"prop_blades", BLACK, PAINT, 1.2), (r"spinner", BLACK, GLOSSY, 1.2), (r"prop_hub", "8f9498", METAL, 1.4),
@@ -45,16 +45,20 @@ GROUPS = {
     "wheel": (r"tyre_r|rim_r|hub_r|axle_nut_r", (1680, 1050, 370), (1300, 2060, 880, 1200, 0, 745), 1), "arm": (r"arm_r|leg_cover_r", (1150, 420, 720), (1100, 1860, 200, 1110, 330, 770), 2),
     "damper": (r"damper_r", (1450, 764, 1010), (1370, 1500, 700, 810, 750, 1040), 2), "rod": (r"damper_rod_r", (1468, 764, 585), (1420, 1512, 700, 810, 560, 880), 2), "spring": (r"spring_r.*", (1450, 764, 1010), (0, N, 0, N, 0, N), 2),
     "flap": (r"flap_r", (2879.3, 0, 2145.6), (2800, 3300, 560, 3425, 2100, 2400), 2), "aileron": (r"aileron_r|aileron_tip_r", (2883, 0, 2232), (2800, 3300, 3420, 5900, 2200, 2500), 2),
-    "elevator": (r"elevator_r|elevator_tip_r", (6900, 0, 1702), (6890, 7300, 70, 1850, 1600, 1800), 2), "tab": (r"trim_tab_r", (7184, 0, 1702), (7150, 7300, 290, 905, 1600, 1800), 2), "rudder": (r"rudder|rudder_low|rudder_forks|rudder_horn", (6830, 0, 2400), (6780, 7340, -80, 80, 1390, 3100), 1),
+    "elevator": (r"elevator_r|elevator_tip_r", (6900, 0, 1702), (6890, 7300, 70, 1850, 1600, 1800), 2), "tab": (r"trim_tab_r", (7184, 0, 1702), (7150, 7300, 290, 905, 1600, 1800), 2), "rudder": (r"rudder|rudder_low|rudder_cap|rudder_forks|rudder_horn", (6830, 0, 2400), (6780, 7340, -80, 80, 1390, 3100), 1),
     "tail_leg": (r"tail_leg|tail_leg_fittings|tail_pin|tail_pin_cable", (5880, 0, 1478), (5800, 6500, -99, 99, 1100, 1520), 1), "tail_fork": (r"tail_fork|tail_axle", (6340, 0, 1217), (6200, 6600, -99, 99, 1000, 1350), 1), "tail_wheel": (r"tail_wheel", (6420, 0, 1084), (6200, 6600, -99, 99, 900, 1350), 1),
     "tail_link": (r"tail_link|tail_hook|tail_knee_bolt", (6290, 0, 1255), (6100, 6400, -99, 99, 1100, 1500), 1), "tail_damper": (r"tail_damper|tail_damper_bolt", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1), "tail_rod": (r"tail_damper_rod", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1),
     "tail_spring": (r"tail_spring.*", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1), "cover": (r"tail_cover_r", (6100, 60, 1310), (0, N, 0, N, 0, N), 2),
     "floats": (r"float_(bottom|line|deck|bow|fittings)_r|(front|rear)_legs_r", (2475, 0, 0), (-N, N, -N, N, -N, N), 2), "float_mid": (r"float_(cross_tubes|wires|fin)", (2475, 0, 0), (-N, N, -N, N, -N, N), 1), "water_rudder": (r"water_rudder_r", (4700, 1050, 160), (-N, N, -N, N, -N, N), 2),
-    "propeller": (r"prop_blades.*|prop_hub", (180, 0, 1330), (-N, N, -N, N, -N, N), 1), "spinner": (r"spinner", (180, 0, 1330), (-N, N, -N, N, -N, N), 1),
+    "propeller": (r"prop_blades.*|prop_tip.*|prop_hub", (180, 0, 1330), (-N, N, -N, N, -N, N), 1), "spinner": (r"spinner", (180, 0, 1330), (-N, N, -N, N, -N, N), 1),
     "stick": (r"stick|stick_grip_[lr]", (1850, 0, 866), (1700, 2050, -200, 200, 700, 1460), 1), "pedal_r": (r"pedals_right", (1226, 0, 866), (-N, N, -N, N, -N, N), 1), "pedal_l": (r"pedals_left", (1186, 0, 866), (-N, N, -N, N, -N, N), 1),
     "flap_lever": (r"flap_tube", (2672, 0, 2281), (-N, N, -N, N, -N, N), 1), "throttle": (r"engine_levers", (0, 0, 0), (1480, 1605, -65, -25, 1350, 1395), 1), "levers": (r"engine_levers", (0, 0, 0), (1480, 1605, -20, 65, 1350, 1395), 1),
     "people": (r"pilot|passenger", (0, 0, 0), (-N, N, -N, N, -N, N), 1), "glass": (r"windscreen|side_window_[lr]|door_glass.*", (0, 0, 0), (-N, N, -N, N, -N, N), 1)}
 BOARD = np.array([.99727, 0, .07387])                                              # the dashboard leans; its live faces are drawn by the simulator
+
+
+PAINTED = ["body", "body_low", "body_line", "body_rear", "cowl", "cowl_low", "cowl_top", "screen_frame", "side_mark", "fin", "fin_front", "rudder", "rudder_low", "rudder_cap", "fin_red_line", "door_lower_r", "door_lower_l", "door_sill_r",
+           "wing_top_r", "wing_top_l", "wing_nose_r", "wing_nose_l", "wing_band_r", "wing_band_l", "elevator_l", "elevator_r"]
 
 
 def look(name):
@@ -91,7 +95,7 @@ def tint(name, centre, normal, base):
     if name == "flap_tube":
         colour[(x < 2440)] = "2b2b2b"
     if name.startswith("prop_blades"):
-        colour[np.hypot(y, z - 1330) > 930] = "e8e5de"
+        colour[np.hypot(y, z - 1330) > 905] = RED
     return colour
 
 
@@ -137,6 +141,8 @@ def main(mesh, seen):
     tri, part, names = data["v"], data["I"], data["u"].astype(str)
     lib = str(Path(tempfile.mkdtemp()) / "reduce.so")
     subprocess.run(["gcc", "-O3", "-shared", "-fPIC", str(HERE / "reduce.c"), "-o", lib, "-lm"], check=True)
+    lost = [n for n in PAINTED if n not in set(names)]
+    assert not lost, f"these painted parts are missing in the mesh, so their neighbours would get the wrong colour: {lost}"
     order = np.argsort(part, kind="stable")
     cut = np.searchsorted(part[order], np.arange(len(names) + 1))
     jobs = []

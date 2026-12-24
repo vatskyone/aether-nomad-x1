@@ -92,7 +92,7 @@ def check(which: str, mass=940.0, n=t.LIMIT_G, fuel=0.0, lost=0) -> dict:
 
 # Aluminium lift struts, 6061-T6 tubes. Rear one sees 0.35 / 0.90 of the front load.
 ALU_E, ALU_RHO, ALU_BREAK = 69e9, 2700.0, 290e6
-STRUTS = {"front": (0.050, 0.002), "rear": (0.044, 0.0015)}
+STRUTS = {"front": (0.0508, 0.00165), "rear": (0.0381, 0.00165)}     # 2 and 1.5 inch, wall 0.065 inch
 
 
 def struts() -> dict:
@@ -143,7 +143,7 @@ def slat_study() -> list:
     return rows
 
 
-LOADS = (("Full weight, 970 kg", None), ("Two people, no bags, 60 L", 140 + 0.72 * 60), ("Tall pilot alone, 40 L", 90 + 0.72 * 40), ("Light pilot alone, 25 L", 50 + 0.72 * 25))
+LOADS = (("Full weight, 980 kg", None), ("Two people, no bags, 60 L", 140 + 0.72 * 60), ("Tall pilot alone, 40 L", 90 + 0.72 * 40), ("Light pilot alone, 25 L", 50 + 0.72 * 25))
 
 
 def short_runs() -> list:

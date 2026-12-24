@@ -2,7 +2,7 @@
 
 Portage, 23 December 2026. **The stronger B3 and the new B3 Plus are both drawn in 3D.** Every number is our own *estimate* from hand formulas. An engineer has to redo the strength work before anyone cuts wood.
 
-> **Newer, 24 December 2026:** the [steel frame is now calculated](steel-frame.md). It came out about 22 kg heavier, so the full weights rose from 940 to 970 kg for B3 and from 1,000 to 1,030 kg for B3 Plus. The forces in the wing stay the same. The tables on this page are updated.
+> **Newer, 24 December 2026:** the [steel frame is now calculated](steel-frame.md). It came out about 30 kg heavier, so the full weights rose from 940 to 970 kg, and then to 980 kg with the [joints](joints.md), for B3 and from 1,000 to 1,045 kg for B3 Plus. The forces in the wing stay the same. The tables on this page are updated.
 
 ## Two models from now on
 
@@ -58,7 +58,7 @@ Peak load on each main leg, compared with its load when parked:
 
 | Touch-down | Today | New |
 |---|---|---|
-| 3.2 m/s | 3.1 times | 3.1 times |
+| 3.2 m/s | 3.1 times | 3.0 times |
 | 4.0 m/s | 5.7 times, hits the end | 3.7 times |
 | 4.5 m/s | 6.1 times, hits the end | 4.0 times |
 | 5.0 m/s | 8.9 times, hits the end | 5.9 times, hits the end |
@@ -88,24 +88,28 @@ Peak load on each main leg, compared with its load when parked:
 | Wing struts from aluminium tubes | -3.5 kg |
 | Door shells with carbon instead of glass fibre | -1.6 kg |
 | Teardrop tails of light foam behind the wing struts | +2.8 kg |
-| Steel frame with calculated tube sizes instead of a first guess | +20.7 kg |
+| Steel frame with calculated tube sizes instead of a first guess | +28.1 kg |
 | Tail wheel with spring, damper, lock and a wheel that can turn | +3.0 kg |
 | Firewall from titanium sheet instead of stainless steel | -1.0 kg |
+| Wheel arms with calculated tubes, hardened after welding | -1.7 kg |
+| Steel ends of the wing struts, bushes, thicker bolts, thinner strut tubes | +0.5 kg |
+| Engine mount with calculated tubes | +0.6 kg |
+| Vortex generators: small fins on top of the wing | +0.4 kg |
 
-With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. With all savings, the fuel injection, the parts found while drawing and the [interior and tyres](interior.md), the whole change is about 53 kg, 22 of them for the steel frame.
+With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. With all savings, the fuel injection, the parts found while drawing and the [interior and tyres](interior.md), the whole change is about 61 kg, 30 of them for the steel frame.
 
 | | B3 | B3 Plus |
 |---|---|---|
-| Empty weight | 661 kg | 672 kg |
-| Highest take-off weight | 970 kg | 1,030 kg |
-| Highest load | 4.3 G at 970 kg, 4.4 G at 940 kg | 4.0 G at 1,030 kg, 4.3 G at 970 kg |
-| Take-off run, short grass | 135 m | 153 m |
-| Take-off run, hot mountain strip | 258 m | 300 m |
-| Climb at sea level | 5.4 m/s | 4.9 m/s |
+| Empty weight | 669 kg | 680 kg |
+| Highest take-off weight | 980 kg | 1,045 kg |
+| Highest load | 4.2 G at 980 kg, 4.4 G at 940 kg | 3.9 G at 1,045 kg, 4.2 G at 980 kg |
+| Take-off run, short grass | 131 m | 151 m |
+| Take-off run, hot mountain strip | 253 m | 296 m |
+| Climb at sea level | 5.3 m/s | 4.8 m/s |
 
 ## 1,000 nm
 
-**The way to get there is weight, not bigger tanks.** Today the 260 L tanks cannot be full with two people and all bags, because the aircraft would weigh more than 970 kg. The stronger wing allows a take-off at 1,030 kg. The extra weight is fuel in the wing, close to where the lift is made, so it bends the wing less than bags in the body would.
+**The way to get there is weight, not bigger tanks.** Today the 260 L tanks cannot be full with two people and all bags, because the aircraft would weigh more than 980 kg. The stronger wing allows a take-off at 1,045 kg. The extra weight is fuel in the wing, close to where the lift is made, so it bends the wing less than bags in the body would.
 
 Fuel injection that needs no electronics, flown with a lean mixture, is planned to save 5 % more fuel. [One O-320 owner reports a bigger saving](https://vansairforce.net/community/threads/lop-operations.237114/post-1865526) with injection. Carbon skins on body panels, floor and engine cover save about 7 kg.
 
@@ -113,17 +117,17 @@ Range at 90 kt, no wind, half an hour of fuel left:
 
 | On board | B3 | B3 Plus |
 |---|---|---|
-| One tall pilot, 20 kg of bags | 130 L, 535 nm | 260 L, 1112 nm |
-| Two people, no bags | 130 L, 528 nm | 260 L, 1098 nm |
-| Two people, 40 kg of bags | 130 L, 519 nm | 247 L, 1025 nm |
+| One tall pilot, 20 kg of bags | 130 L, 530 nm | 260 L, 1101 nm |
+| Two people, no bags | 130 L, 523 nm | 260 L, 1087 nm |
+| Two people, 40 kg of bags | 130 L, 514 nm | 258 L, 1058 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 899 nm. With 15 kt of headwind it is about 854 nm. When all my guesses vary at random, the middle result is about 867 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out heavier than planned. These steps would add room:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 933 nm. With 15 kt of headwind it is about 882 nm. When all my guesses vary at random, the middle result is about 896 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1078 nm | 948 nm |
-| Wing 1 m longer, same area | 1002 nm | 872 nm |
-| Smaller wheels for paved strips | 1168 nm | 1042 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1103 nm | 982 nm |
+| Wing 1 m longer, same area | 1037 nm | 908 nm |
+| Smaller wheels for paved strips | 1156 nm | 1077 nm |
 
 **B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The row with staggered seats needs a different cabin and is not planned. It only shows what the wide cabin costs. A longer wing does not help, because its weight costs more fuel than it saves.
 
@@ -131,9 +135,10 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 
 ## Price of the higher weight
 
-- All limits are met in 95 of 100 cases for B3, but only in 32 of 100 at 1,030 kg, because the hot mountain take-off gets too long. **So 1,030 kg is for normal airfields, 970 kg for short mountain strips.** There B3 Plus meets them in 90 of 100.
-- **The parachute in the drawing is a 1,000 kg model. At 1,030 kg it is too small.** B3 at 970 kg is just inside. B3 Plus needs the next size, or the maker's written approval.
-- Tyres, wheels, brakes and tail wheel must be checked for 1,030 kg.
+- All limits are met in 97 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 92 of 100.
+- **The parachute in the drawing is a 1,000 kg model. At 1,045 kg it is too small.** B3 at 980 kg is just inside. B3 Plus needs the next size, or the maker's written approval.
+- **The 97 of 100 depends on the rows of small fins on the wing** ([vortex generators](joints.md)). Without them I get about 92 of 100. Their effect here is taken from other aircraft and has to be measured.
+- Tyres, wheels, brakes and tail wheel must be checked for 1,045 kg.
 - With a light pilot alone and little fuel, the balance is just inside the limit for not tipping forward (17.6 degrees, at least 16 needed). Weigh the finished aircraft before trusting it.
 
 ## What the drawing added

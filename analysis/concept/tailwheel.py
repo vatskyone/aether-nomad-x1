@@ -183,7 +183,7 @@ HINGE_Y = 90.0
 # ---------------------------------------------------------------- the leg itself: two side tubes that stay clear of the damper and the link
 STRONG, YIELD = 552e6, 517e6                                                  # welded 4130, as in frame.py
 BAR_STRONG, BAR_YIELD = 862e6, 710e6                                          # 4130 bar, hardened to 125,000 psi. Not welded
-SIZES = {"hinge tube": (1.25, .058), "upper side tube": (0.75, .058), "lower side tube": (0.75, .058), "cross tube": (0.625, .028), "diagonal": (0.625, .028), "web tube": (0.75, .049)}      # inches, sizes sold
+SIZES = {"hinge tube": (1.25, .058), "upper side tube": (0.75, .065), "lower side tube": (0.75, .058), "cross tube": (0.625, .028), "diagonal": (0.625, .028), "web tube": (0.75, .049)}      # inches, sizes sold
 HEAD_TOP, HEAD_LOW, BEND_X, CROSS_X, LOW_CORNER = 1288.0, 1217.0, 6205.0, 6100.0, (6175.0, 1245.0)
 HEAD_Y = 25.0                                                                 # mm: the side tubes run along both sides of the head, so that the bolt of the link has room between them
 STEM = (28.6, 11.0)                                                           # mm, the hollow pin the wheel turns on

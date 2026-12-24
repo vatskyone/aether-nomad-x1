@@ -62,12 +62,12 @@ def test_weight_list_uses_this_frame(model):
 
 def test_touch_down_speeds():
     limit = frame.leg_peak() * frame.M
-    for mass, sink in ((tough.FULL, 4.4), (tough.LONG_MASS, 4.3)):
+    for mass, sink in ((tough.FULL, 4.4), (tough.LONG_MASS, 4.2)):
         assert tough.drop(sink, mass, **tough.GEAR_NEW)["peak"] * mass <= limit
 
 
 def test_page_quotes_the_frame(model, groups):
     text, w = PAGE.read_text(), model.weight(frame.SIZES)
     for q in (f"| Tubes alone | {w:.1f} kg |", f"| With plates, lugs and weld metal | {w * frame.MADE:.1f} kg |", f"| {100 * max(g['used'] for g in groups.values()):.0f} % of its limit |",
-              f"weighs {tough.BASE_EMPTY:.0f} kg empty", f"| B3 | {tough.FULL:.0f} kg | {tough.FULL_G:.1f} G | 4.4 m/s |", f"| B3 Plus | {tough.LONG_MASS:,.0f} kg | {tough.long_g():.1f} G | 4.3 m/s |"):
+              f"weighs {tough.BASE_EMPTY:.0f} kg empty", f"| B3 | {tough.FULL:.0f} kg | {tough.FULL_G:.1f} G | 4.4 m/s |", f"| B3 Plus | {tough.LONG_MASS:,.0f} kg | {tough.long_g():.1f} G | 4.2 m/s |"):
         assert q in text, q

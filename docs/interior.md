@@ -43,7 +43,7 @@ A Starlink Mini sits under a glass-fibre panel in the roof, not in a box on top 
 | Foot steps on both sides, removable | +3.0 kg |
 | Starlink Mini with holder and roof panel, removable | +2.1 kg |
 
-With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg. The [calculated steel frame](steel-frame.md) added weight again: B3 is now 661 kg empty, and B3 Plus 672 kg. Both aims are met, but only just.
+With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg. The [calculated steel frame](steel-frame.md) added weight again: B3 is now 669 kg empty, and B3 Plus 680 kg. Both aims are met, but only just.
 
 Steps and antenna come off in a minute, so the lighter aircraft is still there when it is wanted.
 
@@ -55,10 +55,10 @@ The table gives runs on short grass at sea level, in feet.
 
 | Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
 |---|---|---|---|---|---|
-| Full weight, 970 kg | 442 | 383 | 285 | 407 | 174 |
-| Two people, no bags, 60 L | 327 | 310 | 208 | 311 | 142 |
-| Tall pilot alone, 40 L | 281 | 264 | 175 | 265 | 121 |
-| Light pilot alone, 25 L | 246 | 234 | 149 | 234 | 106 |
+| Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
+| Two people, no bags, 60 L | 320 | 303 | 199 | 304 | 138 |
+| Tall pilot alone, 40 L | 274 | 261 | 170 | 262 | 117 |
+| Light pilot alone, 25 L | 239 | 231 | 147 | 232 | 104 |
 
 So 100 to 120 ft is possible only for a pilot alone with everything together: slats on the front of the wing, more power, wind on the nose, and a trained pilot who lifts off at the very edge of stalling. With two people the best case is about 134 ft. There is no reserve in that last column, so it is a show flight and not a value to plan a strip with. Low weight and wind bring the most. An earlier version of this table was too hopeful about slats.
 
