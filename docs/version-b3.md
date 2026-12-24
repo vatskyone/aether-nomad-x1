@@ -6,7 +6,7 @@ Portage, version B3, 23 December 2026. It starts from [B2 in the plan](PLAN.md) 
 
 **B3 meets all its limits in about 99 cases of 100. B2 managed 41, and we want 80 before anyone cuts metal.** The automatic propeller is now part of B3. If only half of the savings below come true, it is still 92.
 
-**The full weight is now 930 kg instead of 900.** The wing was planned for 940 kg, because of the float kit, but the first drawn spars and front strut were too weak for that. They are now replaced: see [stronger B3](stronger-b3.md), which is planned for 940 kg with the [new interior and balloon tyres](interior.md) and the [lighter wing parts](lighter-b3.md). With its [calculated steel frame](steel-frame.md) it weighs 662 kg empty and may weigh 970 kg full. Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier. The 30 kg are room in case it comes out heavier than planned. The price at full weight is about 6 m more take-off run on grass and 19 m more on the hot mountain strip.
+**The full weight is now 930 kg instead of 900.** The wing was planned for 940 kg, because of the float kit, but the first drawn spars and front strut were too weak for that. They are now replaced: see [stronger B3](stronger-b3.md), which is planned for 940 kg with the [new interior and balloon tyres](interior.md) and the [lighter wing parts](lighter-b3.md). With its [calculated steel frame](steel-frame.md) it weighs 661 kg empty and may weigh 970 kg full. Wheel legs, dampers, brakes and frame must now be drawn for at least 930 kg too. The aircraft itself does not get heavier. The 30 kg are room in case it comes out heavier than planned. The price at full weight is about 6 m more take-off run on grass and 19 m more on the hot mountain strip.
 
 The 99 only covers performance and useful load. It says nothing about strength, handling or cost.
 
@@ -48,7 +48,7 @@ The 3D model now has the steel tube frame, wing frame, engine, fuel system, cont
 
 What changed for that: pedals travel 22 degrees each way instead of 25, with the same rudder angle. The rudder has a notch for the elevator arm. The crank of each aileron slides 9 mm with the flaps. The seated figures hold their knees further apart, as real pilots must when the stick goes fully to the side: check this in the cabin mock-up.
 
-Not drawn yet: the link that slides the aileron cranks, pulley brackets, the latch, spring and cable of the tail wheel, the trim drive and the wiring of the lights.
+Not drawn yet: the link that slides the aileron cranks, the trim drive and the wiring of the lights.
 
 ## Automatic propeller
 
@@ -148,7 +148,7 @@ The door openings also cut the side tubes of the steel cage. A sill tube and a b
 
 ## Tail wheel cover
 
-Two small doors close under the folded wheel, and a closed box is meant to keep mud out of the body. The wheel drops faster than a simple link could open the doors. So the wheel pushes them open, and springs close them. With the wheel down the box is open below and will need cleaning.
+Two small doors close under the folded wheel, and a closed box is meant to keep mud out of the body. Springs open the doors. The rising wheel lifts a bar, and two cords pull the doors shut. With the wheel down the box is open below and will need cleaning. The wheel itself, with its spring and locks, has [its own page](tail-wheel.md).
 
 ## Flight simulator
 

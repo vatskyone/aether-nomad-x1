@@ -27,18 +27,18 @@ LOOK = [
     (r"body_low|cowl_low|door_sill|wing_bottom_dark|wing_top_dark|tail_cover|rudder_low|step_fairing", DARK, PAINT, 1.0),
     (r"body_line|wing_band|rudder$|extinguisher|first_aid|beacon|floor_drain|door_catch", RED, PAINT, .8), (r"spring", RED, PAINT, 1.4),
     (r"body$|body_rear|cowl$|fin$|tailplane$|door_lower|door_upper|flap_[lr]|aileron_[lr]|elevator_[lr]|wing_top|wing_bottom|wing_seam|trim_tab|chine|belly_panel|starlink|radio_window", WHITE, PAINT, 1.0),
-    (r"tyre|tail_wheel", "2c2d2e", MATT, 2.6), (r"rim", "333436", METAL, 1.6), (r"hub", "a9adb0", METAL, 1.6),
+    (r"tyre|tail_wheel", "2c2d2e", MATT, 2.6), (r"tail_spring", RED, PAINT, .6), (r"tail_link|tail_pin$|tail_pin_lever", "d9a514", PAINT, .6), (r"tail_damper|tail_door_bar|tail_axle|tail_knee|tail_leg_fit", STEEL, METAL, .6), (r"tail_(winch|hook|cable|pin)", TUBE, METAL, .6), (r"rim", "333436", METAL, 1.6), (r"hub", "a9adb0", METAL, 1.6),
     (r"float_bottom|float_bow|float_fin", DARK, PAINT, 1.2), (r"float_line", RED, PAINT, .8), (r"float_deck|front_legs|rear_legs|float_cross|water_rudder", WHITE, PAINT, 1.0), (r"float_", ALU, METAL, 1.2),
     (r"prop_blades", BLACK, PAINT, 1.2), (r"spinner", BLACK, GLOSSY, 1.2), (r"prop_hub", "8f9498", METAL, 1.4),
     (r"pilot", "5f7f96", CLOTH, 5), (r"passenger", "b98d62", CLOTH, 5),
-    (r"cage|screen_frame|crank_posts", TUBE, PAINT, .8), (r"window_frame|tail_leg|tail_skid|small_brackets", BLACK, PAINT, 1.0),
+    (r"cage|screen_frame|crank_posts", TUBE, PAINT, .8), (r"window_frame|tail_leg|tail_fork|tail_skid|small_brackets", BLACK, PAINT, 1.0),
     (r"exhaust", "a08d7c", METAL, 1.6), (r"arm_|damper|leg_cover|push_tube|pedals|stick_bear|door_quad|hinge_pin", ALU, METAL, 1.2),
     (r"floor$", "c9b48c", MATT, .8), (r"floor_mats|side_pocket|door_pocket|seat_belt|tablet_holder", "2f3438", MATT, .8), (r"wall_foam", "8d9298", MATT, .8), (r"roof_lining", "a9adb0", MATT, .8),
     (r"panel$", "4a4d50", CLOTH, .3), (r"round_dials|flight_screen|tablet|backup_instrument|compass|landing_lights|light_bar|work_light$|demist", "232527", PAINT, .4), (r"engine_levers", ALU, METAL, .3),
     (r"seat_back", "7b838a", CLOTH, 1.2), (r"seat_[lr]", "6d747a", CLOTH, 1.2), (r"locker|seat_drawer|glove_trays", "7a8187", CLOTH, .8), (r"parachute_straps", "d9a21b", MATT, 1.5), (r"parachute", "c23a2c", MATT, 1.5), (r"sleep_pad", "6b7d5c", MATT, 2),
     (r"stick_grip", "2b2b2b", CLOTH, .5), (r"stick|flap_tube", "8d959b", PAINT, .7), (r"fuel_selector", STEEL, METAL, .5), (r"sun_shade", "c9cdd0", CLOTH, 1),
     (r"tip_light_l", "d0241f", GLOSSY, .8), (r"tip_light_r", "1f9d4d", GLOSSY, .8), (r"cabin_lights", "f4efdc", GLOSSY, .8), (r"spar_false", "cfae7a", CLOTH, 3), (r"tail_box", "c9ccc8", PAINT, 1), (r"spar|rib", "cfae7a", CLOTH, 1), (r"fuel_lines|wiring", "b32020", CLOTH, 1.2), (r"", STEEL, METAL, 1.2)]
-SKIP = re.compile(r"^(float_trolley|float_fittings_l|float_feet|rear_float_bolt|rear_extension|(float_.*|front_legs|rear_legs|water_rudder)_l$|bolts_|.*welds|prop_piston|crankshaft|engine|injector|intake|ignition|governor|starter|alternator|spring_l|damper_l|damper_rod_l|arm_l|leg_cover_l|tyre_l|rim_l|hub_l|axle_nut_l|flap_l|aileron_l|aileron_tip_l|elevator_l|elevator_tip_l|trim_tab_l|tail_cover_l|brake_lines|fuel_lines_wing|control_cables|pulleys)(?!_lev)")
+SKIP = re.compile(r"^(tail_door_cord|float_trolley|float_fittings_l|float_feet|rear_float_bolt|rear_extension|(float_.*|front_legs|rear_legs|water_rudder)_l$|bolts_|.*welds|prop_piston|crankshaft|engine|injector|intake|ignition|governor|starter|alternator|spring_l|damper_l|damper_rod_l|arm_l|leg_cover_l|tyre_l|rim_l|hub_l|axle_nut_l|flap_l|aileron_l|aileron_tip_l|elevator_l|elevator_tip_l|trim_tab_l|tail_cover_l|brake_lines|fuel_lines_wing|control_cables|pulleys)(?!_lev)")
 # group: parts, zero point in mm, box the part must lie in (x0, x1, y0, y1, z0, z1); pieces outside stay with the body. Groups marked 2 are drawn a second time, mirrored.
 N = 99999
 GROUPS = {
@@ -46,7 +46,9 @@ GROUPS = {
     "damper": (r"damper_r", (1450, 764, 1010), (1370, 1500, 700, 810, 750, 1040), 2), "rod": (r"damper_rod_r", (1468, 764, 585), (1420, 1512, 700, 810, 560, 880), 2), "spring": (r"spring_r.*", (1450, 764, 1010), (0, N, 0, N, 0, N), 2),
     "flap": (r"flap_r", (2879.3, 0, 2145.6), (2800, 3300, 560, 3425, 2100, 2400), 2), "aileron": (r"aileron_r|aileron_tip_r", (2883, 0, 2232), (2800, 3300, 3420, 5900, 2200, 2500), 2),
     "elevator": (r"elevator_r|elevator_tip_r", (6900, 0, 1702), (6890, 7300, 70, 1850, 1600, 1800), 2), "tab": (r"trim_tab_r", (7184, 0, 1702), (7150, 7300, 290, 905, 1600, 1800), 2), "rudder": (r"rudder|rudder_low|rudder_forks|rudder_horn", (6830, 0, 2400), (6780, 7340, -80, 80, 1390, 3100), 1),
-    "tail_leg": (r"tail_leg|tail_axle", (5880, 0, 1478), (5800, 6500, -60, 60, 1150, 1500), 1), "tail_wheel": (r"tail_wheel", (6450, 0, 1200), (6300, 6600, -60, 60, 1050, 1350), 1), "cover": (r"tail_cover_r", (6100, 60, 1310), (0, N, 0, N, 0, N), 2),
+    "tail_leg": (r"tail_leg|tail_leg_fittings|tail_pin|tail_pin_cable", (5880, 0, 1478), (5800, 6500, -99, 99, 1100, 1520), 1), "tail_fork": (r"tail_fork|tail_axle", (6340, 0, 1217), (6200, 6600, -99, 99, 1000, 1350), 1), "tail_wheel": (r"tail_wheel", (6420, 0, 1084), (6200, 6600, -99, 99, 900, 1350), 1),
+    "tail_link": (r"tail_link|tail_hook|tail_knee_bolt", (6290, 0, 1255), (6100, 6400, -99, 99, 1100, 1500), 1), "tail_damper": (r"tail_damper|tail_damper_bolt", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1), "tail_rod": (r"tail_damper_rod", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1),
+    "tail_spring": (r"tail_spring.*", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1), "cover": (r"tail_cover_r", (6100, 60, 1310), (0, N, 0, N, 0, N), 2),
     "floats": (r"float_(bottom|line|deck|bow|fittings)_r|(front|rear)_legs_r", (2475, 0, 0), (-N, N, -N, N, -N, N), 2), "float_mid": (r"float_(cross_tubes|wires|fin)", (2475, 0, 0), (-N, N, -N, N, -N, N), 1), "water_rudder": (r"water_rudder_r", (4700, 1050, 160), (-N, N, -N, N, -N, N), 2),
     "propeller": (r"prop_blades.*|prop_hub", (180, 0, 1330), (-N, N, -N, N, -N, N), 1), "spinner": (r"spinner", (180, 0, 1330), (-N, N, -N, N, -N, N), 1),
     "stick": (r"stick|stick_grip_[lr]", (1850, 0, 866), (1700, 2050, -200, 200, 700, 1460), 1), "pedal_r": (r"pedals_right", (1226, 0, 866), (-N, N, -N, N, -N, N), 1), "pedal_l": (r"pedals_left", (1186, 0, 866), (-N, N, -N, N, -N, N), 1),

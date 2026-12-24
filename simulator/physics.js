@@ -48,7 +48,7 @@ class Plane {
       wind: 0, windFrom: 0, gust: 0, wet: false, easy: true, seed: 5}, o);
     this.fuel = this.o.fuel; this.c = {stick: 0, roll: 0, rudder: 0, throttle: 0, flap: 0, brake: 0, tailDown: true, trim: 0, hold: null, waterRudder: true};
     this.floats = version.floats ? new Floats(version.floats) : null;
-    this.flap = 0; this.tail = this.tailPart = version.floats ? 0 : 1; this.c.tailDown = !version.floats; this.rpm = 0; this.t = 0; this.gustV = [0, 0, 0, 0]; this.grip = [[0, 0], [0, 0], [0, 0]]; this.lee = [0, 1]; this.n = 0; this.rnd = this.o.seed; this.ev = []; this.wasAir = false; this.crash = null; this.assist = {theta: null, hdg: null, dir: null, i: 0};
+    this.caster = 0; this.held = true; this.flap = 0; this.tail = this.tailPart = version.floats ? 0 : 1; this.c.tailDown = !version.floats; this.rpm = 0; this.t = 0; this.gustV = [0, 0, 0, 0]; this.grip = [[0, 0], [0, 0], [0, 0]]; this.lee = [0, 1]; this.n = 0; this.rnd = this.o.seed; this.ev = []; this.wasAir = false; this.crash = null; this.assist = {theta: null, hdg: null, dir: null, i: 0};
     Object.assign(this, {V: 0, agl: 0, al: 0, be: 0, stall: .22, cl: 0, thrustN: 0, gforce: 1, wind: [0, 0, 0], ias: 0, onGround: true, contact: 7, compress: [0, 0, 0], lph: 0, power: 0, surface: 'short grass', dt: 1 / 240, moved: {stick: 0, roll: 0, rudder: 0}, turns: 750, inlet: 12, load: 1, gMax: 1, gMin: 1, pull: 0, twist: 0});
     this.place(0, 0, 0);
   }
@@ -58,6 +58,9 @@ class Plane {
     const a = this.a, X = x => a.cg[0] - x, Y = z => z - a.cg[1];
     const down = [X(a.tail[0]), Y(a.tail[1])], up = [X(6.72), Y(1.31)];          // folded: the skid is the lowest point
     return {main: a.floats ? [a.floats.stepAt[0], a.floats.stepAt[1], a.floats.gap / 2] : [X(a.mainX), Y(0), a.track / 2], tail: [mix(up[0], down[0], this.tail), mix(up[1], down[1], this.tail)], prop: [X(a.prop[0]), Y(a.prop[1])], tip: [X(2.4), Y(a.wing[1] + .15), a.b / 2]};
+  }
+  turned(v, dt) {                                       // the tail wheel turns freely: it trails behind the way the tail moves. Radians, seen from the nose, clockwise from above
+    const c = Math.cos(this.hdg), s = Math.sin(this.hdg), f = v[0] * c + v[2] * s, o = v[2] * c - v[0] * s, V = Math.hypot(f, o); if (V < .03) return this.caster; const e = Math.atan2(o, f) - this.caster; return this.caster + Math.atan2(Math.sin(e), Math.cos(e)) * Math.min(1, dt * V / .08);
   }
   place(x, z, hdg, height = 0, speed = 0) {              // hdg: radians, 0 = +x, positive to the right
     const g = this.geometry(), [gx, gz] = this.o.slopeAt(x, z), hill = height > 0 ? 0 : Math.atan(gx * Math.cos(hdg) + gz * Math.sin(hdg)), nose = height > 0 ? .03 : hill + Math.atan2(g.tail[1] - g.main[1], g.main[0] - g.tail[0]);
@@ -162,20 +165,24 @@ class Plane {
     const [hx, hz] = o.slopeAt(this.x[0], this.x[2]), nose = this.theta - Math.atan(hx * Math.cos(this.hdg) + hz * Math.sin(this.hdg)), hold = o.easy ? clamp((nose - 2 * D) / (6 * D), 0, 1) : 1;      // easy handling: brakes ease off while the tail is high
     let load = 0, contact = 0; this.compress = [0, 0, 0]; const [sx, sz] = o.slopeAt(this.x[0], this.x[2]), vsink = -(this.v[1] - this.v[0] * sx - this.v[2] * sz) / Math.hypot(1, sx, sz);
     this.surface = o.surfaceAt(this.x[0], this.x[2]);
+    // the tail wheel does not steer: at low speed a full pedal also brakes the wheel on its own side
+    const press = a.tailGear && this.tail > .5 ? clamp((Math.abs(cmd.rudder) - .6) / .4, 0, 1) * clamp((11 - this.V) / 3, 0, 1) * .7 : 0, toe = cmd.rudder > 0 ? [0, press] : [press, 0];
     if (this.floats) { load = this.floats.push(this, F, M, dt, cmd); contact = load > 0 ? 7 : 0; this.surface = this.o.deepAt(this.x[0], this.x[2]) < 0 ? 'water' : this.surface; }
     else pts.forEach((p, i) => {
       const r = this.toWorld(p), wx = this.x[0] + r[0], wz = this.x[2] + r[2], surf = o.surfaceAt(wx, wz), b = BUMP[surf];
       const h = o.heightAt(wx, wz) + b * (Math.sin(wx * 1.3 + i) * Math.sin(wz * 1.7) + .5 * Math.sin(wx * 3.1 + 2 * i)), [gx, gz] = o.slopeAt(wx, wz), up = 1 / Math.hypot(gx, 1, gz), N = [-gx * up, up, -gz * up], d = (h - (this.x[1] + r[1])) * up, s = this.grip[i];
       if (d <= 0) { s[0] = s[1] = 0; return; }
       const wv = this.toWorld(this.w), pv = [this.v[0] + wv[1] * r[2] - wv[2] * r[1], this.v[1] + wv[2] * r[0] - wv[0] * r[2], this.v[2] + wv[0] * r[1] - wv[1] * r[0]], vn = pv[0] * N[0] + pv[1] * N[1] + pv[2] * N[2];
-      const k = p[3] ? 52000 : 22000, cc = p[3] ? 4600 : 1700, stop = p[3] && d > .30 ? 4e5 * (d - .30) : 0, n = Math.max(0, k * d - cc * vn + stop);        // the ground pushes at right angles to the slope
+      const T = !p[3] && this.tail > .5 && a.tailGear, at = T ? Math.min(d * 100, T.force.length - 1.001) : 0, row = q => mix(q[at | 0], q[(at | 0) + 1], at % 1), stop = p[3] && d > .30 ? 4e5 * (d - .30) : T && d > .16 ? 2e5 * (d - .16) : 0;
+      const n = T ? Math.max(0, row(T.force) + clamp(-row(T.damp) * vn, -row(T.force), row(T.most)) + stop) : Math.max(0, (p[3] ? 52000 : 22000) * d - (p[3] ? 4600 : 1700) * vn + stop);        // the ground pushes at right angles to the slope
       this.compress[i] = Math.min(d, .34); load += n; contact |= 1 << i;
-      const steer = p[3] ? 0 : (this.tail > .5 ? -.45 * (cmd.rudder - this.pull * (o.easy ? 1 : 0)) : 0), hd = this.hdg + steer, fx = Math.cos(hd), fz = Math.sin(hd), dip = fx * N[0] + fz * N[2], q = 1 / Math.sqrt(1 - dip * dip), A = [(fx - N[0] * dip) * q, -N[1] * dip * q, (fz - N[2] * dip) * q], B = [A[1] * N[2] - A[2] * N[1], A[2] * N[0] - A[0] * N[2], A[0] * N[1] - A[1] * N[0]];
+      const steer = p[3] ? 0 : (T ? this.caster = this.held ? 0 : this.turned(pv, dt) : this.tail > .5 ? -.45 * (cmd.rudder - this.pull * (o.easy ? 1 : 0)) : 0), hd = this.hdg + steer, fx = Math.cos(hd), fz = Math.sin(hd), dip = fx * N[0] + fz * N[2], q = 1 / Math.sqrt(1 - dip * dip), A = [(fx - N[0] * dip) * q, -N[1] * dip * q, (fz - N[2] * dip) * q], B = [A[1] * N[2] - A[2] * N[1], A[2] * N[0] - A[0] * N[2], A[0] * N[1] - A[1] * N[0]];
       const vl = pv[0] * A[0] + pv[1] * A[1] + pv[2] * A[2], vs = pv[0] * B[0] + pv[1] * B[1] + pv[2] * B[2], skid = !p[3] && this.tail < .5, wet = o.wet ? .65 : 1, grip = (surf === 'paved' ? .30 : surf === 'snow' ? .10 : .19) * wet;
-      const roll = skid ? .35 : rolling(surf, a, m), mu = p[3] ? Math.max(roll, mix(roll, Math.max(grip, roll + .06), c.brake * hold)) : roll;
+      const roll = skid ? .35 : rolling(surf, a, m), mu = p[3] ? Math.max(roll, Math.max(mix(roll, Math.max(grip, roll + .06), c.brake * hold), mix(roll, .34 * wet * (surf === 'snow' ? .4 : 1), p[3] ? toe[i] : 0))) : roll;
       // the tyre bends a little before it slides, so the aircraft can stand still on a slope with the brakes on
       const tyre = p[3] ? 70000 : 25000, soft = p[3] ? 5000 : 1500, side = (p[3] ? .45 : .38) * wet * (surf === 'snow' ? .6 : 1) * Math.sqrt(Math.max(.15, 1 - (mu / .62) ** 2)), pull = (j, v, most) => { s[j] = clamp(s[j] + v * dt, -most / tyre, most / tyre); return clamp(-tyre * s[j] - soft * v, -most, most); };
       const fl = pull(0, vl, n * mu), fs = pull(1, vs, n * side), fb = this.toBody([0, 1, 2].map(j => N[j] * n + A[j] * fl + B[j] * fs));
+      if (T) { const free = Math.abs(cmd.rudder) > .6 && this.V < 9; this.held = this.held ? !free && Math.abs(fs) * T.trail < T.hold : !free && Math.abs(this.caster) < .04; }      // a pin locks it straight. The pilot frees it with a small lever for tight turns: here a full pedal at low speed does that
       for (let j = 0; j < 3; j++) F[j] += fb[j];
       M[0] += p[1] * fb[2] - p[2] * fb[1]; M[1] += p[2] * fb[0] - p[0] * fb[2]; M[2] += p[0] * fb[1] - p[1] * fb[0];
     });

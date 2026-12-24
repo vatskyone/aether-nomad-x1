@@ -2,7 +2,7 @@
 
 Portage, 23 December 2026. **The stronger B3 and the new B3 Plus are both drawn in 3D.** Every number is our own *estimate* from hand formulas. An engineer has to redo the strength work before anyone cuts wood.
 
-> **Newer, 24 December 2026:** the [steel frame is now calculated](steel-frame.md). It came out about 25 kg heavier, so the full weights rose from 940 to 970 kg for B3 and from 1,000 to 1,030 kg for B3 Plus. The forces in the wing stay the same. The tables on this page are updated.
+> **Newer, 24 December 2026:** the [steel frame is now calculated](steel-frame.md). It came out about 22 kg heavier, so the full weights rose from 940 to 970 kg for B3 and from 1,000 to 1,030 kg for B3 Plus. The forces in the wing stay the same. The tables on this page are updated.
 
 ## Two models from now on
 
@@ -88,13 +88,15 @@ Peak load on each main leg, compared with its load when parked:
 | Wing struts from aluminium tubes | -3.5 kg |
 | Door shells with carbon instead of glass fibre | -1.6 kg |
 | Teardrop tails of light foam behind the wing struts | +2.8 kg |
-| Steel frame with calculated tube sizes instead of a first guess | +23.2 kg |
+| Steel frame with calculated tube sizes instead of a first guess | +20.7 kg |
+| Tail wheel with spring, damper, lock and a wheel that can turn | +2.9 kg |
+| Firewall from titanium sheet instead of stainless steel | -1.0 kg |
 
-With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. With all savings, the fuel injection, the parts found while drawing and the [interior and tyres](interior.md), the whole change is about 54 kg, 25 of them for the steel frame.
+With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. With all savings, the fuel injection, the parts found while drawing and the [interior and tyres](interior.md), the whole change is about 53 kg, 22 of them for the steel frame.
 
 | | B3 | B3 Plus |
 |---|---|---|
-| Empty weight | 662 kg | 672 kg |
+| Empty weight | 661 kg | 672 kg |
 | Highest take-off weight | 970 kg | 1,030 kg |
 | Highest load | 4.3 G at 970 kg, 4.4 G at 940 kg | 4.0 G at 1,030 kg, 4.3 G at 970 kg |
 | Take-off run, short grass | 135 m | 153 m |
@@ -111,17 +113,17 @@ Range at 90 kt, no wind, half an hour of fuel left:
 
 | On board | B3 | B3 Plus |
 |---|---|---|
-| One tall pilot, 20 kg of bags | 130 L, 535 nm | 260 L, 1111 nm |
-| Two people, no bags | 130 L, 528 nm | 260 L, 1097 nm |
-| Two people, 40 kg of bags | 130 L, 519 nm | 247 L, 1022 nm |
+| One tall pilot, 20 kg of bags | 130 L, 535 nm | 260 L, 1112 nm |
+| Two people, no bags | 130 L, 528 nm | 260 L, 1098 nm |
+| Two people, 40 kg of bags | 130 L, 519 nm | 248 L, 1026 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 896 nm. With 15 kt of headwind it is about 852 nm. When all my guesses vary at random, the middle result is about 864 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out heavier than planned. These steps would add room:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 900 nm. With 15 kt of headwind it is about 855 nm. When all my guesses vary at random, the middle result is about 868 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out heavier than planned. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1075 nm | 944 nm |
-| Wing 1 m longer, same area | 999 nm | 869 nm |
-| Smaller wheels for paved strips | 1168 nm | 1039 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1079 nm | 949 nm |
+| Wing 1 m longer, same area | 1003 nm | 873 nm |
+| Smaller wheels for paved strips | 1168 nm | 1043 nm |
 
 **B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The row with staggered seats needs a different cabin and is not planned. It only shows what the wide cabin costs. A longer wing does not help, because its weight costs more fuel than it saves.
 
@@ -129,7 +131,7 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 
 ## Price of the higher weight
 
-- All limits are met in 95 of 100 cases for B3, but only in 32 of 100 at 1,030 kg, because the hot mountain take-off gets too long. **So 1,030 kg is for normal airfields, 970 kg for short mountain strips.** There B3 Plus meets them in 89 of 100.
+- All limits are met in 95 of 100 cases for B3, but only in 32 of 100 at 1,030 kg, because the hot mountain take-off gets too long. **So 1,030 kg is for normal airfields, 970 kg for short mountain strips.** There B3 Plus meets them in 90 of 100.
 - **The parachute in the drawing is a 1,000 kg model. At 1,030 kg it is too small.** B3 at 970 kg is just inside. B3 Plus needs the next size, or the maker's written approval.
 - Tyres, wheels, brakes and tail wheel must be checked for 1,030 kg.
 - With a light pilot alone and little fuel, the balance is just inside the limit for not tipping forward (17.6 degrees, at least 16 needed). Weigh the finished aircraft before trusting it.
@@ -142,7 +144,7 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 - **A panel closes the belly behind the engine cover.** Its rear edge stays open by about 60 x 7 cm, because the cooling air of the engine has to get out there. It carries a large work light that is level when the aircraft is parked and can be tilted 15 degrees by hand.
 - **The exhaust pipe is longer** and points to the tail.
 
-These parts add about 10 kg to the first estimate. With them, and with the lighter propeller, B3 weighed 625 kg empty. The [interior, balloon tyres, foot steps and antenna](interior.md) then brought it to 652 kg, and the [lighter wing parts](lighter-b3.md) back to 636 kg. The [calculated steel frame](steel-frame.md) makes it 662 kg. The drag of the large light is not in the numbers on this page. My rough guess is 2 kt less speed.
+These parts add about 10 kg to the first estimate. With them, and with the lighter propeller, B3 weighed 625 kg empty. The [interior, balloon tyres, foot steps and antenna](interior.md) then brought it to 652 kg, and the [lighter wing parts](lighter-b3.md) back to 636 kg. The [calculated steel frame](steel-frame.md) makes it 661 kg. The drag of the large light is not in the numbers on this page. My rough guess is 2 kt less speed.
 
 ## Lighter propeller
 
@@ -161,7 +163,7 @@ Frame, cabin, doors, seats, engine, propeller, struts, spars and landing gear ar
 - **Thin plywood above and below each tank** keeps the wing square there, in place of one cross tube and its wires. It has cut-outs around the plates that hold the small helper struts.
 - **Other ribs beside the tank,** and the filler cap sits further out.
 
-Drawn, B3 Plus weighs 672 kg empty, 11 kg more than B3. In the 3D check no parts cut into each other, except the small tail doors if they are shut while the tail wheel is down. That is the same on B3. Every part is held by a weld, bolt, bracket or clamp.
+Drawn, B3 Plus weighs 672 kg empty, 11 kg more than B3. In the 3D check no parts cut into each other, as long as the small tail doors are open when the tail wheel is down. Every part is held by a weld, bolt, bracket or clamp.
 
 ## Not calculated yet
 

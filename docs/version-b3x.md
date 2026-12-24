@@ -103,4 +103,4 @@ So the target needs **both**: a full weight of 940 kg, which the wing is already
 
 ## In the flight simulator
 
-B3-X can be chosen under Aircraft and weather, with its own shape, planned weight, drag and tall tail wheel leg. It flies at the planned 621 kg. B3 flies at 662 kg, with its stronger wing, legs and frame. B3-X does not have those changes yet.
+B3-X can be chosen under Aircraft and weather, with its own shape, planned weight, drag and tall tail wheel leg. It flies at the planned 621 kg. B3 flies at 661 kg, with its stronger wing, legs and frame. B3-X does not have those changes yet.

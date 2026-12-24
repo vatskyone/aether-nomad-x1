@@ -14,10 +14,10 @@ Portage, version B3-S (S for sea), 24 December 2026. **First study, with a 3D mo
 
 | At 970 kg | On wheels | On floats |
 |---|---|---|
-| Empty weight | 662 kg | 699 kg |
-| People, bags and fuel | 308 kg | 271 kg |
+| Empty weight | 661 kg | 690 kg |
+| People, bags and fuel | 309 kg | 280 kg |
 | Fast cruise | 112 kt | 107 kt (101 to 114) |
-| Range, two people and 40 kg of bags | 519 nm | 452 nm (406 to 507) |
+| Range, two people and 40 kg of bags | 519 nm | 467 nm (420 to 524) |
 | Climb at sea level | 5.4 m/s | 5.1 m/s |
 
 | Take-off from calm water, no wind | Run | Over 15 m |
@@ -33,7 +33,7 @@ Landing takes about 136 m on the water, or 384 m from a height of 15 m. The air 
 
 ## Balance
 
-- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 4.7 %. With 20 kg of them in lockers in the floats it is 7.2 %, so the lockers are part of the plan.
+- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 5.2 %. With 20 kg of them in lockers in the floats it is 7.6 %, so the lockers are part of the plan.
 - They also make the nose wander. A small fin under the tail (0.10 m²) is meant to bring that back.
 
 ## Test flights in the simulator

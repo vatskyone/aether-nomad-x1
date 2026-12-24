@@ -1,4 +1,4 @@
-"""The welded steel frame of B3: every tube, 37 load cases, stresses, buckling and tube sizes. A first sizing with beam theory.
+"""The welded steel frame of B3: every tube, 41 load cases, stresses, buckling and tube sizes. A first sizing with beam theory.
 
 It is meant to show an aircraft engineer where to start. It does not replace their calculation, and not the load test of a real frame.
 
@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import b3s, land as b2, tough as t
+from . import b3s, land as b2, tailwheel as tw, tough as t
 from .core import G
 
 E, SHEAR, RHO = 205e9, 79e9, 7850.0
@@ -46,6 +46,7 @@ FRONT_LUG, REAR_LUG, STRUT_FOOT = (2101, 505, 2254.2), (2742, 505, 2254.2), (191
 STRUT_TOP = dict(front=(2101, 3345.8, 2182.6), rear=(2742, 3345, 2215.6))
 AXLE, DAMPER_LOW, DAMPER_TOP, HINGE = (1680, 1000, 370), (1468, 764, 585), (1450, 764, 1010), ((1150, 275, 720), (1150, 565, 720))
 GROUND = 0.0
+TAIL_HINGE, TAIL_BAR = (5880, 89.5, 1478), (6104, 0, 1628)                       # hinge of the tail wheel leg, and the tube across above its damper
 
 
 def on(line: str, x: float) -> tuple:
@@ -84,11 +85,15 @@ def tubes(old: bool = False) -> list:
     add("side brace 4", N("U", 3100), N("M", 3600), d=0.625); add("sill brace 1", N("L", 1935), N("C", 1450), d=0.625); add("sill brace 2", N("L", 2770), N("C", 1935), d=0.625) if old else None
     add("sill brace 2", N("L", 1935), N("C", 2388), N("L", 2770), d=0.625, new=True)          # point up, so that they pass over the sockets of the foot step
     for i, (a, b) in enumerate(((3600, 4100), (4100, 4600), (4600, 5150), (5150, 5780))):
-        add("tail side brace", N("LU"[(i + 1) % 2], a), N("UL"[(i + 1) % 2], b), d=0.625)
-    for x in (4100, 4600, 5150, 5780, 5880, 6150, 6490, 6680):
+        add(f"tail side brace {i + 1}", N("LU"[(i + 1) % 2], a), N("UL"[(i + 1) % 2], b), d=0.625)
+    bar = 6150 if old else TAIL_BAR[0]                                       # the tube across that holds the damper of the tail wheel
+    for x in (4100, 4600, 5150, 5780, *((5880,) if old else ()), bar, 6490, 6680):
         add("tail upright", N("L", x), N("U", x), d=0.625)
-    for a, b in ((5880, 6150), (6150, 6490), (6490, 6610)):
+    for a, b in (*(((5880, bar),) if old else ()), (bar, 6490), (6490, 6610)):
         add("tail brace", N("L", a), N("U", b), d=0.5)
+    if not old:                                                                # four tubes meet at each end of the tail wheel hinge
+        for q in (N("L", 5780), N("U", 5780), N("L", bar), N("U", bar)):
+            add("hinge brace", TAIL_HINGE, q, d=0.625, new=True)
     add("tail brace", N("U", 6680), N("L", 6846), d=0.5)
     # wing: posts, braces and the two tubes across
     F, R = (2101, 470, 2250), (2742, 470, 2250)
@@ -126,7 +131,10 @@ def tubes(old: bool = False) -> list:
         add(f"cross top {x}", N("U", x), left(N("U", x)), both=False)
     for x in (4100, 4600, 5150, 5780):
         add("tail cross", N("L", x), left(N("L", x)), d=0.625, both=False); add("tail cross", N("U", x), left(N("U", x)), d=0.625, both=False)
-    add("tail cross", N("U", 6150), left(N("U", 6150)), d=0.625, both=False)
+    if old:
+        add("tail cross", N("U", 6150), left(N("U", 6150)), d=0.625, both=False)
+    else:
+        add("tail wheel bar", N("U", bar), TAIL_BAR, left(N("U", bar)), d=1.25, both=False, new=True)
     add("cross firewall", N("M", 1118), left(N("M", 1118)), both=False)
     for i, (a, b) in enumerate(((1118, 1450), (1450, 1935), (1935, 2770), (3100, 3600), (3600, 4100), (4100, 4600), (4600, 5150), (5150, 5780))):
         s = 1 if i % 2 else -1
@@ -260,8 +268,8 @@ WEIGHTS = [               # kg, centre (x, y, z in m), joints that carry it. Own
     ("bags", 40.0, (3.20, 0, 1.05), [on("L", 3100), on("L", 3600)]),
     ("parachute", 18.0, (3.53, 0, 1.10), [(3390, 112, FLOOR), (3600, 112, FLOOR)]),
     ("tailplane", 20.0, (6.70, 0, 1.69), [on("U", 6490), (6845.8, 0, 1702)]),
-    ("fin and rudder", 12.0, (6.70, 0, 2.30), [on("U", 5880), on("U", 6490), on("L", 6490), (6845.8, 0, 1702)]),     # its wires pass the side load to the tailplane struts
-    ("tail wheel", 6.0, (6.20, 0, 1.30), [on("L", 5880), on("L", 6150)]),
+    ("fin and rudder", 12.0, (6.70, 0, 2.30), [on("U", 5780), on("U", 6490), on("L", 6490), (6845.8, 0, 1702)]),     # its wires pass the side load to the tailplane struts
+    ("tail wheel", 9.0, (6.25, 0, 1.30), [TAIL_HINGE, on("L", TAIL_BAR[0])]),
 ]
 PEOPLE = [("pilot", 90.0, (2.25, -0.27, 1.10), -1), ("passenger", 50.0, (2.25, 0.27, 1.10), 1)]
 SEAT = [(1992, 118, FLOOR), (1992, 427, FLOOR), (2388, 118, FLOOR), (2388, 427, FLOOR)]
@@ -479,19 +487,21 @@ def cases() -> dict:
                 L.wing((2.30, s * LIFT_Y, 2.25), (0, 0, M * G / 2))
             tail_up(L, f, twist)
             if fin:
-                L.shared([(6845.8, 0, 1702)] + [q for p in (on("U", 5880), on("U", 6490), on("L", 6490)) for q in (p, left(p))], (6.65, 0, 2.45), (0, fin, 0))
+                L.shared([(6845.8, 0, 1702)] + [q for p in (on("U", 5780), on("U", 6490), on("L", 6490)) for q in (p, left(p))], (6.65, 0, 2.45), (0, fin, 0))
         out[name] = (put, {})
     h, v = 0.8 * Q_A * b2.S_H, 0.6 * Q_A * 2.4                                 # a short fin and 28 degrees of rudder reach about 0.6
     tail("elevator full up", -h); tail("elevator full down", h); tail("uneven load on the tail", -h * 0.825, twist=0.35 * h / 2 * 1.0)
     tail("full rudder", 0, fin=v); tail("full rudder and elevator", -0.75 * h, fin=0.75 * v)
-    def on_tail(name, f):
+    def on_tail(name, angle, force, where, first):
         def put(L):
-            js = [on("L", 5880), left(on("L", 5880)), on("U", 5880), left(on("U", 5880)), on("L", 6150), left(on("L", 6150))]
-            L.shared(js, (6.45, 0, 1.07), f)
+            q = tw.on_frame(angle, force, where)
             for s in (1, -1):
+                L.at(TAIL_HINGE if s > 0 else left(TAIL_HINGE), (TAIL_HINGE[0] / 1000, s * tw.HINGE_Y / 1000, TAIL_HINGE[2] / 1000), q["ends"][s])
                 L.wing((2.30, s * LIFT_Y, 2.25), (0, 0, M * G / 3))
-        out[name] = (put, {})
-    on_tail("tail wheel hits a bump", (2800.0, 0, 2800.0)); on_tail("tail wheel swings sideways", (0, 1400.0, 1400.0))
+            L.at(TAIL_BAR, (tw.TOP[0] / 1000, 0, tw.TOP[1] / 1000), q["top"])
+        out["tail wheel: " + name] = (put, dict(first=first))
+    for name, c in tw.cases().items():
+        on_tail(name, *c)
     # rules that already give the breaking load: divided by FACTOR here
     def crash(L):
         for name, kg, c, s in PEOPLE:
@@ -674,28 +684,28 @@ def trim(tube_list, sizes, seconds=60.0, seed=0):
 # found with size() and then trim(): many small random changes, a change stays when the frame gets lighter and still passes every case. Written down
 # here so that the drawing, the weights and the tests use the same numbers: outer diameter and wall, inches
 SIZES = {
-    "low front": (0.875, .035), "low screen": (0.875, .049), "low cabin": (1.25, .065), "low bags": (1.25, .065), "low tail": (0.875, .035),
-    "top front": (0.875, .035), "top screen": (0.875, .035), "top cabin": (1, .049), "top bags": (0.875, .035), "top tail": (0.875, .035),
-    "tail end": (0.875, .065), "tail tip": (0.875, .049), "sill front": (0.875, .035), "sill cabin": (1.5, .065), "sill bags": (1, .035),
-    "belt front": (1.125, .049), "belt back": (0.875, .035), "upright low 1118": (1.25, .095), "upright 1118": (1, .035),
+    "low front": (0.875, .035), "low screen": (0.875, .049), "low cabin": (1.25, .065), "low bags": (1.25, .065), "low tail": (1, .028),
+    "top front": (0.875, .035), "top screen": (0.875, .035), "top cabin": (1, .049), "top bags": (0.875, .035), "top tail": (1, .028),
+    "tail end": (0.875, .049), "tail tip": (0.875, .049), "sill front": (0.875, .035), "sill cabin": (1.5, .065), "sill bags": (1, .028),
+    "belt front": (1.125, .049), "belt back": (1, .028), "upright low 1118": (1.25, .095), "upright 1118": (1, .035),
     "upright top 1118": (1.125, .049), "upright low 1450": (1.25, .058), "upright 1450": (0.625, .028), "upright top 1450": (1.25, .058),
     "upright low 1935": (1.25, .083), "upright 1935": (1, .049), "upright top 1935": (1, .049), "upright low 2770": (1, .035),
-    "upright 2770": (0.625, .035), "upright top 2770": (1, .035), "upright low 3100": (1.25, .049), "upright 3100": (1, .035),
-    "upright top 3100": (0.875, .035), "upright low 3600": (1.25, .065), "upright 3600": (0.625, .028), "upright top 3600": (0.625, .035),
-    "side brace 1": (0.875, .049), "side brace 2": (1, .049), "door brace": (0.875, .035), "side brace 3": (0.625, .035),
-    "side brace 4": (0.625, .035), "sill brace 1": (1.125, .049), "sill brace 2": (0.875, .058), "tail side brace": (0.875, .035),
-    "tail upright": (0.625, .028), "tail brace": (0.625, .035), "wing post": (1.125, .049), "wing brace": (1, .035), "wing cross front": (1.5, .065),
+    "upright 2770": (0.625, .028), "upright top 2770": (1, .035), "upright low 3100": (1.25, .049), "upright 3100": (1, .035),
+    "upright top 3100": (1, .028), "upright low 3600": (1.25, .065), "upright 3600": (0.75, .028), "upright top 3600": (0.625, .035),
+    "side brace 1": (0.875, .049), "side brace 2": (1, .049), "door brace": (0.875, .035), "side brace 3": (0.75, .028),
+    "side brace 4": (0.625, .028), "sill brace 1": (1.125, .049), "sill brace 2": (0.875, .049), "tail side brace 1": (0.75, .028), "tail side brace 2": (0.75, .028), "tail side brace 3": (0.75, .028), "tail side brace 4": (0.875, .035),
+    "tail upright": (0.625, .028), "tail brace": (0.75, .028), "wing post": (1.125, .049), "wing brace": (1, .035), "wing cross front": (1.5, .065),
     "wing cross rear": (1.125, .035), "arm tube": (1.25, .083), "arm tube in": (1.25, .095), "arm tie in": (0.875, .049),
-    "arm tie out": (0.875, .058), "arm post": (1.25, .049), "firewall post": (1, .028), "damper strut up": (1.125, .049),
-    "damper strut low": (1, .049), "damper post": (0.875, .049), "damper strut fore": (0.75, .035), "strut foot": (0.75, .028),
-    "strut tie": (1.25, .035), "firewall brace": (0.875, .035), "screen brace": (0.875, .035), "cross mid 1450": (1, .058),
+    "arm tie out": (1, .049), "arm post": (1.25, .049), "firewall post": (1, .028), "damper strut up": (1.125, .049),
+    "damper strut low": (1, .049), "damper post": (0.75, .058), "damper strut fore": (0.75, .035), "strut foot": (0.75, .028),
+    "strut tie": (0.875, .049), "firewall brace": (0.875, .035), "screen brace": (1, .028), "cross mid 1450": (1.125, .049),
     "roof brace back": (0.625, .028), "cross low 1118": (1.25, .065), "cross low 1450": (0.625, .028), "cross low 1935": (1, .035),
     "cross low 2770": (0.875, .035), "cross low 3100": (0.875, .049), "cross low 3600": (0.75, .035), "cross top 1118": (0.75, .035),
-    "cross top 1450": (0.625, .035), "cross top 1935": (0.875, .035), "cross top 2770": (0.625, .028), "cross top 3100": (0.625, .028),
+    "cross top 1450": (0.75, .028), "cross top 1935": (0.75, .035), "cross top 2770": (0.625, .028), "cross top 3100": (0.625, .028),
     "cross top 3600": (0.625, .028), "tail cross": (1, .035), "cross firewall": (0.75, .035), "floor brace": (0.875, .049),
-    "tail cross brace": (0.75, .028), "roof brace": (0.875, .058), "tail post": (1.25, .058), "fin post": (0.875, .035), "tail foot": (0.625, .028),
+    "tail cross brace": (0.75, .028), "roof brace": (0.875, .049), "tail post": (1.25, .058), "fin post": (0.875, .035), "tail foot": (0.625, .028),
     "seat bar": (1.125, .049), "chute bar": (0.625, .035), "belt bar": (1.125, .049), "strong point tie": (0.625, .028),
-    "rear point tie": (1.25, .049),
+    "rear point tie": (1.25, .049), "hinge brace": (0.625, .028), "tail wheel bar": (1.25, .083),
 }
 
 

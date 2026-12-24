@@ -90,6 +90,9 @@ One line per decision: what, why, and what would reopen it. **Decided** means th
 | D-85 | 2026-12-24 | The steel frame gets calculated tubes: 83 kg instead of about 53 planned. Full weight goes from 940 to 970 kg for B3 and from 1,000 to 1,030 kg for B3 Plus, with the same forces in the wing (4.3 and 4.0 G) | **Proposed, drawn** | The first frame was far too thin for a hard landing. See [the steel frame](../steel-frame.md) | An engineer's calculation, broken test corners |
 | D-86 | 2026-12-24 | B3 Plus needs a rescue parachute for more than 1,000 kg | **Proposed** | Full weight is now 1,030 kg | Maker's answer |
 | D-87 | 2026-12-24 | B3-S flies in the simulator, from two lakes, with waves, wake, foam and spray, and lakes that get deep towards the middle | **Decided** | Owner's request | Check the frame rate on a real graphics card |
+| D-88 | 2026-12-24 | The tail wheel gets a spring and damper like the big wheels, a leg lock that closes by itself with a hook as second lock, and a hand winch to fold it | **Proposed, drawn** | Owner's request. See [the tail wheel](../tail-wheel.md) | Damper maker's answer, drop test, 500 folds |
+| D-89 | 2026-12-24 | A lock pin keeps the tail wheel straight for take-off and landing. A lever frees it for tight turns | **Proposed, drawn** | In the simulator a free wheel let the aircraft swing round | Taxi tests |
+| D-90 | 2026-12-24 | All frame tubes sized again with the new tail wheel: 80 kg instead of 83. Firewall from thin titanium sheet | **Proposed, drawn** | Pays for the weight of the tail wheel | An engineer's calculation |
 | D-23 | 2026-12-22 | A full 3D model with moving parts and a wind-tunnel view, once the overall design is agreed | **Decided** | Owner's choice | none |
 
 ## Open, and only the owner can close them

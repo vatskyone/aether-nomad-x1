@@ -179,7 +179,9 @@ def afloat() -> dict:
 # ---------------------------------------------------------------- weight and balance
 def drawn_gear() -> float:
     return b2.GROWTH * (b2.PARTS["gear"] + 6.0 + 3.0 + 6.5)          # legs, wheels, dampers, brakes, as in tough.py
-OFF = dict(wheels=(drawn_gear(), 1.62, 0.45), steps=(b2.GROWTH * 2.8, 2.36, 0.65))
+TAIL_OFF = 7.9        # tail wheel leg with fork, wheel, damper and link; the hinge, winch and cables stay in
+OFF = dict(wheels=(drawn_gear(), 1.62, 0.45), steps=(b2.GROWTH * 2.8, 2.36, 0.65),
+           tail_wheel=(b2.GROWTH * TAIL_OFF, 6.27, 1.25))
 # kg, x, z. Two floats of foam and glass, 900 L each. A bought composite pair of 1,010 L each weighs 120 kg with all fittings
 ON = {"two floats with bows, lids and pump caps": (73.2, STEP_X - 0.35, 0.0), "legs, cross tubes, wires, deck fittings": (36.5, 2.1, 0.45), "water rudders and cables": (5.4, 3.9, 0.1),
       "attachment parts": (1.4, 3.15, 0.72), "small fin under the tail": (1.4, 6.35, 1.2)}
@@ -189,7 +191,7 @@ EMPTY = t.BASE_EMPTY - sum(v[0] for v in OFF.values()) + FLOAT_SET
 
 def balance() -> dict:
     g = b2.GROWTH
-    extra = [(g * 10, 2.35, 2.0), (g * 9, 1.45, 0.75), (g, 6.95, 2.2), (-g * 7, 2.6, 1.2), (-g, 2.4, 2.2), (g * 2, 0.75, 1.2)] + t.CABIN_AT + t.LIGHTER_AT
+    extra = [(g * 10, 2.35, 2.0), (g * 9, 1.45, 0.75), (g, 6.95, 2.2), (-g * 7, 2.6, 1.2), (-g, 2.4, 2.2), (g * 2, 0.75, 1.2)] + t.CABIN_AT + t.LIGHTER_AT + t.FRAME_AT + t.TAIL_AT
     wheels = b3.balance_items(b3.PROPELLER_KG["light"]) + [(g * s[1], s[2], s[3]) for s in plus.STEPS if s is not plus.STEPS[1]] + extra
     floats = wheels + [(-k, x, z) for k, x, z in OFF.values()] + list(ON.values())
     out = dict(empty_wheels=point(wheels), empty_floats=point(floats), loads={})

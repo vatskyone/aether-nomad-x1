@@ -27,7 +27,7 @@ def groups(model, loads):
 
 def test_every_case_is_in_balance(model, loads):
     names, f, _ = loads
-    assert len(names) == 37
+    assert len(names) == 41
     push = f.reshape(model.n, 6, -1)
     assert np.abs(push[:, :3].sum(0)).max() < 1
     turn = push[:, 3:].sum(0) + np.cross(model.p[:, None], push[:, :3].transpose(0, 2, 1)).sum(0).T

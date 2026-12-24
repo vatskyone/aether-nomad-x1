@@ -198,12 +198,14 @@ LIGHTER = [("Wing beams with bought carbon rods at the edges and a birch plywood
            ("Teardrop tails of light foam behind the wing struts", 2.8)]
 STRUT_DRAG = 0.019         # m2 on top of the 0.040 in sizing.py: 12 m of 50 and 44 mm tube and the helper struts, all with tails; own estimate, see light.py
 LIGHTER_AT = [(-12.3, 2.35, 2.24), (-3.5, 2.15, 1.5), (-1.6, 2.35, 1.5), (2.8, 2.25, 1.5)]
-FRAME_WELDED = 82.6        # kg, result of frame.py with weld metal and plates. Already in the lists, with growth: 47 kg planned, about 4 kg of the stronger corners above, and 2.3 kg of the belt bar, seat bars and frame seams in DRAWN
+FRAME_WELDED = 79.9        # kg, result of frame.py with weld metal and plates. Already in the lists, with growth: 47 kg planned, about 4 kg of the stronger corners above, and 2.3 kg of the belt bar, seat bars and frame seams in DRAWN
 FRAME = [("Steel frame with calculated tube sizes instead of a first guess", round(FRAME_WELDED / b2.GROWTH - 47 - 4 - 2.3, 1))]
 FRAME_AT = [(FRAME[0][1], 2.94, 1.31)]
+TAIL = [("Tail wheel with spring, damper, lock and a wheel that can turn", 2.9), ("Firewall from titanium sheet instead of stainless steel", -1.0)]      # first: tailwheel.total_kg() less its OLD_KG
+TAIL_AT = [(2.9, 6.25, 1.3), (-1.0, 1.10, 1.25)]
 LEAN = 0.95            # fuel burned with injection and lean running, against without: own cautious estimate
 TANKS = plus.STEPS[1][1]
-CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME)
+CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL)
 PLUS_EMPTY = plus.EMPTY + b2.GROWTH * CHANGE
 BASE_EMPTY = PLUS_EMPTY - b2.GROWTH * TANKS
 ENGINE = replace(plus.ENGINE, bsfc=LEAN * plus.ENGINE.bsfc)
@@ -229,7 +231,7 @@ def study(pool) -> dict:
     sinks = (3.2, 4.0, 4.5, 5.0)
     balance = {}
     for name, (crew, bags, fuel) in {"two people, full bags, full tanks": (140, 40, TANK_KG), "tall pilot alone, full tanks": (90, 0, TANK_KG), "light pilot alone, full tanks": (50, 0, TANK_KG), "light pilot alone, little fuel": (50, 0, 12)}.items():
-        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT + LIGHTER_AT + FRAME_AT
+        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT + LIGHTER_AT + FRAME_AT + TAIL_AT
         items = b3.balance_items(b3.PROPELLER_KG["light"]) + [(b2.GROWTH * s[1], s[2], s[3]) for s in plus.STEPS] + extra + b3.load_items(crew, bags, fuel)
         balance[name] = b3.centre(items) | dict(mass=sum(i[0] for i in items))
     over = dict(base=flight(BASE, BASE_EMPTY + 20, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY + 20, plus.TANK_L))
@@ -239,7 +241,7 @@ def study(pool) -> dict:
                 gust=dict(full_110=gust(110, 15.24, 940), light_110=gust(110, 15.24, 690), strong_full_90=gust(90, 20.1, 940), now=rough_speed(15.24, 940, 3.8), new=rough_speed(15.24, 940, LIMIT_G), new_strong=rough_speed(20.1, 940, LIMIT_G)),
                 side=dict(now=side_wind(0.235, 24), new=side_wind(0.30, 28)), base=flight(BASE, BASE_EMPTY, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY, plus.TANK_L), over=over,
                 plus_970=flight(replace(PLUS, mtow=FULL), PLUS_EMPTY, plus.TANK_L), before=flight(plus.AIRCRAFT, plus.EMPTY, plus.TANK_L), wind=head_wind(PLUS, PLUS_EMPTY, plus.TANK_L, 180),
-                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
+                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
 
 
 def more_range() -> list:

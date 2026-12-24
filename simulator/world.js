@@ -13,7 +13,7 @@ const unit = v => { const l = Math.hypot(...v) || 1; return v.map(e => e / l); }
 const FINE = .8;            // the land is drawn with this share of the points each way; joining several pictures (JOIN_F) gives the rest back
 const GROUPS = 850;        // forest further away than this is drawn in groups of trees
 const BLOCKS = 8;          // the ground grid is drawn in 8 x 8 blocks, those in view only
-const WHEELS = new Set(['wheel', 'arm', 'damper', 'rod', 'spring']);          // stay at home when it goes on floats
+const WHEELS = new Set(['wheel', 'arm', 'damper', 'rod', 'spring', 'tail_leg', 'tail_fork', 'tail_wheel', 'tail_link', 'tail_damper', 'tail_rod', 'tail_spring']);          // stay at home when it goes on floats
 const LEVELS = [
   {name: 'low', scale: 1, sky: [36000, 16, 2], grid: 64, far: 1700, wide: 0, wood: 0, sharp: 1, shade: 1024, cover: [[0, 3000, 16], [6, 3600, 48], [1, 600, 34], [2, 700, 28], [3, 900, 110], [3, 1200, 40], [4, 700, 70], [5, 150, 70]]},
   {name: 'medium', scale: 1.25, sky: [70000, 24, 3], grid: 64, far: 2800, wide: 1024, wood: 1024, sharp: 1, shade: 1024, cover: [[0, 9000, 22], [6, 12000, 75], [1, 4200, 50], [2, 4200, 42], [7, 6500, 60], [3, 3000, 150], [3, 4200, 55], [4, 2600, 100], [4, 3200, 22, .3], [5, 420, 100]]},
@@ -27,6 +27,18 @@ const KINDS = {'paved': 0, 'short grass': 1, 'long grass': 2, 'gravel': 3, 'firm
 const PHOTO = {'gravel': 4, 'firm sand': 6, 'soft sand': 6, 'rough dirt track': 5, 'soft wet ground': 5};          // which photo lies on which strip
 const un = (s, T) => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new T(a.buffer); };
 
+/* The tail wheel of B3: a leg on a hinge, a damper with a spring above it, and a link between them that folds. Points in mm of the drawing: x aft, z up. */
+const swing2 = (p, o, a) => { const x = p[0] - o[0], z = p[1] - o[1], c = Math.cos(a), s = Math.sin(a); return [o[0] + x * c - z * s, o[1] + x * s + z * c]; };
+function tailGear(T, p, B, at) {
+  const u = clamp((1 - p.tail) / .96, 0, 1), link = u * T.link * D, H = T.hinge, U = T.top, K = swing2(T.knee, T.elbow, link), rk = Math.hypot(K[0] - H[0], K[1] - H[1]), ru = Math.hypot(U[0] - H[0], U[1] - H[1]);
+  let a;                                                     // how far the leg is turned up
+  if (u > 0) a = Math.atan2(U[1] - H[1], U[0] - H[0]) - Math.acos(clamp((rk * rk + ru * ru - T.damper ** 2) / (2 * rk * ru), -1, 1)) - Math.atan2(K[1] - H[1], K[0] - H[0]);
+  else { const r = Math.hypot(T.hub[0] - H[0], T.hub[1] - H[1]), low = Math.atan2(T.hub[1] - H[1], T.hub[0] - H[0]); a = Math.asin(clamp((T.hub[1] - H[1] + 1000 * Math.min(p.compress[2], .17)) / r, -1, 1)) - low; }
+  const k = swing2(K, H, a), k0 = T.knee, L = Math.hypot(k[0] - U[0], k[1] - U[1]), turn = Math.atan2(k[1] - U[1], k[0] - U[0]) - Math.atan2(k0[1] - U[1], k0[0] - U[0]), d = [(k0[0] - U[0]) / T.damper, (k0[1] - U[1]) / T.damper], short = (T.damper - L) / 1000, b = Math.atan2(d[0], d[1]), f = 1 - short / .156;
+  const leg = chain(B, at(H[0] / 1000, 0, H[1] / 1000), turnZ(-a)), on = q => move((H[0] - q[0]) / 1000, (q[1] - H[1]) / 1000, 0), damper = chain(B, at(U[0] / 1000, 0, U[1] / 1000), turnZ(-turn)), left = T.link * (1 - u);
+  return {leg, link: chain(leg, on(T.elbow), turnZ(-link)), fork: chain(leg, on([T.swivel, 1217]), turnY(-(u > 0 ? 0 : p.caster))), damper, rod: chain(damper, move(d[0] * short, -d[1] * short, 0)),
+    spring: chain(damper, turnZ(b), move(0, -.054 * (1 - f), 0), tall(f), turnZ(-b)), doors: Math.max(0, Math.min(165, 20 * left, 40 + 13.3 * (left - 2)))};
+}
 class View {
   constructor(canvas, space, firs) { this.firs = firs;
     this.cv = canvas; this.space = space; const gl = this.gl = canvas.getContext('webgl2', {antialias: false, depth: false, alpha: false, powerPreference: 'high-performance'}); if (!gl) throw new Error('no WebGL 2');
@@ -151,7 +163,7 @@ class View {
       if (!inside) out.push([T.glass, B, 'glass']); else out.push([this.dash, chain(B, at(1.62, 0, 1.60))]); out.push([A.prop, chain(B, at(p.a.prop[0], 0, p.a.prop[1]), turnX(spin)), 'prop']); return out;
     }
     const X = this.kind === 'x', fold = (u, h, c) => { let a = 0; for (let i = 0; i < 6; i++) a += (c - u * Math.sin(a) - h * (1 - Math.cos(a))) / (u * Math.cos(a) + h * Math.sin(a)); return a; }, lift = c => fold(.53, .35, c), swing = c => fold(.65, .365, c);
-    const tailUp = (1 - p.tail) * 26 * D + (p.tail > .9 ? p.compress[2] * 1.4 : 0), legX = X ? chain(B, at(6.45, 0, 1.352), move(0, p.tail > .5 ? p.compress[2] : 0, 0), turnZ((1 - p.tail) * 100 * D)) : null, tilt15 = turnX(-1.5 * D), back15 = turnX(1.5 * D), wingX = at(0, 0, 2.25), lean = Math.atan2(57, 1070), rud = (p.a.rudder || 24) * D;
+    const TW = p.a.tailGear ? tailGear(p.a.tailGear, p, B, at) : null, legX = X ? chain(B, at(6.45, 0, 1.352), move(0, p.tail > .5 ? p.compress[2] : 0, 0), turnZ((1 - p.tail) * 100 * D)) : null, tilt15 = turnX(-1.5 * D), back15 = turnX(1.5 * D), wingX = at(0, 0, 2.25), lean = Math.atan2(57, 1070), rud = (p.a.rudder || 24) * D;
     for (const m of this.parts) {
       const g = m.group, W_ = p.floats; if (inside && (g === 'glass' || g === 'people')) continue; if (W_ ? WHEELS.has(g) : g === 'floats' || g === 'float_mid' || g === 'water_rudder') continue; if (!close && (g === 'cabin' || g === 'stick' || g === 'pedal_l' || g === 'pedal_r' || g === 'throttle' || g === 'levers' || g === 'spring')) continue;
       const sides = m.sides === 2 || g === 'wheel' ? 2 : 1; for (let i = 0; i < sides; i++) {
@@ -174,9 +186,14 @@ class View {
         else if (g === 'arm') put(chain(base, Z, turnZ(-lift(sq))));
         else if (g === 'damper' || g === 'rod' || g === 'spring') { const a = -lift(sq), ex = -.318, ey = -.135, x = Math.cos(a) * ex - Math.sin(a) * ey - ex, y = Math.sin(a) * ex + Math.cos(a) * ey - ey, t = turnZ(Math.atan2(-.018 + x, .425 - y) - Math.atan2(-.018, .425)); put(g === 'damper' ? chain(base, Z, t) : g === 'rod' ? chain(base, Z, move(x, y, 0), t) : chain(base, Z, t, tall(Math.hypot(-.018 + x, .425 - y) / .4254))); }
         else if (g === 'wheel') { const a = -lift(sq), x = Math.cos(a) * -.53 + Math.sin(a) * .35, y = Math.sin(a) * -.53 - Math.cos(a) * .35; put(chain(base, at(1.15, 1.05, .72), move(x, y, 0), turnZ(-this.roll))); }
-        else if (g === 'tail_leg') put(chain(base, Z, turnZ(-tailUp)));
-        else if (g === 'tail_wheel') put(chain(base, at(5.88, 0, 1.478), turnZ(-tailUp), move(-.57, -.278, 0), turnZ(-this.roll * 2.85)));
-        else if (g === 'cover') put(chain(base, Z, turnX(-90 * D * clamp(p.tail * 1.6, 0, 1))));
+        else if (g === 'tail_leg') put(TW.leg);
+        else if (g === 'tail_link') put(TW.link);
+        else if (g === 'tail_fork') put(TW.fork);
+        else if (g === 'tail_wheel') put(chain(TW.fork, move(-.08, -.133, 0), turnZ(-this.roll * 2.85)));
+        else if (g === 'tail_damper') put(TW.damper);
+        else if (g === 'tail_rod') put(TW.rod);
+        else if (g === 'tail_spring') put(TW.spring);
+        else if (g === 'cover') put(chain(base, Z, turnX(-(TW ? TW.doors : 0) * D)));
         else if (g === 'propeller') put(chain(base, at(.18, 0, 1.33), turnX(spin)), 'prop');
         else if (g === 'spinner') put(chain(base, Z, turnX(spin)));
         else if (g === 'stick') put(chain(base, Z, turnZ(mv.stick * 14 * D), turnX(mv.roll * 9.8 * D)), 'cabin');

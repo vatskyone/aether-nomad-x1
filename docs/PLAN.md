@@ -2,7 +2,7 @@
 
 Version 5, 23 December 2026. **The current design is [version B3](version-b3.md)**: lighter, cleaner, a slim tail, two-part doors. With its automatic propeller it meets all limits in about 99 cases of 100, at a full weight of 930 kg, for about 14,000 dollars more than the costs in section 11. Sections 1 to 8 below still describe B2, which B3 starts from.
 
-**Newest step:** [the steel frame is calculated](steel-frame.md). It was much too thin before. B3 is now 662 kg empty at 970 kg full weight and meets all limits in about 95 cases of 100. Before that came [lighter wing beams with carbon rods, aluminium struts and lighter doors](lighter-b3.md). Slats were studied and are not recommended.
+**Newest step:** [the tail wheel has a spring, a lock and a lock pin](tail-wheel.md). Before that [the steel frame was calculated](steel-frame.md). It was much too thin before. B3 is now 661 kg empty at 970 kg full weight and meets all limits in about 95 cases of 100. Before that came [lighter wing beams with carbon rods, aluminium struts and lighter doors](lighter-b3.md). Slats were studied and are not recommended.
 
 **The step before:** a full [interior, balloon tyres, foot steps, one central stick and an internet antenna](interior.md). They added 27 kg. The likely cost is now about 164,000 dollars with the lighter wing, or about 116,000 in a thrifty build. These replace the older figures on this page.
 
@@ -45,7 +45,7 @@ The two columns do not carry the same load. B1 was planned for 220 kg of people 
 - **Propeller in front, engine under a simple cover.** Easy to cool, easy to reach, and proven on every aircraft you gave as an example.
 - **Body made of flat, angular panels.** This is X1's own look, and it is also the easier way to build: flat panels need no moulds.
 - **Big fixed main wheels** of 74 cm on long swinging arms with dampers, like a 4x4.
-- **Small tail wheel that folds away in flight.** It adds about 3 kg and saves about 1 % of fuel. If it ever stays up, a skid under the tail takes the landing.
+- **Small tail wheel that folds away in flight.** It adds about 6 kg with its [spring, lock and lock pin](tail-wheel.md) and saves about 1 % of fuel. If it ever stays up, a skid under the tail takes the landing.
 - **Strong points under the body** that are the same for wheels, skis and floats.
 
 | Size | | Weight when empty | |
