@@ -168,6 +168,7 @@ Float kits for this size exist, and one of them could also be home-made in foam 
 - Each float needs a volume of about 850 litres. That gives the [80 % reserve](http://www.pilotfriend.com/FARS/7/Sec.%2023.751.htm) and four watertight compartments of the old US rule for certified aircraft.
 - **High lakes need the automatic propeller.** At 1,500 m on a hot day, the simple one may not get off a normal lake at all.
 - Floats sit lower at the back and reach further forward, so they change the balance and the stability. They may need a small extra fin. A first calculation is in [version B3](version-b3.md).
+- **Newer than this table: the study of [B3-S](version-b3s.md)**, B3 with its automatic propeller on straight floats.
 - In the United States, fitting floats counts as a major change. Expect [at least 5 hours of new test flights](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_90-89C.pdf).
 - Skis use the same strong points and come after the first winter of flying.
 
