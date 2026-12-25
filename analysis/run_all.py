@@ -12,7 +12,7 @@ from concept.benchmarks import ENGINE_CHOICE
 from concept.core import (KT, MU, RHO0, climb_rate, cruise, landing, speed_at_power, stall_speed, takeoff, thrust)
 from concept.sizing import BY_KEY, CANDIDATES, Requirements, close, drag_area
 from concept.trade import CRITERIA, DIY_WEIGHTS, JUDGEMENT, OWNER_WEIGHTS, WEIGHTS, ranking_robustness, score_table
-from concept import b3, b3plus, b3x, fatigue, land, light, sim, stol, tough
+from concept import b3, b3plus, b3x, fatigue, flutter, handling, land, light, sim, stol, tough
 from concept.uncertainty import run as monte_carlo
 
 OUT = Path(__file__).parent / "results"
@@ -107,6 +107,8 @@ def main():
         res["b3plus"] = b3plus.study(pool)
         res["tough"] = tough.study(pool)
         worn = pool.submit(fatigue.study)
+        res["handling"] = handling.study()
+        res["flutter"] = flutter.study(pool)
         res["light"] = light.study()
         res["fatigue"] = worn.result()
         res["uncertainty"] = middle.result()

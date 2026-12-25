@@ -40,15 +40,18 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-30 | Wing holds 4.4 times the full weight upward and 1.8 downward, times 1.5 (proposed, was 3.8 and 1.5). The engineer sets the final values. | Must | Engineer's report, static load test |
 | L-31 | Seats, engine mount, battery and baggage floor hold 5 times their load, times 1.5 | Must | Engineer's report, load test |
 | L-32 | Touch down at 4.5 m/s without damage, with at most 4.2 times the normal load on each main wheel (proposed, was 3.2 m/s and three times) | Must | Drop test of one arm |
-| L-33 | Stability margin of at least 5 % in every permitted loading | Must | Calculation, model, flight test. Estimate: 8 to 15 % on wheels |
+| L-33 | Stability margin of at least 5 % in every permitted loading | Must | Calculation, model, flight test. Estimate: 7 to 11 % on wheels, as drawn |
 | L-34 | Stall gives a warning at least 5 kt before it happens and drops a wing by less than 15 degrees | Must | Model, then flight test |
 | L-35 | A landing with the tail wheel up damages only the skid | Must | Taxi test |
-| L-36 | Centre of gravity at least 16 degrees behind the wheels, tail up | Must | Weighing. Estimate: 17 to 21 |
+| L-36 | Centre of gravity at least 16 degrees behind the wheels, tail up | Must | Weighing. Estimate: 20 to 24, as drawn |
 | L-37 | Doors on both sides that open from inside and outside | Must | Mock-up |
 | L-38 | Whole-aircraft parachute rated above the real weight | Should | Supplier's letter |
 | L-39 | Flies on after any single electrical failure | Must | Switch-off test |
 | L-40 | No software is needed to fly, and none can move a control | Must | Design review |
 | L-41 | Wheels, brakes, belts, filters, skid and belly plates can be changed with hand tools | Must | Trial |
+| L-53 | No flutter below 145 kt with any single guess changed, aim 174 kt | Must | Ground vibration test, then flight in small steps. Estimate: 149 to 173 kt |
+| L-54 | At least 70 % of the aileron travel is left at 90 kt with the cables stretched | Must | Pull test. Estimate: 74 % |
+| L-55 | Both people get out within 30 seconds with the aircraft on its back | Must | Mock-up turned over |
 
 ## Money and rules
 

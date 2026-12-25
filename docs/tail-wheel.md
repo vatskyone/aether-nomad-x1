@@ -81,4 +81,4 @@ The pin also keeps the wheel straight while it folds. There is little room besid
 
 ## The frame got lighter
 
-The new hinge and damper are now part of the [steel frame](steel-frame.md) calculation, with four braces at the hinge. All tube sizes were searched again. The frame weighs 80 kg instead of 83, still within its limits. Part of that comes from sizing the four slanted tubes along the tail one by one, not all alike. The firewall changes from stainless steel to thin titanium sheet, which should save another kilogram. Together that pays for the new tail wheel: **B3 stays at 670 kg empty.**
+The new hinge and damper are now part of the [steel frame](steel-frame.md) calculation, with four braces at the hinge. All tube sizes were searched again. The frame weighs 80 kg instead of 83, still within its limits. Part of that comes from sizing the four slanted tubes along the tail one by one, not all alike. The firewall changes from stainless steel to thin titanium sheet, which should save another kilogram. Together that pays for the new tail wheel: **B3 stays at 673 kg empty.**

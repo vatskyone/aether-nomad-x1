@@ -207,11 +207,16 @@ TAIL_AT = [(3.05, 6.25, 1.3), (-1.0, 1.10, 1.25)]
 JOINTS = [(n, round(kg / b2.GROWTH, 2)) for n, kg in (("Wheel arms with calculated tubes, hardened after welding, and axles held by a bolt", -0.9), ("Steel ends of the wing struts, bushes, thicker bolts, thinner strut tubes", 0.5),
                                                       ("Engine mount with calculated tubes", 0.6), ("Vortex generators: small fins on top of the wing", 0.4))]
 JOINTS_AT = [(kg, *at) for (_, kg), at in zip(JOINTS, ((1.7, 1.45, 0.52), (1.5, 2.15, 1.6), (1.0, 1.03, 1.3), (0.4, 1.9, 2.3)))]
+# from the handling study, weighed on the drawing, so growth is taken off again here
+HANDLING = [(n, round(kg / b2.GROWTH, 2)) for n, kg in (("Balance weights in the tips of ailerons, elevators and rudder", 5.55), ("Rudder built as light as the elevators", -2.25), ("Carbon rods and plate in thinner tailplane beams, bar under the fin", 0.2),
+                                                        ("Battery behind the firewall instead of in the tail, with short cables", -1.7), ("Second way out: release shafts, windows on rip cords, belt cutter", 0.71),
+                                                        ("Nose of the outer wing closed back to the front spar with carbon cloth", 1.3), ("Large cable wheels for the ailerons", 1.05), ("Battery of 2.3 kg instead of 4 kg", -1.7), ("Stick and cross tube of thinner steel", -1.05))]
+HANDLING_AT = [(HANDLING[0][1], 5.2, 2.2), (HANDLING[1][1], 7.05, 2.25), (HANDLING[2][1], 5.9, 1.7), (HANDLING[3][1], 2.75, 0.9), (HANDLING[4][1], 2.4, 1.8), (HANDLING[5][1], 1.95, 2.24), (HANDLING[6][1], 2.25, 1.4), (HANDLING[7][1], 1.2, 1.45), (HANDLING[8][1], 1.87, 1.0), (-4.54, 4.283, 1.09), (4.54, 1.2, 1.45)]      # the last two: the battery moves
 # small fins on the wing: owners measured 1.2 to 13 % less stall speed, least with flaps down. Counted: 4 % more lift with flaps, which is 2 % less speed, and 1 % more drag. To be confirmed in the first flights
 VG_LIFT, VG_DRAG = 1.04, 1.01
 LEAN = 0.95            # fuel burned with injection and lean running, against without: own cautious estimate
 TANKS = plus.STEPS[1][1]
-CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL + JOINTS)
+CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL + JOINTS + HANDLING)
 PLUS_EMPTY = plus.EMPTY + b2.GROWTH * CHANGE
 BASE_EMPTY = PLUS_EMPTY - b2.GROWTH * TANKS
 ENGINE = replace(plus.ENGINE, bsfc=LEAN * plus.ENGINE.bsfc)
@@ -238,7 +243,7 @@ def study(pool) -> dict:
     sinks = (3.2, 4.0, 4.5, 5.0)
     balance = {}
     for name, (crew, bags, fuel) in {"two people, full bags, full tanks": (140, 40, TANK_KG), "tall pilot alone, full tanks": (90, 0, TANK_KG), "light pilot alone, full tanks": (50, 0, TANK_KG), "light pilot alone, little fuel": (50, 0, 12)}.items():
-        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT + LIGHTER_AT + FRAME_AT + TAIL_AT + JOINTS_AT
+        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT + LIGHTER_AT + FRAME_AT + TAIL_AT + JOINTS_AT + HANDLING_AT
         items = b3.balance_items(b3.PROPELLER_KG["light"]) + [(b2.GROWTH * s[1], s[2], s[3]) for s in plus.STEPS] + extra + b3.load_items(crew, bags, fuel)
         balance[name] = b3.centre(items) | dict(mass=sum(i[0] for i in items))
     over = dict(base=flight(BASE, BASE_EMPTY + 20, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY + 20, plus.TANK_L))
@@ -248,7 +253,7 @@ def study(pool) -> dict:
                 gust=dict(full_110=gust(110, 15.24, 940), light_110=gust(110, 15.24, 690), strong_full_90=gust(90, 20.1, 940), now=rough_speed(15.24, 940, 3.8), new=rough_speed(15.24, 940, LIMIT_G), new_strong=rough_speed(20.1, 940, LIMIT_G)),
                 side=dict(now=side_wind(0.235, 24), new=side_wind(0.30, 28)), base=flight(BASE, BASE_EMPTY, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY, plus.TANK_L), over=over,
                 plus_980=flight(replace(PLUS, mtow=FULL), PLUS_EMPTY, plus.TANK_L), before=flight(plus.AIRCRAFT, plus.EMPTY, plus.TANK_L), wind=head_wind(PLUS, PLUS_EMPTY, plus.TANK_L, 180),
-                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL + JOINTS, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
+                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL + JOINTS + HANDLING, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
 
 
 def more_range() -> list:

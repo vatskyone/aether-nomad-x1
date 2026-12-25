@@ -14,10 +14,10 @@ Portage, version B3-S (S for sea), 24 December 2026. **First study, with a 3D mo
 
 | At 980 kg | On wheels | On floats |
 |---|---|---|
-| Empty weight | 670 kg | 699 kg |
-| People, bags and fuel | 311 kg | 281 kg |
+| Empty weight | 673 kg | 704 kg |
+| People, bags and fuel | 307 kg | 276 kg |
 | Fast cruise | 112 kt | 106 kt (101 to 113) |
-| Range, two people and 40 kg of bags | 514 nm | 462 nm (416 to 518) |
+| Range, two people and 40 kg of bags | 513 nm | 461 nm (415 to 517) |
 | Climb at sea level | 5.3 m/s | 5.0 m/s |
 
 | Take-off from calm water, no wind | Run | Over 15 m |
@@ -33,8 +33,8 @@ Landing takes about 131 m on the water, or 379 m from a height of 15 m. The air 
 
 ## Balance
 
-- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 4.9 %. With 20 kg of them in lockers in the floats it is 7.3 %, so the lockers are part of the plan.
-- They also make the nose wander. A small fin under the tail (0.10 m²) is meant to bring that back.
+- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 3.2 %, and 5 % is the least I accept. With 20 kg of them in lockers in the floats it is 5.5 %. **So on floats only 20 kg may lie behind the seats. The lockers are part of the plan.**
+- They also make the nose wander. The first version of this page counted on a small fin of 0.10 m² under the tail. The [handling study](handling.md) used the tail as drawn, which is smaller than planned. Now about four times that is needed (0.36 m²): the fin under the tail and one small fin at each end of the tailplane, about 4 kg together. **Only the small fin is drawn so far.**
 
 ## Test flights in the simulator
 
@@ -42,11 +42,11 @@ A test pilot in the code flew B3-S from flat water. The simulator works out lift
 
 | Take-off run on calm water, full weight | Plan | Simulator |
 |---|---|---|
-| Sea level | 193 m | 225 m |
-| Lake at 1,500 m | 397 m | 426 m |
-| Lake at 1,500 m, 20 °C warmer | 695 m | 627 m |
+| Sea level | 193 m | 229 m |
+| Lake at 1,500 m | 397 m | 437 m |
+| Lake at 1,500 m, 20 °C warmer | 695 m | 647 m |
 
-Both use the same tank measurements for the water drag. They differ by up to 17 %. Trust the longer figure.
+Both use the same tank measurements for the water drag. They differ by up to 19 %. Trust the longer figure.
 
 - **On the two lakes of the simulator, at 700 m,** it lifts off after about 300 m and stops within about 100 m.
 

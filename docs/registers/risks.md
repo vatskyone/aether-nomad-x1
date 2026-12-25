@@ -26,7 +26,7 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | ID | Hazard | Why it happens | What the design does | What the pilot or builder does | Proof needed |
 |---|---|---|---|---|---|
 | H-01 | Turning over after a wheels-down water landing | Forgotten or wrong selection | Warning that knows water from land, visible wheels, goal to stay upright (R-26, R-27) | Spoken check on every approach | Model and taxi tests |
-| H-02 | Stall or spin near the ground | Slow, turning, distracted | Gentle stall, warning, angle display, large rudder | Training, minimum speeds, no steep low turns | Flight test at height |
+| H-02 | Stall or spin near the ground | Slow, turning, distracted | Gentle stall, warning, angle display, large rudder. [Spin estimate](../handling.md) is outside the range of its source | Training, minimum speeds, no steep low turns | Flight test at height |
 | H-03 | Drowning in the cabin | Upside down, dark, cold, jammed door | Two exits that open under water, handles found by touch | Vest worn, escape training, briefing | Mock-up and pool |
 | H-04 | Engine stops after take-off | Fuel, electrics, gearbox, cooling | Two fuel pumps, two power supplies, filters, parachute | Plan where to land before each take-off | Stand and ground runs |
 | H-05 | Nose rises or drops when power changes | The propeller pushes 0.9 m above the centre of gravity | Tail in the propeller wind, enough elevator | Practise it at height | Model and flight test |
@@ -37,7 +37,7 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-10 | Fire in flight | Turbo, fuel, electrics behind the cabin | Crash-resistant tank, fire wall, detector, fuel shut-off, camera on the engine | Practise the drill | Ground test |
 | H-11 | Capsize at rest or in a crosswind on water | High wing, high engine | Fixed side floats, low doors closed and latched in waves, always openable from inside | Limits for wind and waves | Model, water tests |
 | H-12 | Structure breaks | Wrong load, hidden flaw, fatigue, water in foam | Calculation with a 1.5 factor, no unproven method | Test panels, inspections, load test | Engineer's report |
-| H-13 | Flutter: the tail or wing shakes itself apart | Loose or unbalanced controls | Balanced controls, stiff cables, speed limit | Speed increased in small steps | Ground vibration test, flight test |
+| H-13 | Flutter: the tail or wing shakes itself apart | Loose or unbalanced controls, wing too easy to twist. **The first drawing had this fault** | [Closed nose on the outer wing, balance weights, stiffer tailplane and cables](../handling.md), speed limit | Speed increased in small steps | Ground vibration test, flight test |
 | H-14 | Snow or ice hides a hazard | Water on the ice, buried stones, flat light | No design is enough | Measure, walk it first, do not land where nobody has | Operating limits |
 | H-15 | Corrosion or rot out of sight | Salt, wet foam and wood | Drains, inspection holes, sealed edges | Rinse, yearly opening | Yearly inspection |
 | H-16 | Parachute rocket fires on the ground, or fails to clear the propeller | Wrong handling, wrong position | Placed clear of the propeller, labels for rescuers | Safety pin, engine off before use | Supplier's approval |
@@ -58,7 +58,7 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-32 | Wing beam fails from bad wood or glue | Hidden flaw, wrong mix, damp | Approved materials, test piece from each batch | Records, inspection before closing | Load test |
 | H-33 | Flips when ditching with fixed wheels | Caribbean or lake crossing on wheels | Two doors that open under pressure from outside | Vests worn, raft, height, short crossings | Procedure |
 | H-34 | Take-off tried from a strip too high and hot | Thin air takes power and lift | Written table for height, heat and weight | Go light, go early | Measured runs |
-| H-35 | People trapped with the aircraft on its back | Doors that fold up are blocked by the ground or bent | Hinge pins pulled from inside, or a second way out. **Not solved yet.** | Cutting tool and hammer within reach | Mock-up turned over |
+| H-35 | People trapped with the aircraft on its back | Doors that fold up are blocked by the ground or bent | Hinge shaft that turns out from inside, window on a rip cord. [Drawn as a proposal](../handling.md), **not proven** | Belt cutter and hammer between the seats | Mock-up turned over |
 | H-36 | Door tears loose or slams | Gust, propeller wash, opened in flight | Latches with a visible check, stay that holds both parts | Doors shut before the engine starts | Mock-up, then fan test |
 | H-37 | Cage weak around the doors, dampers and seats | Openings cut the side tubes; first tube sizes were guesses and far too thin | [Tubes calculated for 41 load cases](../steel-frame.md), braces, dampers held on both sides | Inspection | Engineer's report, broken test corners, load test |
 | H-38 | Engine overspeeds, less pull | Oil pressure lost, governor fails | Maker's approved propeller and governor, oil line protected | Power back, slow down, land; check it before every take-off | Ground runs, first test flights |
@@ -66,5 +66,7 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-26 | Tips onto its tail when parked | Empty, with about 35 kg of snow or a person on the tail | Tail stand | Fit the stand before leaving, brush off snow | Weighing |
 | H-40 | Wing spar breaks because a drawn size was never checked, or a carbon strip comes loose | Sizes carried over by weight; poor glue joint | Strength sum for every main part, wood alone holds the highest flight load | Glue test pieces from each batch | Load test of each wing, engineer's report |
 | H-41 | Weld seam cracks after many landings | Bumps on rough ground, seam with a sharp edge, rust | Long flat seams, axle without a seam, places that can be reached | Check the [eleven places](../fatigue.md) every year or 250 landings; no flying with a crack | Test corners shaken until they crack |
+| H-42 | Little roll control in fast flight | Aileron cables stretch or work loose. **The first drawing had this fault** | [Cable wheels of 196 mm](../handling.md), short light rods | Check cable tension every year | Push on one aileron with the stick held |
+| H-43 | Carbon strip on the wing nose torn by stones, hail or ice, so the wing loses stiffness | Thin cloth over foam | Cloth inside and outside, hard nose in front | Look at it before every flight, no flying with a tear | Throw stones and ice at a test piece |
 
-H-01, H-02, H-03, H-17 and H-35 matter most. They are where people in similar aircraft have died.
+H-01, H-02, H-03, H-13, H-17 and H-35 matter most. They are where people in similar aircraft have died.

@@ -74,7 +74,7 @@ Not drawn yet: the link that slides the aileron cranks, the trim drive and the w
 3. Have the inside front of the crankshaft looked at for rust and machining.
 4. Ask the propeller maker in writing about this engine, its pistons and its ignition. Some combinations have forbidden engine speeds because of vibration.
 
-**Balance.** The weight sits at the very nose. Moving the 4 kg battery behind the cabin brings the balance back: the smallest stability margin is 10 %, and the aircraft stays hard enough to tip on its nose.
+**Balance.** The weight sits at the very nose. In the first plan the 4 kg battery moved behind the cabin: the smallest stability margin is 10 % there. **Newer:** with the lead in the tail it is the other way round, so a lighter battery now sits behind the firewall. The smallest margin of the aircraft as drawn is 7.5 % ([handling](handling.md)).
 
 **Money.** The propeller costs about 9,000 to 18,000 dollars more than the simple one, most likely 12,000. [Governors](https://aircraftspruce.com/catalog/appages/pcu5000governors1.php) alone cost about 3,100 to 6,100. With 15 % for surprises, the normal build rises from about 124,000 to about 138,000 dollars, and the thrifty one from 92,000 to about 102,000. **That is just above the target of 100,000.** Dropping back to the simple one stays possible until the engine is bought.
 

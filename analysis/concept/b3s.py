@@ -184,15 +184,14 @@ OFF = dict(wheels=(drawn_gear(), 1.62, 0.45), steps=(b2.GROWTH * 2.8, 2.36, 0.65
            tail_wheel=(b2.GROWTH * TAIL_OFF, 6.27, 1.25))
 # kg, x, z. Two floats of foam and glass, 900 L each. A bought composite pair of 1,010 L each weighs 120 kg with all fittings
 ON = {"two floats with bows, lids and pump caps": (73.2, STEP_X - 0.35, 0.0), "legs, cross tubes, wires, deck fittings": (36.5, 2.1, 0.45), "water rudders and cables": (5.4, 3.9, 0.1),
-      "attachment parts": (1.4, 3.15, 0.72), "small fin under the tail": (1.4, 6.35, 1.2)}
+      "attachment parts": (1.4, 3.15, 0.72), "fins under the tail and on the tailplane": (4.0, 6.45, 1.5)}
 FLOAT_SET = sum(v[0] for v in ON.values())
 EMPTY = t.BASE_EMPTY - sum(v[0] for v in OFF.values()) + FLOAT_SET
 
 
 def balance() -> dict:
-    g = b2.GROWTH
-    extra = [(g * 10, 2.35, 2.0), (g * 9, 1.45, 0.75), (g, 6.95, 2.2), (-g * 7, 2.6, 1.2), (-g, 2.4, 2.2), (g * 2, 0.75, 1.2)] + t.CABIN_AT + t.LIGHTER_AT + t.FRAME_AT + t.TAIL_AT + t.JOINTS_AT
-    wheels = b3.balance_items(b3.PROPELLER_KG["light"]) + [(g * s[1], s[2], s[3]) for s in plus.STEPS if s is not plus.STEPS[1]] + extra
+    from . import handling                                            # weights and places as drawn. Imported here because handling needs flutter.py, which needs this file
+    wheels = [tuple(i[:3]) for i in handling.empty_items()]
     floats = wheels + [(-k, x, z) for k, x, z in OFF.values()] + list(ON.values())
     out = dict(empty_wheels=point(wheels), empty_floats=point(floats), loads={})
     full = b2.TANK_L * t.ENGINE.fuel_density
@@ -218,8 +217,9 @@ def point(items) -> dict:
 def stability() -> dict:
     pair = 2 * FLOAT_L / 1000
     loss = 100 * 2 * 0.90 * pair / (b2.S * b2.CHORD) / (0.9 * b3.lift_slope(b2.SPAN**2 / b2.S))
-    margins = {n: 100 * b2.neutral_point() - p["cg_pct"] - loss for n, p in balance()["loads"].items()}
-    yaw = lambda **k: b3.yaw(b3.S_V, 6.75 - b3.CG_X, b3.body_volume(b3.SIDE_B3), b2.S, b2.SPAN, **k)
+    from . import handling
+    margins = {n: 100 * handling.neutral_point() - p["cg_pct"] - loss for n, p in balance()["loads"].items()}
+    yaw = lambda **k: b3.yaw(handling.FIN_NEW, 6.75 - b3.CG_X, b3.body_volume(b3.SIDE_B3), b2.S, b2.SPAN, **k)
     fin = 0.0
     while yaw(floats=pair, belly_fin=fin) < 0.050:
         fin += 0.01
