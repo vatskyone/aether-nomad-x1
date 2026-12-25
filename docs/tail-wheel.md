@@ -69,7 +69,8 @@ The pin also keeps the wheel straight while it folds. There is little room besid
 - **If the pin's cable jams,** the wheel turns freely and the aircraft can swing round on landing. The lever needs a clear “straight” mark, checked before every landing.
 - **Fingers.** The doors and the link can pinch when somebody turns the winch. Nobody may stand at the tail then.
 - **Mud and ice** in the hook, the link, the pin and the two switches. The switches need a dirt test of their own, and their spring force and position are first guesses.
-- **Repeated load,** welds and bolt holes are not calculated.
+- **Repeated load** is only [estimated](fatigue.md), at about 6,400 landings.
+- **The weld seams of the leg** are not sized one by one.
 - **If the wheel stays up,** a steel skid under the tail is meant to take the landing.
 
 ## Next steps

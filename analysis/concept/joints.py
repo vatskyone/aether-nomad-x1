@@ -403,10 +403,11 @@ def arm_cases() -> dict:
     return out
 
 
-def arm(sizes=None) -> dict:
-    """Highest share of the strength used by each tube of the wheel arm, its weight, and the seam each end needs."""
+def arm_ends(sizes=None, cases=None) -> tuple:
+    """Forces at both ends of every tube of the wheel arm. cases: name -> (force, point, ...). Returns the tubes as (group, first joint, last joint, section, turning matrix)
+    and for each case the 12 end forces of each tube, N and Nm, along and across the tube."""
     from . import b3s
-    sizes, E, S = sizes or ARM, 205e9, 79e9
+    sizes, cases, E, S = sizes or ARM, cases or arm_cases(), 205e9, 79e9
     nodes, ends = [], []
     def node(p):
         for i, q in enumerate(nodes):
@@ -416,7 +417,7 @@ def arm(sizes=None) -> dict:
     for g, a, b in arm_model():
         ends.append((g, node(a), node(b)))
     n = 6 * len(nodes)
-    k, keep, kg, rot_of = np.zeros((n, n)), [], 0.0, {}
+    k, keep, tubes = np.zeros((n, n)), [], []
     for g, a, b in ends:
         q = f.section(*sizes["main tube" if g == "outer end" else g]) if g else None
         if g in ("main tube", "outer end"):
@@ -424,44 +425,47 @@ def arm(sizes=None) -> dict:
         km, rot, l = b3s.beam_matrix(np.array(nodes[a], float) / 1000, np.array(nodes[b], float) / 1000, E, S, *((q["a"], q["i"], 2 * q["i"]) if g else (2e-3, 4e-6, 8e-6)))
         dof = [*range(6 * a, 6 * a + 6), *range(6 * b, 6 * b + 6)]
         k[np.ix_(dof, dof)] += rot.T @ km @ rot
-        kr = km @ rot
-        rot_of[id(kr)] = rot[:3, :3]
-        keep.append((g, dof, kr, l, q)); kg += q["a"] * l * 7850 * (0.7 if g == "outer end" else 1) if g else 0      # the outer end is partly cut away where tubes meet
+        if g:
+            keep.append((dof, km @ rot)); tubes.append((g, nodes[a], nodes[b], q, rot[:3, :3]))
     ha, hb, eye, hub = node((1150, 281, 720)), node((1150, 559, 720)), node((1468, 768, 585)), node((1680, 1050, 370))
     fixed = [6 * i + j for i in (ha, hb) for j in (0, 2)] + [6 * ha + 1]
     free = np.setdiff1d(np.arange(n), fixed)
     top, low = np.array(f.DAMPER_TOP, float), np.array(f.DAMPER_LOW, float)
     u = (top - low) / np.linalg.norm(top - low)
-    out, legs, worst = {}, 0.0, {}
-    for name, (w, p, first) in arm_cases().items():
-        load = np.zeros(n)
-        load[6 * hub:6 * hub + 3] += w
-        load[6 * hub + 3:6 * hub + 6] += np.cross((np.array(p, float) - nodes[hub]) / 1000, w)
+    load = np.zeros((n, len(cases)))
+    for c, (w, p, *_) in enumerate(cases.values()):
+        load[6 * hub:6 * hub + 3, c] += w
+        load[6 * hub + 3:6 * hub + 6, c] += np.cross((np.array(p, float) - nodes[hub]) / 1000, w)
         turn = lambda at, force: np.cross((np.array(at, float) - nodes[ha]) / 1000, force)[1]
-        push = -turn(p, w) / turn(nodes[eye], u)
-        load[6 * eye:6 * eye + 3] += push * u
-        d = np.zeros(n)
-        d[free] = np.linalg.solve(k[np.ix_(free, free)], load[free])
-        for g, dof, km, l, s in keep:
-            if not g:
-                continue
-            e = km @ d[dof]
-            for side, z in enumerate((e[:6], e[6:])):
+        load[6 * eye:6 * eye + 3, c] -= turn(p, w) / turn(nodes[eye], u) * u
+    d = np.zeros_like(load)
+    d[free] = np.linalg.solve(k[np.ix_(free, free)], load[free])
+    return tubes, np.array([m @ d[dof] for dof, m in keep])
+
+
+def arm(sizes=None) -> dict:
+    """Highest share of the strength used by each tube of the wheel arm, its weight, and the seam each end needs."""
+    sizes, cases = sizes or ARM, arm_cases()
+    tubes, forces = arm_ends(sizes, cases)
+    out, legs, worst, kg = {}, 0.0, {}, 0.0
+    for (g, a, b, s, axes), part in zip(tubes, forces):
+        kg += s["a"] * math.dist(a, b) / 1000 * 7850 * (0.7 if g == "outer end" else 1)       # the outer end is partly cut away where tubes meet
+        for c, (name, (_, _, first)) in enumerate(cases.items()):
+            for side, z in enumerate((part[:6, c], part[6:, c])):
                 m, shear = math.hypot(z[4], z[5]), math.hypot(z[1], z[2])
                 pull = abs(z[0]) / s["a"] + m / s["z"] / f.PLASTIC
                 if "z_up" in s:                                                # split the bending: about the level line across the tube, and the rest
-                    q, axes = s, rot_of[id(km)]
                     turn_ = axes[1] * z[4] + axes[2] * z[5]
                     level = np.cross(axes[0], (0, 0, 1.0)); level /= np.linalg.norm(level)
                     up_ = abs(turn_ @ level); side_ = math.sqrt(max(0, m**2 - up_**2))
-                    pull = abs(z[0]) / q["a"] + (up_ / q["z_up"] + side_ / q["z_side"]) / f.PLASTIC
+                    pull = abs(z[0]) / s["a"] + (up_ / s["z_up"] + side_ / s["z_side"]) / f.PLASTIC
                 twist = abs(z[3]) / 2 / s["z"]                                 # bending is highest at the top and bottom, shear from the side at half height: two places, two checks
                 v = max(math.hypot(pull, math.sqrt(3) * twist), math.hypot(abs(z[0]) / s["a"], math.sqrt(3) * (twist + 2 * shear / s["a"])))
                 v = max(v * FACTOR / (HARD if g == "axle" else ARM_STRONG), v * first / (HARD_YIELD if g == "axle" else ARM_YIELD))
                 if v > out.get(g, 0):
-                    out[g], worst[g] = v, (name, round(float(nodes[(dof[0] if side == 0 else dof[6]) // 6][0])))
+                    out[g], worst[g] = v, (name, round(float((a, b)[side][0])))
                 line = np.hypot(abs(z[0]) / (math.pi * s["d"]) + m / (math.pi * s["d"] ** 2 / 4), shear / (math.pi * s["d"] / 2) + abs(z[3]) / (math.pi * s["d"] ** 2 / 2)) / 1000
-                if (g == "brace" and side == 0) or (g == "main tube" and side == 0 and nodes[dof[0] // 6][0] < 1200):
+                if (g == "brace" and side == 0) or (g == "main tube" and side == 0 and a[0] < 1200):
                     legs = max(legs, line * FACTOR / (0.6 * WIRE * THROAT))
     return dict(used=out, case=worst, kg=kg, leg=legs)
 

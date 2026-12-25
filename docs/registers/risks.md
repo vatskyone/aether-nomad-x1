@@ -65,5 +65,6 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-39 | Propeller blade fails from vibration | Wrong mix of engine, pistons, ignition and propeller | Written approval from the propeller maker for this exact engine | Respect forbidden engine speeds | Maker's vibration data |
 | H-26 | Tips onto its tail when parked | Empty, with about 35 kg of snow or a person on the tail | Tail stand | Fit the stand before leaving, brush off snow | Weighing |
 | H-40 | Wing spar breaks because a drawn size was never checked, or a carbon strip comes loose | Sizes carried over by weight; poor glue joint | Strength sum for every main part, wood alone holds the highest flight load | Glue test pieces from each batch | Load test of each wing, engineer's report |
+| H-41 | Weld seam cracks after many landings | Bumps on rough ground, seam with a sharp edge, rust | Long flat seams, axle without a seam, places that can be reached | Check the [eleven places](../fatigue.md) every year or 250 landings; no flying with a crack | Test corners shaken until they crack |
 
 H-01, H-02, H-03, H-17 and H-35 matter most. They are where people in similar aircraft have died.

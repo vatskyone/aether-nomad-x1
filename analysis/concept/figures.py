@@ -521,9 +521,41 @@ def b2_view(res, path):
     s.save(path)
 
 
+def fatigue_map(res, path):
+    """Side view of the steel frame with the places to look at, and how they wear."""
+    from . import fatigue as fat, frame as f
+    q, areas = fat.answers(None), res["fatigue"]["now"]["areas"]
+    model, after = q["model"], res["fatigue"]["better"]["areas"]
+    s = Svg(1180, 700, "Where the first small cracks are likely", "Side view of the steel frame, nose on the left. Landings until a crack one can find: middle estimates. The first check comes at an eighth of that.")
+    k, ox, oz = 0.170, -120, 560
+    at = lambda x, z: (ox + k * x, oz - k * z)
+    for g, a, b, _ in model.members:
+        (x1, _, z1), (x2, _, z2) = 1000 * model.p[a], 1000 * model.p[b]
+        s.line(*at(x1, z1), *at(x2, z2), BAR, 2.0)
+    for a, b in (((1150, 720), (1680, 370)), ((1450, 1010), (1468, 585))):
+        s.line(*at(*a), *at(*b), BAR, 3.0)
+    s.circle(*at(1680, 370), 0.370 * 1000 * k, c=SOFT, w=2)
+    s.path([at(6085, 1360), at(6340, 1240), at(6365, 1100)], BAR, 3.0)
+    spot = {"wheel arms": (1560, 440), "leg of the tail wheel": (6365, 1130), "engine mount": (1030, 1330), "lugs of the wheel arms": (1150, 757), "mount of the wheel damper": (1450, 925),
+            "foot of the wing struts and rear door post": (1905, 800), "front corners below the engine": (1118, 940), "windscreen posts and front wing mount": (1450, 1615), "rear wing mount and roof": (2742, 2180),
+            "side of the baggage room": (3350, 1200), "tail and tail wheel mount": (6490, 1593)}
+    for i, name in enumerate(areas):
+        x, y = at(*spot[name])
+        s.circle(x, y, 11, RED if areas[name]["landings"] < fat.GOAL else MUTED, PAPER, 2)
+        s.text(x, y + 4.3, i + 1, 12, PAPER, "middle", 600)
+    y0 = 500
+    s.text(560, y0 - 12, "landings now", 11.5, MUTED, "end"); s.text(700, y0 - 12, "with the changes", 11.5, MUTED, "end")
+    for i, (name, v) in enumerate(areas.items()):
+        x, y = 260, y0 + 12 + 16.5 * i
+        s.text(x - 12, y, i + 1, 12, RED if v["landings"] < fat.GOAL else MUTED, "end", 600)
+        s.text(560, y, f"{round(v['landings'], -2):,.0f}", 12, INK, "end", mono=True); s.text(700, y, f"{round(after[name]['landings'], -2):,.0f}", 12, INK, "end", mono=True)
+        s.text(x, y, name, 12)
+    s.save(path)
+
+
 def write_all(res, out: Path):
     for name, draw in {"b2-three-view": b2_view, "layout-comparison": candidates, "wish-price": wishes, "stall-speed": stall_sweep, "cost-per-hour": cost,
                        "baseline-three-view": three_view, "takeoff-aids": takeoff_aids, "propeller-choice": propeller,
                        "sleeping-space": sleeping, "cabin-frames": cabin_frames, "wheels": wheels, "build-cost": build_money,
-                       "snow-support": snow_lean}.items():
+                       "snow-support": snow_lean, "fatigue-map": fatigue_map}.items():
         draw(res, out / f"{name}.svg")

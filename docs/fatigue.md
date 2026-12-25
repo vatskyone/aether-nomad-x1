@@ -1,0 +1,87 @@
+# Wear from many landings: which seams crack first
+
+Portage, 25 December 2026. **A first calculation, not a proof.** Every number is an *estimate* from `analysis/concept/fatigue.py`. An aircraft engineer has to check it before anyone flies with it.
+
+Metal can crack after thousands of small loads, even when each one is far below what it can hold once. Engineers call this fatigue. This page asks: which seams crack first, after about how many landings, and what helps?
+
+## In short
+
+- **The wheel axle and the seams around the main wheels wear first.** As drawn now, the weakest one lasts about 2,000 landings. That is a middle estimate: half would crack earlier, half later.
+- **Rolling over rough ground does most of the wear,** not the landings themselves. The hard landing is rare, the bumps come by the hundred.
+- **Two cheap changes help most:** seams that run out long and flat at 111 places, and an axle without a seam where it bends. Together they add about 1 kg and bring the weakest place to about 9,000 landings. At 300 landings a year that is 30 years.
+- **A small crack somewhere will still come earlier than that.** There are hundreds of seams, and the unluckiest one goes first: after about 800 landings as drawn now, about 2,200 with the changes. So regular checks are part of the design.
+- Bolts, wing struts and wooden wing beams are not the problem in this estimate. They come out at more than a million landings.
+
+## Where to look
+
+![Side view of the steel frame with eleven numbered places](figures/fatigue-map.svg)
+
+| | Place | Landings now | With the changes | What wears it most |
+|---|---|---|---|---|
+| 1 | Wheel arms: axle, and the seam at the damper eye | 2,000 | 10,400 | Rolling |
+| 2 | Lugs of the wheel arms | 2,600 | 10,600 | Rolling |
+| 3 | Rear wing mount and roof | 2,800 | 9,100 | Ailerons, rolling |
+| 4 | Mount of the wheel damper | 3,000 | 10,200 | Rolling, gusts |
+| 5 | Foot of the wing struts, rear door post | 3,100 | 10,000 | Rolling |
+| 6 | Front corners below the engine | 3,900 | 10,700 | Rolling, turns |
+| 7 | Tail and tail wheel mount | 4,300 | 11,700 | Rudder and elevator |
+| 8 | Side of the baggage room | 5,000 | 10,200 | Gusts, rolling |
+| 9 | Windscreen posts, front wing mount | 5,500 | 10,200 | Rolling, turns |
+| 10 | Leg of the tail wheel | 6,400 | 25,500 | Rolling, stones |
+| 11 | Engine mount | 20,600 | 20,600 | Gusts |
+
+A landing here means a whole flight: taxi, take-off, 20 minutes in the air, one landing.
+
+## The two changes
+
+1. **Long, flat seams.** A crack starts at the small step where the seam meets the tube. In [tests on welded 4130 aircraft tube](https://ntrs.nasa.gov/citations/19930081881), six pieces with a long, flat run-out lasted about 14 times as long as ordinary seams. I count on 4 times only. It costs filler metal and time, and it needs practice on test pieces.
+2. **No seam on the axle where it bends.** The axle should slide into its collar and be held by a bolt at the inner end. Then it can also be replaced after a hard hit. How a hardened axle rubs in its collar is a guess so far.
+
+These changes are **proposed**. They are not in the 3D models or the weight list yet. Neither needs a new tube size. Place 3 also has one corner whose small curved plate should become thicker.
+
+**B3 Plus** is heavier. With the same changes its weakest place comes to about 8,000 landings.
+
+## How the use of the aircraft changes it
+
+| Use | Weakest place now, landings |
+|---|---|
+| As planned: one landing in three on rough ground | 2,000 |
+| Only smooth ground | 3,400 |
+| Only rough ground | 1,000 |
+| Every landing 25 % harder | 2,000 |
+
+So roll slowly over rough ground, let some air out of the big tyres where the tyre maker allows it, and lift the wheels off early.
+
+## A plan for the checks
+
+- **First check of all places on the list:** after 250 landings as drawn now. US guidance [divides a calculated life by 8](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_23-13A.pdf). It gives that number for aluminium, so an engineer has to agree on it for steel.
+- **After that:** at every yearly check, or every 250 landings, whichever comes first. A landing on rough ground counts twice.
+- **At once** after a hard landing, a sideways slide or a hit on a rock.
+- **How:** clean the seam, use a strong light and a magnifier. Where the paint shows a line, take the paint off and use a dye kit for cracks.
+- **A crack means no flying** until it is repaired. Do not weld over it: grind it out first, or replace the tube. The wheel arms need hardening again after welding.
+- **Make the places reachable.** Several sit behind panels or fabric. They need small covers, and this list belongs in the logbook.
+
+I have not calculated how fast a crack grows. So these times are a starting point, not a promise.
+
+## How it was done
+
+- **A life of bush flying** was written down as events for each landing. Landing hardness, taxi bumps, gusts and turns follow the [US guidance for small aircraft](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_23-13A.pdf). The share of rough ground, the stones, the brakes and the turns are my own guesses.
+- **Stress** at 674 tube ends and at 352 places where one tube presses on the wall of another comes from the model of the [steel frame](steel-frame.md), and the same for the wheel arms, bolts and struts.
+- **How much a seam stands** comes from 62 tests on welded 4130 tube of 25 mm from 1948. Bolts and corners follow the [European rules for steel](https://www.phd.eng.br/wp-content/uploads/2015/12/en.1993.1.9.2005-1.pdf), wood the [Wood Handbook](https://research.fs.usda.gov/download/treesearch/62244.pdf).
+- **The hidden margin and the hidden doubt.** The tests used old welding methods and a flat plate. Our tubes are partly thinner than the tested ones, and [thin welded tubes last less](https://infoscience.epfl.ch/record/116055/files/MashiriZhao%20etal%20%20Size%20Effect%20Structural%20Stabilityand%20Dynamics%20Journal.pdf). I took off a part for that.
+
+**How sure is it?** The order of the list is more certain than the numbers. The real landings could be two to three times fewer or more. In four of five runs with random scatter, the first small crack came between 300 and 2,100 landings now, and between 900 and 5,800 with the changes.
+
+## What it does not cover
+
+- Rust. It starts cracks early, so the inside of the tubes needs oil and the outside paint.
+- Shaking from the engine. If the rubber mounts let through a tenth, the stress is small. That has to be measured on the running engine.
+- Shaking of the tail in the propeller wind.
+- B3 on floats. Waves are a different kind of load.
+- Bad seams, scratches and repairs.
+
+## Next steps
+
+1. An engineer checks the list and the factor of 8.
+2. Weld six test corners, three ordinary and three long and flat, and shake them until they crack. That tells more than any calculation.
+3. Glue strain gauges to places 1, 2 and 4 for the first taxi tests on rough ground.

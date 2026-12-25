@@ -62,7 +62,7 @@ All stay inside your aims of 3.8 to 4.0 G and 4 to 5 m/s. The numbers for perfor
 ## What it does not cover
 
 - **Welds, plates and bolts** have their own calculation now: [welds and bolts](joints.md).
-- **Repeated load.** Rough strips shake the frame many thousand times. That needs its own study.
+- **Repeated load.** Rough strips shake the frame many thousand times. That has [its own study](fatigue.md).
 - **The tail wheel leg** has its own calculation now: [the tail wheel](tail-wheel.md).
 - **Heat near the firewall, rust inside the tubes and shrinking from welding.**
 - Weights and places of the heavy parts are our own estimates.

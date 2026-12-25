@@ -44,7 +44,7 @@ Vortex generators are rows of fins about 1 cm high near the front of the wing. T
 
 ## What it does not cover
 
-- **Repeated load.** Welds crack after many small shakes, not after one big one. This needs its own study.
+- **Repeated load.** Welds crack after many small shakes, not after one big one. That has [its own study](fatigue.md), and it proposes longer, flatter seams at 111 places.
 - Bad welds, rust, and shrinking of the frame while it cools.
 - Lasting bend of bolts. They are only checked against breaking.
 - The strength of the exact plywood and glue you buy.
