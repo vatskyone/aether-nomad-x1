@@ -23,10 +23,10 @@ STEEL, TUBE, ALU = "a9b0b5", "6f7a80", "b8bcc0"
 # pattern of the part name: colour, shine, tolerance in mm
 LOOK = [
     (r"glass_|windscreen|side_window|door_glass", "5f6b70", GLOSSY, .8),
-    (r"aileron_tip|elevator_tip|tail_tips|tip_bow|wing_nose|antenna$|rear_scoop|fin_front|strut|helper_struts|tail_braces|cowl_top", BLACK, PAINT, 1.0),
+    (r"aileron_tip|elevator_tip|tail_tips|tip_bow|wing_nose|wing_fins|antenna$|rear_scoop|fin_front|strut|helper_struts|tail_braces|cowl_top", BLACK, PAINT, 1.0),
     (r"body_low|cowl_low|door_sill|wing_bottom_dark|wing_top_dark|tail_cover|rudder_low|rudder_cap|side_mark_dark|step_fairing", DARK, PAINT, 1.0),
     (r"body_line|fin_red_line|prop_tip|side_mark$|wing_band|rudder$|extinguisher|first_aid|beacon|floor_drain|door_catch", RED, PAINT, .8), (r"spring", RED, PAINT, 1.4),
-    (r"body$|body_rear|cowl$|fin$|tailplane$|door_lower|door_upper|flap_[lr]|aileron_[lr]|elevator_[lr]|wing_top|wing_bottom|wing_seam|wing_fins|trim_tab|chine|belly_panel|starlink|radio_window", WHITE, PAINT, 1.0),
+    (r"body$|body_rear|cowl$|fin$|tailplane$|door_lower|door_upper|flap_[lr]|aileron_[lr]|elevator_[lr]|wing_top|wing_bottom|wing_seam|trim_tab|chine|belly_panel|starlink|radio_window", WHITE, PAINT, 1.0),
     (r"tyre|tail_wheel", "2c2d2e", MATT, 2.6), (r"tail_spring", RED, PAINT, .6), (r"tail_link|tail_pin$|tail_pin_lever", "d9a514", PAINT, .6), (r"tail_damper|tail_door_bar|tail_axle|tail_knee|tail_leg_fit", STEEL, METAL, .6), (r"tail_(winch|hook|cable|pin)", TUBE, METAL, .6), (r"rim", "333436", METAL, 1.6), (r"hub", "a9adb0", METAL, 1.6),
     (r"float_bottom|float_bow|float_fin", DARK, PAINT, 1.2), (r"float_line", RED, PAINT, .8), (r"float_deck|front_legs|rear_legs|float_cross|water_rudder", WHITE, PAINT, 1.0), (r"float_", ALU, METAL, 1.2),
     (r"prop_blades", BLACK, PAINT, 1.2), (r"spinner", BLACK, GLOSSY, 1.2), (r"prop_hub", "8f9498", METAL, 1.4),
