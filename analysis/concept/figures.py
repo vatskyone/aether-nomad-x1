@@ -544,7 +544,7 @@ def fatigue_map(res, path):
         s.circle(x, y, 11, RED if areas[name]["landings"] < fat.GOAL else MUTED, PAPER, 2)
         s.text(x, y + 4.3, i + 1, 12, PAPER, "middle", 600)
     y0 = 500
-    s.text(560, y0 - 12, "landings now", 11.5, MUTED, "end"); s.text(700, y0 - 12, "with the changes", 11.5, MUTED, "end")
+    s.text(560, y0 - 12, "first drawing", 11.5, MUTED, "end"); s.text(700, y0 - 12, "as drawn now", 11.5, MUTED, "end")
     for i, (name, v) in enumerate(areas.items()):
         x, y = 260, y0 + 12 + 16.5 * i
         s.text(x - 12, y, i + 1, 12, RED if v["landings"] < fat.GOAL else MUTED, "end", 600)

@@ -20,7 +20,7 @@ Portage, 24 December 2026. **A first calculation, not a proof.** Every number is
 
 ## What changed
 
-- **Corners of the frame.** Where a thin-walled tube is pushed from the side, its wall can dent. 145 small curved plates of thin steel now sit around the most loaded corners. Together they weigh 6.0 kg. Bending and fitting them by hand is a lot of work.
+- **Corners of the frame.** Where a thin-walled tube is pushed from the side, its wall can dent. 145 small curved plates of thin steel now sit around the most loaded corners. Together they weigh 6.1 kg. Bending and fitting them by hand is a lot of work.
 - **Weld seams.** The largest one needs a leg of 5 mm. Half of them need less than 2 mm.
 - **Engine mount.** The first drawing had eight tubes that hardly held the engine sideways: loads were 2.5 times too high. Now two of the tubes cross to the other side and are welded where they cross. This adds 0.6 kg.
 - **Wheel arms.** Thinner tubes, with a second shell around the outer end. The whole arm is hardened in an oven after welding. That makes it 1.8 kg lighter per aircraft, but it needs a heat-treatment shop and [welding rod that can be hardened too](https://issuu.com/vintageeaa/docs/2020_july-august_vintage_airplane_magazine/s/13227554). A repair means hardening again.
@@ -33,7 +33,7 @@ Vortex generators are rows of fins about 1 cm high near the front of the wing. T
 
 - **Others have measured a gain of a few knots.** See [AVweb](https://avweb.com/features/vortex-generators-50-years-of-performance-benefits/), [an owner's test on a Glasair Sportsman](https://glasair-owners.com/glastar-sportsman/mods-glastar-sportsman/vortex-generators-on-a-sportsman/) and [AOPA](https://www.aopa.org/news-and-media/all-news/2007/may/01/positive-force).
 - **They cost about 0.4 kg** and can be glued on after the first flights, row by row, with tufts of wool to see what the air does.
-- **The 97 of 100 depends on them.** Without them I get about 92 of 100. The effect on this wing is an estimate until it is measured.
+- **The 96 of 100 depends on them.** Without them I get about 92 of 100. The effect on this wing is an estimate until it is measured.
 
 ## How it was done
 
@@ -44,7 +44,7 @@ Vortex generators are rows of fins about 1 cm high near the front of the wing. T
 
 ## What it does not cover
 
-- **Repeated load.** Welds crack after many small shakes, not after one big one. That has [its own study](fatigue.md), and it proposes longer, flatter seams at 111 places.
+- **Repeated load.** Welds crack after many small shakes, not after one big one. That has [its own study](fatigue.md), and longer, flatter seams are now drawn at 117 places.
 - Bad welds, rust, and shrinking of the frame while it cools.
 - Lasting bend of bolts. They are only checked against breaking.
 - The strength of the exact plywood and glue you buy.

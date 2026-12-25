@@ -88,10 +88,10 @@ Peak load on each main leg, compared with its load when parked:
 | Wing struts from aluminium tubes | -3.5 kg |
 | Door shells with carbon instead of glass fibre | -1.6 kg |
 | Teardrop tails of light foam behind the wing struts | +2.8 kg |
-| Steel frame with calculated tube sizes instead of a first guess | +28.1 kg |
+| Steel frame with calculated tube sizes instead of a first guess | +28.8 kg |
 | Tail wheel with spring, damper, lock and a wheel that can turn | +3.0 kg |
 | Firewall from titanium sheet instead of stainless steel | -1.0 kg |
-| Wheel arms with calculated tubes, hardened after welding | -1.7 kg |
+| Wheel arms with calculated tubes, hardened after welding, and axles held by a bolt | -0.8 kg |
 | Steel ends of the wing struts, bushes, thicker bolts, thinner strut tubes | +0.5 kg |
 | Engine mount with calculated tubes | +0.6 kg |
 | Vortex generators: small fins on top of the wing | +0.4 kg |
@@ -100,7 +100,7 @@ With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15
 
 | | B3 | B3 Plus |
 |---|---|---|
-| Empty weight | 669 kg | 680 kg |
+| Empty weight | 670 kg | 681 kg |
 | Highest take-off weight | 980 kg | 1,045 kg |
 | Highest load | 4.2 G at 980 kg, 4.4 G at 940 kg | 3.9 G at 1,045 kg, 4.2 G at 980 kg |
 | Take-off run, short grass | 131 m | 151 m |
@@ -117,17 +117,17 @@ Range at 90 kt, no wind, half an hour of fuel left:
 
 | On board | B3 | B3 Plus |
 |---|---|---|
-| One tall pilot, 20 kg of bags | 130 L, 530 nm | 260 L, 1101 nm |
-| Two people, no bags | 130 L, 523 nm | 260 L, 1087 nm |
-| Two people, 40 kg of bags | 130 L, 514 nm | 258 L, 1058 nm |
+| One tall pilot, 20 kg of bags | 130 L, 529 nm | 260 L, 1100 nm |
+| Two people, no bags | 130 L, 523 nm | 260 L, 1086 nm |
+| Two people, 40 kg of bags | 130 L, 514 nm | 255 L, 1048 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 933 nm. With 15 kt of headwind it is about 882 nm. When all my guesses vary at random, the middle result is about 896 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 922 nm. With 15 kt of headwind it is about 873 nm. When all my guesses vary at random, the middle result is about 886 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1103 nm | 982 nm |
-| Wing 1 m longer, same area | 1037 nm | 908 nm |
-| Smaller wheels for paved strips | 1156 nm | 1077 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1101 nm | 971 nm |
+| Wing 1 m longer, same area | 1026 nm | 898 nm |
+| Smaller wheels for paved strips | 1155 nm | 1066 nm |
 
 **B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The row with staggered seats needs a different cabin and is not planned. It only shows what the wide cabin costs. A longer wing does not help, because its weight costs more fuel than it saves.
 
@@ -135,9 +135,9 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 
 ## Price of the higher weight
 
-- All limits are met in 97 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 92 of 100.
+- All limits are met in 96 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 92 of 100.
 - **The parachute in the drawing is a 1,000 kg model. At 1,045 kg it is too small.** B3 at 980 kg is just inside. B3 Plus needs the next size, or the maker's written approval.
-- **The 97 of 100 depends on the rows of small fins on the wing** ([vortex generators](joints.md)). Without them I get about 92 of 100. Their effect here is taken from other aircraft and has to be measured.
+- **The 96 of 100 depends on the rows of small fins on the wing** ([vortex generators](joints.md)). Without them I get about 92 of 100. Their effect here is taken from other aircraft and has to be measured.
 - Tyres, wheels, brakes and tail wheel must be checked for 1,045 kg.
 - With a light pilot alone and little fuel, the balance is just inside the limit for not tipping forward (17.6 degrees, at least 16 needed). Weigh the finished aircraft before trusting it.
 

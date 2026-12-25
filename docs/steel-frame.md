@@ -4,7 +4,7 @@ Portage, 24 December 2026. **A first sizing by our own program, not a proof.** E
 
 ## The result
 
-**The frame as first drawn was much too thin.** Its sizes were guesses, and a hard landing would have bent it. The new frame weighs 87.9 kg with plates and weld metal, about 30 kg more than planned. (It was 80 kg before. The [corner plates](joints.md) and the clear view ahead brought the rest.)
+**The frame as first drawn was much too thin.** Its sizes were guesses, and a hard landing would have bent it. The new frame weighs 88.7 kg with plates and weld metal, about 30 kg more than planned. (It was 80 kg before. The [corner plates](joints.md) and the clear view ahead brought the rest.)
 
 | Place in the first drawing | Load against what it can carry |
 |---|---|
@@ -41,7 +41,7 @@ What changed besides thicker tubes:
 | Result | |
 |---|---|
 | Tubes alone | 75.2 kg |
-| With plates, lugs and weld metal | 87.9 kg |
+| With plates, lugs and weld metal | 88.7 kg |
 | Hardest worked tube | 100 % of its limit |
 | The whole frame folds at | more than 4 times the load in use, and 1.5 is needed |
 
@@ -49,7 +49,7 @@ What changed besides thicker tubes:
 
 ## Full weight is now 980 kg
 
-B3 weighs 669 kg empty with this frame, against 636 before the frame was calculated. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 980 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
+B3 weighs 670 kg empty with this frame, against 636 before the frame was calculated. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 980 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
 
 | | Full weight | Highest load | Touch-down the frame is sized for |
 |---|---|---|---|

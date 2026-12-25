@@ -449,7 +449,7 @@ def tail_leg_life(ev=None, better=1.0) -> dict:
 # ---------------------------------------------------------------- what helps, how sure it is, and where to look
 TAPERED = [610.0, 325.0, 279.0, 281.7, 270.9, 197.3]            # thousands of turns at 21 ksi in NACA TN 1262, table 9: seams in three layers that run out long and flat, 5 mm on the plate and 10 mm along the tube (tests 480D and 507)
 TAPER = 4.0                         # own caution: so many times the life. The six tests lived about 14 times as long as the line through the ordinary seams
-SEAM_KG = 0.008                     # more filler metal for one such seam, own
+SEAM_KG = 0.010                     # more filler metal for one such seam, measured from the seams in the 3D model
 COLLAR = (1680, 884, 370)           # where the axle leaves its collar on the arm, as drawn
 HARD_PIN = 90.0                     # MPa, own choice of class for a hardened axle without a seam that rubs in its collar. A plain bar has 160 in EN 1993-1-9
 AREAS = {                           # name -> joints in mm, right side. Every place counts for the nearest one
@@ -562,11 +562,11 @@ def study() -> dict:
     all_ = everything(ev)
     rows = welded(all_)
     better, changed = improved(rows, axle=pin_axle(ev))
-    ends = {(r["tube"], tuple(r.get("place", ()))) for r in changed}
+    ends = {(r["tube"], tuple(r.get("place", ()))): 2 if r["area"] == "wheel arms" else 1 for r in changed}      # there are two arms
     bare = lambda q: dict(landings=1 / max(q["wear"], 1e-12), kind=q["kind"], part=q["tube"])
     return dict(curve=dict(zip(("slope", "a", "scatter"), tested())), gust_g=gust_g(), goal=GOAL, safe=SAFE,
                 now=dict(weakest=weakest(rows), first=first_crack(rows), areas=by_area(rows)),
-                better=dict(weakest=weakest(better), first=first_crack(better), areas=by_area(better), seams=len(ends), kg=len(ends) * SEAM_KG, axle=1 / pin_axle(ev)),
+                better=dict(weakest=weakest(better), first=first_crack(better), areas=by_area(better), seams=sum(ends.values()), kg=sum(ends.values()) * SEAM_KG, axle=1 / pin_axle(ev)),
                 plus=dict(weakest=weakest(heavier(better)), first=first_crack(heavier(better))),
                 bolts=[bare(r) for r in all_["bolts"]], struts=[bare(r) for r in all_["struts"]], wood=bare(all_["wood"][0]), shake=all_["mount"][0]["shake"], what_if=what_if())
 

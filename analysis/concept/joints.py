@@ -190,6 +190,7 @@ def ends_of(model, sizes) -> list:
 
 
 PLATES = [f.STRUT_FOOT, f.DAMPER_TOP, (1150, 275, 757), (1150, 565, 757), f.TAIL_HINGE, f.FRONT_LUG, f.REAR_LUG, f.TAIL_BAR]      # here the tubes end on thick steel plates or blocks, not on each other
+TIRED = (2.742, 0.470, 2.250)            # m, foot of the rear wing brace on its post, both sides
 SADDLES = (0.0, 1.2, 1.6, 2.0, 2.5, 3.2, 4.0, 4.8)                                  # mm, curved plates between the carrying tube and the tubes that stand on it
 
 
@@ -255,6 +256,11 @@ def saddles(sizes=None) -> dict:
         if not go.any():
             break
         step[go] += 1
+    for k in range(len(step)):                                                 # fatigue.py: this corner would crack first after many flights, so its plates are one size thicker than one hard load asks for
+        if extra[k] > 0 and np.linalg.norm(np.abs(model.p[v["node"][k]]) - TIRED) < 0.003:
+            step[k] += 1
+    extra = np.array(SADDLES)[step]
+    w = worst(extra)
     parts = shells(model, v, extra)
     legs = seam_legs(v, e)
     ends = []
@@ -352,6 +358,8 @@ def engine_mount(size=None, ends=None) -> dict:
 ARM = {"main tube": (2.5, 0.095), "sleeve": (2.75, 0.120), "brace": (1.75, 0.049), "hinge tube": (2.0, 0.095), "axle": (1.75, 0.219)}      # inches: outside, wall. The sleeve is cut lengthwise into two shells, welded on top and below the main tube, SHELL degrees wide each
 SHELL = 110
 SLEEVE = (1260, 1600)                   # from here to there, x in mm
+# The axle is a part of its own: it slides into a collar on the arm, and a bolt across its inner end holds it. No seam where it bends most, and it can be changed after a hard hit
+AXLE = dict(ends=(800, 1100), collar=((800, 828, 54.0), (828, 884, 64.0)), bolt=(812, 7.94))       # y in mm: ends of the axle; from, to and outside diameter of the two steps of the collar; place and diameter of the bolt
 A_AXLE, MEET = (1680, 838, 370), 1580   # from MEET on the two tubes have grown together
 HARD, HARD_YIELD = 862e6, 710e6         # hardened steel, 125,000 psi: the axle
 ARM_STRONG, ARM_YIELD = 750e6, 620e6    # the whole arm hardened to the same strength after welding, with 13 % taken off for the seams: own cautious value
@@ -468,6 +476,22 @@ def arm(sizes=None) -> dict:
                 if (g == "brace" and side == 0) or (g == "main tube" and side == 0 and a[0] < 1200):
                     legs = max(legs, line * FACTOR / (0.6 * WIRE * THROAT))
     return dict(used=out, case=worst, kg=kg, leg=legs)
+
+
+def axle(ends=None) -> dict:
+    """The fit between axle and collar. A stiff bar in a longer hole presses hardest at the two ends of the hole; the pressure is taken to change in a straight line between them."""
+    s, (first, *_, last) = f.section(*ARM["axle"]), AXLE["collar"]
+    face, inner = last[1] / 1000, (ends or first[0]) / 1000
+    length, d = face - inner, s["d"]
+    press, side = 0.0, 0.0
+    for w, p, _ in arm_cases().values():
+        m = np.cross(np.array(p, float) / 1000 - (1.680, face, 0.370), w)
+        press = max(press, (4 * math.hypot(w[0], w[2]) * length + 6 * math.hypot(m[0], m[2])) / length**2 / d)
+        side = max(side, abs(w[1]))
+    wall = (first[2] / 1000 - d) / 2
+    bolt = math.pi * (AXLE["bolt"][1] / 1000) ** 2 / 4
+    kg = 7850 * (s["a"] * (AXLE["ends"][1] - AXLE["ends"][0]) / 1000 + sum(math.pi / 4 * ((o / 1000) ** 2 - d**2) * (b - a) / 1000 for a, b, o in AXLE["collar"]))
+    return dict(press=press / 1e6, press_used=press * FACTOR / ARM_YIELD, collar=press * d / 2 / wall * FACTOR / ARM_STRONG, bolt=side * FACTOR / (2 * bolt * 0.6 * HARD), kg=kg)
 
 
 if __name__ == "__main__":

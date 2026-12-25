@@ -25,7 +25,7 @@ FULL_HINGE = 1.27
 FIXITY = 1.5              # tube ends held by their neighbours. 1 is a hinge, ANC-5 allows 2 for welded frames
 FACTOR = 1.5
 M = 940.0
-MADE = 1.17               # lugs, bushes and weld metal 6.9 kg after the check of the joints, corner plates 5.9 kg: see joints.py
+MADE = 1.18               # lugs, bushes and weld metal 7.7 kg after the check of the joints, with the long flat seams of fatigue.py, corner plates 5.9 kg: see joints.py
 
 # tubes to buy, inches: outer diameter -> walls, from the list of a large aircraft supplier (Aircraft Spruce, 4130 round seamless, seen 24 December 2026)
 STOCK = {0.625: (.028, .035, .049, .058, .065), 0.75: (.028, .035, .049, .058, .065), 0.875: (.035, .049, .058, .065, .083, .095), 1.0: (.028, .035, .049, .058, .065, .083, .095),

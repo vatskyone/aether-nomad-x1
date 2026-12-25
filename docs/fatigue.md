@@ -6,21 +6,21 @@ Metal can crack after thousands of small loads, even when each one is far below 
 
 ## In short
 
-- **The wheel axle and the seams around the main wheels wear first.** As drawn now, the weakest one lasts about 2,000 landings. That is a middle estimate: half would crack earlier, half later.
+- **The wheel axle and the seams around the main wheels wear first.** In the first drawing, the weakest one lasted about 2,000 landings. That is a middle estimate: half would crack earlier, half later.
 - **Rolling over rough ground does most of the wear,** not the landings themselves. The hard landing is rare, the bumps come by the hundred.
-- **Two cheap changes help most:** seams that run out long and flat at 111 places, and an axle without a seam where it bends. Together they add about 1 kg and bring the weakest place to about 9,000 landings. At 300 landings a year that is 30 years.
-- **A small crack somewhere will still come earlier than that.** There are hundreds of seams, and the unluckiest one goes first: after about 800 landings as drawn now, about 2,200 with the changes. So regular checks are part of the design.
+- **Three small changes are now drawn:** seams that run out long and flat at 117 places, an axle without a seam where it bends, and thicker corner plates at one joint. Together they add about 1.7 kg and bring the weakest place to about 10,000 landings. At 300 landings a year that is 30 years.
+- **A small crack somewhere will still come earlier than that.** There are hundreds of seams, and the unluckiest one goes first: after about 800 landings in the first drawing, about 2,200 now. So regular checks are part of the design.
 - Bolts, wing struts and wooden wing beams are not the problem in this estimate. They come out at more than a million landings.
 
 ## Where to look
 
 ![Side view of the steel frame with eleven numbered places](figures/fatigue-map.svg)
 
-| | Place | Landings now | With the changes | What wears it most |
+| | Place | First drawing, landings | As drawn now | What wears it most |
 |---|---|---|---|---|
 | 1 | Wheel arms: axle, and the seam at the damper eye | 2,000 | 10,400 | Rolling |
 | 2 | Lugs of the wheel arms | 2,600 | 10,600 | Rolling |
-| 3 | Rear wing mount and roof | 2,800 | 9,100 | Ailerons, rolling |
+| 3 | Rear wing mount and roof | 2,800 | 10,200 | Ailerons, rolling |
 | 4 | Mount of the wheel damper | 3,000 | 10,200 | Rolling, gusts |
 | 5 | Foot of the wing struts, rear door post | 3,100 | 10,000 | Rolling |
 | 6 | Front corners below the engine | 3,900 | 10,700 | Rolling, turns |
@@ -32,18 +32,19 @@ Metal can crack after thousands of small loads, even when each one is far below 
 
 A landing here means a whole flight: taxi, take-off, 20 minutes in the air, one landing.
 
-## The two changes
+## The three changes
 
 1. **Long, flat seams.** A crack starts at the small step where the seam meets the tube. In [tests on welded 4130 aircraft tube](https://ntrs.nasa.gov/citations/19930081881), six pieces with a long, flat run-out lasted about 14 times as long as ordinary seams. I count on 4 times only. It costs filler metal and time, and it needs practice on test pieces.
-2. **No seam on the axle where it bends.** The axle should slide into its collar and be held by a bolt at the inner end. Then it can also be replaced after a hard hit. How a hardened axle rubs in its collar is a guess so far.
+2. **No seam on the axle where it bends.** The axle is now a part of its own. It slides 84 mm deep into a collar on the wheel arm, and an 8 mm bolt across its inner end holds it. The axle hardly bends there. The collar is 28 mm longer than before, which halves the pressure between the two, to about 72 N on each square millimetre. The axle can also be replaced after a hard hit. How a hardened axle rubs in its collar is a guess so far.
+3. **Thicker corner plates** at the foot of the rear wing brace, one size up on both sides.
 
-These changes are **proposed**. They are not in the 3D models or the weight list yet. Neither needs a new tube size. Place 3 also has one corner whose small curved plate should become thicker.
+They are in the 3D models of B3 and B3 Plus and in the weight list. The long seams are shown in copper colour. No tube size changed. In tight corners there is no room for the full width, so a few seams are narrower there. A welder has to say which ones can be done.
 
-**B3 Plus** is heavier. With the same changes its weakest place comes to about 8,000 landings.
+**B3 Plus** is heavier. With the same changes its weakest place comes to about 8,800 landings.
 
 ## How the use of the aircraft changes it
 
-| Use | Weakest place now, landings |
+| Use | Weakest place in the first drawing, landings |
 |---|---|
 | As planned: one landing in three on rough ground | 2,000 |
 | Only smooth ground | 3,400 |
@@ -54,7 +55,7 @@ So roll slowly over rough ground, let some air out of the big tyres where the ty
 
 ## A plan for the checks
 
-- **First check of all places on the list:** after 250 landings as drawn now. US guidance [divides a calculated life by 8](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_23-13A.pdf). It gives that number for aluminium, so an engineer has to agree on it for steel.
+- **First check of all places on the list:** after 250 landings. The first small crack anywhere is expected after about 2,200, and US guidance [divides a calculated life by 8](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_23-13A.pdf). It gives that number for aluminium, so an engineer has to agree on it for steel.
 - **After that:** at every yearly check, or every 250 landings, whichever comes first. A landing on rough ground counts twice.
 - **At once** after a hard landing, a sideways slide or a hit on a rock.
 - **How:** clean the seam, use a strong light and a magnifier. Where the paint shows a line, take the paint off and use a dye kit for cracks.
@@ -70,7 +71,7 @@ I have not calculated how fast a crack grows. So these times are a starting poin
 - **How much a seam stands** comes from 62 tests on welded 4130 tube of 25 mm from 1948. Bolts and corners follow the [European rules for steel](https://www.phd.eng.br/wp-content/uploads/2015/12/en.1993.1.9.2005-1.pdf), wood the [Wood Handbook](https://research.fs.usda.gov/download/treesearch/62244.pdf).
 - **The hidden margin and the hidden doubt.** The tests used old welding methods and a flat plate. Our tubes are partly thinner than the tested ones, and [thin welded tubes last less](https://infoscience.epfl.ch/record/116055/files/MashiriZhao%20etal%20%20Size%20Effect%20Structural%20Stabilityand%20Dynamics%20Journal.pdf). I took off a part for that.
 
-**How sure is it?** The order of the list is more certain than the numbers. The real landings could be two to three times fewer or more. In four of five runs with random scatter, the first small crack came between 300 and 2,100 landings now, and between 900 and 5,800 with the changes.
+**How sure is it?** The order of the list is more certain than the numbers. The real landings could be two to three times fewer or more. In four of five runs with random scatter, the first small crack came between 300 and 2,100 landings in the first drawing, and between 900 and 5,900 as drawn now.
 
 ## What it does not cover
 

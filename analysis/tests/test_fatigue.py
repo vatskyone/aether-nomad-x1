@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from concept import fatigue as q, frame, joints
+from concept import fatigue as q, frame, joints, joints as j
 
 PAGE = (Path(__file__).parents[2] / "docs" / "fatigue.md").read_text()
 
@@ -111,13 +111,20 @@ def test_the_page_quotes_the_result(study):
     for k, label in (("as planned", "As planned"), ("only smooth ground", "Only smooth"), ("only rough ground", "Only rough"), ("landings 25 % harder", "Every landing 25")):
         assert hundred(study["what_if"][k]["weakest"]) in next(l for l in PAGE.splitlines() if l.startswith("| " + label))
     assert f"{study['better']['seams']} places" in PAGE
-    assert round(study["better"]["kg"]) == 1
-    assert round(study["now"]["weakest"] / q.SAFE, -1) == 250
-    assert hundred(study["plus"]["weakest"]) == "8,000"
+    assert f"slides {j.AXLE['collar'][-1][1] - j.AXLE['ends'][0]} mm deep" in PAGE and f"about {j.axle()['press']:.0f} N" in PAGE
+    assert 250 <= study["better"]["first"]["middle"] / q.SAFE < 300 and "after 250 landings" in PAGE
+    assert hundred(study["plus"]["weakest"]) == "8,800"
 
 
 def test_shaking_from_the_engine_stays_small(study):
     assert study["shake"] < 5                                                  # MPa, only if the rubber mounts hold back nine tenths
+
+
+def test_axle_holds_in_its_collar():
+    """By hand: 9.4 kN at 166 mm and the side push at the ground bend it with 3.26 kNm; over 84 mm that is 72 N/mm2 at the edge."""
+    a = j.axle()
+    assert a["press"] == pytest.approx((4 * 9368 * 0.084 + 6 * 3260) / 0.084**2 / 0.04445 / 1e6, rel=0.02)
+    assert max(a["press_used"], a["collar"], a["bolt"]) < 0.8
 
 
 def test_arm_forces_balance():

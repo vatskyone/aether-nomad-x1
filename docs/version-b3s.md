@@ -14,8 +14,8 @@ Portage, version B3-S (S for sea), 24 December 2026. **First study, with a 3D mo
 
 | At 980 kg | On wheels | On floats |
 |---|---|---|
-| Empty weight | 669 kg | 697 kg |
-| People, bags and fuel | 311 kg | 283 kg |
+| Empty weight | 670 kg | 699 kg |
+| People, bags and fuel | 311 kg | 281 kg |
 | Fast cruise | 112 kt | 106 kt (101 to 113) |
 | Range, two people and 40 kg of bags | 514 nm | 462 nm (416 to 518) |
 | Climb at sea level | 5.3 m/s | 5.0 m/s |
