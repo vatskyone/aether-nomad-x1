@@ -1,0 +1,238 @@
+tube,group,outside_inch,wall_inch,outside_mm,wall_mm,centre_length_mm,length_after_cut_mm_estimate,start_end,finish_end,bends,bend_radius_mm,weight_kg
+sill_l,sill cabin,1.5,0.058,38.1,1.47,1650,1650,runs on into sill_front_l,runs on into sill_bags_l,-,-,2.196
+sill_r,sill cabin,1.5,0.058,38.1,1.47,1650,1650,runs on into sill_front_r,runs on into sill_bags_r,-,-,2.196
+carry_through_front,wing cross front,1.25,0.095,31.8,2.41,994,994,"square cut, plate, fitting or cap","square cut, plate, fitting or cap",-,-,1.735
+tail_wheel_bar,tail wheel bar,1.25,0.095,31.8,2.41,155,133,fishmouth on tail_top_r at 88°,fishmouth on tail_top_l at 88°,-,-,0.27
+arm_tube1_l,arm tube,1.25,0.083,31.8,2.11,209,168,fishmouth on tube52 at 67°,fishmouth on arm_tube2_l at 43°,-,-,0.321
+arm_tube1_r,arm tube,1.25,0.083,31.8,2.11,209,168,fishmouth on tube1 at 67°,fishmouth on arm_tube2_r at 43°,-,-,0.321
+arm_tube2_l,arm tube,1.25,0.083,31.8,2.11,203,186,fishmouth on tube52 at 70°,"whole end, carries arm_tube1_l at 43°",-,-,0.313
+arm_tube2_r,arm tube,1.25,0.083,31.8,2.11,203,186,fishmouth on tube1 at 70°,"whole end, carries arm_tube1_r at 43°",-,-,0.313
+arm_tube_in_l,arm tube in,1.25,0.083,31.8,2.11,125,125,"square cut, thinner tubes end on it","whole end, carries arm_tube1_l at 61°",-,-,0.193
+arm_tube_in_r,arm tube in,1.25,0.083,31.8,2.11,125,125,"square cut, thinner tubes end on it","whole end, carries arm_tube1_r at 61°",-,-,0.193
+cross_top114,cross top 1450,1.25,0.083,31.8,2.11,864,864,"square cut, thinner tubes end on it","square cut, thinner tubes end on it",-,-,1.331
+cross_low103,cross low 1118,1.25,0.065,31.8,1.65,744,700,fishmouth on tube1 at 46°,fishmouth on tube52 at 46°,-,-,0.912
+main_low_l,low cabin,1.25,0.065,31.8,1.65,1165,1165,runs on into main_low_screen_l,runs on into main_low_bags_l,0°,-,1.428
+main_low_r,low cabin,1.25,0.065,31.8,1.65,1165,1165,runs on into main_low_screen_r,runs on into main_low_bags_r,0°,-,1.428
+tube1,upright low 1118,1.25,0.065,31.8,1.65,151,151,"whole end, carries arm_tube1_r at 67°","whole end, carries arm_tube2_r at 70°",-,-,0.185
+tube16,upright low 3600,1.25,0.065,31.8,1.65,171,171,"square cut, thinner tubes end on it","square cut, thinner tubes end on it",-,-,0.21
+tube52,upright low 1118,1.25,0.065,31.8,1.65,151,151,"whole end, carries arm_tube1_l at 67°","whole end, carries arm_tube2_l at 70°",-,-,0.185
+tube58,upright low 1935,1.25,0.065,31.8,1.65,176,157,"whole end, carries main_low_l at 90°",fishmouth on sill_l at 90°,-,-,0.216
+tube67,upright low 3600,1.25,0.065,31.8,1.65,171,171,"square cut, thinner tubes end on it","square cut, thinner tubes end on it",-,-,0.21
+tube7,upright low 1935,1.25,0.065,31.8,1.65,176,157,"whole end, carries main_low_r at 90°",fishmouth on sill_r at 90°,-,-,0.216
+tail_post,tail post,1.25,0.058,31.8,1.47,330,330,"square cut, plate, fitting or cap","square cut, plate, fitting or cap",-,-,0.364
+tube13,upright low 3100,1.25,0.049,31.8,1.24,176,157,"whole end, carries main_low_r at 90°",fishmouth on sill_r at 90°,-,-,0.165
+tube64,upright low 3100,1.25,0.049,31.8,1.24,176,157,"whole end, carries main_low_l at 90°",fishmouth on sill_l at 90°,-,-,0.165
+fin_sleeve,sleeve,1.1378,0.125,28.9,3.18,65,65,"square cut, plate, fitting or cap","square cut, plate, fitting or cap",-,-,0.131
+arm_post_l,arm post,1.125,0.065,28.6,1.65,79,43,fishmouth on arm_tube_in_l at 51°,fishmouth on cross_low103 at 90°,-,-,0.087
+arm_post_r,arm post,1.125,0.065,28.6,1.65,79,43,fishmouth on arm_tube_in_r at 51°,fishmouth on cross_low103 at 90°,-,-,0.087
+rear_point_tie1_l,rear point tie,1.125,0.065,28.6,1.65,111,78,fishmouth on rear_point_tie3_l at 63°,fishmouth on main_low_l at 63°,-,-,0.122
+rear_point_tie1_r,rear point tie,1.125,0.065,28.6,1.65,111,78,fishmouth on rear_point_tie3_r at 63°,fishmouth on main_low_r at 63°,-,-,0.122
+rear_point_tie2_l,rear point tie,1.125,0.065,28.6,1.65,255,221,fishmouth on rear_point_tie3_l at 78°,fishmouth on sill_l at 79°,-,-,0.28
+rear_point_tie2_r,rear point tie,1.125,0.065,28.6,1.65,255,221,fishmouth on rear_point_tie3_r at 78°,fishmouth on sill_r at 79°,-,-,0.28
+rear_point_tie3_l,rear point tie,1.125,0.065,28.6,1.65,450,434,"whole end, carries rear_point_tie2_l at 78°",fishmouth on tube67 at 90°,-,-,0.493
+rear_point_tie3_r,rear point tie,1.125,0.065,28.6,1.65,450,434,"whole end, carries rear_point_tie2_r at 78°",fishmouth on tube16 at 90°,-,-,0.493
+tube4,upright low 1450,1.125,0.065,28.6,1.65,176,157,"square cut, thinner tubes end on it",fishmouth on sill_r at 90°,-,-,0.193
+tube55,upright low 1450,1.125,0.065,28.6,1.65,176,157,"square cut, thinner tubes end on it",fishmouth on sill_l at 90°,-,-,0.193
+wing_post42,wing post,1.125,0.058,28.6,1.47,176,147,fishmouth on main_top_r at 90°,fishmouth on carry_through_front at 82°,-,-,0.173
+wing_post43,wing post,1.125,0.058,28.6,1.47,176,149,fishmouth on main_top_r at 90°,fishmouth on carry_through_rear at 82°,-,-,0.173
+wing_post93,wing post,1.125,0.058,28.6,1.47,176,147,fishmouth on main_top_l at 90°,fishmouth on carry_through_front at 82°,-,-,0.173
+wing_post94,wing post,1.125,0.058,28.6,1.47,176,149,fishmouth on main_top_l at 90°,fishmouth on carry_through_rear at 82°,-,-,0.173
+belt_bar147,belt bar,1.125,0.049,28.6,1.24,1076,1076,"square cut, thinner tubes end on it","square cut, thinner tubes end on it",-,-,0.903
+belt_front_l,belt front,1.125,0.049,28.6,1.24,824,795,fishmouth on tube54 at 89°,fishmouth on tube59 at 87°,11°,115,0.691
+belt_front_r,belt front,1.125,0.049,28.6,1.24,824,795,fishmouth on tube3 at 89°,fishmouth on tube8 at 87°,11°,115,0.691
+brace20,side brace 2,1.125,0.049,28.6,1.24,810,786,fishmouth on sill_r at 53°,"whole end, carries belt_front_r at 51°",-,-,0.679
+brace71,side brace 2,1.125,0.049,28.6,1.24,810,786,fishmouth on sill_l at 53°,"whole end, carries belt_front_l at 51°",-,-,0.679
+cross_mid_1450,cross mid 1450,1.125,0.049,28.6,1.24,1061,1032,fishmouth on belt_front_r at 81°,fishmouth on belt_front_l at 81°,-,-,0.89
+main_low_bags_l,low bags,1.125,0.049,28.6,1.24,511,495,runs on into main_low_l,fishmouth on tube67 at 83°,-,-,0.428
+main_low_bags_r,low bags,1.125,0.049,28.6,1.24,511,495,runs on into main_low_r,fishmouth on tube16 at 83°,-,-,0.428
+seat_bar144,seat bar,1.125,0.049,28.6,1.24,859,827,fishmouth on main_low_r at 90°,fishmouth on main_low_l at 90°,-,-,0.721
+seat_bar145,seat bar,1.125,0.049,28.6,1.24,859,827,fishmouth on main_low_r at 90°,fishmouth on main_low_l at 90°,-,-,0.721
+tube3,upright top 1118,1.125,0.049,28.6,1.24,153,153,"whole end, carries belt_front_r at 89°","square cut, thinner tubes end on it",-,-,0.128
+tube54,upright top 1118,1.125,0.049,28.6,1.24,153,153,"whole end, carries belt_front_l at 89°","square cut, thinner tubes end on it",-,-,0.128
+carry_through_rear,wing cross rear,1.125,0.035,28.6,0.89,994,994,"square cut, plate, fitting or cap","square cut, plate, fitting or cap",-,-,0.603
+tube10,upright low 2770,1.125,0.035,28.6,0.89,176,141,fishmouth on main_low_r at 90°,fishmouth on sill_r at 90°,-,-,0.107
+tube59,upright 1935,1.125,0.035,28.6,0.89,649,630,fishmouth on sill_l at 90°,runs on into tube60,-,-,0.394
+tube61,upright low 2770,1.125,0.035,28.6,0.89,176,141,fishmouth on main_low_l at 90°,fishmouth on sill_l at 90°,-,-,0.107
+tube8,upright 1935,1.125,0.035,28.6,0.89,649,630,fishmouth on sill_r at 90°,runs on into tube9,-,-,0.394
+tube57,upright top 1450,1.0,0.083,25.4,2.11,124,79,fishmouth on belt_front_l at 89°,fishmouth on cross_top114 at 31°,-,-,0.15
+tube6,upright top 1450,1.0,0.083,25.4,2.11,124,79,fishmouth on belt_front_r at 89°,fishmouth on cross_top114 at 31°,-,-,0.15
+brace24,sill brace 1,1.0,0.065,25.4,1.65,516,445,fishmouth on tube7 at 70°,fishmouth on sill_r at 20°,-,-,0.499
+brace75,sill brace 1,1.0,0.065,25.4,1.65,516,445,fishmouth on tube58 at 70°,fishmouth on sill_l at 20°,-,-,0.499
+tube60,upright top 1935,1.0,0.065,25.4,1.65,473,473,runs on into tube59,"whole end, carries main_top_l at 51°",-,-,0.457
+tube9,upright top 1935,1.0,0.065,25.4,1.65,473,473,runs on into tube8,"whole end, carries main_top_r at 51°",-,-,0.457
+arm_tie_out_l,arm tie out,1.0,0.058,25.4,1.47,330,300,fishmouth on arm_tube2_l at 83°,fishmouth on tube55 at 79°,-,-,0.287
+arm_tie_out_r,arm tie out,1.0,0.058,25.4,1.47,330,300,fishmouth on arm_tube2_r at 83°,fishmouth on tube4 at 79°,-,-,0.287
+main_top_screen_l,top screen,1.0,0.058,25.4,1.47,643,627,fishmouth on cross_top114 at 89°,runs on into main_top_l,-,-,0.559
+main_top_screen_r,top screen,1.0,0.058,25.4,1.47,643,627,fishmouth on cross_top114 at 89°,runs on into main_top_r,-,-,0.559
+screen_post_in_1,screen post in,1.0,0.058,25.4,1.47,643,616,fishmouth on cross_top114 at 89°,fishmouth on cross_top115 at 89°,-,-,0.559
+screen_post_in_2,screen post in,1.0,0.058,25.4,1.47,643,616,fishmouth on cross_top114 at 89°,fishmouth on cross_top115 at 89°,-,-,0.559
+wing_brace44,wing brace,1.0,0.058,25.4,1.47,272,256,runs on into main_top_screen_r,fishmouth on carry_through_front at 84°,-,-,0.236
+wing_brace45,wing brace,1.0,0.058,25.4,1.47,641,611,fishmouth on carry_through_front at 90°,fishmouth on carry_through_rear at 90°,-,-,0.557
+wing_brace46,wing brace,1.0,0.058,25.4,1.47,399,385,runs on into main_top_bags_r,fishmouth on carry_through_rear at 86°,-,-,0.347
+wing_brace95,wing brace,1.0,0.058,25.4,1.47,272,256,runs on into main_top_screen_l,fishmouth on carry_through_front at 84°,-,-,0.236
+wing_brace96,wing brace,1.0,0.058,25.4,1.47,641,611,fishmouth on carry_through_front at 90°,fishmouth on carry_through_rear at 90°,-,-,0.557
+wing_brace97,wing brace,1.0,0.058,25.4,1.47,399,385,runs on into main_top_bags_l,fishmouth on carry_through_rear at 86°,-,-,0.347
+damper_strut_low_l,damper strut low,1.0,0.049,25.4,1.24,366,326,fishmouth on tube55 at 18°,"square cut, plate, fitting or cap",-,-,0.272
+damper_strut_low_r,damper strut low,1.0,0.049,25.4,1.24,366,326,fishmouth on tube4 at 18°,"square cut, plate, fitting or cap",-,-,0.272
+damper_strut_up_l,damper strut up,1.0,0.049,25.4,1.24,554,540,fishmouth on belt_front_l at 88°,"square cut, plate, fitting or cap",-,-,0.411
+damper_strut_up_r,damper strut up,1.0,0.049,25.4,1.24,554,540,fishmouth on belt_front_r at 88°,"square cut, plate, fitting or cap",-,-,0.411
+main_top_l,top cabin,1.0,0.049,25.4,1.24,1180,1167,runs on into main_top_screen_l,fishmouth on tube66 at 90°,41°,76,0.875
+main_top_r,top cabin,1.0,0.049,25.4,1.24,1180,1167,runs on into main_top_screen_r,fishmouth on tube15 at 90°,41°,76,0.875
+screen_rung_1,screen rung,1.0,0.049,25.4,1.24,90,65,fishmouth on main_top_screen_r at 89°,fishmouth on screen_post_in_1 at 89°,-,-,0.067
+screen_rung_2,screen rung,1.0,0.049,25.4,1.24,90,65,fishmouth on main_top_screen_l at 89°,fishmouth on screen_post_in_2 at 89°,-,-,0.067
+screen_rung_3,screen rung,1.0,0.049,25.4,1.24,90,65,fishmouth on main_top_screen_r at 89°,fishmouth on screen_post_in_1 at 89°,-,-,0.067
+screen_rung_4,screen rung,1.0,0.049,25.4,1.24,90,65,fishmouth on main_top_screen_l at 89°,fishmouth on screen_post_in_2 at 89°,-,-,0.067
+tube14,upright 3100,1.0,0.049,25.4,1.24,661,642,fishmouth on sill_r at 90°,runs on into tube15,-,-,0.49
+tube65,upright 3100,1.0,0.049,25.4,1.24,661,642,fishmouth on sill_l at 90°,runs on into tube66,-,-,0.49
+belt_back_l,belt back,1.0,0.035,25.4,0.89,845,830,fishmouth on belt_bar147 at 90°,"square cut, thinner tubes end on it",14°,100,0.454
+belt_back_r,belt back,1.0,0.035,25.4,0.89,845,830,fishmouth on belt_bar147 at 90°,"square cut, thinner tubes end on it",14°,100,0.454
+cross_low109,tail cross,1.0,0.035,25.4,0.89,496,470,fishmouth on main_low_tail_r at 82°,fishmouth on main_low_tail_l at 82°,-,-,0.266
+cross_low110,tail cross,1.0,0.035,25.4,0.89,318,292,fishmouth on main_low_tail_r at 86°,fishmouth on main_low_tail_l at 86°,-,-,0.171
+cross_low111,tail cross,1.0,0.035,25.4,0.89,238,213,fishmouth on main_low_tail_r at 86°,fishmouth on main_low_tail_l at 86°,-,-,0.128
+cross_low112,tail cross,1.0,0.035,25.4,0.89,196,170,fishmouth on main_low_tail_r at 88°,fishmouth on main_low_tail_l at 88°,-,-,0.105
+cross_top119,tail cross,1.0,0.035,25.4,0.89,490,464,fishmouth on main_top_tail_r at 79°,fishmouth on main_top_tail_l at 79°,-,-,0.263
+cross_top120,tail cross,1.0,0.035,25.4,0.89,289,263,fishmouth on main_top_tail_r at 79°,fishmouth on main_top_tail_l at 79°,-,-,0.155
+cross_top121,tail cross,1.0,0.035,25.4,0.89,218,193,fishmouth on main_top_tail_r at 88°,fishmouth on main_top_tail_l at 88°,-,-,0.117
+cross_top122,tail cross,1.0,0.035,25.4,0.89,176,151,fishmouth on main_top_tail_r at 88°,fishmouth on main_top_tail_l at 88°,-,-,0.095
+firewall_post_l,firewall post,1.0,0.035,25.4,0.89,699,667,fishmouth on cross_low103 at 72°,fishmouth on belt_front_l at 78°,-,-,0.375
+firewall_post_r,firewall post,1.0,0.035,25.4,0.89,699,667,fishmouth on cross_low103 at 72°,fishmouth on belt_front_r at 78°,-,-,0.375
+tube15,upright top 3100,1.0,0.035,25.4,0.89,499,499,runs on into tube14,"whole end, carries main_top_r at 90°",-,-,0.268
+tube2,upright 1118,1.0,0.035,25.4,0.89,558,520,fishmouth on tube1 at 44°,fishmouth on belt_front_r at 80°,-,-,0.3
+tube53,upright 1118,1.0,0.035,25.4,0.89,558,520,fishmouth on tube52 at 44°,fishmouth on belt_front_l at 80°,-,-,0.3
+tube66,upright top 3100,1.0,0.035,25.4,0.89,499,499,runs on into tube65,"whole end, carries main_top_l at 90°",-,-,0.268
+main_low_tail_l,low tail,1.0,0.028,25.4,0.71,2271,2255,fishmouth on tube67 at 81°,runs on into tail_low_l,1° + 6° + 14°,125,0.983
+main_low_tail_r,low tail,1.0,0.028,25.4,0.71,2271,2255,fishmouth on tube16 at 81°,runs on into tail_low_r,1° + 6° + 14°,125,0.983
+main_top_tail_l,top tail,1.0,0.028,25.4,0.71,2235,2235,runs on into main_top_bags_l,runs on into tail_top_l,0° + 14° + 2°,125,0.968
+main_top_tail_r,top tail,1.0,0.028,25.4,0.71,2235,2235,runs on into main_top_bags_r,runs on into tail_top_r,0° + 14° + 2°,125,0.968
+sill_bags_l,sill bags,1.0,0.028,25.4,0.71,512,496,runs on into sill_l,fishmouth on tube67 at 83°,-,-,0.222
+sill_bags_r,sill bags,1.0,0.028,25.4,0.71,512,496,runs on into sill_r,fishmouth on tube16 at 83°,-,-,0.222
+tube12,upright top 2770,1.0,0.028,25.4,0.71,499,486,runs on into tube11,fishmouth on main_top_r at 90°,-,-,0.216
+tube63,upright top 2770,1.0,0.028,25.4,0.71,499,486,runs on into tube62,fishmouth on main_top_l at 90°,-,-,0.216
+cross_top115,cross top 1935,0.875,0.095,22.2,2.41,885,860,fishmouth on main_top_screen_r at 89°,fishmouth on main_top_screen_l at 89°,-,-,1.044
+floor_brace131,floor brace back,0.875,0.083,22.2,2.11,906,869,fishmouth on tube13 at 59°,fishmouth on tube67 at 61°,-,-,0.948
+cross_low107,cross low 3100,0.875,0.065,22.2,1.65,859,827,fishmouth on main_low_r at 90°,fishmouth on main_low_l at 90°,-,-,0.72
+floor_brace128,floor brace,0.875,0.058,22.2,1.47,868,829,fishmouth on tube52 at 47°,fishmouth on tube4 at 58°,-,-,0.654
+floor_brace129,floor brace,0.875,0.058,22.2,1.47,986,951,fishmouth on tube4 at 58°,fishmouth on main_low_l at 61°,-,-,0.744
+floor_brace130,floor brace,0.875,0.058,22.2,1.47,1198,1158,fishmouth on tube58 at 64°,fishmouth on main_low_r at 46°,-,-,0.903
+cross_top113,cross top 1118,0.875,0.049,22.2,1.24,758,718,fishmouth on tube3 at 45°,fishmouth on tube54 at 45°,-,-,0.488
+main_low_screen_l,low screen,0.875,0.049,22.2,1.24,485,485,runs on into main_low_front_l,runs on into main_low_l,-,-,0.312
+main_low_screen_r,low screen,0.875,0.049,22.2,1.24,485,485,runs on into main_low_front_r,runs on into main_low_r,-,-,0.312
+roof_brace136,roof brace,0.875,0.049,22.2,1.24,1190,1156,fishmouth on main_top_l at 48°,fishmouth on main_top_r at 48°,-,-,0.767
+sill_brace_2_l,sill brace 2,0.875,0.049,22.2,1.24,486,417,fishmouth on tube58 at 69°,fishmouth on sill_l at 21°,-,-,0.313
+sill_brace_2_r,sill brace 2,0.875,0.049,22.2,1.24,486,417,fishmouth on tube7 at 69°,fishmouth on sill_r at 21°,-,-,0.313
+sill_brace_3_l,sill brace 2,0.875,0.049,22.2,1.24,421,337,fishmouth on sill_l at 25°,fishmouth on main_low_l at 25°,-,-,0.271
+sill_brace_3_r,sill brace 2,0.875,0.049,22.2,1.24,421,337,fishmouth on sill_r at 25°,fishmouth on main_low_r at 25°,-,-,0.271
+tail_end_l,tail tip,0.875,0.049,22.2,1.24,372,372,runs on into tail_top_l,"square cut, plate, fitting or cap",7°,90,0.239
+tail_end_r,tail tip,0.875,0.049,22.2,1.24,372,372,runs on into tail_top_r,"square cut, plate, fitting or cap",7°,90,0.239
+tail_low_l,tail end,0.875,0.049,22.2,1.24,1115,1115,runs on into main_low_tail_l,"square cut, plate, fitting or cap",19° + 12°,90,0.718
+tail_low_r,tail end,0.875,0.049,22.2,1.24,1115,1115,runs on into main_low_tail_r,"square cut, plate, fitting or cap",19° + 12°,90,0.718
+tail_top_l,tail end,0.875,0.049,22.2,1.24,713,713,runs on into main_top_tail_l,runs on into tail_end_l,-,-,0.459
+tail_top_r,tail end,0.875,0.049,22.2,1.24,713,713,runs on into main_top_tail_r,runs on into tail_end_r,-,-,0.459
+arm_tie_in_l,arm tie in,0.875,0.035,22.2,0.89,339,307,fishmouth on arm_tube_in_l at 79°,fishmouth on tube55 at 70°,-,-,0.158
+arm_tie_in_r,arm tie in,0.875,0.035,22.2,0.89,339,307,fishmouth on arm_tube_in_r at 79°,fishmouth on tube4 at 70°,-,-,0.158
+fin_post,fin post,0.875,0.035,22.2,0.89,1325,1325,"square cut, plate, fitting or cap","square cut, plate, fitting or cap",-,-,0.62
+firewall_brace_l,firewall brace,0.875,0.035,22.2,0.89,1078,1048,fishmouth on tube1 at 89°,fishmouth on tube54 at 89°,-,-,0.504
+main_low_front_l,low front,0.875,0.035,22.2,0.89,338,322,fishmouth on tube52 at 88°,runs on into main_low_screen_l,-,-,0.158
+main_low_front_r,low front,0.875,0.035,22.2,0.89,338,322,fishmouth on tube1 at 88°,runs on into main_low_screen_r,-,-,0.158
+main_top_bags_l,top bags,0.875,0.035,22.2,0.89,524,524,runs on into wing_brace97,runs on into main_top_tail_l,-,-,0.245
+main_top_bags_r,top bags,0.875,0.035,22.2,0.89,524,524,runs on into wing_brace46,runs on into main_top_tail_r,-,-,0.245
+main_top_front_l,top front,0.875,0.035,22.2,0.89,334,304,fishmouth on tube54 at 85°,fishmouth on cross_top114 at 81°,-,-,0.156
+main_top_front_r,top front,0.875,0.035,22.2,0.89,334,304,fishmouth on tube3 at 85°,fishmouth on cross_top114 at 81°,-,-,0.156
+sill_front_l,sill front,0.875,0.035,22.2,0.89,336,320,fishmouth on tube52 at 84°,runs on into sill_l,-,-,0.157
+sill_front_r,sill front,0.875,0.035,22.2,0.89,336,320,fishmouth on tube1 at 84°,runs on into sill_r,-,-,0.157
+web29,tail side brace 4,0.875,0.035,22.2,0.89,734,685,fishmouth on main_low_tail_r at 13°,fishmouth on cross_top122 at 88°,-,-,0.343
+web80,tail side brace 4,0.875,0.035,22.2,0.89,734,685,fishmouth on main_low_tail_l at 13°,fishmouth on cross_top122 at 88°,-,-,0.343
+strut_tie_l,strut tie,0.75,0.065,19.0,1.65,175,159,"square cut, plate, fitting or cap",fishmouth on main_low_l at 84°,-,-,0.124
+strut_tie_r,strut tie,0.75,0.065,19.0,1.65,175,159,"square cut, plate, fitting or cap",fishmouth on main_low_r at 84°,-,-,0.124
+brace19,side brace 1,0.75,0.058,19.0,1.47,699,661,fishmouth on arm_tube2_r at 47°,fishmouth on belt_front_r at 59°,-,-,0.447
+brace70,side brace 1,0.75,0.058,19.0,1.47,699,661,fishmouth on arm_tube2_l at 47°,fishmouth on belt_front_l at 59°,-,-,0.447
+cross_low125,extra,0.75,0.049,19.0,1.24,866,834,fishmouth on main_low_r at 90°,fishmouth on main_low_l at 90°,-,-,0.473
+damper_post_l,damper post,0.75,0.049,19.0,1.24,209,190,fishmouth on sill_l at 90°,"square cut, plate, fitting or cap",-,-,0.114
+damper_post_r,damper post,0.75,0.049,19.0,1.24,209,190,fishmouth on sill_r at 90°,"square cut, plate, fitting or cap",-,-,0.114
+door_brace21,door brace,0.75,0.049,19.0,1.24,739,703,fishmouth on sill_r at 63°,fishmouth on belt_back_r at 63°,-,-,0.404
+door_brace72,door brace,0.75,0.049,19.0,1.24,739,703,fishmouth on sill_l at 63°,fishmouth on belt_back_l at 63°,-,-,0.404
+corner_foot_1,corner foot,0.75,0.035,19.0,0.89,197,153,fishmouth on screen_post_in_1 at 55°,fishmouth on cross_top114 at 34°,-,-,0.078
+corner_foot_2,corner foot,0.75,0.035,19.0,0.89,197,153,fishmouth on screen_post_in_2 at 55°,fishmouth on cross_top114 at 34°,-,-,0.078
+cross_low105,cross low 1935,0.75,0.035,19.0,0.89,859,827,fishmouth on main_low_r at 90°,fishmouth on main_low_l at 90°,-,-,0.342
+cross_mid124,cross firewall,0.75,0.035,19.0,0.89,975,946,fishmouth on belt_front_r at 81°,fishmouth on belt_front_l at 81°,-,-,0.388
+brace22,side brace 3,0.75,0.028,19.0,0.71,789,750,fishmouth on sill_r at 51°,fishmouth on belt_back_r at 56°,-,-,0.254
+brace73,side brace 3,0.75,0.028,19.0,0.71,789,750,fishmouth on sill_l at 51°,fishmouth on belt_back_l at 56°,-,-,0.254
+cross_low106,cross low 2770,0.75,0.028,19.0,0.71,859,827,fishmouth on main_low_r at 90°,fishmouth on main_low_l at 90°,-,-,0.276
+cross_low108,cross low 3600,0.75,0.028,19.0,0.71,652,613,fishmouth on tube16 at 54°,fishmouth on tube67 at 54°,-,-,0.21
+damper_strut_fore_l,damper strut fore,0.75,0.028,19.0,0.71,396,380,fishmouth on arm_tube2_l at 76°,"square cut, plate, fitting or cap",-,-,0.127
+damper_strut_fore_r,damper strut fore,0.75,0.028,19.0,0.71,396,380,fishmouth on arm_tube2_r at 76°,"square cut, plate, fitting or cap",-,-,0.127
+floor_brace132,tail cross brace,0.75,0.028,19.0,0.71,777,746,fishmouth on tube67 at 75°,fishmouth on main_low_tail_r at 56°,-,-,0.25
+floor_brace133,tail cross brace,0.75,0.028,19.0,0.71,663,618,fishmouth on main_low_tail_r at 29°,fishmouth on main_low_tail_l at 42°,-,-,0.213
+floor_brace134,tail cross brace,0.75,0.028,19.0,0.71,640,580,fishmouth on main_low_tail_l at 22°,fishmouth on main_low_tail_r at 30°,-,-,0.206
+floor_brace135,tail cross brace,0.75,0.028,19.0,0.71,667,618,fishmouth on main_low_tail_r at 20°,fishmouth on cross_low112 at 71°,-,-,0.215
+roof_brace137,tail cross brace,0.75,0.028,19.0,0.71,783,748,fishmouth on main_top_tail_r at 38°,fishmouth on main_top_tail_l at 60°,-,-,0.252
+roof_brace138,tail cross brace,0.75,0.028,19.0,0.71,647,602,fishmouth on main_top_tail_l at 26°,fishmouth on main_top_tail_r at 48°,-,-,0.208
+roof_brace139,tail cross brace,0.75,0.028,19.0,0.71,606,541,fishmouth on main_top_tail_r at 18°,fishmouth on main_top_tail_l at 27°,-,-,0.195
+roof_brace140,tail cross brace,0.75,0.028,19.0,0.71,661,611,fishmouth on main_top_tail_l at 15°,fishmouth on cross_top122 at 73°,-,-,0.212
+strut_foot1_l,strut foot,0.75,0.028,19.0,0.71,44,20,"square cut, plate, fitting or cap",fishmouth on sill_l at 51°,-,-,0.014
+strut_foot1_r,strut foot,0.75,0.028,19.0,0.71,44,20,"square cut, plate, fitting or cap",fishmouth on sill_r at 51°,-,-,0.014
+strut_foot2_l,strut foot,0.75,0.028,19.0,0.71,58,31,"square cut, plate, fitting or cap",fishmouth on sill_l at 46°,-,-,0.019
+strut_foot2_r,strut foot,0.75,0.028,19.0,0.71,58,31,"square cut, plate, fitting or cap",fishmouth on sill_r at 46°,-,-,0.019
+web26,tail side brace 1,0.75,0.028,19.0,0.71,1132,1102,fishmouth on main_top_tail_r at 49°,fishmouth on main_low_tail_r at 81°,-,-,0.364
+web39,tail brace,0.75,0.028,19.0,0.71,429,375,fishmouth on tail_low_r at 9°,fishmouth on tail_top_r at 30°,-,-,0.138
+web40,tail brace,0.75,0.028,19.0,0.71,139,87,fishmouth on tail_low_r at 14°,fishmouth on tail_end_r at 33°,-,-,0.045
+web41,tail brace,0.75,0.028,19.0,0.71,194,142,fishmouth on tail_end_r at 28°,fishmouth on tail_low_r at 23°,-,-,0.062
+web77,tail side brace 1,0.75,0.028,19.0,0.71,1132,1102,fishmouth on main_top_tail_l at 49°,fishmouth on main_low_tail_l at 81°,-,-,0.364
+web90,tail brace,0.75,0.028,19.0,0.71,429,375,fishmouth on tail_low_l at 9°,fishmouth on tail_top_l at 30°,-,-,0.138
+web91,tail brace,0.75,0.028,19.0,0.71,139,87,fishmouth on tail_low_l at 14°,fishmouth on tail_end_l at 33°,-,-,0.045
+web92,tail brace,0.75,0.028,19.0,0.71,194,142,fishmouth on tail_end_l at 28°,fishmouth on tail_low_l at 23°,-,-,0.062
+chute_bar146,chute bar,0.625,0.049,15.9,1.24,742,713,fishmouth on main_low_bags_r at 78°,fishmouth on main_low_bags_l at 78°,-,-,0.333
+tail_post_front_l,extra,0.625,0.049,15.9,1.24,53,42,fishmouth on tail_top_l at 86°,"square cut, plate, fitting or cap",-,-,0.024
+tail_post_front_r,extra,0.625,0.049,15.9,1.24,53,42,fishmouth on tail_top_r at 86°,"square cut, plate, fitting or cap",-,-,0.024
+tube5,upright 1450,0.625,0.035,15.9,0.89,627,593,fishmouth on sill_r at 90°,fishmouth on belt_front_r at 87°,-,-,0.206
+tube56,upright 1450,0.625,0.035,15.9,0.89,627,593,fishmouth on sill_l at 90°,fishmouth on belt_front_l at 87°,-,-,0.206
+brace23,side brace 4,0.625,0.028,15.9,0.71,743,707,fishmouth on main_top_r at 48°,fishmouth on belt_back_r at 42°,-,-,0.198
+brace74,side brace 4,0.625,0.028,15.9,0.71,743,707,fishmouth on main_top_l at 48°,fishmouth on belt_back_l at 42°,-,-,0.198
+corner_brace_1,corner brace,0.625,0.028,15.9,0.71,206,172,fishmouth on screen_post_in_1 at 52°,fishmouth on cross_top115 at 39°,-,-,0.055
+corner_brace_2,corner brace,0.625,0.028,15.9,0.71,206,172,fishmouth on screen_post_in_2 at 52°,fishmouth on cross_top115 at 39°,-,-,0.055
+cross_low104,cross low 1450,0.625,0.028,15.9,0.71,859,823,fishmouth on tube4 at 52°,fishmouth on tube55 at 52°,-,-,0.228
+cross_top116,cross top 2770,0.625,0.028,15.9,0.71,890,865,fishmouth on main_top_r at 90°,fishmouth on main_top_l at 90°,-,-,0.237
+cross_top117,cross top 3100,0.625,0.028,15.9,0.71,890,865,fishmouth on main_top_r at 90°,fishmouth on main_top_l at 90°,-,-,0.237
+cross_top118,cross top 3600,0.625,0.028,15.9,0.71,688,662,fishmouth on main_top_tail_r at 79°,fishmouth on main_top_tail_l at 79°,-,-,0.183
+hinge_brace0_l,hinge brace,0.625,0.028,15.9,0.71,196,176,fishmouth on hinge_brace2_l at 77°,fishmouth on cross_low112 at 88°,-,-,0.052
+hinge_brace0_r,hinge brace,0.625,0.028,15.9,0.71,196,176,fishmouth on hinge_brace2_r at 77°,fishmouth on cross_low112 at 88°,-,-,0.052
+hinge_brace1_l,hinge brace,0.625,0.028,15.9,0.71,201,180,fishmouth on hinge_brace3_l at 88°,fishmouth on cross_top122 at 90°,-,-,0.053
+hinge_brace1_r,hinge brace,0.625,0.028,15.9,0.71,201,180,fishmouth on hinge_brace3_r at 88°,fishmouth on cross_top122 at 90°,-,-,0.053
+hinge_brace2_l,hinge brace,0.625,0.028,15.9,0.71,240,220,"whole end, carries hinge_brace0_l at 77°",fishmouth on tail_low_l at 34°,-,-,0.064
+hinge_brace2_r,hinge brace,0.625,0.028,15.9,0.71,240,220,"whole end, carries hinge_brace0_r at 77°",fishmouth on tail_low_r at 34°,-,-,0.064
+hinge_brace3_l,hinge brace,0.625,0.028,15.9,0.71,273,255,"whole end, carries hinge_brace1_l at 88°",fishmouth on tail_top_l at 37°,-,-,0.073
+hinge_brace3_r,hinge brace,0.625,0.028,15.9,0.71,273,255,"whole end, carries hinge_brace1_r at 88°",fishmouth on tail_top_r at 37°,-,-,0.073
+roof_brace_back_r,roof brace back,0.625,0.028,15.9,0.71,942,916,fishmouth on tube15 at 88°,fishmouth on main_top_tail_l at 68°,-,-,0.251
+strong_tie0,strong point tie,0.625,0.028,15.9,0.71,100,80,fishmouth on strong_tie_b0 at 90°,fishmouth on main_low_screen_r at 90°,-,-,0.026
+strong_tie2,strong point tie,0.625,0.028,15.9,0.71,100,80,fishmouth on strong_tie_b2 at 90°,fishmouth on main_low_screen_l at 90°,-,-,0.026
+strong_tie_b0,strong point tie,0.625,0.028,15.9,0.71,110,102,"whole end, carries strong_tie0 at 90°",fishmouth on cross_low104 at 90°,-,-,0.029
+strong_tie_b2,strong point tie,0.625,0.028,15.9,0.71,110,102,"whole end, carries strong_tie2 at 90°",fishmouth on cross_low104 at 90°,-,-,0.029
+tail_foot141,tail foot,0.625,0.028,15.9,0.71,222,182,fishmouth on tail_post at 57°,fishmouth on tail_low_r at 32°,-,-,0.059
+tail_foot142,tail foot,0.625,0.028,15.9,0.71,222,182,fishmouth on tail_post at 57°,fishmouth on tail_low_l at 32°,-,-,0.059
+tube11,upright 2770,0.625,0.028,15.9,0.71,661,642,fishmouth on sill_r at 90°,runs on into tube12,-,-,0.176
+tube17,upright 3600,0.625,0.028,15.9,0.71,602,574,fishmouth on tube16 at 35°,runs on into tube18,-,-,0.16
+tube18,upright top 3600,0.625,0.028,15.9,0.71,437,424,runs on into tube17,fishmouth on main_top_tail_r at 78°,-,-,0.116
+tube30,tail upright,0.625,0.028,15.9,0.71,884,857,fishmouth on main_low_tail_r at 73°,fishmouth on main_top_tail_r at 76°,-,-,0.235
+tube31,tail upright,0.625,0.028,15.9,0.71,596,570,fishmouth on main_low_tail_r at 72°,fishmouth on main_top_tail_r at 76°,-,-,0.159
+tube32,tail upright,0.625,0.028,15.9,0.71,401,375,fishmouth on main_low_tail_r at 72°,fishmouth on main_top_tail_r at 88°,-,-,0.107
+tube33,tail upright,0.625,0.028,15.9,0.71,337,312,fishmouth on cross_low112 at 88°,fishmouth on cross_top122 at 88°,-,-,0.09
+tube35,tail upright,0.625,0.028,15.9,0.71,217,194,fishmouth on tail_low_r at 74°,fishmouth on tail_top_r at 86°,-,-,0.058
+tube36,tail upright,0.625,0.028,15.9,0.71,73,50,fishmouth on tail_low_r at 74°,fishmouth on tail_end_r at 88°,-,-,0.019
+tube37,tail upright,0.625,0.028,15.9,0.71,77,55,fishmouth on tail_low_r at 88°,fishmouth on tail_end_r at 90°,-,-,0.021
+tube62,upright 2770,0.625,0.028,15.9,0.71,661,642,fishmouth on sill_l at 90°,runs on into tube63,-,-,0.176
+tube68,upright 3600,0.625,0.028,15.9,0.71,602,574,fishmouth on tube67 at 35°,runs on into tube69,-,-,0.16
+tube69,upright top 3600,0.625,0.028,15.9,0.71,437,424,runs on into tube68,fishmouth on main_top_tail_l at 78°,-,-,0.116
+tube81,tail upright,0.625,0.028,15.9,0.71,884,857,fishmouth on main_low_tail_l at 73°,fishmouth on main_top_tail_l at 76°,-,-,0.235
+tube82,tail upright,0.625,0.028,15.9,0.71,596,570,fishmouth on main_low_tail_l at 72°,fishmouth on main_top_tail_l at 76°,-,-,0.159
+tube83,tail upright,0.625,0.028,15.9,0.71,401,375,fishmouth on main_low_tail_l at 72°,fishmouth on main_top_tail_l at 88°,-,-,0.107
+tube84,tail upright,0.625,0.028,15.9,0.71,337,312,fishmouth on cross_low112 at 88°,fishmouth on cross_top122 at 88°,-,-,0.09
+tube86,tail upright,0.625,0.028,15.9,0.71,217,194,fishmouth on tail_low_l at 74°,fishmouth on tail_top_l at 86°,-,-,0.058
+tube87,tail upright,0.625,0.028,15.9,0.71,73,50,fishmouth on tail_low_l at 74°,fishmouth on tail_end_l at 88°,-,-,0.019
+tube88,tail upright,0.625,0.028,15.9,0.71,77,55,fishmouth on tail_low_l at 88°,fishmouth on tail_end_l at 90°,-,-,0.021
+web27,tail side brace 2,0.625,0.028,15.9,0.71,909,875,fishmouth on main_low_tail_r at 39°,fishmouth on main_top_tail_r at 70°,-,-,0.242
+web28,tail side brace 3,0.625,0.028,15.9,0.71,694,648,fishmouth on main_top_tail_r at 24°,fishmouth on main_low_tail_r at 55°,-,-,0.185
+web78,tail side brace 2,0.625,0.028,15.9,0.71,909,875,fishmouth on main_low_tail_l at 39°,fishmouth on main_top_tail_l at 70°,-,-,0.242
+web79,tail side brace 3,0.625,0.028,15.9,0.71,694,648,fishmouth on main_top_tail_l at 24°,fishmouth on main_low_tail_l at 55°,-,-,0.185
+cross_top143,extra,0.5,0.049,12.7,1.24,68,46,fishmouth on tail_end_r at 81°,fishmouth on tail_end_l at 81°,-,-,0.024
+wheel_arm0,extra,0.5,0.049,12.7,1.24,162,143,fishmouth on wheel_arm1 at 81°,fishmouth on cross_low105 at 50°,-,-,0.057
+wheel_arm1,extra,0.5,0.049,12.7,1.24,162,150,"whole end, carries wheel_arm0 at 81°",fishmouth on cross_low105 at 50°,-,-,0.057

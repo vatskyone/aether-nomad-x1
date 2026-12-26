@@ -69,8 +69,8 @@ def test_left_and_right_wear_the_same(ev):
     """Floor and roof have single diagonal tubes, and the engine turns one way, so the sides differ. Corners without such a tube have to be close."""
     q_ = q.answers(None)
     model = q_["model"]
-    uneven = {n for g, a, b, _ in model.members if "brace" in g and model.p[a][1] * model.p[b][1] < 0 for n in (a, b)}
-    uneven = {tuple(np.abs(1000 * model.p[n]).round()) for n in uneven}
+    # whole tubes, not the pieces between their crossings
+    uneven = {tuple(np.abs(p).round()) for g, path, *_ in frame.tubes() if "brace" in g and path[0][1] * path[-1][1] < 0 for p in (path[0], path[-1])}
     best = {}
     for r in q.frame_life(ev):
         if r["kind"] == "beside the seam":

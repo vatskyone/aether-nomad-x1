@@ -8,7 +8,7 @@ Metal can crack after thousands of small loads, even when each one is far below 
 
 - **The wheel axle and the seams around the main wheels wear first.** In the first drawing, the weakest one lasted about 2,000 landings. That is a middle estimate: half would crack earlier, half later.
 - **Rolling over rough ground does most of the wear,** not the landings themselves. The hard landing is rare, the bumps come by the hundred.
-- **Three small changes are now drawn:** seams that run out long and flat at 117 places (the newest calculation needs 110 places of them), an axle without a seam where it bends, and thicker corner plates at one joint. Together they add about 1.7 kg and bring the weakest place to about 10,000 landings. At 300 landings a year that is 30 years.
+- **Three small changes are now drawn:** seams that run out long and flat at 117 places (the newest calculation asks for 108 places), an axle without a seam where it bends, and thicker corner plates at one joint. Together they add about 1.7 kg and bring the weakest place to about 10,000 landings. At 300 landings a year that is 30 years.
 - **A small crack somewhere will still come earlier than that.** There are hundreds of seams, and the unluckiest one goes first: after about 800 landings in the first drawing, about 2,200 now. So regular checks are part of the design.
 - Bolts, wing struts and wooden wing beams are not the problem in this estimate. They come out at more than a million landings.
 
@@ -19,13 +19,13 @@ Metal can crack after thousands of small loads, even when each one is far below 
 | | Place | First drawing, landings | As drawn now | What wears it most |
 |---|---|---|---|---|
 | 1 | Wheel arms: axle, and the seam at the damper eye | 2,000 | 10,400 | Rolling |
-| 2 | Lugs of the wheel arms | 2,600 | 10,600 | Rolling |
+| 2 | Lugs of the wheel arms | 2,600 | 10,400 | Rolling |
 | 3 | Rear wing mount and roof | 2,800 | 10,200 | Ailerons, rolling |
 | 4 | Mount of the wheel damper | 3,000 | 10,300 | Rolling, gusts |
-| 5 | Foot of the wing struts, rear door post | 3,100 | 10,000 | Rolling |
-| 6 | Front corners below the engine | 3,900 | 10,700 | Rolling, turns |
+| 5 | Foot of the wing struts, rear door post | 3,100 | 10,200 | Rolling |
+| 6 | Front corners below the engine | 3,900 | 10,400 | Rolling, turns |
 | 7 | Tail and tail wheel mount | 4,300 | 11,600 | Rudder and elevator |
-| 8 | Side of the baggage room | 4,800 | 10,100 | Gusts, rolling |
+| 8 | Side of the baggage room | 5,000 | 10,000 | Gusts, rolling |
 | 9 | Windscreen posts, front wing mount | 5,500 | 10,400 | Rolling, turns |
 | 10 | Leg of the tail wheel | 6,400 | 25,500 | Rolling, stones |
 | 11 | Engine mount | 20,400 | 20,400 | Gusts |
@@ -67,7 +67,7 @@ I have not calculated how fast a crack grows. So these times are a starting poin
 ## How it was done
 
 - **A life of bush flying** was written down as events for each landing. Landing hardness, taxi bumps, gusts and turns follow the [US guidance for small aircraft](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_23-13A.pdf). The share of rough ground, the stones, the brakes and the turns are my own guesses.
-- **Stress** at 674 tube ends and at 352 places where one tube presses on the wall of another comes from the model of the [steel frame](steel-frame.md), and the same for the wheel arms, bolts and struts.
+- **Stress** at 720 tube ends and at 352 places where one tube presses on the wall of another comes from the model of the [steel frame](steel-frame.md), and the same for the wheel arms, bolts and struts.
 - **How much a seam stands** comes from 62 tests on welded 4130 tube of 25 mm from 1948. Bolts and corners follow the [European rules for steel](https://www.phd.eng.br/wp-content/uploads/2015/12/en.1993.1.9.2005-1.pdf), wood the [Wood Handbook](https://research.fs.usda.gov/download/treesearch/62244.pdf).
 - **The hidden margin and the hidden doubt.** The tests used old welding methods and a flat plate. Our tubes are partly thinner than the tested ones, and [thin welded tubes last less](https://infoscience.epfl.ch/record/116055/files/MashiriZhao%20etal%20%20Size%20Effect%20Structural%20Stabilityand%20Dynamics%20Journal.pdf). I took off a part for that.
 

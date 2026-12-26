@@ -4,7 +4,7 @@ Portage, 24 December 2026. **A first sizing by our own program, not a proof.** E
 
 ## The result
 
-**The frame as first drawn was much too thin.** Its sizes were guesses, and a hard landing would have bent it. The new frame weighs 89.0 kg with plates and weld metal, about 30 kg more than planned. (It was 80 kg before. The [corner plates](joints.md) and the clear view ahead brought the rest.)
+**The frame as first drawn was much too thin.** Its sizes were guesses, and a hard landing would have bent it. The new frame weighs 89.4 kg with plates and weld metal, about 30 kg more than planned. (It was 80 kg before. The [corner plates](joints.md) and the clear view ahead brought the rest.)
 
 | Place in the first drawing | Load against what it can carry |
 |---|---|
@@ -21,9 +21,11 @@ What changed besides thicker tubes:
 - **Pad the roof tubes above the seats.** In the 3D model the windscreen posts are more than 45 cm from both heads, but the nearest roof tube is only 16 cm from the pilot's head and 19 cm from the passenger's.
 - **The floats need no extra tubes any more.** The frame already covers their loads.
 
+**A cut list exists now.** Every tube with its size, length, ends and bends is in the [cut list](data/b3-frame-cut-list.csv). How it was checked is on the page about [the big check](audit-b3.md).
+
 ## How it was done
 
-- The frame is worked out as 337 pieces of tube in 98 groups. Every size is in the list of [one large aircraft supplier](https://www.aircraftspruce.eu/metals---plastics/steel/4130-round-tubing/4130-alloy-steel-round-seamless.html), 16 to 38 mm across. The thinnest walls are 0.7 mm: a dropped tool can dent them, so look at them often.
+- The frame is worked out as 360 pieces of tube in 99 groups. Every size is in the list of [one large aircraft supplier](https://www.aircraftspruce.eu/metals---plastics/steel/4130-round-tubing/4130-alloy-steel-round-seamless.html), 16 to 38 mm across. The thinnest walls are 0.7 mm: a dropped tool can dent them, so look at them often.
 - 41 load cases. In each one the weights of engine, people, fuel, wing and frame push back, so nothing is held by an imaginary wall.
 - Two checks for every tube: at the hardest load in use no joint may bend for good, and at 1.5 times that load nothing may break or fold.
 - Steel next to a weld counts with 552 MPa, as in the old US handbook for welded aircraft tubes, not with the 655 MPa of the tube itself.
@@ -40,8 +42,8 @@ What changed besides thicker tubes:
 
 | Result | |
 |---|---|
-| Tubes alone | 75.5 kg |
-| With plates, lugs and weld metal | 89.0 kg |
+| Tubes alone | 75.7 kg |
+| With plates, lugs and weld metal | 89.4 kg |
 | Hardest worked tube | 100 % of its limit |
 | The whole frame folds at | more than 4 times the load in use, and 1.5 is needed |
 

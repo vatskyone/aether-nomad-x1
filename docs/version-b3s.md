@@ -33,7 +33,7 @@ Landing takes about 131 m on the water, or 379 m from a height of 15 m. The air 
 
 ## Balance
 
-- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 3.3 %, and 5 % is the least I accept. With 20 kg of them in lockers in the floats it is 5.6 %. **So on floats only 20 kg may lie behind the seats. The lockers are part of the plan.**
+- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 3.2 %, and 5 % is the least I accept. With 20 kg of them in lockers in the floats it is 5.6 %. **So on floats only 20 kg may lie behind the seats. The lockers are part of the plan.**
 - They also make the nose wander. The first version of this page counted on a small fin of 0.10 m² under the tail. The [handling study](handling.md) used the tail as drawn, which is smaller than planned. Now about four times that is needed (0.36 m²): the fin under the tail and one small fin at each end of the tailplane, about 4 kg together. **All three are drawn now.** The side fins stand 96 cm from the middle, above the tail struts, because fins right at the tips would let the tail start to shake at 155 kt instead of 172. They come off with four screws each when the wheels go back on.
 
 ## Test flights in the simulator

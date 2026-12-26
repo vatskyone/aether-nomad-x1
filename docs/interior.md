@@ -45,7 +45,7 @@ A Starlink Mini sits under a glass-fibre panel in the roof, not in a box on top 
 | Foot steps on both sides, removable | +3.0 kg |
 | Starlink Mini with holder and roof panel, removable | +2.1 kg |
 
-With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg. The [calculated steel frame](steel-frame.md) and the [handling study](handling.md) added weight again: B3 is now 662 kg empty, and B3 Plus 672 kg. Both aims are met, but only just.
+With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg. The [calculated steel frame](steel-frame.md) and the [handling study](handling.md) added weight again: B3 is now 662 kg empty, and B3 Plus 673 kg. Both aims are met, but only just.
 
 Steps and antenna come off in a minute, so the lighter aircraft is still there when it is wanted.
 
@@ -59,8 +59,8 @@ The table gives runs on short grass at sea level, in feet.
 |---|---|---|---|---|---|
 | Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
 | Two people, no bags, 60 L | 315 | 297 | 198 | 302 | 136 |
-| Tall pilot alone, 40 L | 269 | 255 | 165 | 257 | 115 |
-| Light pilot alone, 25 L | 237 | 226 | 142 | 226 | 100 |
+| Tall pilot alone, 40 L | 268 | 255 | 165 | 257 | 115 |
+| Light pilot alone, 25 L | 237 | 225 | 142 | 226 | 103 |
 
 So 100 to 120 ft is possible only for a pilot alone with everything together: slats on the front of the wing, more power, wind on the nose, and a trained pilot who lifts off at the very edge of stalling. With two people the best case is about 134 ft. There is no reserve in that last column, so it is a show flight and not a value to plan a strip with. Low weight and wind bring the most. An earlier version of this table was too hopeful about slats.
 

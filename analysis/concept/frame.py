@@ -152,7 +152,7 @@ def tubes(old: bool = False) -> list:
     for i, (a, b) in enumerate(((1118, 1450), (1450, 1935), (1935, 2770), (3100, 3600), (3600, 4100), (4100, 4600), (4600, 5150), (5150, 5780))):
         s = 1 if i % 2 else -1
         p, q = N("L", a), left(N("L", b))
-        add("floor brace" if a < 3600 else "tail cross brace", p if s > 0 else left(p), q if s > 0 else left(q), d=0.625, both=False)
+        add(("floor brace back" if a == 3100 else "floor brace") if a < 3600 else "tail cross brace", p if s > 0 else left(p), q if s > 0 else left(q), d=0.625, both=False)
     for i, (a, b) in enumerate(((1980, 2770), (3600, 4100), (4100, 4600), (4600, 5150), (5150, 5780))):
         s = 1 if i % 2 else -1
         p, q = N("U", a), left(N("U", b))
@@ -176,7 +176,9 @@ def tubes(old: bool = False) -> list:
     return out
 
 
-JOINTS = [(1992, 118, FLOOR), (1992, 427, FLOOR), (2388, 118, FLOOR), (2388, 427, FLOOR), (3390, 112, FLOOR), (3600, 112, FLOOR), (2770, 260, 1586.1)]
+JOINTS = [(1992, 118, FLOOR), (1992, 427, FLOOR), (2388, 118, FLOOR), (2388, 427, FLOOR), (3390, 112, FLOOR), (3600, 112, FLOOR), (2770, 260, 1586.1),
+          # places where two tubes cross at the same height. One runs on, the other is cut there and welded to it on both sides
+          (1118, -274.2, 1495.7), (1118, 299.0, 905.3), (1506.1, 330, FLOOR), (1992.2, -370.7, FLOOR), (2387.7, 36.2, FLOOR), (3390, -8.8, FLOOR), (3390, 327.9, FLOOR)]
 
 
 # ---------------------------------------------------------------- beam model
@@ -734,7 +736,7 @@ SIZES = {
     "cross low 2770": (0.75, .028), "cross low 3100": (0.875, .065), "cross low 3600": (0.75, .028), "cross top 1118": (0.875, .049),
     "cross top 1450": (1.25, .083), "cross top 1935": (0.875, .095), "cross top 2770": (0.625, .028), "cross top 3100": (0.625, .028),
     "cross top 3600": (0.625, .028), "tail cross": (1, .035), "tail wheel bar": (1.25, .095), "cross firewall": (0.75, .035),
-    "floor brace": (0.875, .058), "tail cross brace": (0.75, .028), "roof brace": (0.875, .049), "tail post": (1.25, .058), "fin post": (0.875, .035),
+    "floor brace": (0.875, .058), "floor brace back": (0.875, .083), "tail cross brace": (0.75, .028), "roof brace": (0.875, .049), "tail post": (1.25, .058), "fin post": (0.875, .035),
     "tail foot": (0.625, .028), "seat bar": (1.125, .049), "chute bar": (0.625, .049), "belt bar": (1.125, .049), "strong point tie": (0.625, .028),
     "rear point tie": (1.125, .065),
 }

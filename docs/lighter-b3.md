@@ -6,7 +6,7 @@ Portage, 23 December 2026. Every number is our own *estimate* from hand formulas
 
 **These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md), the [calculated joints](joints.md) and the changes from the [handling study](handling.md) the newest parts and the [bought wheels and parachute](#bought-wheels-and-parachute) it is now 662 kg empty, at 980 kg full weight, and meets all limits in 99 % of 4,000 random cases.** The aim was 95. If B3 comes out 10 kg too heavy it still reaches 95, at 15 kg too heavy it does not. It also depends on the small fins on the wing. The limits cover performance and useful load. They say nothing about strength, handling or cost.
 
-B3 Plus uses the same parts and weighs 672 kg. With two people and 40 kg of bags it now flies about 1,072 nm, a little over the aim of 1,000. Coming out 20 kg too heavy would leave about 978 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 96 % of cases at 980 kg and 39 % at 1,045 kg.
+B3 Plus uses the same parts and weighs 673 kg. With two people and 40 kg of bags it now flies about 1,072 nm, a little over the aim of 1,000. Coming out 20 kg too heavy would leave about 976 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 95 % of cases at 980 kg and 39 % at 1,045 kg.
 
 | Change, for both models | Weight |
 |---|---|
@@ -69,8 +69,8 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 |---|---|---|---|---|---|
 | Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
 | Two people, no bags, 60 L | 315 | 297 | 198 | 302 | 136 |
-| Tall pilot alone, 40 L | 269 | 255 | 165 | 257 | 115 |
-| Light pilot alone, 25 L | 237 | 226 | 142 | 226 | 100 |
+| Tall pilot alone, 40 L | 268 | 255 | 165 | 257 | 115 |
+| Light pilot alone, 25 L | 237 | 225 | 142 | 226 | 103 |
 
 ## Where else weight can go
 
@@ -96,7 +96,7 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 | Main wheels with brakes | 17.6 kg | 10.1 kg |
 | Axles and brake brackets, changed to fit | | +0.5 kg |
 | Rescue parachute with tray and belts | 28.6 kg | 24.1 kg |
-| Steel frame, stronger for the pull of the parachute | 88.7 kg | 89.0 kg |
+| Steel frame, stronger for the pull of the parachute | 88.7 kg | 89.3 kg |
 
 **Wheels.** The example is an aluminium 6 inch wheel with disc and brake from [Grove, 11.15 lb per side](https://www.aircraftspruce.com/pdf/2027Individual/Cat270275.pdf), rated for 1,750 lb per wheel.
 

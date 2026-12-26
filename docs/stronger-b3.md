@@ -88,7 +88,7 @@ Peak load on each main leg, compared with its load when parked:
 | Wing struts from aluminium tubes | -3.5 kg |
 | Door shells with carbon instead of glass fibre | -1.6 kg |
 | Teardrop tails of light foam behind the wing struts | +2.8 kg |
-| Steel frame with calculated tube sizes instead of a first guess | +29.1 kg |
+| Steel frame with calculated tube sizes instead of a first guess | +29.4 kg |
 | Tail wheel with spring, damper, lock and a wheel that can turn | +3.0 kg |
 | Firewall from titanium sheet instead of stainless steel | -1.0 kg |
 | Wheel arms with calculated tubes, hardened after welding, and axles held by a bolt | -0.8 kg |
@@ -121,7 +121,7 @@ With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15
 
 | | B3 | B3 Plus |
 |---|---|---|
-| Empty weight | 662 kg | 672 kg |
+| Empty weight | 662 kg | 673 kg |
 | Highest take-off weight | 980 kg | 1,045 kg |
 | Highest load | 4.2 G at 980 kg, 4.4 G at 940 kg | 3.9 G at 1,045 kg, 4.2 G at 980 kg |
 | Take-off run, short grass | 131 m | 151 m |
@@ -142,13 +142,13 @@ Range at 90 kt, no wind, half an hour of fuel left:
 | Two people, no bags | 130 L, 525 nm | 260 L, 1090 nm |
 | Two people, 40 kg of bags | 130 L, 516 nm | 260 L, 1072 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 978 nm. With 15 kt of headwind it is about 893 nm. When all my guesses vary at random, the middle result is about 924 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 976 nm. With 15 kt of headwind it is about 893 nm. When all my guesses vary at random, the middle result is about 923 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1106 nm | 1028 nm |
-| Wing 1 m longer, same area | 1083 nm | 954 nm |
-| Smaller wheels for paved strips | 1160 nm | 1126 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1106 nm | 1026 nm |
+| Wing 1 m longer, same area | 1081 nm | 952 nm |
+| Smaller wheels for paved strips | 1160 nm | 1124 nm |
 
 **B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The row with staggered seats needs a different cabin and is not planned. It only shows what the wide cabin costs. A longer wing does not help, because its weight costs more fuel than it saves.
 
@@ -156,7 +156,7 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 
 ## Price of the higher weight
 
-- All limits are met in 99 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 96 of 100.
+- All limits are met in 99 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 95 of 100.
 - **The parachute now drawn is listed for up to 1,050 kg,** but its name says 800 to 990. The maker has to approve 1,045 kg in writing, or B3 Plus needs the [next size](lighter-b3.md#bought-wheels-and-parachute), 7 kg heavier.
 - **The 99 of 100 depends on the rows of small fins on the wing** ([vortex generators](joints.md)). Without them I get about 93 of 100. Their effect here is taken from other aircraft and has to be measured.
 - The bought wheels and brakes are rated for enough weight. Tyres and tail wheel must still be checked for 1,045 kg.
@@ -189,7 +189,7 @@ Frame, cabin, doors, seats, engine, propeller, struts, spars and landing gear ar
 - **Thin plywood above and below each tank** keeps the wing square there, in place of one cross tube and its wires. It has cut-outs around the plates that hold the small helper struts.
 - **Other ribs beside the tank,** and the filler cap sits further out.
 
-Drawn, B3 Plus weighs 672 kg empty, 11 kg more than B3. In the 3D check no parts cut into each other, as long as the small tail doors are open when the tail wheel is down. Every part is held by a weld, bolt, bracket or clamp.
+Drawn, B3 Plus weighs 673 kg empty, 11 kg more than B3. In the 3D check no parts cut into each other, as long as the small tail doors are open when the tail wheel is down. Every part is held by a weld, bolt, bracket or clamp.
 
 ## Not calculated yet
 

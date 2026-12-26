@@ -62,6 +62,7 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-63 | Written approval of the propeller maker for engine, pistons, ignition and exhaust | Must | Letter on file |
 | L-64 | Propeller balanced on the engine to 0.07 inch per second or less | Must | Balancing meter |
 | L-65 | Written approval of the parachute maker for the full weight, the top speed and the strap points | Must | Letter on file |
+| L-66 | Every part in the drawing has a named fastening, and every control cable runs over wheels large enough for it | Must | List checked part by part before building |
 
 ## Money and rules
 

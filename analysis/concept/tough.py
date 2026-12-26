@@ -198,7 +198,7 @@ LIGHTER = [("Wing beams with bought carbon rods at the edges and a birch plywood
            ("Teardrop tails of light foam behind the wing struts", 2.8)]
 STRUT_DRAG = 0.019         # m2 on top of the 0.040 in sizing.py: 12 m of 50 and 44 mm tube and the helper struts, all with tails; own estimate, see light.py
 LIGHTER_AT = [(-12.3, 2.35, 2.24), (-3.5, 2.15, 1.5), (-1.6, 2.35, 1.5), (2.8, 2.25, 1.5)]
-FRAME_WELDED = 89.0        # kg, result of frame.py with weld metal and plates. Already in the lists, with growth: 47 kg planned, about 4 kg of the stronger corners above, and 2.3 kg of the belt bar, seat bars and frame seams in DRAWN
+FRAME_WELDED = 89.3        # kg, result of frame.py with weld metal and plates. Already in the lists, with growth: 47 kg planned, about 4 kg of the stronger corners above, and 2.3 kg of the belt bar, seat bars and frame seams in DRAWN
 FRAME = [("Steel frame with calculated tube sizes instead of a first guess", round(FRAME_WELDED / b2.GROWTH - 47 - 4 - 2.3, 1))]
 FRAME_AT = [(FRAME[0][1], 2.94, 1.31)]
 TAIL = [("Tail wheel with spring, damper, lock and a wheel that can turn", 3.05), ("Firewall from titanium sheet instead of stainless steel", -1.0)]      # first: tailwheel.total_kg() less its OLD_KG

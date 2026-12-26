@@ -38,18 +38,18 @@ I tested the method on a [Cessna 172 engine that NASA measured and calculated](h
 
 | Engine speed | Hours until the most shaken weld is used up |
 |---|---|
-| 780 to 860 rpm, idle and taxi | 240 |
-| 1,000 to 1,150 rpm | 1 |
-| 1,300 to 1,750 rpm | 4 |
-| 1,800 to 2,000 rpm, ground checks | 54 |
-| 2,050 to 2,150 rpm | 584 |
-| 2,200 to 2,700 rpm, flying | 1,055 |
+| 780 to 860 rpm, idle and taxi | 133 |
+| 1,000 to 1,150 rpm | 0 |
+| 1,300 to 1,750 rpm | 5 |
+| 1,800 to 2,000 rpm, ground checks | 217 |
+| 2,050 to 2,150 rpm | 467 |
+| 2,200 to 2,700 rpm, flying | 98 |
 
 **Read this table with care.** It has a factor of 8 on top, like the [wear study](fatigue.md). It also counts bags, people and the parachute as if they were bolted on hard, and that is not true: they soak up a lot of shaking. So the hours are probably too low, and the speeds can be off by a fifth. It is good for one thing: it shows which speeds to look at first.
 
-But it does not clear the frame either. 10,000 flights mean about 2,600 hours in cruise, more than the 1,055 in the table. One minute of engine check before each of them adds up to about 170 hours, more than the 54 for that speed. **One lighter part moves these numbers a lot.** Before the [parachute was lighter](lighter-b3.md#bought-wheels-and-parachute) the same table said 1,519 hours for the ground checks and 19 at 2,050 to 2,150 rpm. So choose the speed for the engine check only after measuring.
+But it does not clear the frame either. 10,000 flights mean about 2,600 hours in cruise, far more than the 98 in the table. One minute of engine check before each of them adds up to about 170 hours, a little less than the 217 for that speed. **One lighter part moves these numbers a lot.** In [the big check of the drawing](audit-b3.md) seven crossing tubes were joined, as they are in reality. That alone cut the hours in flight from 1,055 to 98. Before the [parachute was lighter](lighter-b3.md#bought-wheels-and-parachute) the same table said 1,519 hours for the ground checks and 19 at 2,050 to 2,150 rpm. So choose the speed for the engine check only after measuring.
 
-The bars under the parachute, the seat bars and a tail upright shake most. I tried a thicker parachute bar, and the problem only moved to the next tube. So I did not add steel on a guess. The frame has to be measured with the engine running.
+The bars under the parachute, the seat bars and a tail upright shake most. I tried thicker bars under the parachute, twice. With the best one the table says 381 hours in flight, and then the next bar is the weak one. So I did not add steel on a guess. The frame has to be measured with the engine running.
 
 **An engine bolted down without rubber** would use up the welds within an hour at most speeds. So check the rubbers at every yearly inspection.
 

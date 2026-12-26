@@ -20,7 +20,7 @@ Portage, 24 December 2026. **A first calculation, not a proof.** Every number is
 
 ## What changed
 
-- **Corners of the frame.** Where a thin-walled tube is pushed from the side, its wall can dent. 145 small curved plates of thin steel now sit around the most loaded corners. Together they weigh 6.1 kg. Bending and fitting them by hand is a lot of work.
+- **Corners of the frame.** Where a thin-walled tube is pushed from the side, its wall can dent. 142 small curved plates of thin steel now sit around the most loaded corners. Together they weigh 5.6 kg. Bending and fitting them by hand is a lot of work.
 - **Weld seams.** The largest one needs a leg of 5 mm. Half of them need less than 2 mm.
 - **Engine mount.** The first drawing had eight tubes that hardly held the engine sideways: loads were 2.5 times too high. Now two of the tubes cross to the other side and are welded where they cross. This adds 0.6 kg.
 - **Wheel arms.** Thinner tubes, with a second shell around the outer end. The whole arm is hardened in an oven after welding. That makes it 1.8 kg lighter per aircraft, but it needs a heat-treatment shop and [welding rod that can be hardened too](https://issuu.com/vintageeaa/docs/2020_july-august_vintage_airplane_magazine/s/13227554). A repair means hardening again.
