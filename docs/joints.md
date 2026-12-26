@@ -33,7 +33,7 @@ Vortex generators are rows of fins about 1 cm high near the front of the wing. T
 
 - **Others have measured a gain of a few knots.** See [AVweb](https://avweb.com/features/vortex-generators-50-years-of-performance-benefits/), [an owner's test on a Glasair Sportsman](https://glasair-owners.com/glastar-sportsman/mods-glastar-sportsman/vortex-generators-on-a-sportsman/) and [AOPA](https://www.aopa.org/news-and-media/all-news/2007/may/01/positive-force).
 - **They cost about 0.4 kg** and can be glued on after the first flights, row by row, with tufts of wool to see what the air does.
-- **The 95 of 100 depends on them.** Without them I get about 92 of 100. The effect on this wing is an estimate until it is measured.
+- **The 99 of 100 depends on them.** Without them I get about 93 of 100. The effect on this wing is an estimate until it is measured.
 
 ## How it was done
 

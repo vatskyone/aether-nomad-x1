@@ -283,7 +283,7 @@ WEIGHTS = [               # kg, centre (x, y, z in m), joints that carry it. Own
     ("engine and propeller", 180.0, (0.62, 0, 1.32), [on("L", 1118), on("U", 1118)]),
     ("dashboard and electrics", 30.0, (1.40, 0, 1.40), [on("M", 1118), on("M", 1450), on("U", 1450)]),
     ("bags", 40.0, (3.20, 0, 1.05), [on("L", 3100), on("L", 3600)]),
-    ("parachute", 18.0, (3.53, 0, 1.10), [(3390, 112, FLOOR), (3600, 112, FLOOR)]),
+    ("parachute", 24.1, (3.53, 0, 1.10), [(3390, 112, FLOOR), (3600, 112, FLOOR)]),
     ("tailplane", 20.0, (6.70, 0, 1.69), [on("U", 6490), (6845.8, 0, 1702)]),
     ("fin and rudder", 12.0, (6.70, 0, 2.30), [on("U", 5780), on("U", 6490), on("L", 6490), (6845.8, 0, 1702)]),     # its wires pass the side load to the tailplane struts
     ("tail wheel", 9.0, (6.25, 0, 1.30), [TAIL_HINGE, on("L", TAIL_BAR[0])]),
@@ -455,6 +455,9 @@ def _floats() -> dict:
     return b3s.frame()["cases"]
 
 
+CHUTE = 41.0e3            # N, highest pull while the parachute opens: the maker's curve for 990 kg at 270 km/h (146 kt), Galaxy GRS 6 800-990 SDS. Our red line is 130 kt
+
+
 @lru_cache(None)
 def cases() -> dict:
     """name -> (function that puts the outer forces on, options)."""
@@ -544,8 +547,8 @@ def cases() -> dict:
     def chute(L):
         for s in (1, -1):
             for x in (1980, 3100):
-                L.at((x, s * 445.2, 2076), (x / 1000, s * 0.43, 2.058), (0.35 * M * G, 0, M * G), f"parachute strap {x}")
-    out["parachute opens, 6 G"] = (chute, {})
+                L.at((x, s * 445.2, 2076), (x / 1000, s * 0.43, 2.058), (0.35 * CHUTE / 4, 0, CHUTE / 4), f"parachute strap {x}")
+    out["parachute opens at 145 kt"] = (chute, {})
     for name, c in _floats().items():
         def put(L, c=c):
             lift(L)
@@ -713,9 +716,9 @@ def trim(tube_list, sizes, seconds=60.0, seed=0):
 SIZES = {
     "low front": (0.875, .035), "low screen": (0.875, .049), "low cabin": (1.25, .065), "low bags": (1.125, .049), "low tail": (1, .028),
     "top front": (0.875, .035), "top screen": (1, .058), "screen post in": (1, .058), "screen rung": (1, .049), "corner brace": (0.625, .028),
-    "corner foot": (0.75, .028), "top cabin": (1, .049), "top bags": (0.875, .035), "top tail": (1, .028), "tail end": (0.875, .049),
+    "corner foot": (0.75, .035), "top cabin": (1, .049), "top bags": (0.875, .035), "top tail": (1, .028), "tail end": (0.875, .049),
     "tail tip": (0.875, .049), "sill front": (0.875, .035), "sill cabin": (1.5, .058), "sill bags": (1, .028), "belt front": (1.125, .049),
-    "belt back": (1, .028), "upright low 1118": (1.25, .065), "upright 1118": (1, .035), "upright top 1118": (1.125, .049),
+    "belt back": (1, .035), "upright low 1118": (1.25, .065), "upright 1118": (1, .035), "upright top 1118": (1.125, .049),
     "upright low 1450": (1.125, .065), "upright 1450": (0.625, .035), "upright top 1450": (1, .083), "upright low 1935": (1.25, .065),
     "upright 1935": (1.125, .035), "upright top 1935": (1, .065), "upright low 2770": (1.125, .035), "upright 2770": (0.625, .028),
     "upright top 2770": (1, .028), "upright low 3100": (1.25, .049), "upright 3100": (1, .049), "upright top 3100": (1, .035),
@@ -732,7 +735,7 @@ SIZES = {
     "cross top 1450": (1.25, .083), "cross top 1935": (0.875, .095), "cross top 2770": (0.625, .028), "cross top 3100": (0.625, .028),
     "cross top 3600": (0.625, .028), "tail cross": (1, .035), "tail wheel bar": (1.25, .095), "cross firewall": (0.75, .035),
     "floor brace": (0.875, .058), "tail cross brace": (0.75, .028), "roof brace": (0.875, .049), "tail post": (1.25, .058), "fin post": (0.875, .035),
-    "tail foot": (0.625, .028), "seat bar": (1.125, .049), "chute bar": (0.625, .035), "belt bar": (1.125, .049), "strong point tie": (0.625, .028),
+    "tail foot": (0.625, .028), "seat bar": (1.125, .049), "chute bar": (0.625, .049), "belt bar": (1.125, .049), "strong point tie": (0.625, .028),
     "rear point tie": (1.125, .065),
 }
 

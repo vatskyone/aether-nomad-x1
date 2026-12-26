@@ -8,7 +8,7 @@ Metal can crack after thousands of small loads, even when each one is far below 
 
 - **The wheel axle and the seams around the main wheels wear first.** In the first drawing, the weakest one lasted about 2,000 landings. That is a middle estimate: half would crack earlier, half later.
 - **Rolling over rough ground does most of the wear,** not the landings themselves. The hard landing is rare, the bumps come by the hundred.
-- **Three small changes are now drawn:** seams that run out long and flat at 117 places, an axle without a seam where it bends, and thicker corner plates at one joint. Together they add about 1.7 kg and bring the weakest place to about 10,000 landings. At 300 landings a year that is 30 years.
+- **Three small changes are now drawn:** seams that run out long and flat at 117 places (the newest calculation needs 110 places of them), an axle without a seam where it bends, and thicker corner plates at one joint. Together they add about 1.7 kg and bring the weakest place to about 10,000 landings. At 300 landings a year that is 30 years.
 - **A small crack somewhere will still come earlier than that.** There are hundreds of seams, and the unluckiest one goes first: after about 800 landings in the first drawing, about 2,200 now. So regular checks are part of the design.
 - Bolts, wing struts and wooden wing beams are not the problem in this estimate. They come out at more than a million landings.
 
@@ -21,14 +21,14 @@ Metal can crack after thousands of small loads, even when each one is far below 
 | 1 | Wheel arms: axle, and the seam at the damper eye | 2,000 | 10,400 | Rolling |
 | 2 | Lugs of the wheel arms | 2,600 | 10,600 | Rolling |
 | 3 | Rear wing mount and roof | 2,800 | 10,200 | Ailerons, rolling |
-| 4 | Mount of the wheel damper | 3,000 | 10,200 | Rolling, gusts |
+| 4 | Mount of the wheel damper | 3,000 | 10,300 | Rolling, gusts |
 | 5 | Foot of the wing struts, rear door post | 3,100 | 10,000 | Rolling |
 | 6 | Front corners below the engine | 3,900 | 10,700 | Rolling, turns |
-| 7 | Tail and tail wheel mount | 4,300 | 11,700 | Rudder and elevator |
-| 8 | Side of the baggage room | 5,000 | 10,200 | Gusts, rolling |
-| 9 | Windscreen posts, front wing mount | 5,500 | 10,200 | Rolling, turns |
+| 7 | Tail and tail wheel mount | 4,300 | 11,600 | Rudder and elevator |
+| 8 | Side of the baggage room | 4,800 | 10,100 | Gusts, rolling |
+| 9 | Windscreen posts, front wing mount | 5,500 | 10,400 | Rolling, turns |
 | 10 | Leg of the tail wheel | 6,400 | 25,500 | Rolling, stones |
-| 11 | Engine mount | 20,600 | 20,600 | Gusts |
+| 11 | Engine mount | 20,400 | 20,400 | Gusts |
 
 A landing here means a whole flight: taxi, take-off, 20 minutes in the air, one landing.
 

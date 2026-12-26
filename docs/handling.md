@@ -51,13 +51,13 @@ The stick now turns a wheel under the floor, 196 mm across at the cable, and a w
 
 | | Now | Wanted |
 |---|---|---|
-| Balance margin of B3, worst to best loading | 7.5 to 11.0 % | at least 5 % |
-| The same for B3 Plus | 7.2 to 10.9 % | at least 5 % |
-| Centre of mass behind the wheels, tail up | 20.1 to 24.0 degrees | at least 16 |
+| Balance margin of B3, worst to best loading | 7.7 to 11.4 % | at least 5 % |
+| The same for B3 Plus | 7.4 to 11.3 % | at least 5 % |
+| Centre of mass behind the wheels, tail up | 19.9 to 23.8 degrees | at least 16 |
 | Straightens itself in side wind (weathercock value) | 0.051 | 0.050 |
 | Highest steady side wind for landing | about 18 kt | - |
 | Rolls from 30 degrees one side to 30 the other at 45 kt | 2.3 s | [5 s](https://www.risingup.com/fars/info/part23-157-FAR.shtml) |
-| Elevator used in the landing flare | 41 to 59 % | below 100 % |
+| Elevator used in the landing flare | 42 to 60 % | below 100 % |
 
 - **Moving the battery forward brought the balance back.** It is now a 2.3 kg lithium type behind the firewall, of the class of the [EarthX ETX900](https://aircraftspruce.com/catalog/pnpages/11-20169.php). It is sold for experimental aircraft only. Whether it starts a cold engine has to be tested. This replaces the plan to put it behind the cabin.
 - **Small tabs make fast rolls lighter.** Each aileron now has a tab on its back edge, 1.2 m long. A rod from the wing moves it the other way, about half as far, and the air on the tab helps the hand. Full stick at 90 kt takes about 32 kg of push instead of 54, somewhere between 23 and 41 because the slow air at the back edge is hard to predict. With one normal push of 14 kg the roll takes about 3.0 s instead of 4.7. The price is about 0.8 kg and an eighth of the roll control. The tab may have almost no play, at most [0.7 mm at its back edge](locks.md), because a loose tab can shake. If flight tests find the stick too light, a shorter lever on the tab makes it heavier.

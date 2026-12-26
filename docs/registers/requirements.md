@@ -61,6 +61,7 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-62 | Shaking stress in the frame is at most 10 MPa of swing at every engine speed used for long | Must | Stretch gauges, ground run |
 | L-63 | Written approval of the propeller maker for engine, pistons, ignition and exhaust | Must | Letter on file |
 | L-64 | Propeller balanced on the engine to 0.07 inch per second or less | Must | Balancing meter |
+| L-65 | Written approval of the parachute maker for the full weight, the top speed and the strap points | Must | Letter on file |
 
 ## Money and rules
 

@@ -359,7 +359,7 @@ ARM = {"main tube": (2.5, 0.095), "sleeve": (2.75, 0.120), "brace": (1.75, 0.049
 SHELL = 110
 SLEEVE = (1260, 1600)                   # from here to there, x in mm
 # The axle is a part of its own: it slides into a collar on the arm, and a bolt across its inner end holds it. No seam where it bends most, and it can be changed after a hard hit
-AXLE = dict(ends=(800, 1100), collar=((800, 828, 54.0), (828, 884, 64.0)), bolt=(812, 7.94))       # y in mm: ends of the axle; from, to and outside diameter of the two steps of the collar; place and diameter of the bolt
+AXLE = dict(ends=(800, 1100), collar=((800, 828, 54.0), (828, 884, 64.0)), bolt=(812, 7.94), step=(985, 38.1, 19.05))       # y in mm: ends of the axle; from, to and outside diameter of the two steps of the collar; place and diameter of the bolt; from here on thinner for the bearings of the wheel, outside and bore
 A_AXLE, MEET = (1680, 838, 370), 1580   # from MEET on the two tubes have grown together
 HARD, HARD_YIELD = 862e6, 710e6         # hardened steel, 125,000 psi: the axle
 ARM_STRONG, ARM_YIELD = 750e6, 620e6    # the whole arm hardened to the same strength after welding, with 13 % taken off for the seams: own cautious value
