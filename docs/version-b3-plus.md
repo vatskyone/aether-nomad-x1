@@ -164,7 +164,7 @@ Each row is B3 Plus with one change. Range is with two people and 40 kg of bags.
 2. **Staggered seats.** One seat 30 cm further back, so shoulders overlap and the cabin narrows from 116 to about 100 cm. It costs some of the flat bed. **Not planned:** B3 Plus keeps the cabin of B3.
 3. **An aircraft in kits.** The second seat and bed panels come out in minutes for solo flights. The parachute could be made removable too, but leaving it at home is a safety decision, not a free gain.
 4. **Turbo engine.** A Rotax 916 is about 27 kg lighter with our margin and keeps its power at height. It gives the best hot mountain take-off here. But it climbs less at low level on continuous power, cruises slower, costs [about 50,000 dollars or more](https://flying411.com/blog/rotax-916-vs-io-360/360), and the light nose needs a new balance.
-5. **Cooling air that helps.** Exhaust pipes shaped to pull cooling air out of the cover allow smaller openings and less drag. Not calculated yet.
+5. **Cooling air that helps.** Exhaust pipes shaped to pull cooling air out of the cover allow smaller openings and less drag. Not calculated yet. The openings themselves are, see [engine cooling](cooling.md).
 6. **Electric boost: tested, dropped.** At 20 kg it does what the 180 hp engine does, but only for a minute.
 
 ## Problems to counter
@@ -175,7 +175,7 @@ Each row is B3 Plus with one change. Range is with two people and 40 kg of bags.
 | Bigger tanks invite overloading | Two people, full bags and full tanks would be about 45 kg too heavy | A loading table beside the filler and fuel marks for each load |
 | The tanks replace a drag strut and wires | The wing must stay square without them | Plywood above and below, drawn. Strength and crash check by the engineer |
 | Longer flaps push the nose down harder | The tail must still lift the nose at landing | Tail check, then the scale model |
-| Engine cooling | Not calculated, and slow climbs are the worst case | Calculate it before the cover is final |
+| Engine cooling | [First estimate](cooling.md): fine at 75 to 80 kt on a hot day, right at the limit in a slower climb | A temperature gauge on every cylinder, careful first climbs |
 | Wide cabin | The largest drag we chose ourselves | Accepted: B3 Plus keeps the cabin of B3 |
 | Way out when upside down | Doors that open upward may be blocked | Pull-out hinge pins or a second way out |
 | Cost | Ignition, tanks and flaps are not priced yet, and B3 is already at the edge of the budget | Written quotes before deciding |

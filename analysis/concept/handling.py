@@ -30,6 +30,13 @@ CHANGES = [                                      # kg, x, y, z, what. Weighed on
     (4.9, 1.17, 0.22, 1.46, "The same behind the firewall"),
     (-1.7, 2.75, 0.09, 0.90, "Main cables half as long"),
     (0.71, 2.38, 0.0, 1.85, "Second way out: release shafts, rip cords, belt cutter"),
+    (0.38, 0.95, 0.0, 1.10, "Closed air box and cooling flap"),
+    (0.81, 2.90, 5.00, 2.20, "Aileron tabs, rods, and more balance weight"),
+    (0.76, 2.37, 0.54, 0.98, "Spring pins on the doors"),
+    (0.38, 2.46, 0.27, 1.00, "Locks for the seat backs"),
+    (0.06, 6.65, 0.96, 1.72, "Pads for the fins of the float kit"),
+    (-1.15, 1.48, 0.0, 1.46, "Thinner dashboard board"),
+    (-3.20, 2.65, 0.56, 1.75, "Thinner door and side windows"),
 ]
 POINT_INERTIA = (1227.0, 1630.0, 2475.0)         # kg m2 about x, y, z: drawn parts as points, plus OWN for their own size
 OWN = (190.0, 110.0, 270.0)                      # wings, body skins and engine as bars and boxes
@@ -98,22 +105,39 @@ def side_wind(s_v, part=0.34, degrees=28.0, v_kt=None) -> dict:
 
 
 # ---------------------------------------------------------------- roll
-def roll_power(part=0.2326, y0=3.44, y1=5.89) -> tuple:
+# tab on the back edge of each aileron, moved against it by a rod from the wing. hinge and lift: thin-section theory, 0.0221 per degree and 0.46 of the aileron's lift,
+# the first times 0.6 for the thick slow air at the back edge (0.4 to 0.8)
+TAB = dict(y=(3.932, 5.132), ratio=20 / 36, hinge=0.0221 * 0.6, lift=0.46)
+
+
+def tab_loss(y0=3.44, y1=5.89) -> float:
+    """Part of the roll control that the tabs cost."""
+    a, b = TAB["y"]
+    return TAB["lift"] * TAB["ratio"] * (b * b - a * a) / (y1 * y1 - y0 * y0)
+
+
+def aileron_hinge(tab=True, works=1.0) -> float:
+    """Hinge moment of the aileron per degree. works: how well the tab works against the plan."""
+    a, b = TAB["y"]
+    return AILERON_PLAIN - (TAB["hinge"] * works * TAB["ratio"] * (b - a) / 2.45 if tab else 0.0)
+
+
+def roll_power(part=0.2326, y0=3.44, y1=5.89, tab=True) -> tuple:
     """Rolling moment per radian of aileron (both, up and down) and damping of the roll, strip by strip, slope of the whole wing."""
     a, half = b3.lift_slope(b2.SPAN**2 / b2.S), b2.SPAN / 2
     power = a * tau(part) * b2.CHORD * (y1**2 - y0**2) / (b2.S * b2.SPAN)
     damping = 2 * a * b2.CHORD * half**3 / 3 / (b2.S * b2.SPAN) * 2 / b2.SPAN * 0.95
-    return power, damping
+    return power * (1 - tab_loss() if tab else 1.0), damping
 
 
-AILERON_HINGE = 0.008                            # hinge moment per degree
+AILERON_PLAIN = 0.008                            # hinge moment per degree without the tab
 AILERON_AREA, AILERON_CHORD = 0.355 * 2.45, 0.355
 
 
-def left(v_kt, degrees=20.0, radius=fl.CRANK, closed=True) -> dict:
+def left(v_kt, degrees=20.0, radius=fl.CRANK, closed=True, tab=True) -> dict:
     """Part of the aileron's effect that is left at this speed with the stick held over: the cables stretch, and the aileron twists the wing the wrong way."""
     q = 0.5 * RHO0 * (v_kt * KT) ** 2
-    give = AILERON_HINGE * math.degrees(1) * q * AILERON_AREA * AILERON_CHORD / fl.drive(radius, stick_fixed=True)            # radians of give per radian of travel
+    give = aileron_hinge(tab) * math.degrees(1) * q * AILERON_AREA * AILERON_CHORD / fl.drive(radius, stick_fixed=True)            # radians of give per radian of travel
     cable = 1 / (1 + give)
     soft = fl.flexibility(fl.box if closed else None)["f"] / (1.3558 * 3.2808**3)                                             # twist times chord squared along the aileron per N m at the tip
     torque = 0.6 * q * b2.CHORD**2 * 2.45                                                                                     # N m per radian of aileron, thin-section theory
@@ -123,7 +147,7 @@ def left(v_kt, degrees=20.0, radius=fl.CRANK, closed=True) -> dict:
 
 def roll(v_kt, degrees=20.0, fuel=TANK, **drive) -> dict:
     """Rolling from 30 degrees one way to 30 the other. degrees: middle of up and down travel at full stick; 25 are drawn, less is counted because the drooped side stalls first."""
-    power, damping = roll_power()
+    power, damping = roll_power(tab=drive.get("tab", True))
     v, q = v_kt * KT, 0.5 * RHO0 * (v_kt * KT) ** 2
     ix = POINT_INERTIA[0] + OWN[0] + fuel * FUEL_Y**2 + 2 * 0.75 * 5.9**2 + 20
     rate = 2 * v / b2.SPAN * left(v_kt, **drive)["all"] * power * math.radians(degrees) / (damping * b2.SPAN / 2) * (b2.SPAN / 2)
@@ -154,9 +178,14 @@ def stick_strength() -> dict:
                 cross=1.5 * 445 * 0.476 / (2 * tube(0.022, 0.0015)) / (0.6 * STEEL), link_n=link / 1.5, travel_mm=2 * 74 * math.sin(math.radians(9.8)), cable_mm=2 * 1000 * fl.CRANK * math.radians(43.2))
 
 
-def roll_by_hand(v_kt) -> dict:
+def side_push(v_kt, tab=True, works=1.0) -> float:
+    """Newtons on the grip for full aileron."""
+    return 2 * aileron_hinge(tab, works) * 20 * left(v_kt, tab=tab)["cable"] * 0.5 * RHO0 * (v_kt * KT) ** 2 * AILERON_AREA * AILERON_CHORD * 2.546 / SIDE_GRIP
+
+
+def roll_by_hand(v_kt, tab=True, works=1.0) -> dict:
     """The same roll with no more than HAND newtons on the stick."""
-    return roll(v_kt, 20.0 * min(1.0, HAND / stick()[f"roll_{v_kt}"]))
+    return roll(v_kt, 20.0 * min(1.0, HAND / side_push(v_kt, tab, works)), tab=tab)
 
 
 # ---------------------------------------------------------------- pitch
@@ -194,9 +223,8 @@ def stick(load=(140, 40, 12)) -> dict:
     per_g = c["kg"] * G / (q(v) * b2.S)
     arm = (TAIL_AC - c["x"]) / b2.CHORD
     d_el = math.degrees((c["margin"] * per_g / (0.9 * S_TAIL / b2.S * arm) + b3.lift_slope(3.8) * G * (TAIL_AC - c["x"]) / (v * KT) ** 2) / (b3.lift_slope(3.8) * tau(ELEVATOR_PART)))
-    ail = lambda kt: 2 * AILERON_HINGE * 20 * left(kt)["cable"] * q(kt) * AILERON_AREA * AILERON_CHORD * 2.546 / SIDE_GRIP
     rud = 0.012 * 28 * q(1.15 * vs) * RUDDER_AREA * RUDDER_CHORD
-    return dict(landing=h_el(vs, 22) * 1.47 / grip, per_g=h_el(v, d_el) * 1.47 / grip, elevator_per_g=d_el, roll_45=ail(45), roll_90=ail(90), pedal=rud * 1.27 / pedal)
+    return dict(landing=h_el(vs, 22) * 1.47 / grip, per_g=h_el(v, d_el) * 1.47 / grip, elevator_per_g=d_el, roll_45=side_push(45), roll_90=side_push(90), pedal=rud * 1.27 / pedal)
 
 
 # ---------------------------------------------------------------- spin, NACA TN 1329
@@ -227,7 +255,7 @@ def spin(load, horn=True, changed=True) -> dict:
 def study() -> dict:
     return dict(loads={n: loaded(*l) for n, l in LOADS.items()}, plus={n: loaded(*l, plus=True) for n, l in PLUS_LOADS.items()}, before={n: loaded(*l, changed=False) for n, l in LOADS.items()}, neutral=neutral_point(),
                 fin={n: dict(area=s, plain=weathercock(s), floats=weathercock(s, True), wind=side_wind(s)) for n, s in (("before", FIN_DRAWN), ("now", FIN_NEW), ("planned", b3.S_V))},
-                roll={kt: roll(kt) for kt in (45, 60, 90)}, by_hand={kt: roll_by_hand(kt) for kt in (45, 90)}, left={kt: left(kt) for kt in (45, 90)}, left_before={kt: left(kt, radius=fl.CRANK_OLD, closed=False) for kt in (45, 90)}, landing={n: round_out(l) for n, l in LOADS.items()}, stick=stick(), strength=stick_strength(), spin={n: spin(l) for n, l in LOADS.items()})
+                roll={kt: roll(kt) for kt in (45, 60, 90)}, by_hand={kt: roll_by_hand(kt) for kt in (45, 90)}, tab=dict(plain=side_push(90, False), push=side_push(90), weak=side_push(90, works=2 / 3), strong=side_push(90, works=4 / 3), loss=tab_loss(), plain_by_hand=roll_by_hand(90, False), weak_by_hand=roll_by_hand(90, works=2 / 3)), left={kt: left(kt) for kt in (45, 90)}, left_before={kt: left(kt, radius=fl.CRANK_OLD, closed=False, tab=False) for kt in (45, 90)}, landing={n: round_out(l) for n, l in LOADS.items()}, stick=stick(), strength=stick_strength(), spin={n: spin(l) for n, l in LOADS.items()})
 
 
 if __name__ == "__main__":

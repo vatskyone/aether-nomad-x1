@@ -26,6 +26,7 @@ def test_page_quotes_balance():
     name = "two people, full bags, fuel to 980 kg"
     assert f"falls to {s['margins'][name]:.1f} %" in text and f"it is {s['margins'][name + ', 20 kg of it in the floats']:.1f} %" in text
     assert f"({s['fin']:.2f} m²)" in text
+    assert s["drawn"] == pytest.approx(s["fin"], abs=0.01)
 
 
 def test_method_repeats_the_nasa_examples():

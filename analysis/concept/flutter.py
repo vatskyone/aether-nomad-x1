@@ -147,11 +147,12 @@ def beams(y, stiff, xs, pins, springs, n_modes, weights, twist=None):
 
 # ---------------------------------------------------------------- what the 3D model says about the moving surfaces
 # kg, centre behind the hinge and moment of inertia about it, spread over the skin as drawn. One aileron, both elevators with tab, the rudder with its red cap and horn
-AILERON = dict(kg=2.40, arm=0.123, inertia=0.0465, hinge=(2.883, 2.232), y=(3.44, 5.89))
+AILERON = dict(kg=2.57, arm=0.135, inertia=0.0623, hinge=(2.883, 2.232), y=(3.44, 5.89))
 ELEVATOR = dict(kg=3.80, arm=0.176, inertia=0.160, hinge=(6.900, 1.702), y=(0.062, 1.847))
 RUDDER_OLD = dict(kg=5.35, arm=0.198, inertia=0.306)
 RUDDER = dict(kg=3.10, arm=0.176, inertia=0.155)                               # panels as light for their size as the elevators
 ROD = 14.6                                                                     # stiffness of carbon rod against spruce, 131 to 9 GPa
+AILERON_FIRST = dict(AILERON, kg=2.40, arm=0.123, inertia=0.0465)      # the first drawing: no tab on the back edge
 AILERON_LINE = np.linspace(AILERON["y"][0] + 0.05, AILERON["y"][1] - 0.05, 12)
 
 
@@ -237,14 +238,14 @@ def flexibility(stiff=None, turn=1.0) -> dict:
     return dict(f=f, tip_deg_100=math.degrees(100 * theta[-1]), kt=math.sqrt(200 / f) * 1.609344 / 1.852)
 
 
-def wing(balance=0.0, ahead=0.18, cable=0.0, fuel=0.0, spots=None, closed=True) -> Shake:
+def wing(balance=0.0, ahead=0.18, cable=0.0, fuel=0.0, spots=None, closed=True, aileron=AILERON) -> Shake:
     """One wing, held at the body and the strut. balance: 1 is enough weight ahead of the hinge to hold the aileron level. ahead: how far, m. spots: y of the weights, None = spread out."""
     y, ei, hold = _wing_parts()
     ys = np.linspace(t.ROOT_PIN + 0.13, t.HALF - 0.13, 20)
     dy = ys[1] - ys[0]
     rest = [(WING_KG_HALF * p * dy / (t.HALF - t.ROOT_PIN), x, a) for a in ys for p, x in ((0.34, 1.85), (0.36, 2.25), (0.30, 3.03))]             # nose, middle, rear
     rest += [(fuel / 6, 2.36 + dx, a) for a in (0.86, 1.36, 1.86) for dx in (-0.2, 0.2)] if fuel else []
-    f, hx = AILERON, AILERON["hinge"][0]
+    f, hx = aileron, AILERON["hinge"][0]
     lead = balance * f["kg"] * f["arm"] / ahead
     spots = AILERON_LINE if spots is None else spots
     moving = [(f["kg"] * p / len(AILERON_LINE), d, a) for a in AILERON_LINE for p, d in flap_points(f)] + [(lead / len(spots), -ahead, a) for a in spots]
@@ -497,8 +498,8 @@ def balance_weights(surface: dict, ahead: float, part=1.0) -> float:
 
 
 # where the weights sit: metres ahead of the hinge, place along the hinge
-PART = dict(aileron=1.25)                          # a quarter more weight than level needs: helps when a hand holds the stick
-HORNS = dict(aileron=(0.46, 5.91), elevator=(0.454, 1.874), rudder=(0.327, 3.04))
+PART = dict(aileron=1.15)                          # 15 % more weight than level needs: helps when a hand holds the stick
+HORNS = dict(aileron=(0.38, 5.91), elevator=(0.454, 1.874), rudder=(0.327, 3.04))
 ELEVATOR_WIDE = 1.05                              # 5 cm more at each tip and the glass fibre of the horn
 TOP, NEVER, DIVE = 112.0, 130.0, 145.0            # kt: full power in level flight, red line, speed the structure is made for. Old US rules: red line at most 0.9 of the dive speed, no flutter below 1.2 of it
 AIM = 1.2 * DIVE
@@ -521,7 +522,7 @@ TAIL_CABLES = ((0, 0), (600, 600), (3000, 0), (0, 3000))
 def wing_speed(balanced=True, closed=True, radius=CRANK, **v) -> float:
     """Lowest speed over every stiffness that the aileron drive can have: stick free or held by hand, and both ailerons against each other."""
     ahead, y = HORNS["aileron"]
-    return min(vary(wing(PART["aileron"] if balanced else 0.0, ahead, c, 0.0, (y - 0.03,), closed), 1, **v).speed(112, 4)[0] for c in (0.0, HAND / 2, HAND, drive(radius), 3 * drive(radius))) / KT
+    return min(vary(wing(PART["aileron"] if balanced else 0.0, ahead, c, 0.0, (y - 0.03,), closed, AILERON if balanced or closed else AILERON_FIRST), 1, **v).speed(112, 4)[0] for c in (0.0, HAND / 2, HAND, drive(radius), 3 * drive(radius))) / KT
 
 
 def tail_speed(design=NEW, part=(1.0, 1.0), **v) -> float:

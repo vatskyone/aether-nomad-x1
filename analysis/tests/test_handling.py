@@ -36,6 +36,12 @@ def test_controls_are_enough(study):
     assert max(v for k, v in study["strength"].items() if not k.endswith(("_n", "_mm"))) < 1
 
 
+def test_tabs_make_rolls_lighter(study):
+    t = study["tab"]
+    assert t["strong"] < t["push"] < t["weak"] < t["plain"] and t["push"] / 9.81 < 40 and t["loss"] < 0.15
+    assert study["by_hand"][90]["seconds"] < t["weak_by_hand"]["seconds"] < t["plain_by_hand"]["seconds"]
+
+
 def test_no_shaking_below_the_design_speed(results):
     f = results["flutter"]
     assert min(f["wing"].values()) > f["dive"] and min(f["tail"].values()) > f["dive"]
@@ -54,7 +60,7 @@ def test_page_quotes_the_model(study, results):
               *(f"| At {v} kt | {100 * study['left_before'][v]['all']:.0f} % | {100 * study['left'][v]['all']:.0f} % |" for v in (45, 90)),
               "loading | {:.1f} to {:.1f} % |".format(*m(study["loads"], "margin", 100)), "B3 Plus | {:.1f} to {:.1f} % |".format(*m(study["plus"], "margin", 100)),
               f"{min(both):.1f} to {max(both):.1f} degrees", f"{study['fin']['now']['plain']:.3f} | 0.050", f"about {study['fin']['now']['wind']['kt']:.0f} kt",
-              f"at 45 kt | {study['roll'][45]['seconds']:.1f} s |", f"about {study['by_hand'][90]['seconds']:.1f} s at 90 kt", "flare | {:.0f} to {:.0f} %".format(*used), f"about {study['stick']['roll_90'] / 9.81 / 1:.0f} kg of push",
+              f"at 45 kt | {study['roll'][45]['seconds']:.1f} s |", f"about {study['by_hand'][90]['seconds']:.1f} s instead of {study['tab']['plain_by_hand']['seconds']:.1f}", f"instead of {study['tab']['plain'] / 9.81:.0f}, somewhere between {study['tab']['strong'] / 9.81:.0f} and {study['tab']['weak'] / 9.81:.0f}", "flare | {:.0f} to {:.0f} %".format(*used), f"about {study['stick']['roll_90'] / 9.81:.0f} kg of push",
               f"scores about {min(x['factor'] for x in study['spin'].values()):.0f}"):
         assert q in text, q
     assert min(b.values()) < 40

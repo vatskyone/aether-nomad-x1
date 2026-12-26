@@ -50,8 +50,12 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-40 | No software is needed to fly, and none can move a control | Must | Design review |
 | L-41 | Wheels, brakes, belts, filters, skid and belly plates can be changed with hand tools | Must | Trial |
 | L-53 | No flutter below 145 kt with any single guess changed, aim 174 kt | Must | Ground vibration test, then flight in small steps. Estimate: 149 to 173 kt |
-| L-54 | At least 70 % of the aileron travel is left at 90 kt with the cables stretched | Must | Pull test. Estimate: 74 % |
+| L-54 | At least 70 % of the aileron travel is left at 90 kt with the cables stretched | Must | Pull test. Estimate: 80 % |
 | L-55 | Both people get out within 30 seconds with the aircraft on its back | Must | Mock-up turned over |
+| L-56 | Cylinder heads below 260 °C and oil below 118 °C in a climb at 80 kt on a 38 °C day | Must | Gauges in flight. Estimate: 249 and 91 °C |
+| L-57 | At most 40 kg of push on the stick for full aileron at 90 kt | Should | Flight tests. Estimate: 32 kg, 23 to 41 |
+| L-58 | Each door opens within 5 seconds from inside and outside, with gloves, and with the frame bent by 2 cm | Must | Mock-up |
+| L-59 | The folded or upright seat back stays locked when pushed with 500 N, and shows red when it is not locked | Must | Pull test |
 
 ## Money and rules
 

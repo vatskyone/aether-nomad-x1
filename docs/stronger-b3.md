@@ -104,12 +104,19 @@ Peak load on each main leg, compared with its load when parked:
 | Large cable wheels for the ailerons | +1.0 kg |
 | Battery of 2.3 kg instead of 4 kg | -1.6 kg |
 | Stick and cross tube of thinner steel | -1.0 kg |
+| Closed air box, cooling flap with cable, rubber seals | +0.3 kg |
+| Aileron tabs with rods, and more balance weight | +0.8 kg |
+| Two spring pins on each door | +0.7 kg |
+| Locks and stops for the seat backs | +0.3 kg |
+| Pads for the fins of the float kit | +0.1 kg |
+| Dashboard board of 2.5 mm instead of 6 mm | -1.1 kg |
+| Door and side windows of 3 mm instead of 5 mm | -3.0 kg |
 
-With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. With all savings, the fuel injection, the parts found while drawing and the [interior and tyres](interior.md), the whole change is about 61 kg, 30 of them for the steel frame.
+With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. With all savings, the fuel injection, the parts found while drawing and the [interior and tyres](interior.md), the whole change is about 63 kg, 30 of them for the steel frame.
 
 | | B3 | B3 Plus |
 |---|---|---|
-| Empty weight | 673 kg | 683 kg |
+| Empty weight | 671 kg | 681 kg |
 | Highest take-off weight | 980 kg | 1,045 kg |
 | Highest load | 4.2 G at 980 kg, 4.4 G at 940 kg | 3.9 G at 1,045 kg, 4.2 G at 980 kg |
 | Take-off run, short grass | 131 m | 151 m |
@@ -126,17 +133,17 @@ Range at 90 kt, no wind, half an hour of fuel left:
 
 | On board | B3 | B3 Plus |
 |---|---|---|
-| One tall pilot, 20 kg of bags | 130 L, 529 nm | 260 L, 1099 nm |
-| Two people, no bags | 130 L, 522 nm | 260 L, 1085 nm |
-| Two people, 40 kg of bags | 130 L, 513 nm | 252 L, 1034 nm |
+| One tall pilot, 20 kg of bags | 130 L, 529 nm | 260 L, 1100 nm |
+| Two people, no bags | 130 L, 523 nm | 260 L, 1086 nm |
+| Two people, 40 kg of bags | 130 L, 514 nm | 255 L, 1047 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 909 nm. With 15 kt of headwind it is about 862 nm. When all my guesses vary at random, the middle result is about 874 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 921 nm. With 15 kt of headwind it is about 872 nm. When all my guesses vary at random, the middle result is about 885 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1087 nm | 958 nm |
-| Wing 1 m longer, same area | 1012 nm | 884 nm |
-| Smaller wheels for paved strips | 1154 nm | 1052 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1100 nm | 970 nm |
+| Wing 1 m longer, same area | 1025 nm | 897 nm |
+| Smaller wheels for paved strips | 1155 nm | 1065 nm |
 
 **B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The row with staggered seats needs a different cabin and is not planned. It only shows what the wide cabin costs. A longer wing does not help, because its weight costs more fuel than it saves.
 
@@ -144,9 +151,9 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 
 ## Price of the higher weight
 
-- All limits are met in 95 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 89 of 100.
+- All limits are met in 96 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 90 of 100.
 - **The parachute in the drawing is a 1,000 kg model. At 1,045 kg it is too small.** B3 at 980 kg is just inside. B3 Plus needs the next size, or the maker's written approval.
-- **The 95 of 100 depends on the rows of small fins on the wing** ([vortex generators](joints.md)). Without them I get about 92 of 100. Their effect here is taken from other aircraft and has to be measured.
+- **The 96 of 100 depends on the rows of small fins on the wing** ([vortex generators](joints.md)). Without them I get about 92 of 100. Their effect here is taken from other aircraft and has to be measured.
 - Tyres, wheels, brakes and tail wheel must be checked for 1,045 kg.
 - With a light pilot alone and little fuel, the balance is 20 degrees behind the wheels, at least 16 needed (from the [drawn model](handling.md)). Weigh the finished aircraft before trusting it.
 
@@ -155,7 +162,7 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 - **Every tube joint now has a weld seam,** and every part has something that holds it: a weld, a bolt, a bracket or a clamp. Many small parts were only floating next to their neighbours before. The weld seams are shape and weight only. Their strength is not calculated.
 - **The two wings are joined in the middle** by a strip over the gap, so that no air blows through.
 - **The front light bar is one straight piece.**
-- **A panel closes the belly behind the engine cover.** Its rear edge stays open by about 60 x 7 cm, because the cooling air of the engine has to get out there. It carries a large work light that is level when the aircraft is parked and can be tilted 15 degrees by hand.
+- **A panel closes the belly behind the engine cover.** Its rear edge stays open by about 60 x 7 cm for the cooling air of the engine, and a flap opens it further for climbs, see [engine cooling](cooling.md). It carries a large work light that is level when the aircraft is parked and can be tilted 15 degrees by hand.
 - **The exhaust pipe is longer** and points to the tail.
 
 These parts add about 10 kg to the first estimate. With them, and with the lighter propeller, B3 weighed 625 kg empty. The [interior, balloon tyres, foot steps and antenna](interior.md) then brought it to 652 kg, and the [lighter wing parts](lighter-b3.md) back to 636 kg. The [calculated steel frame](steel-frame.md) makes it 661 kg. The drag of the large light is not in the numbers on this page. My rough guess is 2 kt less speed.
@@ -181,9 +188,7 @@ Drawn, B3 Plus weighs 672 kg empty, 11 kg more than B3. In the 3D check no parts
 
 ## Not calculated yet
 
-Whether the opening in the belly panel is big enough to cool the engine in a slow climb. Weld seams.
-
-How the glue ages in heat and wet. (Done since: [joints](joints.md), [wear](fatigue.md), [wing twist and shaking](handling.md).) The spar strengths are textbook values, cut down with caution.
+How the glue ages in heat and wet. (Done since: [engine cooling](cooling.md), [joints](joints.md), [wear](fatigue.md), [wing twist and shaking](handling.md).) The spar strengths are textbook values, cut down with caution.
 
 ## Order of work
 

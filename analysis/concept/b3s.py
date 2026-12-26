@@ -184,7 +184,7 @@ OFF = dict(wheels=(drawn_gear(), 1.62, 0.45), steps=(b2.GROWTH * 2.8, 2.36, 0.65
            tail_wheel=(b2.GROWTH * TAIL_OFF, 6.27, 1.25))
 # kg, x, z. Two floats of foam and glass, 900 L each. A bought composite pair of 1,010 L each weighs 120 kg with all fittings
 ON = {"two floats with bows, lids and pump caps": (73.2, STEP_X - 0.35, 0.0), "legs, cross tubes, wires, deck fittings": (36.5, 2.1, 0.45), "water rudders and cables": (5.4, 3.9, 0.1),
-      "attachment parts": (1.4, 3.15, 0.72), "fins under the tail and on the tailplane": (4.0, 6.45, 1.5)}
+      "attachment parts": (1.4, 3.15, 0.72), "fins under the tail and on the tailplane": (4.1, 6.54, 1.65)}
 FLOAT_SET = sum(v[0] for v in ON.values())
 EMPTY = t.BASE_EMPTY - sum(v[0] for v in OFF.values()) + FLOAT_SET
 
@@ -223,7 +223,17 @@ def stability() -> dict:
     fin = 0.0
     while yaw(floats=pair, belly_fin=fin) < 0.050:
         fin += 0.01
-    return dict(pitch_loss=loss, margins=margins, yaw_wheels=yaw(), yaw_floats=yaw(floats=pair), fin=fin)
+    return dict(pitch_loss=loss, margins=margins, yaw_wheels=yaw(), yaw_floats=yaw(floats=pair), fin=fin, drawn=fins_worth())
+
+
+# fins as drawn: m2, x of the middle, height over depth that counts (each stands on a surface that closes one end)
+FINS = {"under the tail": (0.148, 6.35, 0.85), "on the tailplane": (2 * 0.166, 6.62, 1.3)}
+
+
+def fins_worth() -> float:
+    """The drawn fins as if they were more area of the main fin, m2. Small, low fins do less for their size."""
+    arm = 6.75 - b3.CG_X
+    return sum(a * b3.lift_slope(ar) * (x - b3.CG_X) for a, x, ar in FINS.values()) / (b3.lift_slope(1.55) * arm)
 
 
 # ---------------------------------------------------------------- in the air

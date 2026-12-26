@@ -68,5 +68,8 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-41 | Weld seam cracks after many landings | Bumps on rough ground, seam with a sharp edge, rust | Long flat seams, axle without a seam, places that can be reached | Check the [eleven places](../fatigue.md) every year or 250 landings; no flying with a crack | Test corners shaken until they crack |
 | H-42 | Little roll control in fast flight | Aileron cables stretch or work loose. **The first drawing had this fault** | [Cable wheels of 196 mm](../handling.md), short light rods | Check cable tension every year | Push on one aileron with the stick held |
 | H-43 | Carbon strip on the wing nose torn by stones, hail or ice, so the wing loses stiffness | Thin cloth over foam | Cloth inside and outside, hard nose in front | Look at it before every flight, no flying with a tear | Throw stones and ice at a test piece |
+| H-44 | Engine too hot in a slow climb on a hot day | High power, little air, worn seals, flap left shut | Closed air box, cooling flap, climb at 75 to 80 kt | Gauge on each cylinder, warning at 246 °C | Climbs in steps, from cool to hot days |
+| H-45 | Loose tab on an aileron starts to shake | Worn hinge or rod | Rod ends without play, tab light, bolts secured | Shake it by hand before every flight | Vibration test on the ground |
+| H-46 | Door pins jam after a crash and hold people inside | Bent frame, ice, mud | Tapered pins in loose holes, one grip for both, also from outside, doors can also come off at the hinge | Try them at every inspection | Mock-up with a bent frame |
 
 H-01, H-02, H-03, H-13, H-17 and H-35 matter most. They are where people in similar aircraft have died.
