@@ -111,12 +111,15 @@ Peak load on each main leg, compared with its load when parked:
 | Pads for the fins of the float kit | +0.1 kg |
 | Dashboard board of 2.5 mm instead of 6 mm | -1.1 kg |
 | Door and side windows of 3 mm instead of 5 mm | -3.0 kg |
+| Engine ring and larger slanted rubbers | +1.0 kg |
+| Ball joint, brace and rubber hanger for the exhaust | +0.3 kg |
+| Arm for the oil cooler, softer lip at the front | +0.1 kg |
 
 With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15 on its own. With all savings, the fuel injection, the parts found while drawing and the [interior and tyres](interior.md), the whole change is about 63 kg, 30 of them for the steel frame.
 
 | | B3 | B3 Plus |
 |---|---|---|
-| Empty weight | 671 kg | 682 kg |
+| Empty weight | 673 kg | 684 kg |
 | Highest take-off weight | 980 kg | 1,045 kg |
 | Highest load | 4.2 G at 980 kg, 4.4 G at 940 kg | 3.9 G at 1,045 kg, 4.2 G at 980 kg |
 | Take-off run, short grass | 131 m | 151 m |
@@ -133,17 +136,17 @@ Range at 90 kt, no wind, half an hour of fuel left:
 
 | On board | B3 | B3 Plus |
 |---|---|---|
-| One tall pilot, 20 kg of bags | 130 L, 529 nm | 260 L, 1100 nm |
-| Two people, no bags | 130 L, 522 nm | 260 L, 1086 nm |
-| Two people, 40 kg of bags | 130 L, 513 nm | 254 L, 1043 nm |
+| One tall pilot, 20 kg of bags | 130 L, 529 nm | 260 L, 1099 nm |
+| Two people, no bags | 130 L, 522 nm | 260 L, 1085 nm |
+| Two people, 40 kg of bags | 130 L, 513 nm | 252 L, 1033 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 918 nm. With 15 kt of headwind it is about 869 nm. When all my guesses vary at random, the middle result is about 882 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 908 nm. With 15 kt of headwind it is about 861 nm. When all my guesses vary at random, the middle result is about 873 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1096 nm | 967 nm |
-| Wing 1 m longer, same area | 1021 nm | 893 nm |
-| Smaller wheels for paved strips | 1155 nm | 1061 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1086 nm | 956 nm |
+| Wing 1 m longer, same area | 1011 nm | 883 nm |
+| Smaller wheels for paved strips | 1154 nm | 1050 nm |
 
 **B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The row with staggered seats needs a different cabin and is not planned. It only shows what the wide cabin costs. A longer wing does not help, because its weight costs more fuel than it saves.
 
@@ -151,9 +154,9 @@ At 90 kt, 1,000 nm takes more than 11 hours. That is a job for an autopilot, a r
 
 ## Price of the higher weight
 
-- All limits are met in 96 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 90 of 100.
+- All limits are met in 95 of 100 cases for B3, but only in 39 of 100 at 1,045 kg, because the hot mountain take-off gets too long. **So 1,045 kg is for normal airfields, 980 kg for short mountain strips.** There B3 Plus meets them in 89 of 100.
 - **The parachute in the drawing is a 1,000 kg model. At 1,045 kg it is too small.** B3 at 980 kg is just inside. B3 Plus needs the next size, or the maker's written approval.
-- **The 96 of 100 depends on the rows of small fins on the wing** ([vortex generators](joints.md)). Without them I get about 92 of 100. Their effect here is taken from other aircraft and has to be measured.
+- **The 95 of 100 depends on the rows of small fins on the wing** ([vortex generators](joints.md)). Without them I get about 92 of 100. Their effect here is taken from other aircraft and has to be measured.
 - Tyres, wheels, brakes and tail wheel must be checked for 1,045 kg.
 - With a light pilot alone and little fuel, the balance is 20 degrees behind the wheels, at least 16 needed (from the [drawn model](handling.md)). Weigh the finished aircraft before trusting it.
 

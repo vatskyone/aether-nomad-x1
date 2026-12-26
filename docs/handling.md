@@ -51,8 +51,8 @@ The stick now turns a wheel under the floor, 196 mm across at the cable, and a w
 
 | | Now | Wanted |
 |---|---|---|
-| Balance margin of B3, worst to best loading | 7.5 to 11.1 % | at least 5 % |
-| The same for B3 Plus | 7.3 to 11.0 % | at least 5 % |
+| Balance margin of B3, worst to best loading | 7.5 to 11.0 % | at least 5 % |
+| The same for B3 Plus | 7.2 to 10.9 % | at least 5 % |
 | Centre of mass behind the wheels, tail up | 20.1 to 24.0 degrees | at least 16 |
 | Straightens itself in side wind (weathercock value) | 0.051 | 0.050 |
 | Highest steady side wind for landing | about 18 kt | - |
@@ -98,4 +98,4 @@ The proposal, drawn in both models:
 
 ## Not in this study
 
-Ice on the wing, control feel with worn cables, the effect of the engine on the stall, and whether the wing vibrates with the propeller.
+Ice on the wing, control feel with worn cables, the effect of the engine on the stall, and whether the wing shakes in the stream of the propeller. The rest of the shaking has [its own page](vibration.md).

@@ -49,7 +49,7 @@ What changed besides thicker tubes:
 
 ## Full weight is now 980 kg
 
-B3 weighs 671 kg empty with this frame and all later changes, against 636 before the frame was calculated. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 980 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
+B3 weighs 673 kg empty with this frame and all later changes, against 636 before the frame was calculated. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 980 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
 
 | | Full weight | Highest load | Touch-down the frame is sized for |
 |---|---|---|---|

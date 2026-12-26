@@ -14,8 +14,8 @@ Portage, version B3-S (S for sea), 24 December 2026. **First study, with a 3D mo
 
 | At 980 kg | On wheels | On floats |
 |---|---|---|
-| Empty weight | 671 kg | 703 kg |
-| People, bags and fuel | 309 kg | 277 kg |
+| Empty weight | 673 kg | 704 kg |
+| People, bags and fuel | 307 kg | 276 kg |
 | Fast cruise | 112 kt | 106 kt (101 to 113) |
 | Range, two people and 40 kg of bags | 513 nm | 461 nm (415 to 517) |
 | Climb at sea level | 5.3 m/s | 5.0 m/s |
@@ -33,7 +33,7 @@ Landing takes about 131 m on the water, or 379 m from a height of 15 m. The air 
 
 ## Balance
 
-- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 3.1 %, and 5 % is the least I accept. With 20 kg of them in lockers in the floats it is 5.4 %. **So on floats only 20 kg may lie behind the seats. The lockers are part of the plan.**
+- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 3.0 %, and 5 % is the least I accept. With 20 kg of them in lockers in the floats it is 5.4 %. **So on floats only 20 kg may lie behind the seats. The lockers are part of the plan.**
 - They also make the nose wander. The first version of this page counted on a small fin of 0.10 m² under the tail. The [handling study](handling.md) used the tail as drawn, which is smaller than planned. Now about four times that is needed (0.36 m²): the fin under the tail and one small fin at each end of the tailplane, about 4 kg together. **All three are drawn now.** The side fins stand 96 cm from the middle, above the tail struts, because fins right at the tips would let the tail start to shake at 155 kt instead of 172. They come off with four screws each when the wheels go back on.
 
 ## Test flights in the simulator

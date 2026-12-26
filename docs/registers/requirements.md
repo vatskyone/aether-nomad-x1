@@ -58,6 +58,9 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-59 | The folded or upright seat back stays locked when pushed with 500 N, and shows red when it is not locked | Must | Pull test |
 | L-60 | With the main latch open, the two pins alone hold each door at 145 kt | Must | Pull test, 2,000 N at the lower edge |
 | L-61 | Play at the back edge of each aileron tab is at most 0.7 mm | Must | Dial gauge |
+| L-62 | Shaking stress in the frame is at most 10 MPa of swing at every engine speed used for long | Must | Stretch gauges, ground run |
+| L-63 | Written approval of the propeller maker for engine, pistons, ignition and exhaust | Must | Letter on file |
+| L-64 | Propeller balanced on the engine to 0.07 inch per second or less | Must | Balancing meter |
 
 ## Money and rules
 

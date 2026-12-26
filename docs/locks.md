@@ -62,4 +62,4 @@ If a rod breaks, the tab is free and could shake. So check both rods and their b
 
 - How the pins and springs wear, and whether ice can hold them.
 - The strength of the foam and glass of the door itself, and the door pulled out by a real side slip. Both need tests.
-- Vibration from the engine.
+- Vibration from the engine, see [its own page](vibration.md).

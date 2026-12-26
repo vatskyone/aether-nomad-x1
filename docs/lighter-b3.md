@@ -4,9 +4,9 @@ Portage, 23 December 2026. Every number is our own *estimate* from hand formulas
 
 ## The result
 
-**These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md), the [calculated joints](joints.md) and the changes from the [handling study](handling.md) and the newest parts with their thinner windows it is now 671 kg empty, at 980 kg full weight, and meets all limits in 96 % of 4,000 random cases.** The aim was 95, so there is little to spare, and it depends on the small fins on the wing. The limits cover performance and useful load. They say nothing about strength, handling or cost.
+**These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md), the [calculated joints](joints.md) and the changes from the [handling study](handling.md) and the newest parts with their thinner windows it is now 673 kg empty, at 980 kg full weight, and meets all limits in 95 % of 4,000 random cases.** The aim was 95, so there is little to spare, and it depends on the small fins on the wing. The limits cover performance and useful load. They say nothing about strength, handling or cost.
 
-B3 Plus uses the same parts and weighs 682 kg. With two people and 40 kg of bags it now flies about 1,043 nm, a little over the aim of 1,000. Coming out 20 kg too heavy would leave about 918 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 90 % of cases at 980 kg and 39 % at 1,045 kg.
+B3 Plus uses the same parts and weighs 684 kg. With two people and 40 kg of bags it now flies about 1,033 nm, a little over the aim of 1,000. Coming out 20 kg too heavy would leave about 908 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 89 % of cases at 980 kg and 39 % at 1,045 kg.
 
 | Change, for both models | Weight |
 |---|---|
@@ -51,9 +51,9 @@ A slat is a small extra wing along the front edge. It lets the wing fly slower w
 | | Weight | Stall, full weight | Take-off, full | Two people, no bags | Fast cruise | Range, full bags |
 |---|---|---|---|---|---|---|
 | No slats | +0 kg | 36.8 kt | 430 ft | 323 ft | 112 kt | 513 nm |
-| Fixed slats | +10 kg | 35.0 kt | 399 ft | 307 ft | 104 kt | 449 nm |
-| Fixed slats and longer legs | +14 kg | 35.0 kt | 370 ft | 286 ft | 104 kt | 448 nm |
-| Slats that slide out by themselves | +15 kg | 35.0 kt | 395 ft | 310 ft | 110 kt | 500 nm |
+| Fixed slats | +10 kg | 35.0 kt | 399 ft | 307 ft | 104 kt | 448 nm |
+| Fixed slats and longer legs | +14 kg | 35.0 kt | 370 ft | 289 ft | 104 kt | 448 nm |
+| Slats that slide out by themselves | +15 kg | 35.0 kt | 395 ft | 309 ft | 110 kt | 499 nm |
 
 **Recommendation: no slats.** They shorten the run by 18 to 36 ft and slow the stall by about 2 kt. In return fixed slats cost about 8 kt and 66 nm, and only 72 of 100 cases would meet all limits. Slats that slide out by themselves cost less speed, but their weight brings the 100 cases down to 85 (both counted before the heavier steel frame, so now it is fewer), and they can stick, freeze or open on one side only. Owners see the same: [removing fixed slats from a CH 750](https://zenith.aero/forum/topics/half-slats) gave several knots.
 
@@ -69,7 +69,7 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 |---|---|---|---|---|---|
 | Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
 | Two people, no bags, 60 L | 323 | 302 | 202 | 307 | 140 |
-| Tall pilot alone, 40 L | 277 | 260 | 169 | 262 | 119 |
+| Tall pilot alone, 40 L | 277 | 264 | 169 | 265 | 119 |
 | Light pilot alone, 25 L | 242 | 231 | 146 | 231 | 104 |
 
 ## Where else weight can go

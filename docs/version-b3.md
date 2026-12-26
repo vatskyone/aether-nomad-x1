@@ -72,7 +72,7 @@ Not drawn yet: the link that slides the aileron cranks, the trim drive and the w
 1. Get the full model name and serial number, and check them with Lycoming. The O-320-D1A is on its list. The [E2D](https://www.lycoming.com/sites/default/files/attachments/O-320-E2D%2520%2526-E3D%2520Parts%2520Catalog%2520PC-203-6.pdf) is made without provision for such a propeller: avoid it.
 2. See the drive for the governor and the oil passage to the front bearing.
 3. Have the inside front of the crankshaft looked at for rust and machining.
-4. Ask the propeller maker in writing about this engine, its pistons and its ignition. Some combinations have forbidden engine speeds because of vibration.
+4. Ask the propeller maker in writing about this engine, its pistons and its ignition. Some combinations have forbidden engine speeds because of vibration, see [shaking](vibration.md).
 
 **Balance.** The weight sits at the very nose. In the first plan the 4 kg battery moved behind the cabin: the smallest stability margin is 10 % there. **Newer:** with the lead in the tail it is the other way round, so a lighter battery now sits behind the firewall. The smallest margin of the aircraft as drawn is 7.5 % ([handling](handling.md)).
 

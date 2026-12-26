@@ -73,5 +73,7 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-46 | Door pins jam after a crash and hold people inside | Bent frame, ice, mud | Tapered pins in loose holes, one grip for both, also from outside, doors can also come off at the hinge | Try them at every inspection | Mock-up with a bent frame |
 | H-47 | An aileron tab comes loose or gets play, and starts to shake | Worn hinge wire, lost bolt, rod end with play | Close holes, rod ends without play, locked bolts | Move the back edge by hand before every flight, no more than 0.7 mm | Measure play and stiffness on the first aileron |
 | H-48 | Only one of two lock pins has gone in, on a door or a seat | Dirt, ice, a stretched cable | Springs push each pin on its own, red rings show an open seat pin | Look at both sides before take-off | Mock-up |
+| H-49 | Frame welds crack from shaking on the ground | Long idling or taxiing at a speed where the body swings along | Slanted rubbers, bad speeds marked on the gauge | Pass quickly from about 950 to 1,750 rpm, look at the welds every year | Stretch gauges in the first ground runs |
+| H-50 | Engine parts rub on hoses, wires or the cover | The engine moves by up to 4 cm on its rubbers | Room checked in the drawing, soft lips, loose bends in all lines | Look for rub marks after 1, 10 and 25 hours | First ground runs |
 
 H-01, H-02, H-03, H-13, H-17 and H-35 matter most. They are where people in similar aircraft have died.
