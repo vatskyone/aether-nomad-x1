@@ -147,7 +147,7 @@ def beams(y, stiff, xs, pins, springs, n_modes, weights, twist=None):
 
 # ---------------------------------------------------------------- what the 3D model says about the moving surfaces
 # kg, centre behind the hinge and moment of inertia about it, spread over the skin as drawn. One aileron, both elevators with tab, the rudder with its red cap and horn
-AILERON = dict(kg=2.57, arm=0.135, inertia=0.0623, hinge=(2.883, 2.232), y=(3.44, 5.89))
+AILERON = dict(kg=2.583, arm=0.136, inertia=0.0633, hinge=(2.883, 2.232), y=(3.44, 5.89))
 ELEVATOR = dict(kg=3.80, arm=0.176, inertia=0.160, hinge=(6.900, 1.702), y=(0.062, 1.847))
 RUDDER_OLD = dict(kg=5.35, arm=0.198, inertia=0.306)
 RUDDER = dict(kg=3.10, arm=0.176, inertia=0.155)                               # panels as light for their size as the elevators

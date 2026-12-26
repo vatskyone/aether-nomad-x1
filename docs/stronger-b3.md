@@ -106,8 +106,8 @@ Peak load on each main leg, compared with its load when parked:
 | Stick and cross tube of thinner steel | -1.0 kg |
 | Closed air box, cooling flap with cable, rubber seals | +0.3 kg |
 | Aileron tabs with rods, and more balance weight | +0.8 kg |
-| Two spring pins on each door | +0.7 kg |
-| Locks and stops for the seat backs | +0.3 kg |
+| Two spring pins on each door | +1.0 kg |
+| Locks and stops for the seat backs | +0.6 kg |
 | Pads for the fins of the float kit | +0.1 kg |
 | Dashboard board of 2.5 mm instead of 6 mm | -1.1 kg |
 | Door and side windows of 3 mm instead of 5 mm | -3.0 kg |
@@ -116,7 +116,7 @@ With the usual 8 % margin the strength adds about 22 kg, more than the agreed 15
 
 | | B3 | B3 Plus |
 |---|---|---|
-| Empty weight | 671 kg | 681 kg |
+| Empty weight | 671 kg | 682 kg |
 | Highest take-off weight | 980 kg | 1,045 kg |
 | Highest load | 4.2 G at 980 kg, 4.4 G at 940 kg | 3.9 G at 1,045 kg, 4.2 G at 980 kg |
 | Take-off run, short grass | 131 m | 151 m |
@@ -134,16 +134,16 @@ Range at 90 kt, no wind, half an hour of fuel left:
 | On board | B3 | B3 Plus |
 |---|---|---|
 | One tall pilot, 20 kg of bags | 130 L, 529 nm | 260 L, 1100 nm |
-| Two people, no bags | 130 L, 523 nm | 260 L, 1086 nm |
-| Two people, 40 kg of bags | 130 L, 514 nm | 255 L, 1047 nm |
+| Two people, no bags | 130 L, 522 nm | 260 L, 1086 nm |
+| Two people, 40 kg of bags | 130 L, 513 nm | 254 L, 1043 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 921 nm. With 15 kt of headwind it is about 872 nm. When all my guesses vary at random, the middle result is about 885 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 918 nm. With 15 kt of headwind it is about 869 nm. When all my guesses vary at random, the middle result is about 882 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1100 nm | 970 nm |
-| Wing 1 m longer, same area | 1025 nm | 897 nm |
-| Smaller wheels for paved strips | 1155 nm | 1065 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1096 nm | 967 nm |
+| Wing 1 m longer, same area | 1021 nm | 893 nm |
+| Smaller wheels for paved strips | 1155 nm | 1061 nm |
 
 **B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The row with staggered seats needs a different cabin and is not planned. It only shows what the wide cabin costs. A longer wing does not help, because its weight costs more fuel than it saves.
 

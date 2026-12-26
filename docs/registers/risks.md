@@ -71,5 +71,7 @@ Version 3, 22 December 2026. Written for B1. With B2 (land first) P-04, P-05, H-
 | H-44 | Engine too hot in a slow climb on a hot day | High power, little air, worn seals, flap left shut | Closed air box, cooling flap, climb at 75 to 80 kt | Gauge on each cylinder, warning at 246 °C | Climbs in steps, from cool to hot days |
 | H-45 | Loose tab on an aileron starts to shake | Worn hinge or rod | Rod ends without play, tab light, bolts secured | Shake it by hand before every flight | Vibration test on the ground |
 | H-46 | Door pins jam after a crash and hold people inside | Bent frame, ice, mud | Tapered pins in loose holes, one grip for both, also from outside, doors can also come off at the hinge | Try them at every inspection | Mock-up with a bent frame |
+| H-47 | An aileron tab comes loose or gets play, and starts to shake | Worn hinge wire, lost bolt, rod end with play | Close holes, rod ends without play, locked bolts | Move the back edge by hand before every flight, no more than 0.7 mm | Measure play and stiffness on the first aileron |
+| H-48 | Only one of two lock pins has gone in, on a door or a seat | Dirt, ice, a stretched cable | Springs push each pin on its own, red rings show an open seat pin | Look at both sides before take-off | Mock-up |
 
 H-01, H-02, H-03, H-13, H-17 and H-35 matter most. They are where people in similar aircraft have died.

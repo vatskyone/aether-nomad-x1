@@ -56,6 +56,8 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-57 | At most 40 kg of push on the stick for full aileron at 90 kt | Should | Flight tests. Estimate: 32 kg, 23 to 41 |
 | L-58 | Each door opens within 5 seconds from inside and outside, with gloves, and with the frame bent by 2 cm | Must | Mock-up |
 | L-59 | The folded or upright seat back stays locked when pushed with 500 N, and shows red when it is not locked | Must | Pull test |
+| L-60 | With the main latch open, the two pins alone hold each door at 145 kt | Must | Pull test, 2,000 N at the lower edge |
+| L-61 | Play at the back edge of each aileron tab is at most 0.7 mm | Must | Dial gauge |
 
 ## Money and rules
 

@@ -9,12 +9,12 @@ The cabin is a working cabin, not a luxury one. Hard surfaces can be wiped, big 
 | Part | What it does |
 |---|---|
 | Dashboard | One screen for flight and engine, one backup instrument with its own battery, 12 round dials, a place for a tablet with maps, 9 switches, 7 breakers, warning lamps, air vents. It hangs on rubber. The board is 2.5 mm thick with a folded edge |
-| Seats | Light frame with a firm cushion. The right back folds flat and makes a bed about 1.8 m long. A spring pin locks it by itself, upright and folded. A red ring shows when it is not locked. Pull a knob with one hand to free it. The pilot's seat stays fixed |
+| Seats | Light frame with a firm cushion. The right back folds flat and makes a bed about 1.8 m long. Two spring pins, one on each side, [lock it](locks.md) by themselves, upright and folded. A red ring on each shows when it is not locked. One knob frees both. The pilot's seat stays fixed |
 | Storage | Lockers behind both seats, a tool box in the middle, drawers under the seats, trays under the dashboard, pockets in doors and walls. About 170 liters in all |
 | Air | Heater with fresh-air mix, two fans for the windscreen, roof shade. No air conditioner yet: its place and wiring path are kept (about 10 kg) |
 | Quiet | Rubber mounts, a blanket on the firewall, padding on walls and roof, door seals |
 | Dry | Rubber floor trays, a drain, seals that stay soft in frost |
-| Doors | One big handle each, and two spring pins as a second lock. One red grip lifts both pins, from inside or outside. Hold it up while you shut the door. A mock-up has to show that a bent frame cannot jam them |
+| Doors | One big handle each, and two spring pins as a [second lock](locks.md). One red grip lifts both pins, from inside or outside. Hold it up while you shut the door. A mock-up has to show that a bent frame cannot jam them |
 | Windows | Tough plastic (polycarbonate) with a hard coat, no glass. Doors and sides 3 mm thick. It scratches easily, and [fuel can destroy it](https://www.kitplanes.com/clearly-the-same/), so keep petrol away |
 | Safety | Extinguisher in the middle, first-aid kit, emergency beacon beside the parachute |
 
@@ -45,7 +45,7 @@ A Starlink Mini sits under a glass-fibre panel in the roof, not in a box on top 
 | Foot steps on both sides, removable | +3.0 kg |
 | Starlink Mini with holder and roof panel, removable | +2.1 kg |
 
-With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg. The [calculated steel frame](steel-frame.md) and the [handling study](handling.md) added weight again: B3 is now 671 kg empty, and B3 Plus 681 kg. Both aims are met, but only just.
+With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg. The [calculated steel frame](steel-frame.md) and the [handling study](handling.md) added weight again: B3 is now 671 kg empty, and B3 Plus 682 kg. Both aims are met, but only just.
 
 Steps and antenna come off in a minute, so the lighter aircraft is still there when it is wanted.
 
@@ -58,9 +58,9 @@ The table gives runs on short grass at sea level, in feet.
 | Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
 |---|---|---|---|---|---|
 | Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
-| Two people, no bags, 60 L | 324 | 302 | 202 | 307 | 138 |
-| Tall pilot alone, 40 L | 277 | 261 | 169 | 262 | 119 |
-| Light pilot alone, 25 L | 243 | 231 | 146 | 231 | 104 |
+| Two people, no bags, 60 L | 323 | 302 | 202 | 307 | 140 |
+| Tall pilot alone, 40 L | 277 | 260 | 169 | 262 | 119 |
+| Light pilot alone, 25 L | 242 | 231 | 146 | 231 | 104 |
 
 So 100 to 120 ft is possible only for a pilot alone with everything together: slats on the front of the wing, more power, wind on the nose, and a trained pilot who lifts off at the very edge of stalling. With two people the best case is about 134 ft. There is no reserve in that last column, so it is a show flight and not a value to plan a strip with. Low weight and wind bring the most. An earlier version of this table was too hopeful about slats.
 

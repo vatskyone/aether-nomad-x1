@@ -21,7 +21,7 @@ The aircraft should never fly faster than 130 kt, and the parts are designed for
 | Speed at which shaking could start | First drawing | As drawn now |
 |---|---|---|
 | Wing with ailerons, as calculated | 125 kt | 171 kt |
-| Wing, worst of the changed guesses | about 30 kt | 151 kt |
+| Wing, worst of the changed guesses | about 30 kt | 152 kt |
 | Tail, as calculated | 74 kt | 173 kt |
 | Tail, worst of the changed guesses | not run | 149 kt |
 
@@ -32,7 +32,7 @@ A second, older rule gives a similar picture. The [British report 45](https://cd
 What changed:
 
 1. **The nose of the outer wing is a closed tube.** Strips of thin foam with carbon cloth join the hard nose to the front spar. A closed tube is hard to twist, an open one is not. This is needed only outside the wing struts, on the outer 3.4 m of each side.
-2. **Balance weights** of lead ahead of the hinges: 1.2 kg in each aileron, 0.7 kg in each elevator, 1.65 kg in the rudder. Without the ones in the ailerons the wing would come down to 61 kt.
+2. **Balance weights** of lead ahead of the hinges: 1.2 kg in each aileron, 0.7 kg in each elevator, 1.65 kg in the rudder. Without the ones in the ailerons the wing would come down to 60 kt.
 3. **Carbon rods in the tailplane** and a steel bar under the front of the fin.
 4. **A lighter rudder,** which then needs less lead.
 
@@ -53,14 +53,14 @@ The stick now turns a wheel under the floor, 196 mm across at the cable, and a w
 |---|---|---|
 | Balance margin of B3, worst to best loading | 7.5 to 11.1 % | at least 5 % |
 | The same for B3 Plus | 7.3 to 11.0 % | at least 5 % |
-| Centre of mass behind the wheels, tail up | 20.0 to 24.0 degrees | at least 16 |
+| Centre of mass behind the wheels, tail up | 20.1 to 24.0 degrees | at least 16 |
 | Straightens itself in side wind (weathercock value) | 0.051 | 0.050 |
 | Highest steady side wind for landing | about 18 kt | - |
 | Rolls from 30 degrees one side to 30 the other at 45 kt | 2.3 s | [5 s](https://www.risingup.com/fars/info/part23-157-FAR.shtml) |
-| Elevator used in the landing flare | 42 to 59 % | below 100 % |
+| Elevator used in the landing flare | 41 to 59 % | below 100 % |
 
 - **Moving the battery forward brought the balance back.** It is now a 2.3 kg lithium type behind the firewall, of the class of the [EarthX ETX900](https://aircraftspruce.com/catalog/pnpages/11-20169.php). It is sold for experimental aircraft only. Whether it starts a cold engine has to be tested. This replaces the plan to put it behind the cabin.
-- **Small tabs make fast rolls lighter.** Each aileron now has a tab on its back edge, 1.2 m long. A rod from the wing moves it the other way, about half as far, and the air on the tab helps the hand. Full stick at 90 kt takes about 32 kg of push instead of 54, somewhere between 23 and 41 because the slow air at the back edge is hard to predict. With one normal push of 14 kg the roll takes about 3.0 s instead of 4.7. The price is about 0.8 kg and an eighth of the roll control. The tab must have no play, because a loose tab can shake. If flight tests find the stick too light, a shorter lever on the tab makes it heavier.
+- **Small tabs make fast rolls lighter.** Each aileron now has a tab on its back edge, 1.2 m long. A rod from the wing moves it the other way, about half as far, and the air on the tab helps the hand. Full stick at 90 kt takes about 32 kg of push instead of 54, somewhere between 23 and 41 because the slow air at the back edge is hard to predict. With one normal push of 14 kg the roll takes about 3.0 s instead of 4.7. The price is about 0.8 kg and an eighth of the roll control. The tab may have almost no play, at most [0.7 mm at its back edge](locks.md), because a loose tab can shake. If flight tests find the stick too light, a shorter lever on the tab makes it heavier.
 - **The side wind value is a calculation for a steady wind.** Gusts and the ground roll come on top. Start with 8 to 10 kt and go up in steps.
 - **On floats** the fin is too small. See [version B3-S](version-b3s.md).
 
@@ -87,7 +87,7 @@ The proposal, drawn in both models:
 | Twist a finished outer wing by its tip | At least the stiffness used here, about 70 kN·m² |
 | Hold the stick and push one aileron | At least 2,000 N·m per radian with both ailerons held |
 | Shake the whole aircraft on the ground at every speed of swinging | The same swings as calculated. An engineer does this before the first flight |
-| Shake each aileron tab by hand | No play that you can feel, before every flight |
+| Shake each aileron tab by hand | Less than 0.7 mm of play at the back edge, before every flight |
 | Pull on every balance weight | [24 times its weight sideways to the surface, 12 times along the hinge](https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC23-629-1b.pdf), as the US guidance asks |
 | Throw stones and ice at a piece of the new nose strip | No tear, no loose cloth |
 | Start the engine cold on the small battery | Three starts at the lowest temperature you want to fly in |

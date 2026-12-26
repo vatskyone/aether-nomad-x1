@@ -213,8 +213,8 @@ HANDLING = [(n, round(kg / b2.GROWTH, 2)) for n, kg in (("Balance weights in the
                                                         ("Nose of the outer wing closed back to the front spar with carbon cloth", 1.3), ("Large cable wheels for the ailerons", 1.05), ("Battery of 2.3 kg instead of 4 kg", -1.7), ("Stick and cross tube of thinner steel", -1.05))]
 HANDLING_AT = [(HANDLING[0][1], 5.2, 2.2), (HANDLING[1][1], 7.05, 2.25), (HANDLING[2][1], 5.9, 1.7), (HANDLING[3][1], 2.75, 0.9), (HANDLING[4][1], 2.4, 1.8), (HANDLING[5][1], 1.95, 2.24), (HANDLING[6][1], 2.25, 1.4), (HANDLING[7][1], 1.2, 1.45), (HANDLING[8][1], 1.87, 1.0), (-4.54, 4.283, 1.09), (4.54, 1.2, 1.45)]      # the last two: the battery moves
 # cooling, aileron tabs and locks, weighed on the drawing, so growth is taken off again here
-LOCKS = [(n, round(kg / b2.GROWTH, 2)) for n, kg in (("Closed air box, cooling flap with cable, rubber seals", 0.38), ("Aileron tabs with rods, and more balance weight", 0.81), ("Two spring pins on each door", 0.76),
-                                                     ("Locks and stops for the seat backs", 0.38), ("Pads for the fins of the float kit", 0.06), ("Dashboard board of 2.5 mm instead of 6 mm", -1.15), ("Door and side windows of 3 mm instead of 5 mm", -3.2))]
+LOCKS = [(n, round(kg / b2.GROWTH, 2)) for n, kg in (("Closed air box, cooling flap with cable, rubber seals", 0.38), ("Aileron tabs with rods, and more balance weight", 0.84), ("Two spring pins on each door", 1.08),
+                                                     ("Locks and stops for the seat backs", 0.62), ("Pads for the fins of the float kit", 0.06), ("Dashboard board of 2.5 mm instead of 6 mm", -1.15), ("Door and side windows of 3 mm instead of 5 mm", -3.2))]
 LOCKS_AT = [(kg, *at) for (_, kg), at in zip(LOCKS, ((0.95, 1.1), (2.9, 2.2), (2.37, 0.98), (2.46, 1.0), (6.65, 1.72), (1.48, 1.46), (2.65, 1.75)))]
 # small fins on the wing: owners measured 1.2 to 13 % less stall speed, least with flaps down. Counted: 4 % more lift with flaps, which is 2 % less speed, and 1 % more drag. To be confirmed in the first flights
 VG_LIFT, VG_DRAG = 1.04, 1.01
