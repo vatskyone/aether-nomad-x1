@@ -1,0 +1,10 @@
+part,pieces_per_aircraft,material,size,weight_g_each_drawn,size_from,note
+"cable wheel, inner and outer",8,aluminium,"groove 36 mm, edge 44 mm, 7 mm wide",23,ASSUMPTION,"with a ball bearing and rings. Closest bought wheel found: 34.9 mm groove, 44.5 mm edge, 6.35 mm wide, but its maker's list gives no allowed load"
+cable wheel in the wing,2,aluminium,"groove 36 mm, edge 44 mm, 7 mm wide",23,ASSUMPTION,same wheel as at the wing root
+bolt of the inner wheels,4,steel,"6 mm, 13 mm between head and nut, two washers, nut, split pin",11,ASSUMPTION,next size in inches is AN4
+bolt of the outer wheels,2,steel,"6 mm, 26 mm between head and nut, two washers, nut, split pin",14,ASSUMPTION,one bolt through both wheels
+bracket of the inner wheel of the pull cable,2,4130 steel,"two plates and a web of 2 mm, bar of 10 mm, pin of 4 mm",-,ASSUMPTION,welded to the wing post
+bracket of the inner wheel of the balance cable,2,4130 steel,"two plates and a web of 2 mm, bar of 12 mm, pin of 4 mm",-,ASSUMPTION,welded to the rear roof brace
+bracket of the outer wheels,2,4130 steel,"two shelves, web and side plate of 2.5 mm, pin of 4 mm",-,ASSUMPTION,welded to the sleeve of the front roof brace
+the three brackets of one side together,2,4130 steel,see above,167,drawing,
+aileron cable,3,"stainless steel, 7 x 19 wires","3 mm, unchanged. Pull cable 10 mm shorter on each side, balance cable 59 mm longer on each side",-,drawing,add the ends and what is needed to fit them
