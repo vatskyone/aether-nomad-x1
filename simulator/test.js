@@ -85,4 +85,9 @@ for (const v of versions) {
     fly(5); p.c.tailDown = true; fly(5); p.c.throttle = .15; fly(25); p.c.tailDown = false; fly(1); const right = seen.join('') === '0010'; bad += !right; console.log(right ? 'ok ' : 'BAD', 'lock lamp folded, too fast, slower, folding:', seen.join(' '));
   }
 }
+/* what turns must sit on its axle in the 3D model, or it swings round it */
+{ global.window = {}; require('./model.js'); const groups = window.X1Model.groups;
+  for (const [name, flat] of Object.entries({wheel: [0, 2], tail_wheel: [0, 2], spinner: [1, 2], propeller: [1, 2]})) {
+    const b = Buffer.from(groups[name].p, 'base64'), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < b.length / 2; i++) { const v = b.readInt16LE(2 * i) / 4, k = i % 3; lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v); }
+    const off = Math.max(...flat.map(k => Math.abs(lo[k] + hi[k]) / 2)), ok = off < 2; bad += !ok; console.log(`${ok ? 'ok ' : 'BAD'} ${name} on its axle: ${off.toFixed(1)} mm off (allowed 2)`); } }
 if (bad) { console.log(bad + ' checks failed'); process.exit(1); }
