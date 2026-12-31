@@ -215,7 +215,7 @@ def nose_kg() -> float:
 
 # ---------------------------------------------------------------- cables from the stick to the ailerons
 CABLE_EA = 290e3                                                                # N, 3 mm steel cable of 7 x 19 wires, already stretched once. Careful value of my own
-DRIVE = dict(crank=4.407 / 2.546, pull=6.78, balance=5.90, count=0.8)           # turns of the crank per turn of the aileron; m of cable from wheel to crank, and from crank to the middle of the balance cable; count: brackets, rods
+DRIVE = dict(crank=4.407 / 2.546, pull=6.77, balance=5.96, count=0.8)           # turns of the crank per turn of the aileron; m of cable from wheel to crank, and from crank to the middle of the balance cable; count: brackets, rods
 CRANK_OLD, CRANK = 0.017, 0.098                                                 # m from the centre of the crank to the cable
 HAND = 80.0                                                                     # N m/rad at each aileron from a firm hand on the stick, when the ailerons move against each other
 
