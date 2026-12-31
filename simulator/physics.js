@@ -223,7 +223,7 @@ class Plane {
     if (low([0, -.6, 0]) < 0) this.crash = 'You hit the ground.';
     if (this.floats) { if (this.floats.ground > 0 && gs > 5) this.crash = this.o.deepAt(this.x[0], this.x[2]) < .3 ? 'The floats hit the bottom or the shore too fast.' : 'Floats need water. This version has no wheels.'; }
     else if (this.agl < .1 && this.o.waterAt(this.x[0], this.x[2])) this.crash = 'You are in the water. Choose B3-S, the version on floats, for the lakes.';
-    if (this.agl < 24 && this.n % 6 === 0) for (const q of [[0, 0, 0], [g.prop[0], g.prop[1], 0], [g.tip[0], g.tip[1], g.tip[2]], [g.tip[0], g.tip[1], -g.tip[2]], [g.tip[0], g.tip[1], g.tip[2] / 2], [g.tip[0], g.tip[1], -g.tip[2] / 2], [g.tail[0], .3, 0]]) { const r = this.toWorld(q), hit = this.o.hits(this.x[0] + r[0], this.x[1] + r[1], this.x[2] + r[2]); if (hit) { this.crash = hit === 'tree' ? 'You hit a tree.' : 'You hit a building.'; break; } }
+    if (this.agl < 24 && this.n % 6 === 0) for (const q of [[0, 0, 0], [g.prop[0], g.prop[1], 0], [g.tip[0], g.tip[1], g.tip[2]], [g.tip[0], g.tip[1], -g.tip[2]], [g.tip[0], g.tip[1], g.tip[2] / 2], [g.tip[0], g.tip[1], -g.tip[2] / 2], [g.tail[0], .3, 0]]) { const r = this.toWorld(q), hit = this.o.hits(this.x[0] + r[0], this.x[1] + r[1], this.x[2] + r[2]); if (hit) { this.crash = hit === 'tree' ? 'You hit a tree.' : hit === 'rock' ? 'You hit the rock.' : 'You hit a building.'; break; } }
   }
 }
 const api = {Plane, density, powerFactor, thrust, polar, flapped, rolling, MU, G, KT, RHO0, clamp, mix};
