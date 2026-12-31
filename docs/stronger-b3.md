@@ -101,7 +101,7 @@ Peak load on each main leg, compared with its load when parked:
 | Battery behind the firewall instead of in the tail, with short cables | -1.6 kg |
 | Second way out: release shafts, windows on rip cords, belt cutter | +0.7 kg |
 | Nose of the outer wing closed back to the front spar with carbon cloth | +1.2 kg |
-| Large cable wheels for the ailerons | +1.0 kg |
+| Large cable wheels for the ailerons, also at the wing root | +1.4 kg |
 | Battery of 2.3 kg instead of 4 kg | -1.6 kg |
 | Stick and cross tube of thinner steel | -1.0 kg |
 | Closed air box, cooling flap with cable, rubber seals | +0.3 kg |
@@ -139,16 +139,16 @@ Range at 90 kt, no wind, half an hour of fuel left:
 | On board | B3 | B3 Plus |
 |---|---|---|
 | One tall pilot, 20 kg of bags | 130 L, 531 nm | 260 L, 1104 nm |
-| Two people, no bags | 130 L, 525 nm | 260 L, 1090 nm |
-| Two people, 40 kg of bags | 130 L, 516 nm | 260 L, 1072 nm |
+| Two people, no bags | 130 L, 524 nm | 260 L, 1090 nm |
+| Two people, 40 kg of bags | 130 L, 515 nm | 260 L, 1071 nm |
 
-**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 976 nm. With 15 kt of headwind it is about 893 nm. When all my guesses vary at random, the middle result is about 923 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
+**What can spoil it.** If the aircraft comes out 20 kg too heavy, the range with full bags falls to about 973 nm. With 15 kt of headwind it is about 893 nm. When all my guesses vary at random, the middle result is about 922 nm. So 1,000 nm works on paper even with 40 kg of bags, but only if nothing comes out much heavier than planned. These steps would add room:
 
 | Further step | Range, two people and full bags | If 20 kg too heavy |
 |---|---|---|
-| Seats staggered by 30 cm, cabin 1.00 m wide | 1106 nm | 1026 nm |
-| Wing 1 m longer, same area | 1081 nm | 952 nm |
-| Smaller wheels for paved strips | 1160 nm | 1124 nm |
+| Seats staggered by 30 cm, cabin 1.00 m wide | 1106 nm | 1023 nm |
+| Wing 1 m longer, same area | 1078 nm | 949 nm |
+| Smaller wheels for paved strips | 1160 nm | 1120 nm |
 
 **B3 Plus uses the same base kit as B3, so the cabin stays as it is.** The row with staggered seats needs a different cabin and is not planned. It only shows what the wide cabin costs. A longer wing does not help, because its weight costs more fuel than it saves.
 

@@ -1,0 +1,11 @@
+place,cable,wheels_per_aircraft,groove_mm,edge_mm,wide_mm,cable_mm,turns_cable_by_deg,held_by,size_before_mm,note
+"stick, under the floor",both,1,196,-,-,3,-,wheel turned by the stick,196,unchanged
+"under the floor, front",pull,2,36,-,5.2,3,90,steel arm on the frame,36,unchanged
+"under the floor, rear, at the wall",pull,2,36,-,5.2,3,90,steel arm on the frame,36,unchanged
+"under the floor, rear, at the wall",balance,2,36,-,5.2,3,90,steel arm on the frame,36,unchanged
+"wing root, inner wheel",pull,2,36,44,7,3,90,"two plates of 2 mm, 10 mm bar to the wing post",24,new
+"wing root, inner wheel",balance,2,36,44,7,3,91,"two plates of 2 mm, 12 mm bar to the rear roof brace",24,new
+"wing root, outer wheel, below",pull,2,36,44,7,3,73,"two plates of 2.5 mm on the front roof brace, one bolt for both wheels",19,new
+"wing root, outer wheel, above",balance,2,36,44,7,3,81,"two plates of 2.5 mm on the front roof brace, one bolt for both wheels",19,new
+"in the wing, on the third plain rib",pull,2,36,44,7,3,3.5,foot screwed to the rib,31,new
+aileron crank in the wing,both,2,196,203,5.8,3,-,bracket on the rear wing beam,196,unchanged
