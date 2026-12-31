@@ -195,7 +195,7 @@ def balance() -> dict:
     floats = wheels + [(-k, x, z) for k, x, z in OFF.values()] + list(ON.values())
     out = dict(empty_wheels=point(wheels), empty_floats=point(floats), loads={})
     full = b2.TANK_L * t.ENGINE.fuel_density
-    for name, (crew, bags, fuel) in {"two people, full bags, fuel to 980 kg": (140, 40, None), "two people, no bags, full tanks": (140, 0, full), "tall pilot alone, little fuel": (90, 0, 12),
+    for name, (crew, bags, fuel) in {"two people, full bags, fuel to 990 kg": (140, 40, None), "two people, no bags, full tanks": (140, 0, full), "tall pilot alone, little fuel": (90, 0, 12),
                                      "light pilot alone, little fuel": (50, 0, 12), "light pilot alone, full tanks": (50, 0, full), "two people, full bags, little fuel": (140, 40, 12)}.items():
         fuel = min(full, M - EMPTY - crew - bags) if fuel is None else fuel
         p = point(floats + b3.load_items(crew, bags, fuel))

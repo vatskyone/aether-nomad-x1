@@ -20,9 +20,9 @@ The cabin is a working cabin, not a luxury one. Hard surfaces can be wiped, big 
 
 **Frost is not icing.** Warm air is meant to keep the windscreen clear and the latches free. This is no protection for flying in icing clouds.
 
-## One stick in the middle
+## Sticks and levers
 
-One stick stands between the seats, with an arm and a grip for each person. It has one pivot for both movements and no linkage between two sticks. The right grip pulls off, so the seat can fold. A thumb button is for the radio and a small rocker for the trim.
+Each seat now has [its own stick](landing-controls-turbo.md#one-stick-for-each-seat), with a big radio button on top. The levers for power, propeller and mixture sit beside the left seat, and the flap handle hangs at the top of the left door. This replaces the one stick in the middle.
 
 ## Round balloon tyres
 
@@ -45,26 +45,26 @@ A Starlink Mini sits under a glass-fibre panel in the roof, not in a box on top 
 | Foot steps on both sides, removable | +3.0 kg |
 | Starlink Mini with holder and roof panel, removable | +2.1 kg |
 
-With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg. The [calculated steel frame](steel-frame.md) and the [handling study](handling.md) added weight again: B3 is now 662 kg empty, and B3 Plus 673 kg. Both aims are met, but only just.
+With this round B3 reached 652 kg empty, and two aims were missed. The [lighter wing beams, struts and doors](lighter-b3.md) then brought it back to 636 kg. The [calculated steel frame](steel-frame.md) and the [handling study](handling.md) added weight again: With the [harder landings and new controls](landing-controls-turbo.md) B3 is now 676 kg empty, and B3 Plus 687 kg. Both aims are met, but only just.
 
 Steps and antenna come off in a minute, so the lighter aircraft is still there when it is wanted.
 
 ## Can a small turbo give a take-off of 100 to 120 ft?
 
-**Not on its own.** At sea level the engine already breathes thick air. A small turbo that only replaces thin air adds nothing there; it helps on a hot mountain strip, where the run falls from about 239 to 179 m. A turbo that adds power, to 190 hp for take-off, shortens the run by about 4 to 13 %. It weighs about 28 kg with pipes and cooling, and light loads lose part of the gain to that weight.
+**Not on its own.** At sea level the engine already breathes thick air. A small turbo that only replaces thin air adds nothing there; it helps on a hot mountain strip, where the run falls from about 226 to 179 m. A turbo that adds power, to 190 hp for take-off, shortens the run by about 4 to 14 %. It weighs about 28 kg with pipes and cooling, and light loads lose part of the gain to that weight.
 
 The table gives runs on short grass at sea level, in feet.
 
 | Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
 |---|---|---|---|---|---|
-| Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
-| Two people, no bags, 60 L | 318 | 297 | 198 | 302 | 136 |
-| Tall pilot alone, 40 L | 268 | 255 | 165 | 257 | 115 |
-| Light pilot alone, 25 L | 237 | 225 | 142 | 226 | 102 |
+| Full weight, 990 kg | 442 | 380 | 285 | 407 | 174 |
+| Two people, no bags, 60 L | 326 | 305 | 204 | 309 | 140 |
+| Tall pilot alone, 40 L | 279 | 263 | 171 | 267 | 121 |
+| Light pilot alone, 25 L | 245 | 233 | 148 | 233 | 106 |
 
-So 100 to 120 ft is possible only for a pilot alone with everything together: slats on the front of the wing, more power, wind on the nose, and a trained pilot who lifts off at the very edge of stalling. With two people the best case is about 134 ft. There is no reserve in that last column, so it is a show flight and not a value to plan a strip with. Low weight and wind bring the most. An earlier version of this table was too hopeful about slats.
+So 100 to 120 ft is possible only for a pilot alone with everything together: slats on the front of the wing, more power, wind on the nose, and a trained pilot who lifts off at the very edge of stalling. With two people the best case is about 140 ft. There is no reserve in that last column, so it is a show flight and not a value to plan a strip with. Low weight and wind bring the most. An earlier version of this table was too hopeful about slats.
 
-**Proposal:** keep the base engine without a turbo. No slats either, see [the study](lighter-b3.md). Keep a "mountain kit" as an option, a turbo that only restores thin-air power. No ready kit with weight and price was found for this engine, so it would need its own engineering, more cooling and stronger exhaust parts.
+**Proposal:** keep the base engine without a turbo. No slats either, see [the study](lighter-b3.md). The "mountain kit", a turbo that only replaces thin air, is [drawn as an option](landing-controls-turbo.md#the-turbo-kit) now. No ready kit with weight and price was found for this engine, so it would need its own engineering, more cooling and stronger exhaust parts.
 
 ## Lighter materials
 

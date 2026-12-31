@@ -45,7 +45,7 @@ def axle_step() -> dict:
     d, bore = d / 1000, bore / 1000
     z, a = math.pi / 32 * (d**4 - bore**4) / d, math.pi / 4 * (d**2 - bore**2)
     used, worst = 0.0, ""
-    for name, (w, p, first) in j.arm_cases().items():
+    for name, (w, p, first, *_) in j.arm_cases().items():
         m = np.cross(np.array(p, float) / 1000 - (1.680, y / 1000, 0.370), w)
         s = math.hypot(math.hypot(m[0], m[2]) / z / f.PLASTIC + abs(w[1]) / a, math.sqrt(3) * 2 * math.hypot(w[0], w[2]) / a)     # highest bending and highest shear are not at the same place: cautious
         q = max(s * f.FACTOR / j.HARD, s * first / j.HARD_YIELD)

@@ -45,8 +45,15 @@ BELT = [(1118, 487.3, 1495.7), (1450, 538, 1551.7), (1935, 538, 1573.6), (2770, 
 LINES = dict(L=LOW, U=TOP, C=SILL, M=BELT)
 FRONT_LUG, REAR_LUG, STRUT_FOOT = (2101, 505, 2254.2), (2742, 505, 2254.2), (1914, 612, 898)
 STRUT_TOP = dict(front=(2101, 3345.8, 2182.6), rear=(2742, 3345, 2215.6))
-AXLE, DAMPER_LOW, DAMPER_TOP, HINGE = (1680, 1000, 370), (1468, 764, 585), (1450, 764, 1010), ((1150, 275, 720), (1150, 565, 720))
-GROUND = 0.0
+DAMPER_TOP, HINGE = (1450, 764, 1045), ((1150, 275, 720), (1150, 565, 720))
+def leg_points(rise=0.0) -> tuple:
+    """Axle and lower damper eye, mm, with the wheel `rise` metres above its parked place."""
+    a, e = t.on_arm(t.ARM_HUB, rise), t.on_arm(t.ARM_EYE, rise)
+    return (1000 * a[0], 1000, 1000 * a[1]), (1000 * e[0], 764, 1000 * e[1])
+AXLE, DAMPER_LOW = leg_points()
+PRESSED = 0.12                # m, how far the wheel stands above its parked place at the highest force of a hard landing
+EARLY = 0.99                  # part of that force that comes at once, before the wheel is pressed up
+GROUND = t.GROUND
 TAIL_HINGE, TAIL_BAR = (5880, 89.5, 1478), (6104, 0, 1628)                       # hinge of the tail wheel leg, and the tube across above its damper
 
 
@@ -354,14 +361,15 @@ class Loads:
             self.at(lug if s > 0 else left(lug), root, f, "wing root " + name)
             self.at(STRUT_FOOT if s > 0 else left(STRUT_FOOT), foot, pull * u, "strut " + name)
 
-    def leg(self, s, up, aft=0.0, out=0.0, at_axle=False):
+    def leg(self, s, up, aft=0.0, out=0.0, at_axle=False, rise=0.0):
         """Ground force on one wheel. The arm turns freely about its hinge, so the damper and the two lugs follow from balance alone."""
         side = lambda p: np.array([p[0], s * p[1], p[2]]) / 1000
-        wheel = side(AXLE)
+        hub, eye = leg_points(rise)
+        wheel = side(hub)
         if not at_axle:
-            wheel[2] = GROUND
+            wheel[2] -= t.ARM_HUB[1]
         w = np.array([aft, s * out, up])
-        top, low = side(DAMPER_TOP), side(DAMPER_LOW)
+        top, low = side(DAMPER_TOP), side(eye)
         u = (top - low) / np.linalg.norm(top - low)
         inner, outer = side(HINGE[0]), side(HINGE[1])
         mid = (inner + outer) / 2
@@ -448,7 +456,7 @@ LEG = M * G / 2                              # parked load of one main wheel, N
 
 
 @lru_cache(None)
-def leg_peak(sink=4.5) -> float:
+def leg_peak(sink=t.HARD_SINK) -> float:
     return t.drop(sink, M, **t.GEAR_NEW)["peak"]
 
 
@@ -465,29 +473,34 @@ def cases() -> dict:
     """name -> (function that puts the outer forces on, options)."""
     out = {}
     lift = lambda L, share=0.6: [L.wing((FRONT_LUG[0] / 1000 * share + REAR_LUG[0] / 1000 * (1 - share), s * LIFT_Y, 2.25), (0, 0, M * G / 3)) for s in (1, -1)]
-    p = leg_peak(3.2)                                                          # breaking load: 1.5 times a landing at 3.2 m/s, a little more than the old US rule asks (3.05)
-    hard = dict(first=leg_peak(4.5) / p)                                       # and no lasting bend at 4.5 m/s
-    def landing(name, legs, tilt=0.0, **k):
+    p = leg_peak(t.SINK)                                                       # breaking load: 1.5 times a landing at this speed. The old US rule asks for 3.05 m/s
+    hard = dict(first=leg_peak() / p)                                          # and no lasting bend at HARD_SINK
+    def landing(name, legs, tilt=0.0, rise=0.0, **k):
         def put(L):
             lift(L)
             for s, up, aft, side, axle in legs:
                 c, q = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
                 up, aft, side = up * LEG, aft * LEG, side * LEG
-                L.leg(s, up * c + aft * q, aft * c - up * q, side, axle)
+                L.leg(s, up * c + aft * q, aft * c - up * q, side, axle, rise)
         out[name] = (put, k)
-    landing("hard landing, both wheels", [(s, p, 0, 0, False) for s in (1, -1)], **hard)
-    landing("hard landing, wheels spin up", [(s, p, 0.25 * p, 0, False) for s in (1, -1)], **hard)
-    landing("hard landing, tail low", [(s, p, 0, 0, False) for s in (1, -1)], tilt=12, **hard)
-    landing("hard landing, tail low, spin up", [(s, p, 0.25 * p, 0, False) for s in (1, -1)], tilt=12, **hard)
+    landing("hard landing, both wheels", [(s, p, 0, 0, False) for s in (1, -1)], rise=PRESSED, **hard)
+    landing("hard landing, wheels spin up", [(s, p, 0.25 * p, 0, False) for s in (1, -1)], rise=PRESSED, **hard)
+    landing("hard landing, tail low", [(s, p, 0, 0, False) for s in (1, -1)], tilt=12, rise=PRESSED, **hard)
+    landing("hard landing, tail low, spin up", [(s, p, 0.25 * p, 0, False) for s in (1, -1)], tilt=12, rise=PRESSED, **hard)
+    # the damper pushes nearly as hard at once, with the wheel still at its parked place
+    landing("hard landing, first push", [(s, EARLY * p, 0, 0, False) for s in (1, -1)], rise=0.0, **hard)
+    landing("hard landing, first push, wheels spin up", [(s, EARLY * p, 0.25 * EARLY * p, 0, False) for s in (1, -1)], rise=0.0, **hard)
+    landing("hard landing, first push, tail low", [(s, EARLY * p, 0, 0, False) for s in (1, -1)], tilt=12, rise=0.0, **hard)
     for s, n in ((1, "right"), (-1, "left")):
-        landing(f"hard landing on the {n} wheel", [(s, p, 0.25 * p, 0, False)])
-        landing(f"drifting, {n} wheel first, pushed in", [(s, 0.65 * p, 0, -1.0, False)])
-        landing(f"drifting, {n} wheel first, pushed out", [(s, 0.65 * p, 0, 1.0, False)])
+        landing(f"hard landing on the {n} wheel", [(s, p, 0.25 * p, 0, False)], rise=PRESSED)
+        landing(f"hard landing on the {n} wheel, first push", [(s, EARLY * p, 0.25 * EARLY * p, 0, False)], rise=0.0)
+        landing(f"drifting, {n} wheel first, pushed in", [(s, 0.65 * p, 0, -1.0, False)], rise=PRESSED / 2)
+        landing(f"drifting, {n} wheel first, pushed out", [(s, 0.65 * p, 0, 1.0, False)], rise=PRESSED / 2)
         landing(f"{n} wheel hits a rock", [(s, 3.0, 1.5, 0, True), (-s, 1.0, 0, 0, False)])
-    landing("sideways slide", [(1, 1.33, 0, 0.5 * 2, False), (-1, 1.33, 0, -0.33 * 2, False)])
-    landing("sideways slide, other way", [(-1, 1.33, 0, 0.5 * 2, False), (1, 1.33, 0, -0.33 * 2, False)])
-    landing("full brakes", [(s, 1.33, 0.8 * 1.33, 0, False) for s in (1, -1)])
-    landing("one brake", [(1, 1.33, 0.8 * 1.33, 0, False), (-1, 1.33, 0, 0, False)])
+    landing("sideways slide", [(1, 1.33, 0, 0.5 * 2, False), (-1, 1.33, 0, -0.33 * 2, False)], rise=PRESSED / 2)
+    landing("sideways slide, other way", [(-1, 1.33, 0, 0.5 * 2, False), (1, 1.33, 0, -0.33 * 2, False)], rise=PRESSED / 2)
+    landing("full brakes", [(s, 1.33, 0.8 * 1.33, 0, False) for s in (1, -1)], rise=PRESSED / 2)
+    landing("one brake", [(1, 1.33, 0.8 * 1.33, 0, False), (-1, 1.33, 0, 0, False)], rise=PRESSED / 2)
 
     def flight(name, n, share, other=1.0, forward=0.0, torque=0.0, side=0.0):
         """n: G; share: part of the lift on the front spar; other: lift of the left wing against the right one; forward: pull along the chord, part of the lift."""
@@ -716,28 +729,28 @@ def trim(tube_list, sizes, seconds=60.0, seed=0):
 # found with size() and then trim(): many small random changes, a change stays when the frame gets lighter and still passes every case. Written down
 # here so that the drawing, the weights and the tests use the same numbers: outer diameter and wall, inches
 SIZES = {
-    "low front": (0.875, .035), "low screen": (0.875, .049), "low cabin": (1.25, .065), "low bags": (1.125, .049), "low tail": (1, .028),
-    "top front": (0.875, .035), "top screen": (1, .058), "screen post in": (1, .058), "screen rung": (1, .049), "corner brace": (0.625, .028),
-    "corner foot": (0.75, .035), "top cabin": (1, .049), "top bags": (0.875, .035), "top tail": (1, .028), "tail end": (0.875, .049),
-    "tail tip": (0.875, .049), "sill front": (0.875, .035), "sill cabin": (1.5, .058), "sill bags": (1, .028), "belt front": (1.125, .049),
-    "belt back": (1, .035), "upright low 1118": (1.25, .065), "upright 1118": (1, .035), "upright top 1118": (1.125, .049),
-    "upright low 1450": (1.125, .065), "upright 1450": (0.625, .035), "upright top 1450": (1, .083), "upright low 1935": (1.25, .065),
-    "upright 1935": (1.125, .035), "upright top 1935": (1, .065), "upright low 2770": (1.125, .035), "upright 2770": (0.625, .028),
+    "low front": (0.875, .049), "low screen": (0.875, .049), "low cabin": (1.25, .058), "low bags": (1.125, .035), "low tail": (1, .028),
+    "top front": (0.875, .049), "top screen": (1, .058), "screen post in": (1, .058), "screen rung": (1, .058), "corner brace": (0.625, .028),
+    "corner foot": (0.75, .035), "top cabin": (1, .035), "top bags": (0.875, .035), "top tail": (1, .028), "tail end": (0.875, .049),
+    "tail tip": (0.875, .049), "sill front": (0.875, .058), "sill cabin": (1.5, .058), "sill bags": (1, .028), "belt front": (1.125, .095),
+    "belt back": (1, .035), "upright low 1118": (1.25, .12), "upright 1118": (1, .049), "upright top 1118": (1.125, .035),
+    "upright low 1450": (1.25, .083), "upright 1450": (0.625, .035), "upright top 1450": (1.125, .065), "upright low 1935": (1.25, .083),
+    "upright 1935": (1.125, .058), "upright top 1935": (1, .058), "upright low 2770": (1.125, .035), "upright 2770": (0.625, .028),
     "upright top 2770": (1, .028), "upright low 3100": (1.25, .049), "upright 3100": (1, .049), "upright top 3100": (1, .035),
-    "upright low 3600": (1.25, .065), "upright 3600": (0.625, .028), "upright top 3600": (0.625, .028), "side brace 1": (0.75, .058),
-    "side brace 2": (1.125, .049), "door brace": (0.75, .049), "side brace 3": (0.75, .028), "side brace 4": (0.625, .028), "sill brace 1": (1, .065),
+    "upright low 3600": (1.25, .058), "upright 3600": (0.625, .028), "upright top 3600": (0.625, .028), "side brace 1": (0.875, .065),
+    "side brace 2": (1.125, .049), "door brace": (0.75, .049), "side brace 3": (0.75, .028), "side brace 4": (0.625, .028), "sill brace 1": (1, .058),
     "sill brace 2": (0.875, .049), "tail side brace 1": (0.75, .028), "tail side brace 2": (0.625, .028), "tail side brace 3": (0.625, .028),
-    "tail side brace 4": (0.875, .035), "tail upright": (0.625, .028), "tail brace": (0.75, .028), "hinge brace": (0.625, .028),
-    "wing post": (1.125, .058), "wing brace": (1, .058), "wing cross front": (1.25, .095), "wing cross rear": (1.125, .035), "arm tube": (1.25, .083),
-    "arm tube in": (1.25, .083), "arm tie in": (0.875, .035), "arm tie out": (1, .058), "arm post": (1.125, .065), "firewall post": (1, .035),
-    "damper strut up": (1, .049), "damper strut low": (1, .049), "damper post": (0.75, .049), "damper strut fore": (0.75, .028),
-    "strut foot": (0.75, .028), "strut tie": (0.75, .065), "firewall brace": (0.875, .035), "cross mid 1450": (1.125, .049),
-    "roof brace back": (0.625, .028), "cross low 1118": (1.25, .065), "cross low 1450": (0.625, .028), "cross low 1935": (0.75, .035),
+    "tail side brace 4": (0.875, .035), "tail upright": (0.625, .028), "tail brace": (0.75, .028), "hinge brace": (0.625, .035),
+    "wing post": (1.125, .058), "wing brace": (1, .058), "wing cross front": (1.25, .095), "wing cross rear": (1.125, .035), "arm tube": (1.25, .095),
+    "arm tube in": (1.25, .083), "arm tie in": (0.875, .049), "arm tie out": (1, .049), "arm post": (1.125, .049), "firewall post": (1, .035),
+    "damper strut up": (1, .058), "damper strut low": (1, .058), "damper post": (0.875, .095), "damper strut fore": (0.75, .028),
+    "strut foot": (0.75, .028), "strut tie": (0.75, .058), "firewall brace": (0.875, .035), "cross mid 1450": (1.125, .049),
+    "roof brace back": (0.625, .028), "cross low 1118": (1.25, .095), "cross low 1450": (0.625, .028), "cross low 1935": (0.75, .028),
     "cross low 2770": (0.75, .028), "cross low 3100": (0.875, .065), "cross low 3600": (0.75, .028), "cross top 1118": (0.875, .049),
     "cross top 1450": (1.25, .083), "cross top 1935": (0.875, .095), "cross top 2770": (0.625, .028), "cross top 3100": (0.625, .028),
-    "cross top 3600": (0.625, .028), "tail cross": (1, .035), "tail wheel bar": (1.25, .095), "cross firewall": (0.75, .035),
-    "floor brace": (0.875, .058), "floor brace back": (0.875, .083), "tail cross brace": (0.75, .028), "roof brace": (0.875, .049), "tail post": (1.25, .058), "fin post": (0.875, .035),
-    "tail foot": (0.625, .028), "seat bar": (1.125, .049), "chute bar": (0.625, .049), "belt bar": (1.125, .049), "strong point tie": (0.625, .028),
+    "cross top 3600": (0.625, .028), "tail cross": (1, .035), "tail wheel bar": (1.5, .083), "cross firewall": (0.75, .028),
+    "floor brace": (0.875, .049), "floor brace back": (0.875, .083), "tail cross brace": (0.75, .028), "roof brace": (0.875, .049), "tail post": (1.25, .058), "fin post": (0.875, .035),
+    "tail foot": (0.625, .028), "seat bar": (1.125, .035), "chute bar": (0.625, .035), "belt bar": (1.125, .049), "strong point tie": (0.625, .028),
     "rear point tie": (1.125, .065),
 }
 

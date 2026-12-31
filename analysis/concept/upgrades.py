@@ -1,4 +1,4 @@
-"""Study for the next round of B3: more G, softer hard landings, larger flap angles, longer tips. Own estimates, nothing drawn yet.
+"""Study for the next round of B3: more G, softer hard landings, larger flap angles, longer tips, turbo kit. Own estimates.
 
 The weights are for the finished parts. The strength of the frame at 5.5 G comes from frame.size() and frame.trim() with LIMIT_G, LIFT_Y and the leg loads changed.
 """
@@ -9,15 +9,16 @@ import math
 from . import land as b2, tough as t
 from .core import FT, G, KT, RHO0, climb_rate, drag, landing, replace, stall_speed, takeoff, thrust
 
-NEW_G, NEW_FULL = 5.5, 1010.0            # G at 940 kg, and the full weight that goes with it
-KG = {"Steel frame, 5.5 G and harder landings": 12.0, "Wing beams with 11 rods and thicker webs, 40 cm longer": 5.4, "Skin, ribs and rounded ends for the longer wing": 5.0,
-      "Front struts with a thicker wall, bolts and wooden blocks at the struts": 1.9, "Longer dampers and their mounts": 3.5, "Tail wheel damper with 114 mm of stroke": 0.6, "Engine mount": 0.5,
-      "Fixed vane in front of the flap": 2.0, "Two sticks, joined under the floor": 1.2, "Lever console between the seats": 0.6, "Foam that crushes under the seats": 0.5}
-FOUND = 2.6                              # kg, struts, wheel arms and engine mount as weighed on the hollow drawing, not yet in BASE_EMPTY (docs/audit-b3.md)
-EMPTY = t.BASE_EMPTY + FOUND + sum(KG.values())
-GEAR = dict(up=0.20, down=0.15, spring=22e3, preload=940 / 2 * G - 22e3 * 0.15, damp=5e3, blow=17e3, stop_len=0.09, stop_k=150e3)
+NEW_G, NEW_FULL = 5.5, 1020.0            # G at 940 kg, and the full weight that goes with it
+# the harder landings, the two sticks and the new levers are drawn and counted in tough.py. This is what is left of the study
+KG = {"Steel frame for 5.5 G": 6.0, "Wing beams with 11 rods and thicker webs, 40 cm longer": 5.4, "Skin, ribs and rounded ends for the longer wing": 5.0,
+      "Front struts with a thicker wall, bolts and wooden blocks at the struts": 1.9}
+EMPTY = t.BASE_EMPTY + sum(KG.values())
 TIPS = dict(b=12.6, s=19.1, f0=t.BASE.f0 + 0.0095)
-AIRCRAFT = replace(t.BASE, mtow=NEW_FULL, cl_ld=t.BASE.cl_ld + 0.15, cl_to=t.BASE.cl_to + 0.04, dcd_ld=0.12, **TIPS)
+AIRCRAFT = replace(t.BASE, mtow=NEW_FULL, **TIPS)
+# turbo kit: gives back the air that is missing up high, never more than at sea level. Crank up to TURBO_HIGH m, then the air gets thin again
+TURBO_KG, TURBO_HIGH, TURBO_FUEL = 25.0, 4500.0, 1.02
+TURBO = replace(t.BASE, engine=replace(t.BASE.engine, crit_alt=TURBO_HIGH, bsfc=TURBO_FUEL * t.BASE.engine.bsfc))
 # highest lift with the flap at this angle, one plain slot. Best at about 40 to 50 degrees, then the air lets go of the flap: own reading of old tunnel tests
 FLAP_CL = {40: 2.434, 50: 2.46, 60: 2.43, 80: 2.30}
 
@@ -46,5 +47,15 @@ def row(ac, empty) -> dict:
                 climb=climb_rate(ac, 0, ac.mtow), ceiling=ceiling(ac, ac.mtow), ceiling_two=ceiling(ac, two), nm=t.plus.range_nm(ac, empty, b2.TANK_L, 180)[1])
 
 
+def turbo() -> dict:
+    """Same full weight with and without the kit, so the kit takes the place of 25 kg of fuel or bags."""
+    m, hot = t.BASE.mtow, 20.0
+    get = lambda ac, e: dict(sea=climb_rate(ac, 0, m), high=climb_rate(ac, 1500, m, d_temp=hot), top=climb_rate(ac, 3000, m, d_temp=hot), ceiling=ceiling(ac, m), nm=t.plus.range_nm(ac, e, b2.TANK_L, 180)[1],
+                             run=takeoff(ac, h=1500, m=m, d_temp=hot)["run"], load=m - e)
+    # squeezing the air heats it: how warm it reaches the engine, and what the exhaust side sees
+    p, tk = (1 - 2.25577e-5 * TURBO_HIGH) ** 5.25588, 288.15 - 0.0065 * TURBO_HIGH + hot
+    return dict(without=get(t.BASE, t.BASE_EMPTY), fitted=get(TURBO, t.BASE_EMPTY + TURBO_KG), squeeze=1 / p, air_in=tk * (1 + ((1 / p) ** 0.2857 - 1) / 0.65) - 273.15)
+
+
 if __name__ == "__main__":
-    print(row(t.BASE, t.BASE_EMPTY)); print(EMPTY, row(AIRCRAFT, EMPTY)); print({d: flap(d) for d in FLAP_CL})
+    print(row(t.BASE, t.BASE_EMPTY)); print(EMPTY, row(AIRCRAFT, EMPTY)); print({d: flap(d) for d in FLAP_CL}); print(turbo())

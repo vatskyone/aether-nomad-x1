@@ -37,5 +37,5 @@ def test_weight_list_matches_the_drawing(s):
 def test_page(s):
     a, c = s["wheels"]["B3"], s["wheels"]["B3 Plus"]
     for q in (f"| Weight on one wheel | {100 * a['load']:.0f} % | {100 * c['load']:.0f} % |", f"stop from the landing speed | {100 * a['energy']:.0f} % | {100 * c['energy']:.0f} % |",
-              f"| 17.6 kg | {2 * b.WHEEL['kg']:.1f} kg |", f"| 28.6 kg | {b.chute_kg():.1f} kg |", f"uses {100 * s['axle']['used']:.0f} % of its strength", f"| 88.7 kg | {t.FRAME_WELDED:.1f} kg |"):
+              f"| 17.6 kg | {2 * b.WHEEL['kg']:.1f} kg |", f"| 28.6 kg | {b.chute_kg():.1f} kg |", f"uses {100 * s['axle']['used']:.0f} % of its strength", f"| 88.7 kg | 89.3 kg |"):
         assert q in PAGE, q

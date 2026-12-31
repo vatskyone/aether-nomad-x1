@@ -21,15 +21,15 @@ The formulas for the air flow and the head temperature come from [NASA report CR
 
 | | Pressure | Hottest head | Oil |
 |---|---|---|---|
-| Best climb, 67 kt, 15 °C day | 2.6 in | 245 °C | 76 °C |
-| Best climb, 68 kt, 38 °C day | 2.4 in | 260 °C | 98 °C |
+| Best climb, 68 kt, 15 °C day | 2.6 in | 244 °C | 76 °C |
+| Best climb, 68 kt, 38 °C day | 2.4 in | 259 °C | 98 °C |
 | **At 80 kt, 38 °C day** | 3.1 in | **249 °C** | 91 °C |
-| Steep climb, 58 kt, 38 °C day | 2.0 in | 269 °C | 104 °C |
-| From a strip at 2,000 m, 22 °C | 2.1 in | 248 °C | 79 °C |
+| Steep climb, 59 kt, 38 °C day | 2.0 in | 269 °C | 104 °C |
+| From a strip at 2,000 m, 22 °C | 2.0 in | 248 °C | 79 °C |
 | B3 Plus at full weight, 38 °C day | 2.5 in | 259 °C | 98 °C |
-| On floats, 66 kt, 38 °C day | 2.3 in | 262 °C | 99 °C |
+| On floats, 65 kt, 38 °C day | 2.3 in | 262 °C | 100 °C |
 
-- **Climbing at 80 kt costs little:** the climb falls from 4.6 to 4.3 m/s on a hot day.
+- **Climbing at 80 kt costs little:** the climb falls from 4.5 to 4.3 m/s on a hot day.
 - **The steep climb passes the limit after about 4 minutes** if the heads start at 200 °C. That is enough to clear trees.
 - With the first cover the same formula gives far more than 350 °C. It was not made for such cases, so read that as "much too hot", not as a number.
 
@@ -47,7 +47,7 @@ At 80 kt on a 38 °C day, hottest head:
 
 ## Cruise and ground
 
-- **Cruise at 107 kt with the flap shut:** 222 °C, or 239 °C when it is 20 °C warmer than normal. With the flap open it would be 227 °C then. At 90 kt it is 206 °C.
+- **Cruise at 107 kt with the flap shut:** 222 °C, or 239 °C when it is 20 °C warmer than normal. With the flap open it would be 227 °C then. At 90 kt it is 207 °C.
 - **The flap saves drag.** Shut, the cooling air costs about 0.019 m² of drag area, open 0.035. The [performance figures](stronger-b3.md) already count 0.048, so I leave them as they are.
 - **In cold weather the oil may stay too cool,** below 82 °C, and then water does not boil out of it. A plate in front of the oil cooler is the usual cure.
 - **On the ground,** taxiing is no problem. Full power without moving reaches the limit in about 3 minutes, so keep run-ups short and point the nose into the wind.

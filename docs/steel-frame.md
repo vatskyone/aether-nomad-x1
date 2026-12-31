@@ -1,6 +1,6 @@
 # The steel frame, calculated
 
-Portage, 24 December 2026. **A first sizing by our own program, not a proof.** Every number is an *estimate* from `analysis/concept/frame.py`. An aircraft engineer has to redo it, and a real frame has to pass a load test, before anyone flies.
+Portage, 24 December 2026, sized again on 31 December for [harder landings](landing-controls-turbo.md). **A first sizing by our own program, not a proof.** Every number is an *estimate* from `analysis/concept/frame.py`. An aircraft engineer has to redo it, and a real frame has to pass a load test, before anyone flies.
 
 ## The result
 
@@ -26,14 +26,14 @@ What changed besides thicker tubes:
 ## How it was done
 
 - The frame is worked out as 360 pieces of tube in 99 groups. Every size is in the list of [one large aircraft supplier](https://www.aircraftspruce.eu/metals---plastics/steel/4130-round-tubing/4130-alloy-steel-round-seamless.html), 16 to 38 mm across. The thinnest walls are 0.7 mm: a dropped tool can dent them, so look at them often.
-- 41 load cases. In each one the weights of engine, people, fuel, wing and frame push back, so nothing is held by an imaginary wall.
+- 46 load cases. In each one the weights of engine, people, fuel, wing and frame push back, so nothing is held by an imaginary wall.
 - Two checks for every tube: at the hardest load in use no joint may bend for good, and at 1.5 times that load nothing may break or fold.
 - Steel next to a weld counts with 552 MPa, as in the old US handbook for welded aircraft tubes, not with the 655 MPa of the tube itself.
 - A program made the frame lighter step by step until every group was close to its limit.
 
 | Kind of load | What was used |
 |---|---|
-| Landing on wheels | touch-down at 4.5 m/s at 940 kg: on both wheels, on one, tail low, drifting sideways, one wheel against a rock |
+| Landing on wheels | touch-down at 5.5 m/s at 990 kg: on both wheels, on one, tail low, drifting sideways, one wheel against a rock |
 | Flight | pull-up to 4.4 G, slow, fast and rolling, and rough air pushing down |
 | Tail | full elevator, full rudder, both together |
 | Ground | full brakes, one brake, a sideways slide, tail wheel over a bump, on a hard landing, pulled backwards and pushed from the side |
@@ -42,22 +42,22 @@ What changed besides thicker tubes:
 
 | Result | |
 |---|---|
-| Tubes alone | 75.7 kg |
-| With plates, lugs and weld metal | 89.4 kg |
+| Tubes alone | 77.9 kg |
+| With plates, lugs and weld metal | 91.9 kg |
 | Hardest worked tube | 100 % of its limit |
 | The whole frame folds at | more than 4 times the load in use, and 1.5 is needed |
 
 **"100 % of its limit" means there is no spare left beyond the usual 1.5 times.** The program was told to go right up to it. An engineer may ask for more in some places.
 
-## Full weight is now 980 kg
+## Full weight is now 990 kg
 
-B3 weighs 662 kg empty with this frame and all later changes, against 636 before the frame was calculated. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 980 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
+B3 weighs 676 kg empty with this frame and all later changes, against 636 before the frame was calculated. At the old full weight of 940 kg it would have lost range and useful load. So the full weight goes up to 980 kg, **with the same forces in the wing.** That means the allowed load is a little lower:
 
 | | Full weight | Highest load | Touch-down the frame is sized for |
 |---|---|---|---|
-| B3 | 980 kg | 4.2 G | 4.4 m/s |
-| B3, when flown at | 940 kg | 4.4 G | 4.5 m/s |
-| B3 Plus | 1,045 kg | 3.9 G | 4.2 m/s |
+| B3 | 990 kg | 4.2 G | 5.5 m/s |
+| B3, when flown at | 940 kg | 4.4 G | 5.6 m/s |
+| B3 Plus | 1,045 kg | 3.9 G | 5.3 m/s |
 
 All stay inside your aims of 3.8 to 4.0 G and 4 to 5 m/s. The numbers for performance are in [stronger B3](stronger-b3.md).
 

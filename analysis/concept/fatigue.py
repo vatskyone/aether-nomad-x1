@@ -146,10 +146,10 @@ def events(harder=HARDER, rough=ROUGH, low=LOW, stones=1.0) -> list:
     mix = lambda *ds: {k: sum(d.get(k, 0) for d in ds) for k in {k for d in ds for k in d}}
     times = lambda k, d: {q: k * v for q, v in d.items()}
     share = 0.178                                                              # of the weight on the tail wheel when parked
-    tail_still = share * f.M * G / f.LEG / (tw.landing(3.2, t.LONG_MASS)["wheel"] / f.LEG)
+    tail_still = share * f.M * G / f.LEG / (tw.landing(t.SINK, t.LONG_MASS)["wheel"] / f.LEG)
     parked = {"right up": 1 - share, "left up": 1 - share, TW["land"]: tail_still}
     air = {"fly slow": 1.0, "engine": 0.5}
-    limit = tw.landing(3.2, t.LONG_MASS)["wheel"]
+    limit = tw.landing(t.SINK, t.LONG_MASS)["wheel"]
     for sink, n in bins(SINK, 0.3048 * harder):
         n *= BOUNCE / 10000
         p, tail = _touch(round(sink, 6))
@@ -281,9 +281,10 @@ def _axes(model, m) -> np.ndarray:
 @lru_cache(None)
 def arm_answers(sizes=None) -> dict:
     """The same for the right wheel arm, for one parked load upwards, aft and outwards at the ground and at the axle."""
-    ground, axle = (1680, 1050, f.GROUND * 1000), (1680, 1050, 370)
+    hub = f.leg_points()[0]
+    ground, axle = tuple(j.to_arm((hub[0], 1050, 1000 * f.GROUND))), (1680, 1050, 370)
     cases = {"right up": ((0, 0, 1), ground), "right aft": ((1, 0, 0), ground), "right out": ((0, 1, 0), ground), "right axle up": ((0, 0, 1), axle), "right axle aft": ((1, 0, 0), axle)}
-    tubes, part = j.arm_ends(dict(sizes) if sizes else None, {k: (np.array(w) * f.LEG, p) for k, (w, p) in cases.items()})
+    tubes, part = j.arm_ends(dict(sizes) if sizes else None, {k: (j.to_arm(np.array(w) * f.LEG, 0.0, True), p) for k, (w, p) in cases.items()})
     out = []
     for (g, a, b, s, axes), e in zip(tubes, part):
         level = np.cross(axes[0], (0, 0, 1.0)); level /= np.linalg.norm(level)

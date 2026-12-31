@@ -21,12 +21,12 @@ HUB, RADIUS, SWIVEL_X = (6420.0, 1084.0), 130.0, 6340.0                       # 
 DAMPER, STROKE = 267.0, 89.0                                                  # a size sold for downhill bicycles and small off-road vehicles
 PAST = 7.0                                                                    # mm the knee stands past the straight line
 HUB_FOLDED_Z = 1478.0
-SPRING, PRELOAD, DAMP, BLOW = 100e3, 600.0, 7500.0, 11000.0                   # N/m, N, N per m/s, N: all at the damper
-STOP_LEN, STOP_K = 0.030, 400e3                                               # rubber at the end of the stroke
+SPRING, PRELOAD, DAMP, BLOW = 100e3, 600.0, 10000.0, 17000.0                  # N/m, N, N per m/s, N: all at the damper
+STOP_LEN, STOP_K = 0.040, 500e3                                               # rubber at the end of the stroke
 MOVING = 9.0                                                                  # kg that swing up and down with the wheel, seen at the wheel
 TURN_INERTIA = 1733.0                                                         # kg m2, nose up and down, from the weights in frame.py
 PIN = (29.0, 8.0)                                                             # mm: lock pin of the swivel, its distance from the upright axis and its diameter. A spring pushes it in, a small lever pulls it out
-TILT = 12.0                                                                   # degrees nose up with all three wheels on the ground
+TILT = 12.6                                                                   # degrees nose up with all three wheels on the ground
 
 
 def turn(p, angle, o=HINGE) -> np.ndarray:
@@ -98,7 +98,7 @@ def rest(load=None) -> dict:
     tilt = math.radians(TILT)
     for _ in range(5):
         x, z = hub[0] + RADIUS * math.sin(tilt), hub[1] - RADIUS * math.cos(tilt)
-        tilt = math.atan2(z, x - 1000 * b2.MAIN_X)
+        tilt = math.atan2(z - 1000 * t.GROUND, x - 1000 * t.MAIN_X)
     return dict(up=1000 * float(lift), angle=angle, point=(x / 1000, z / 1000), nose_up=math.degrees(tilt))
 
 
@@ -107,12 +107,12 @@ def landing(sink, m=t.FULL, tail_first=False, dt=2e-5, legs=t.GEAR_NEW) -> dict:
     The main wheels stand in front of the centre of mass, so they throw the tail down: that is what makes it hard for the small wheel."""
     w, s, _ = travel()
     ratio = np.gradient(s, w)
-    front, back = 0.84, 4.01                                                   # m along the ground from the centre of mass to the main wheels and the tail wheel, tail down
+    front, back = 0.90, 4.01                                                   # m along the ground from the centre of mass to the main wheels and the tail wheel, tail down
     gap = 0.25 if tail_first else 0.0
     body = pitch = v_pitch = tail = 0.0
     v_body, main, v_main, v_tail = -sink, gap, -sink, -sink
     peak = dict(wheel=0.0, damper=0.0, stroke=0.0)
-    full = 0.29
+    full = legs["up"] + legs["down"]
     for _ in range(int(0.5 / dt)):
         x, v = main - gap - body - pitch * front, v_main - v_body - v_pitch * front
         f = legs["preload"] + (legs["spring"] if x >= 0 else 1e6) * x + (min(legs["blow"], legs["damp"] * v) if v > 0 else max(-0.8 * legs["blow"], 1.6 * legs["damp"] * v))
@@ -140,7 +140,7 @@ def landing(sink, m=t.FULL, tail_first=False, dt=2e-5, legs=t.GEAR_NEW) -> dict:
 @lru_cache(None)
 def cases() -> dict:
     """name -> angle of the leg, force (aft, right, up) in N, point it acts on, factor for the check that nothing stays bent."""
-    soft, hard = landing(3.2, t.LONG_MASS), landing(4.4)
+    soft, hard = landing(t.SINK, t.LONG_MASS), landing(t.HARD_SINK)
     w, _, a = travel()
     still = static_load(t.LONG_MASS)
     rest_angle, c, q = rest(still)["angle"], math.cos(math.radians(TILT)), math.sin(math.radians(TILT))
@@ -182,13 +182,13 @@ HINGE_Y = 90.0
 
 # ---------------------------------------------------------------- the leg itself: two side tubes that stay clear of the damper and the link
 STRONG, YIELD = 552e6, 517e6                                                  # welded 4130, as in frame.py
-BAR_STRONG, BAR_YIELD = 862e6, 710e6                                          # 4130 bar, hardened to 125,000 psi. Not welded
-SIZES = {"hinge tube": (1.25, .058), "upper side tube": (0.75, .065), "lower side tube": (0.75, .058), "cross tube": (0.625, .028), "diagonal": (0.625, .028), "web tube": (0.75, .049)}      # inches, sizes sold
+BAR_STRONG, BAR_YIELD = 1034e6, 910e6                                         # 4130 bar, hardened to 150,000 psi. Not welded
+SIZES = {"hinge tube": (1.25, .058), "upper side tube": (0.75, .083), "lower side tube": (0.75, .083), "cross tube": (0.625, .028), "diagonal": (0.625, .028), "web tube": (0.75, .058)}      # inches, sizes sold
 HEAD_TOP, HEAD_LOW, BEND_X, CROSS_X, LOW_CORNER = 1288.0, 1217.0, 6205.0, 6100.0, (6175.0, 1245.0)
 HEAD_Y = 25.0                                                                 # mm: the side tubes run along both sides of the head, so that the bolt of the link has room between them
 STEM = (28.6, 11.0)                                                           # mm, the hollow pin the wheel turns on
 BLADE = (5.0, 45.0, 45.5)                                                     # mm: thickness and width of one fork side, and its distance from the middle
-PLATE = (5.0, 30.0, 10.0)                                                     # mm: thickness and height of one side of the link, and its distance from the middle
+PLATE = (5.0, 32.0, 10.0)                                                     # mm: thickness and height of one side of the link, and its distance from the middle
 HEEL, BOLT = 34.0, 12.0                                                       # mm: elbow to the stop; bolts of the damper and the elbow
 SAME = dict(area=2e-3, i=2e-6, j=4e-6)                                         # head, crown and lugs: much stiffer than the tubes
 
@@ -274,7 +274,7 @@ def leg_kg() -> float:
 
 
 def small_parts() -> dict:
-    """Hand formulas for the pins and plates. 1.0: at the limit. Each with 1.5 to breaking and, for the 4.4 m/s landing, no lasting bend."""
+    """Hand formulas for the pins and plates. 1.0: at the limit. Each with 1.5 to breaking and, for the hardest landing, no lasting bend."""
     out = {}
     def note(name, stress, strong, bend, first):
         v = max(1.5 * stress / strong, first * stress / bend) * 1e6              # stress in N per mm2
@@ -320,7 +320,7 @@ WINCH = (18.0, 80.0)                                                          # 
 CABLE_DRAG = 12.0                                                             # N, to pull the slack cable and the winch drum along when the leg falls out
 WHEEL_AREA = 0.045                                                            # m2, drag area of wheel, fork and leg in the wind, own estimate
 WEIGHTS = {                                                                   # kg; second: (x, z) of the parts that move with the leg
-    "leg with hinge, head and lugs": (2.15, (6150.0, 1330.0)), "fork and swivel pin": (1.15, (6365.0, 1170.0)), "bearings, friction discs and lock pin of the swivel": (0.30, (6340.0, 1250.0)),
+    "leg with hinge, head and lugs": (2.55, (6150.0, 1330.0)), "fork and swivel pin": (1.15, (6365.0, 1170.0)), "bearings, friction discs and lock pin of the swivel": (0.30, (6340.0, 1250.0)),
     "wheel, tyre and axle": (2.30, HUB), "link, stop, latch and spring": (0.60, (6275.0, 1310.0)), "damper with steel spring": (1.45, None),
     "cable, pulleys and hand winch": (0.70, None), "lever and cable of the lock pin": (0.20, None), "two switches and wire of the lock lamp": (0.15, None), "tub around the folded wheel": (0.70, None), "two doors with spring and strap": (0.45, None), "tail skid, a tube": (0.40, None)}
 OLD_KG = 7.5                                                                  # kg of the parts these replace, as they were drawn: leg, wheel, axle, tub, doors, skid

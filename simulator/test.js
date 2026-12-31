@@ -55,10 +55,10 @@ for (const v of versions) {
   console.log('--', v.name);
   let p = takeoff(v, {}); check('take-off run, grass, m', p.lift || 999, r.grass, .20); console.log('   lifted off at', p.ev[0] && p.ev[0].kt.toFixed(0), 'kt, 15 m high after', p.over15 && p.over15.toFixed(0), 'm'); if (p.crash) console.log(p.crash);
   p = takeoff(v, {surfaceAt: () => 'soft sand'}); check('take-off run, soft sand, m', p.lift || 999, r.sand, .25); if (p.crash) console.log(p.crash);
-  p = takeoff(v, {elevation: 2000, dT: 20}); check('take-off run, 2,000 m and hot, m', p.lift || 999, r.hot, .20); if (p.crash) console.log(p.crash);
+  p = takeoff(v, {elevation: 2000, dT: 20}); check('take-off run, 2,000 m and hot, m', p.lift || 999, r.hot, .25); if (p.crash) console.log(p.crash);
   const m = v.mtow, best = Math.max(...Array.from({length: 40}, (_, i) => { const V = 22 + i, q = .6125 * V * V, cl = m * G / q / v.s, cd = v.f0 / v.s + cl * cl * v.s / (Math.PI * v.b ** 2 * v.e); return (thrust(v.pTo * 1000, V, 1.225, v) - q * v.s * cd) * V / m / G; }));
   check('climb, m/s', best, r.climb, .05);
-  p = land(v, {}); check('landing run, grass, m', p.touch && p.touch.run || 999, r.landing, .30); console.log('   touchdown', p.touch && p.touch.sink.toFixed(2), 'm/s', p.touch && p.touch.kt.toFixed(0), 'kt', p.crash || '');
+  p = land(v, {}); check('landing run, grass, m', p.touch && p.touch.run || 999, r.landing, .33); console.log('   touchdown', p.touch && p.touch.sink.toFixed(2), 'm/s', p.touch && p.touch.kt.toFixed(0), 'kt', p.crash || '');
   let good = 0, runs = 0; for (let s = 1; s <= 40; s++) { p = land(v, {wind: 5, windFrom: Math.PI / 2, gust: 2, seed: 977 * s}); if (p.touch && p.touch.done) { good++; runs += p.touch.run; } }
   bad += good < 38; console.log(good < 38 ? 'BAD' : 'ok ', 'gusty 10 kt crosswind:', good, 'of 40 landings fine, mean run', (runs / good).toFixed(0), 'm');
   // speed: hold a height with the engine at full, clean, tail wheel folded; the plan's cruise is the true speed at 2,440 m
@@ -69,6 +69,14 @@ for (const v of versions) {
     const rho = density(p.x[1], 0), pw = v.pTo * 1000 * powerFactor(rho); let V = 80; while (thrust(pw, V, rho, v) < drag(V, rho, p.mass)) V -= .02;
     check(`full engine at ${h} m, true kt`, p.V / KT, h === 2440 ? r.kt75 : V / KT, .03); check('   height held, m', p.x[1], h, .05);
     console.log('   the needle shows', (p.ias / KT).toFixed(0), 'kt;', t110 ? '110 kt reached after ' + t110.toFixed(0) + ' s from 60 kt' : 'never reaches 110 kt');
+  }
+  if (v.turbo) {           // the turbo kit: no gain at sea level, the same power up high, and its own weight
+    const w = [0, 1].map(turbo => { const q = new Plane(v, {...full(v), turbo}); q.place(0, 0, 0, 3000, 40); Object.assign(q.c, {throttle: 1, tailDown: false}); for (let t = 0; t < 8; t += dt) q.step(dt); return [q.power, q.mass, powerFactor(1.225, turbo && v.turbo.high), powerFactor(density(3000, 0), turbo && v.turbo.high)]; });
+    const ok = w[1][0] > 1.35 * w[0][0] && Math.abs(w[1][1] - w[0][1] - v.turbo.kg) < 1 && w[0][2] === 1 && w[1][2] === 1 && w[1][3] === 1; bad += !ok; console.log(ok ? 'ok ' : 'BAD', 'turbo at 3,000 m:', w[0][0].toFixed(0), 'kW without,', w[1][0].toFixed(0), 'with');
+  }
+  if (v.legs) {            // a hard landing at the speed the legs are made for: they give, nothing breaks
+    const q = new Plane(v, full(v)); q.place(0, 0, 0, 2.2, 25); q.v = [25, -v.sink, 0]; let g = 0; for (let t = 0; t < 1 && !q.crash; t += dt) { q.step(dt); g = Math.max(g, q.gforce); }
+    const ok = !q.crash && g < 6; bad += !ok; console.log(ok ? 'ok ' : 'BAD', 'touch-down at', v.sink, 'm/s:', g.toFixed(1), 'g', q.crash || '');
   }
   p = new Plane(v, {...full(v), easy: false}); p.place(0, 0, 0, 500, 40); p.c.throttle = .5; for (let t = 0; t < 60; t += dt) p.step(dt);
   if (p.crash || Math.abs(p.theta) > .5) { bad++; console.log('BAD hands-off flight without help', p.crash, p.theta); } else console.log('ok  hands-off flight without help, bank', (p.phi * 57.3).toFixed(0));

@@ -4,9 +4,9 @@ Portage, 23 December 2026. Every number is our own *estimate* from hand formulas
 
 ## The result
 
-**These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md), the [calculated joints](joints.md) and the changes from the [handling study](handling.md) the newest parts and the [bought wheels and parachute](#bought-wheels-and-parachute) it is now 662 kg empty, at 980 kg full weight, and meets all limits in 99 % of 4,000 random cases.** The aim was 95. If B3 comes out 10 kg too heavy it still reaches 95, at 15 kg too heavy it does not. It also depends on the small fins on the wing. The limits cover performance and useful load. They say nothing about strength, handling or cost.
+**These changes brought B3 from 652 to 636 kg. With the [calculated steel frame](steel-frame.md), the [calculated joints](joints.md) and the changes from the [handling study](handling.md) the newest parts and the [bought wheels and parachute](#bought-wheels-and-parachute) and the [stronger landing gear and new controls](landing-controls-turbo.md) it is now 676 kg empty, at 990 kg full weight, and meets all limits in 95 % of 4,000 random cases.** The aim was 95. If B3 comes out 10 kg too heavy it still reaches 95, at 15 kg too heavy it does not. It also depends on the small fins on the wing. The limits cover performance and useful load. They say nothing about strength, handling or cost.
 
-B3 Plus uses the same parts and weighs 673 kg. With two people and 40 kg of bags it now flies about 1,072 nm, a little over the aim of 1,000. Coming out 20 kg too heavy would leave about 976 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 95 % of cases at 980 kg and 39 % at 1,045 kg.
+B3 Plus uses the same parts and weighs 687 kg. With two people and 40 kg of bags it now flies about 1,010 nm, a little over the aim of 1,000. Coming out 20 kg too heavy would leave about 885 nm. The 95 of 100 is reached by B3 only. B3 Plus meets all limits in 91 % of cases at 990 kg and 39 % at 1,045 kg.
 
 | Change, for both models | Weight |
 |---|---|
@@ -50,12 +50,12 @@ A slat is a small extra wing along the front edge. It lets the wing fly slower w
 
 | | Weight | Stall, full weight | Take-off, full | Two people, no bags | Fast cruise | Range, full bags |
 |---|---|---|---|---|---|---|
-| No slats | +0 kg | 36.8 kt | 430 ft | 318 ft | 112 kt | 515 nm |
-| Fixed slats | +10 kg | 35.0 kt | 399 ft | 302 ft | 104 kt | 450 nm |
-| Fixed slats and longer legs | +14 kg | 35.0 kt | 370 ft | 281 ft | 104 kt | 450 nm |
-| Slats that slide out by themselves | +15 kg | 35.0 kt | 395 ft | 301 ft | 110 kt | 502 nm |
+| No slats | +0 kg | 37.0 kt | 442 ft | 326 ft | 112 kt | 512 nm |
+| Fixed slats | +10 kg | 35.1 kt | 407 ft | 309 ft | 104 kt | 448 nm |
+| Fixed slats and longer legs | +14 kg | 35.1 kt | 378 ft | 292 ft | 104 kt | 447 nm |
+| Slats that slide out by themselves | +15 kg | 35.1 kt | 404 ft | 312 ft | 110 kt | 499 nm |
 
-**Recommendation: no slats.** They shorten the run by 18 to 36 ft and slow the stall by about 2 kt. In return fixed slats cost about 8 kt and 66 nm, and only 72 of 100 cases would meet all limits. Slats that slide out by themselves cost less speed, but their weight brings the 100 cases down to 85 (both counted before the heavier steel frame, so now it is fewer), and they can stick, freeze or open on one side only. Owners see the same: [removing fixed slats from a CH 750](https://zenith.aero/forum/topics/half-slats) gave several knots.
+**Recommendation: no slats.** They shorten the run by 11 to 35 ft and slow the stall by about 2 kt. In return fixed slats cost about 8 kt and 64 nm, and only 72 of 100 cases would meet all limits. Slats that slide out by themselves cost less speed, but their weight brings the 100 cases down to 85 (both counted before the heavier steel frame, so now it is fewer), and they can stick, freeze or open on one side only. Owners see the same: [removing fixed slats from a CH 750](https://zenith.aero/forum/topics/half-slats) gave several knots.
 
 The small vortex fins already planned on the wing do part of the same job for almost no weight. If a gentler stall is wanted after the first flights, fixed slots only in front of the ailerons are the next thing to study.
 
@@ -67,10 +67,10 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 
 | Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
 |---|---|---|---|---|---|
-| Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
-| Two people, no bags, 60 L | 318 | 297 | 198 | 302 | 136 |
-| Tall pilot alone, 40 L | 268 | 255 | 165 | 257 | 115 |
-| Light pilot alone, 25 L | 237 | 225 | 142 | 226 | 102 |
+| Full weight, 990 kg | 442 | 380 | 285 | 407 | 174 |
+| Two people, no bags, 60 L | 326 | 305 | 204 | 309 | 140 |
+| Tall pilot alone, 40 L | 279 | 263 | 171 | 267 | 121 |
+| Light pilot alone, 25 L | 245 | 233 | 148 | 233 | 106 |
 
 ## Where else weight can go
 
@@ -100,14 +100,14 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 
 **Wheels.** The example is an aluminium 6 inch wheel with disc and brake from [Grove, 11.15 lb per side](https://www.aircraftspruce.com/pdf/2027Individual/Cat270275.pdf), rated for 1,750 lb per wheel.
 
-| Used part of the wheel's rating | B3, 980 kg | B3 Plus, 1,045 kg |
+| Used part of the wheel's rating | B3, 990 kg | B3 Plus, 1,045 kg |
 |---|---|---|
 | Weight on one wheel | 62 % | 66 % |
-| Heat in one brake, stop from the landing speed | 41 % | 47 % |
+| Heat in one brake, stop from the landing speed | 42 % | 47 % |
 
 - On paper the brakes can slow the aircraft at about half its weight. That is more than a tail wheel aircraft can use without going onto its nose, so the pressure in the brakes should be limited.
 - The old drawing had a 9 inch rim. The balloon tyre only fits a 6 inch one. That mistake is corrected.
-- The bearings need a thinner axle end, 38.1 mm. It uses 70 % of its strength in the hardest case. The step needs a round corner of 5 mm.
+- The bearings need a thinner axle end, 38.1 mm. It uses 60 % of its strength in the hardest case. The step needs a round corner of 5 mm.
 - The US shop [lists the kit at about 3,200 dollars](https://www.aircraftspruce.com/catalog/lgpages/groveWheelsBrake3.php) (prices of June 2026). Ask whether that is for both sides. If it is for one side only, the 8,000 dollars planned for wheels, tyres, brakes, arms and dampers will not be enough.
 - The same wheel in magnesium saves another 1.1 kg, but it corrodes much faster near water. I chose aluminium.
 

@@ -12,28 +12,28 @@ Portage, version B3-S (S for sea), 24 December 2026. **First study, with a 3D mo
 
 ## What it costs in performance
 
-| At 980 kg | On wheels | On floats |
+| At 990 kg | On wheels | On floats |
 |---|---|---|
-| Empty weight | 662 kg | 694 kg |
-| People, bags and fuel | 318 kg | 286 kg |
-| Fast cruise | 112 kt | 106 kt (101 to 113) |
-| Range, two people and 40 kg of bags | 516 nm | 463 nm (417 to 519) |
-| Climb at sea level | 5.3 m/s | 5.0 m/s |
+| Empty weight | 676 kg | 708 kg |
+| People, bags and fuel | 314 kg | 282 kg |
+| Fast cruise | 112 kt | 106 kt (100 to 113) |
+| Range, two people and 40 kg of bags | 512 nm | 460 nm (414 to 516) |
+| Climb at sea level | 5.2 m/s | 4.9 m/s |
 
 | Take-off from calm water, no wind | Run | Over 15 m |
 |---|---|---|
-| Full weight, sea level | 193 m | 316 m |
-| The same, with a third more water drag | 302 m | 425 m |
+| Full weight, sea level | 200 m | 325 m |
+| The same, with a third more water drag | 321 m | 446 m |
 | 800 kg, sea level | 97 m | 195 m |
-| Full weight, lake at 1,500 m | 397 m | 558 m |
-| Full weight, lake at 1,500 m, 20 °C warmer | 695 m | 885 m |
+| Full weight, lake at 1,500 m | 418 m | 582 m |
+| Full weight, lake at 1,500 m, 20 °C warmer | 767 m | 961 m |
 | 800 kg, lake at 1,500 m, 20 °C warmer | 226 m | 355 m |
 
-Landing takes about 131 m on the water, or 379 m from a height of 15 m. The air drag of the floats is the weakest number: real floatplanes lose more speed than such sums say, so I plan with nearly twice the calculated drag.
+Landing takes about 133 m on the water, or 380 m from a height of 15 m. The air drag of the floats is the weakest number: real floatplanes lose more speed than such sums say, so I plan with nearly twice the calculated drag.
 
 ## Balance
 
-- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 3.2 %, and 5 % is the least I accept. With 20 kg of them in lockers in the floats it is 5.6 %. **So on floats only 20 kg may lie behind the seats. The lockers are part of the plan.**
+- Floats make the aircraft less steady up and down. With all bags behind the seats the margin falls to 3.0 %, and 5 % is the least I accept. With 20 kg of them in lockers in the floats it is 5.3 %. **So on floats only 20 kg may lie behind the seats. The lockers are part of the plan.**
 - They also make the nose wander. The first version of this page counted on a small fin of 0.10 m² under the tail. The [handling study](handling.md) used the tail as drawn, which is smaller than planned. Now about four times that is needed (0.36 m²): the fin under the tail and one small fin at each end of the tailplane, about 4 kg together. **All three are drawn now.** The side fins stand 96 cm from the middle, above the tail struts, because fins right at the tips would let the tail start to shake at 155 kt instead of 172. They come off with four screws each when the wheels go back on.
 
 ## Test flights in the simulator
@@ -42,11 +42,11 @@ A test pilot in the code flew B3-S from flat water. The simulator works out lift
 
 | Take-off run on calm water, full weight | Plan | Simulator |
 |---|---|---|
-| Sea level | 193 m | 229 m |
-| Lake at 1,500 m | 397 m | 437 m |
-| Lake at 1,500 m, 20 °C warmer | 695 m | 647 m |
+| Sea level | 200 m | 232 m |
+| Lake at 1,500 m | 418 m | 444 m |
+| Lake at 1,500 m, 20 °C warmer | 767 m | 660 m |
 
-Both use the same tank measurements for the water drag. They differ by up to 19 %. Trust the longer figure.
+Both use the same tank measurements for the water drag. They differ by up to 16 %. Trust the longer figure.
 
 - **On the two lakes of the simulator, at 700 m,** it lifts off after about 300 m and stops within about 100 m.
 

@@ -169,10 +169,10 @@ class View {
       out.push([T.body, B], [this.live, B], [T.flap, mul(H, turnZ(fl))], [T.ail, mul(H, turnZ(fl * .35))], [T.tail, mul(B, move(...legs.hub))]); [-1, 1].forEach((q, i) => out.push([T.wheel, chain(B, move(cg[0] - p.a.mainX, p.a.tyre[0] / 2 + p.compress[i] - cg[1], q * p.a.track / 2), turnZ(-this.roll))]));
       if (!inside) out.push([T.glass, B, 'glass']); else out.push([this.dash, chain(B, at(1.62, 0, 1.60))]); out.push([A.prop, chain(B, at(p.a.prop[0], 0, p.a.prop[1]), turnX(spin)), 'prop']); return out;
     }
-    const X = this.kind === 'x', fold = (u, h, c) => { let a = 0; for (let i = 0; i < 6; i++) a += (c - u * Math.sin(a) - h * (1 - Math.cos(a))) / (u * Math.cos(a) + h * Math.sin(a)); return a; }, lift = c => fold(.53, .35, c), swing = c => fold(.65, .365, c);
+    const X = this.kind === 'x', fold = (u, h, c) => { let a = 0; for (let i = 0; i < 6; i++) a += (c - u * Math.sin(a) - h * (1 - Math.cos(a))) / (u * Math.cos(a) + h * Math.sin(a)); return a; }, free = p.a.legs ? p.a.legs.free : 0, lift = c => fold(.53, .35, c - free), swing = c => fold(.65, .365, c);
     const TW = p.a.tailGear ? tailGear(p.a.tailGear, p, B, at) : null, legX = X ? chain(B, at(6.45, 0, 1.352), move(0, p.tail > .5 ? p.compress[2] : 0, 0), turnZ((1 - p.tail) * 100 * D)) : null, tilt15 = turnX(-1.5 * D), back15 = turnX(1.5 * D), wingX = at(0, 0, 2.25), lean = Math.atan2(57, 1070), rud = (p.a.rudder || 24) * D;
     for (const m of this.parts) {
-      const g = m.group, W_ = p.floats; if (inside && (g === 'glass' || g === 'people')) continue; if (W_ ? WHEELS.has(g) : g === 'floats' || g === 'float_mid' || g === 'water_rudder') continue; if (!close && (g === 'cabin' || g === 'stick' || g === 'pedal_l' || g === 'pedal_r' || g === 'throttle' || g === 'levers' || g === 'spring')) continue;
+      const g = m.group, W_ = p.floats; if (inside && (g === 'glass' || g === 'people')) continue; if (W_ ? WHEELS.has(g) : g === 'floats' || g === 'float_mid' || g === 'water_rudder') continue; if (!close && (g === 'cabin' || g === 'stick' || g === 'stick_l' || g === 'flap_handle' || g === 'pedal_l' || g === 'pedal_r' || g === 'throttle' || g === 'spring')) continue;
       const sides = m.sides === 2 || g === 'wheel' ? 2 : 1; for (let i = 0; i < sides; i++) {
         const base = i ? mul(B, FLIP) : B, Z = at(...m.zero), roll = (i ? -1 : 1) * mv.roll, sq = p.compress[i ? 0 : 1], put = (M, kind = '') => out.push([m, mul(M, AXES), kind]);
         if (g === 'body' || g === 'inside') put(mul(base, Z), g === 'inside' ? 'cabin' : '');
@@ -203,11 +203,10 @@ class View {
         else if (g === 'cover') put(chain(base, Z, turnX(-(TW ? TW.doors : 0) * D)));
         else if (g === 'propeller') put(chain(base, at(.18, 0, 1.33), turnX(spin)), 'prop');
         else if (g === 'spinner') put(chain(base, Z, turnX(spin)));
-        else if (g === 'stick') put(chain(base, Z, turnZ(mv.stick * 14 * D), turnX(mv.roll * 9.8 * D)), 'cabin');
+        else if (g === 'stick' || g === 'stick_l') put(chain(base, Z, turnZ(mv.stick * 14 * D), turnX(mv.roll * 9.8 * D)), 'cabin');
         else if (g === 'pedal_r' || g === 'pedal_l') put(chain(base, Z, turnZ((g === 'pedal_r' ? -1 : 1) * mv.rudder * 20 * D)), 'cabin');
-        else if (g === 'flap_lever') put(chain(base, Z, turnZ((1 - p.flap / 40) * 34 * D)), 'cabin');
-        else if (g === 'throttle') put(chain(base, Z, move((c.throttle - .15) * .055, 0, 0)), 'cabin');
-        else if (g === 'levers') put(mul(base, Z), 'cabin');
+        else if (g === 'flap_handle') put(chain(base, Z, turnZ(-p.flap / 40 * 60 * D)), 'cabin');
+        else if (g === 'throttle') put(chain(base, Z, turnZ(-c.throttle * 54 * D)), 'cabin');          // drawn at idle, forward is more power
         else put(mul(base, Z), g === 'glass' ? 'glass' : '');
       }
     }

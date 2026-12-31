@@ -11,7 +11,7 @@ const FIRM = ['paved', 'short grass'];
 const BUMP = {'paved': 0, 'short grass': .010, 'long grass': .02, 'gravel': .015, 'rough dirt track': .035, 'firm sand': .008, 'soft wet ground': .015, 'soft sand': .02, 'snow': .012};
 
 const density = (h, dT) => { const t = 288.15 - .0065 * h; return 101325 * Math.pow(t / 288.15, 5.2559) / (287.053 * (t + dT)); };
-const powerFactor = rho => { const s = rho / RHO0; return Math.max(0, s - (1 - s) / 7.55); };
+const powerFactor = (rho, high) => { let s = rho / RHO0; if (high) s = Math.min(1, s / (density(high, 0) / RHO0)); return Math.max(0, s - (1 - s) / 7.55); };          // high: up to this height in m a turbo gives back the air that is missing
 function thrust(p, v, rho, a) {                       // p: shaft power, W
   const x = Math.min(1, v / 45), eta = (a.auto ? .72 + .16 * x : .64 + .21 * x) * a.install;
   const hold = a.auto ? 1 : .80 + .20 * Math.min(1, v / 60), pw = p * eta * hold;
@@ -46,18 +46,19 @@ class Plane {
   constructor(version, o = {}) {
     this.a = version; this.o = Object.assign({people: 140, bags: 40, fuel: 90, surfaceAt: () => 'short grass', heightAt: () => 0, slopeAt: () => [0, 0], hits: () => null, waterAt: () => false, deepAt: () => 9, elevation: 0, dT: 0,
       wind: 0, windFrom: 0, gust: 0, wet: false, easy: true, seed: 5}, o);
-    this.fuel = this.o.fuel; this.c = {stick: 0, roll: 0, rudder: 0, throttle: 0, flap: 0, brake: 0, tailDown: true, trim: 0, hold: null, waterRudder: true};
+    this.fuel = this.o.fuel; this.c = {stick: 0, roll: 0, rudder: 0, throttle: 0, flap: 0, brake: 0, turbo: !!o.turbo, tailDown: true, trim: 0, hold: null, waterRudder: true};
     this.floats = version.floats ? new Floats(version.floats) : null;
     this.caster = 0; this.held = true; this.flap = 0; this.tail = this.tailPart = version.floats ? 0 : 1; this.c.tailDown = !version.floats; this.rpm = 0; this.t = 0; this.gustV = [0, 0, 0, 0]; this.grip = [[0, 0], [0, 0], [0, 0]]; this.lee = [0, 1]; this.n = 0; this.rnd = this.o.seed; this.ev = []; this.wasAir = false; this.crash = null; this.assist = {theta: null, hdg: null, dir: null, i: 0};
     Object.assign(this, {V: 0, agl: 0, al: 0, be: 0, stall: .22, cl: 0, thrustN: 0, gforce: 1, wind: [0, 0, 0], ias: 0, onGround: true, contact: 7, compress: [0, 0, 0], lph: 0, power: 0, surface: 'short grass', dt: 1 / 240, moved: {stick: 0, roll: 0, rudder: 0}, turns: 750, inlet: 12, load: 1, gMax: 1, gMin: 1, pull: 0, twist: 0});
     this.place(0, 0, 0);
   }
   random() { this.rnd = (this.rnd * 16807) % 2147483647; return this.rnd / 2147483647; }
-  get mass() { return this.a.empty + this.o.people + this.o.bags + this.fuel * this.a.fuelDensity; }
+  get boost() { return this.c.turbo && this.a.turbo ? this.a.turbo : null; }
+  get mass() { return this.a.empty + (this.boost ? this.boost.kg : 0) + this.o.people + this.o.bags + this.fuel * this.a.fuelDensity; }
   geometry() {
     const a = this.a, X = x => a.cg[0] - x, Y = z => z - a.cg[1];
     const down = [X(a.tail[0]), Y(a.tail[1])], up = [X(6.72), Y(1.31)];          // folded: the skid is the lowest point
-    return {main: a.floats ? [a.floats.stepAt[0], a.floats.stepAt[1], a.floats.gap / 2] : [X(a.mainX), Y(0), a.track / 2], tail: [mix(up[0], down[0], this.tail), mix(up[1], down[1], this.tail)], prop: [X(a.prop[0]), Y(a.prop[1])], tip: [X(2.4), Y(a.wing[1] + .15), a.b / 2]};
+    return {main: a.floats ? [a.floats.stepAt[0], a.floats.stepAt[1], a.floats.gap / 2] : [X(a.mainX), Y(a.legs ? -a.legs.free : 0), a.track / 2], tail: [mix(up[0], down[0], this.tail), mix(up[1], down[1], this.tail)], prop: [X(a.prop[0]), Y(a.prop[1])], tip: [X(2.4), Y(a.wing[1] + .15), a.b / 2]};
   }
   turned(v, dt) {                                       // the tail wheel turns freely: it trails behind the way the tail moves. Radians, seen from the nose, clockwise from above
     const c = Math.cos(this.hdg), s = Math.sin(this.hdg), f = v[0] * c + v[2] * s, o = v[2] * c - v[0] * s, V = Math.hypot(f, o); if (V < .03) return this.caster; const e = Math.atan2(o, f) - this.caster; return this.caster + Math.atan2(Math.sin(e), Math.cos(e)) * Math.min(1, dt * V / .08);
@@ -143,10 +144,10 @@ class Plane {
     const P = {cl: clSum, stall, sep: sepSum, cd: a.f0 / a.s + f.dcd + gr / (1 + gr) * clSum * clSum / (Math.PI * ar * a.e) + .35 * sepSum + (al > .4 ? 1.2 * Math.sin(al) ** 2 : 0)};
     // engine
     this.rpm += clamp((this.fuel > 0 ? c.throttle : 0) - this.rpm, -1.2 * dt, .7 * dt);
-    const pw = a.pTo * powerFactor(this.rho) * this.rpm; this.power = pw;
+    const pw = a.pTo * powerFactor(this.rho, this.boost && this.boost.high) * this.rpm; this.power = pw;
     const T = thrust(pw * 1000, Math.max(0, air[0]), this.rho, a) / (this.onGround ? 1.08 : 1) -   // real ground runs come out about 8 % longer than ideal ones
       (this.rpm < .05 ? .12 * qb : 0);
-    const share = clamp(pw / a.pMc, .2, 1.25), sfc = a.bsfc * (1 + 1.2 * (share - .7) ** 2);
+    const share = clamp(pw / a.pMc, .2, 1.25), sfc = a.bsfc * (this.boost ? this.boost.fuel : 1) * (1 + 1.2 * (share - .7) ** 2);
     this.lph = this.rpm > .02 ? Math.max(5, pw * sfc / a.fuelDensity) : 0; this.fuel = Math.max(0, this.fuel - this.lph * dt / 3600);
     // air forces
     const L = lift * Math.cos(be), Dr = qb * (a.s * P.cd + a.tailDrag * this.tail), F = [T, 0, 0], M = [0, 0, 0];
@@ -175,8 +176,9 @@ class Plane {
       if (d <= 0) { s[0] = s[1] = 0; return; }
       const wv = this.toWorld(this.w), pv = [this.v[0] + wv[1] * r[2] - wv[2] * r[1], this.v[1] + wv[2] * r[0] - wv[0] * r[2], this.v[2] + wv[0] * r[1] - wv[1] * r[0]], vn = pv[0] * N[0] + pv[1] * N[1] + pv[2] * N[2];
       const T = !p[3] && this.tail > .5 && a.tailGear, at = T ? Math.min(d * 100, T.force.length - 1.001) : 0, row = q => mix(q[at | 0], q[(at | 0) + 1], at % 1), stop = p[3] && d > .30 ? 4e5 * (d - .30) : T && d > .16 ? 2e5 * (d - .16) : 0;
-      const n = T ? Math.max(0, row(T.force) + clamp(-row(T.damp) * vn, -row(T.force), row(T.most)) + stop) : Math.max(0, (p[3] ? 52000 : 22000) * d - (p[3] ? 4600 : 1700) * vn + stop);        // the ground pushes at right angles to the slope
-      this.compress[i] = Math.min(d, .34); load += n; contact |= 1 << i;
+      const L_ = p[3] && a.legs, soak = L_ ? L_.preload / L_.tyre : 0, arm = L_ ? L_.spring * L_.tyre / (L_.spring + L_.tyre) : 0, over = L_ ? Math.max(0, d - soak - (L_.stopAt + (L_.preload + L_.spring * L_.stopAt) / L_.tyre - soak)) : 0;          // first the tyre alone, then arm and tyre, then the long rubber stop
+      const n = L_ ? Math.max(0, d < soak ? L_.tyre * d - 900 * vn : L_.preload + arm * (d - soak) + over * L_.stop * .5 + (d > .40 ? 5e5 * (d - .40) : 0) + clamp(-L_.damp * vn * (vn > 0 ? 1.6 : 1), -.8 * L_.blow, L_.blow)) : T ? Math.max(0, row(T.force) + clamp(-row(T.damp) * vn, -row(T.force), row(T.most)) + stop) : Math.max(0, (p[3] ? 52000 : 22000) * d - (p[3] ? 4600 : 1700) * vn + stop);        // the ground pushes at right angles to the slope
+      this.compress[i] = Math.min(d, p[3] && a.legs ? .42 : .34); load += n; contact |= 1 << i;
       const steer = p[3] ? 0 : (T ? this.caster = this.held ? 0 : this.turned(pv, dt) : this.tail > .5 ? -.45 * (cmd.rudder - this.pull * (o.easy ? 1 : 0)) : 0), hd = this.hdg + steer, fx = Math.cos(hd), fz = Math.sin(hd), dip = fx * N[0] + fz * N[2], q = 1 / Math.sqrt(1 - dip * dip), A = [(fx - N[0] * dip) * q, -N[1] * dip * q, (fz - N[2] * dip) * q], B = [A[1] * N[2] - A[2] * N[1], A[2] * N[0] - A[0] * N[2], A[0] * N[1] - A[1] * N[0]];
       const vl = pv[0] * A[0] + pv[1] * A[1] + pv[2] * A[2], vs = pv[0] * B[0] + pv[1] * B[1] + pv[2] * B[2], skid = !p[3] && this.tail < .5, wet = o.wet ? .65 : 1, grip = (surf === 'paved' ? .30 : surf === 'snow' ? .10 : .19) * wet;
       const roll = skid ? .35 : rolling(surf, a, m), mu = p[3] ? Math.max(roll, Math.max(mix(roll, Math.max(grip, roll + .06), c.brake * hold), mix(roll, .34 * wet * (surf === 'snow' ? .4 : 1), p[3] ? toe[i] : 0))) : roll;
@@ -198,7 +200,7 @@ class Plane {
     // instruments: a simple estimate of engine speed and inlet pressure, for display and sound only
     const part = Math.cbrt(Math.max(0, this.rpm)), full = 2700, turns = this.rpm < .02 ? (this.fuel > 0 ? 750 : 0) : a.auto ? Math.min(c.throttle > .85 ? full : 2450, full * 1.12 * part * (.88 + .12 * Math.min(1, V / 40))) : full * part * (.82 + .18 * Math.min(1, V / 58));
     this.turns += (Math.max(this.fuel > 0 ? 750 : 0, turns) - this.turns) * Math.min(1, 3 * dt);
-    this.inlet = 29.92 * this.rho / RHO0 * (this.rpm < .02 ? .38 : .42 + .55 * this.rpm);
+    this.inlet = 29.92 * (this.boost ? Math.min(1, this.rho / density(this.boost.high, 0)) : this.rho / RHO0) * (this.rpm < .02 ? .38 : .42 + .55 * this.rpm);
     this.load = L / (m * G); if (this.wasAir && this.airT > .5) { this.gMax = Math.max(this.gMax, this.load); this.gMin = Math.min(this.gMin, this.load); if (this.load > 1.5 * a.limitG || this.load < -1.5 * a.minG) this.crash = 'The wing would break at ' + this.load.toFixed(1) + ' g. It is planned for ' + a.limitG.toFixed(1) + ', with a safety factor of 1.5.'; }
     this.watch(dt, vsink, g);
   }

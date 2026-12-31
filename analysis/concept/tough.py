@@ -117,9 +117,31 @@ SHARE = (0.90, 0.35)                                    # worst case of each spa
 STRIPS = {"wood": (0.021, 0.021), "aluminium": (0.0043, 0.0041), "carbon": (0.0015, 0.0015)}   # thickness that brings both spars below 0.9
 STRIP_L = 4.2                                           # m of each spar half that gets strips, from the body outwards
 GEAR_NOW = dict(up=0.18, down=0.0, spring=35e3, preload=940 / 2 * G, damp=3e3, blow=8e3, stop_len=0.05, stop_k=60e3)
-GEAR_NEW = dict(up=0.18, down=0.11, spring=25e3, preload=940 / 2 * G - 25e3 * 0.11, damp=5e3, blow=12e3, stop_len=0.07, stop_k=150e3)
+GEAR_FIRST = dict(up=0.18, down=0.11, spring=25e3, preload=940 / 2 * G - 25e3 * 0.11, damp=5e3, blow=12e3, stop_len=0.07, stop_k=150e3)          # drawn until D-124
+GEAR_NEW = dict(up=0.20, down=0.15, spring=22e3, preload=940 / 2 * G - 22e3 * 0.15, damp=5e3, blow=19e3, stop_len=0.09, stop_k=150e3)              # since D-125
+SINK, HARD_SINK = 3.7, 5.5                                    # m/s: landing with 1.5 to breaking, and without a lasting bend. Before D-125: 3.2 and 4.5
+# The same wheel arm hangs lower, so the propeller stays further from the ground: clearance.py
+ARM_HINGE, ARM_HUB, ARM_EYE = (1.150, 0.720), (1.680, 0.370), (1.468, 0.585)         # the arm as its own drawing shows it, x and z
+DROP = 0.08                                                    # m the wheel stands lower than in that drawing
+GROUND = -DROP
+
+
+def arm_turn(rise=0.0) -> float:
+    """Radians the arm hangs lower than on its drawing, with the wheel `rise` metres above its parked place."""
+    r = math.dist(ARM_HINGE, ARM_HUB)
+    return math.asin((ARM_HINGE[1] - ARM_HUB[1] + DROP - rise) / r) - math.asin((ARM_HINGE[1] - ARM_HUB[1]) / r)
+
+
+def on_arm(p, rise=0.0) -> tuple:
+    """Where a point (x, z) of the drawing of the arm stands on the aircraft."""
+    a = -arm_turn(rise)
+    x, z = p[0] - ARM_HINGE[0], p[1] - ARM_HINGE[1]
+    return ARM_HINGE[0] + x * math.cos(a) - z * math.sin(a), ARM_HINGE[1] + x * math.sin(a) + z * math.cos(a)
+
+
+MAIN_X = on_arm(ARM_HUB)[0]                                    # parked main wheels
 STRONG_MASS = 940.0                                     # kg, the mass all strength numbers are made for, together with LIMIT_G
-FULL = 980.0                                            # kg, full weight of B3 since the joints were calculated (D-94): the same forces, so the limit is FULL_G
+FULL = 990.0                                            # kg, full weight of B3 since the longer legs (D-125), 980 before: the same forces, so the limit is FULL_G
 FULL_G = LIMIT_G * STRONG_MASS / FULL
 LONG_MASS = 1045.0                                      # kg, take-off only, for B3 Plus with full wing tanks
 
@@ -198,11 +220,11 @@ LIGHTER = [("Wing beams with bought carbon rods at the edges and a birch plywood
            ("Teardrop tails of light foam behind the wing struts", 2.8)]
 STRUT_DRAG = 0.019         # m2 on top of the 0.040 in sizing.py: 12 m of 50 and 44 mm tube and the helper struts, all with tails; own estimate, see light.py
 LIGHTER_AT = [(-12.3, 2.35, 2.24), (-3.5, 2.15, 1.5), (-1.6, 2.35, 1.5), (2.8, 2.25, 1.5)]
-FRAME_WELDED = 89.3        # kg, result of frame.py with weld metal and plates. Already in the lists, with growth: 47 kg planned, about 4 kg of the stronger corners above, and 2.3 kg of the belt bar, seat bars and frame seams in DRAWN
+FRAME_WELDED = 91.9        # kg, result of frame.py with weld metal and plates. Already in the lists, with growth: 47 kg planned, about 4 kg of the stronger corners above, and 2.3 kg of the belt bar, seat bars and frame seams in DRAWN
 FRAME = [("Steel frame with calculated tube sizes instead of a first guess", round(FRAME_WELDED / b2.GROWTH - 47 - 4 - 2.3, 1))]
 FRAME_AT = [(FRAME[0][1], 2.94, 1.31)]
-TAIL = [("Tail wheel with spring, damper, lock and a wheel that can turn", 3.05), ("Firewall from titanium sheet instead of stainless steel", -1.0)]      # first: tailwheel.total_kg() less its OLD_KG
-TAIL_AT = [(3.05, 6.25, 1.3), (-1.0, 1.10, 1.25)]
+TAIL = [("Tail wheel with spring, damper, lock and a wheel that can turn", 3.45), ("Firewall from titanium sheet instead of stainless steel", -1.0)]      # first: tailwheel.total_kg() less its OLD_KG
+TAIL_AT = [(3.45, 6.25, 1.3), (-1.0, 1.10, 1.25)]
 # calculated in joints.py, so growth is taken off again here
 JOINTS = [(n, round(kg / b2.GROWTH, 2)) for n, kg in (("Wheel arms with calculated tubes, hardened after welding, and axles held by a bolt", -0.9), ("Steel ends of the wing struts, bushes, thicker bolts, thinner strut tubes", 0.5),
                                                       ("Engine mount with calculated tubes", 0.6), ("Vortex generators: small fins on top of the wing", 0.4))]
@@ -222,11 +244,15 @@ CALM_AT = [(kg, *at) for (_, kg), at in zip(CALM, ((0.97, 1.32), (0.95, 0.90), (
 # bought parts with the weights their makers print, see bought.py
 BOUGHT = [(n, round(kg / b2.GROWTH, 2)) for n, kg in (("Bought main wheels with disc and brake, 5.1 kg each, and the axle for them", -6.97), ("Rescue parachute of 21.7 kg for up to 1,050 kg", -4.53))]
 BOUGHT_AT = [(kg, *at) for (_, kg), at in zip(BOUGHT, ((1.68, 0.37), (3.53, 1.12)))]
+# longer legs, two sticks, throttle beside the seat and flap handle over the door (D-125 to D-128), so growth is taken off again here
+NEXT = [(n, round(kg / b2.GROWTH, 2)) for n, kg in (("Wing struts, wheel arms and engine mount as weighed on the hollow drawing", 2.6), ("Wheel arms with thicker tubes", 0.9), ("Main dampers with 23 cm of stroke", 3.5),
+                                                    ("Two sticks, joined under a cover in front of the seats", 2.4), ("Throttle, propeller and mixture levers beside the pilot seat", 0.5), ("Flap handle over the left door, rod and helper spring", 1.1))]
+NEXT_AT = [(kg, *at) for (_, kg), at in zip(NEXT, ((1.6, 1.3), (1.45, 0.5), (1.45, 0.75), (1.87, 1.0), (1.8, 1.05), (2.4, 2.1)))]
 # small fins on the wing: owners measured 1.2 to 13 % less stall speed, least with flaps down. Counted: 4 % more lift with flaps, which is 2 % less speed, and 1 % more drag. To be confirmed in the first flights
 VG_LIFT, VG_DRAG = 1.04, 1.01
 LEAN = 0.95            # fuel burned with injection and lean running, against without: own cautious estimate
 TANKS = plus.STEPS[1][1]
-CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL + JOINTS + HANDLING + LOCKS + CALM + BOUGHT)
+CHANGE = sum(k for _, k in STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL + JOINTS + HANDLING + LOCKS + CALM + BOUGHT + NEXT)
 PLUS_EMPTY = plus.EMPTY + b2.GROWTH * CHANGE
 BASE_EMPTY = PLUS_EMPTY - b2.GROWTH * TANKS
 ENGINE = replace(plus.ENGINE, bsfc=LEAN * plus.ENGINE.bsfc)
@@ -248,12 +274,12 @@ def head_wind(ac, empty, tank, load, wind=15.0, kt=90.0) -> float:
 
 def study(pool) -> dict:
     kw = dict(payload=b2.REQ.payload, targets=b2.TARGETS, high=True, n=800)
-    cases = [("B3, stronger", BASE, BASE_EMPTY, b2.TANK_L), ("B3 Plus, long range, at 980 kg", replace(PLUS, mtow=FULL), PLUS_EMPTY, plus.TANK_L), ("B3 Plus, long range, at 1,045 kg", PLUS, PLUS_EMPTY, plus.TANK_L)]
+    cases = [("B3, stronger", BASE, BASE_EMPTY, b2.TANK_L), ("B3 Plus, long range, at 990 kg", replace(PLUS, mtow=FULL), PLUS_EMPTY, plus.TANK_L), ("B3 Plus, long range, at 1,045 kg", PLUS, PLUS_EMPTY, plus.TANK_L)]
     jobs = [pool.submit(spread, aircraft=a, empty=e, mtow=a.mtow, tank_l=t, **(kw if i else kw | dict(n=4000))) for i, (_, a, e, t) in enumerate(cases)]          # more draws for the base model, whose goal is 95 of 100
     sinks = (3.2, 4.0, 4.5, 5.0)
     balance = {}
     for name, (crew, bags, fuel) in {"two people, full bags, full tanks": (140, 40, TANK_KG), "tall pilot alone, full tanks": (90, 0, TANK_KG), "light pilot alone, full tanks": (50, 0, TANK_KG), "light pilot alone, little fuel": (50, 0, 12)}.items():
-        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT + LIGHTER_AT + FRAME_AT + TAIL_AT + JOINTS_AT + HANDLING_AT + LOCKS_AT + CALM_AT + BOUGHT_AT
+        extra = [(b2.GROWTH * 10, 2.35, 2.0), (b2.GROWTH * 9, 1.45, 0.75), (b2.GROWTH, 6.95, 2.2), (-b2.GROWTH * 7, 2.6, 1.2), (-b2.GROWTH, 2.4, 2.2), (b2.GROWTH * 2, 0.75, 1.2)] + CABIN_AT + LIGHTER_AT + FRAME_AT + TAIL_AT + JOINTS_AT + HANDLING_AT + LOCKS_AT + NEXT_AT + CALM_AT + BOUGHT_AT
         items = b3.balance_items(b3.PROPELLER_KG["light"]) + [(b2.GROWTH * s[1], s[2], s[3]) for s in plus.STEPS] + extra + b3.load_items(crew, bags, fuel)
         balance[name] = b3.centre(items) | dict(mass=sum(i[0] for i in items))
     over = dict(base=flight(BASE, BASE_EMPTY + 20, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY + 20, plus.TANK_L))
@@ -263,7 +289,7 @@ def study(pool) -> dict:
                 gust=dict(full_110=gust(110, 15.24, 940), light_110=gust(110, 15.24, 690), strong_full_90=gust(90, 20.1, 940), now=rough_speed(15.24, 940, 3.8), new=rough_speed(15.24, 940, LIMIT_G), new_strong=rough_speed(20.1, 940, LIMIT_G)),
                 side=dict(now=side_wind(0.235, 24), new=side_wind(0.30, 28)), base=flight(BASE, BASE_EMPTY, b2.TANK_L), plus=flight(PLUS, PLUS_EMPTY, plus.TANK_L), over=over,
                 plus_980=flight(replace(PLUS, mtow=FULL), PLUS_EMPTY, plus.TANK_L), before=flight(plus.AIRCRAFT, plus.EMPTY, plus.TANK_L), wind=head_wind(PLUS, PLUS_EMPTY, plus.TANK_L, 180),
-                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL + JOINTS + HANDLING + LOCKS + CALM + BOUGHT, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
+                balance=balance, steps=STRONG + LIGHT + FUEL + DRAWN + CABIN + LIGHTER + FRAME + TAIL + JOINTS + HANDLING + LOCKS + CALM + BOUGHT + NEXT, cases=[dict(name=c[0], **j.result()) for c, j in zip(cases, jobs)])
 
 
 def more_range() -> list:

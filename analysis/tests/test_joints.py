@@ -64,7 +64,7 @@ def test_no_tube_crosses_the_view_ahead():
 def test_weights_match():
     kg = dict((n.split(":")[0], k) for n, k in tough.JOINTS)
     assert len(kg) == 4
-    assert abs(j.engine_mount()["tubes_kg"] - j.engine_mount((0.75, 0.035), j.MOUNT_OLD)["tubes_kg"] - 0.6) < 0.1
+    assert abs(j.engine_mount()["tubes_kg"] - j.engine_mount((0.75, 0.035), j.MOUNT_OLD)["tubes_kg"] - 1.0) < 0.1
 
 
 def test_page_quotes_the_result(plates, table):

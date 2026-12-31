@@ -77,11 +77,11 @@ def test_the_lock_pin_holds_the_wheel_straight():
 
 
 def test_page_quotes_the_calculation():
-    text, r, land = PAGE.read_text(), w.rest(), w.landing(4.4)
+    text, r, land = PAGE.read_text(), w.rest(), w.landing(t.HARD_SINK)
     leg = max(v[0] for v in w.leg_stress().values())
-    for q in (f"weighs {w.total_kg():.1f} kg in all, {w.total_kg() - w.OLD_KG:.1f} kg more", f"| Nose-up angle when parked | {r['nose_up']:.0f} degrees |", f"| Wheel travel used when parked | {r['up']:.0f} mm |",
+    for q in (f"weighs {w.total_kg():.1f} kg in all, {w.total_kg() - w.OLD_KG:.1f} kg more", f"| Nose-up angle when parked | {r['nose_up']:.1f} degrees |", f"| Wheel travel used when parked | {r['up']:.0f} mm |",
               f"| Steel leg, hardest worked tube | {100 * leg:.0f} % of its limit |", f"| Fork | {100 * small('fork'):.0f} % of its limit |", f"| Lock pin | {100 * small('lock pin of the swivel, pushed sideways'):.0f} % of its limit |",
-              f"| Wheel travel in a 4.4 m/s landing | {land['up']:.0f} mm |", f"| Highest force on the wheel in that landing | {land['wheel'] / 1000:.1f} kN |", f"| Highest force on the damper | {land['damper'] / 1000:.1f} kN |",
+              f"| Wheel travel in a 5.5 m/s landing | {land['up']:.0f} mm |", f"| Highest force on the wheel in that landing | {land['wheel'] / 1000:.1f} kN |", f"| Highest force on the damper | {land['damper'] / 1000:.1f} kN |",
               f"**B3 stays at {t.BASE_EMPTY:.0f} kg empty.**"):
         assert q in text, q
 

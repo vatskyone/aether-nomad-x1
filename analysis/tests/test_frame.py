@@ -27,7 +27,7 @@ def groups(model, loads):
 
 def test_every_case_is_in_balance(model, loads):
     names, f, _ = loads
-    assert len(names) == 41
+    assert len(names) == 46
     push = f.reshape(model.n, 6, -1)
     assert np.abs(push[:, :3].sum(0)).max() < 1
     turn = push[:, 3:].sum(0) + np.cross(model.p[:, None], push[:, :3].transpose(0, 2, 1)).sum(0).T
@@ -69,5 +69,5 @@ def test_touch_down_speeds():
 def test_page_quotes_the_frame(model, groups):
     text, w = PAGE.read_text(), model.weight(frame.SIZES)
     for q in (f"| Tubes alone | {w:.1f} kg |", f"| With plates, lugs and weld metal | {w * frame.MADE:.1f} kg |", f"| {100 * max(g['used'] for g in groups.values()):.0f} % of its limit |",
-              f"weighs {tough.BASE_EMPTY:.0f} kg empty", f"| B3 | {tough.FULL:.0f} kg | {tough.FULL_G:.1f} G | 4.4 m/s |", f"| B3 Plus | {tough.LONG_MASS:,.0f} kg | {tough.long_g():.1f} G | 4.2 m/s |"):
+              f"weighs {tough.BASE_EMPTY:.0f} kg empty", f"| B3 | {tough.FULL:.0f} kg | {tough.FULL_G:.1f} G | 5.5 m/s |", f"| B3 Plus | {tough.LONG_MASS:,.0f} kg | {tough.long_g():.1f} G | 5.3 m/s |"):
         assert q in text, q

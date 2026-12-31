@@ -143,7 +143,7 @@ def slat_study() -> list:
     return rows
 
 
-LOADS = (("Full weight, 980 kg", None), ("Two people, no bags, 60 L", 140 + 0.72 * 60), ("Tall pilot alone, 40 L", 90 + 0.72 * 40), ("Light pilot alone, 25 L", 50 + 0.72 * 25))
+LOADS = (("Full weight, 990 kg", None), ("Two people, no bags, 60 L", 140 + 0.72 * 60), ("Tall pilot alone, 40 L", 90 + 0.72 * 40), ("Light pilot alone, 25 L", 50 + 0.72 * 25))
 
 
 def short_runs() -> list:

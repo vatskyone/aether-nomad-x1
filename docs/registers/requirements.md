@@ -31,7 +31,7 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-18 | Fuel at 90 kt, no more than | 15 L/100 km | 13 L/100 km | 14.4 L/100 km |
 | L-19 | Useful load, at least | 235 kg | 260 kg | 266 kg |
 | L-20 | Range with L-01 and 45 minutes of reserve, at least | 300 nm | 400 nm | 359 nm |
-| L-21 | Structure sized for | 940 kg at 4.4 G, the same forces as 980 kg at 4.2 G | | used in the weight estimate |
+| L-21 | Structure sized for | 940 kg at 4.4 G, the same forces as 990 kg at 4.2 G | | used in the weight estimate |
 
 ## Toughness and safety
 
@@ -39,7 +39,7 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 |---|---|---|---|
 | L-30 | Wing holds 4.4 times the full weight upward and 1.8 downward, times 1.5 (proposed, was 3.8 and 1.5). The engineer sets the final values. | Must | Engineer's report, static load test |
 | L-31 | Seats, engine mount, battery and baggage floor hold 5 times their load, times 1.5 | Must | Engineer's report, load test |
-| L-32 | Touch down at 4.5 m/s without damage, with at most 4.2 times the normal load on each main wheel (proposed, was 3.2 m/s and three times) | Must | Drop test of one arm |
+| L-32 | Touch down at 5.5 m/s without damage, with at most 5 times the normal load on each main wheel (since D-125, was 4.5 m/s and 4.2 times) | Must | Drop test of one arm |
 | L-33 | Stability margin of at least 5 % in every permitted loading | Must | Calculation, model, flight test. Estimate: 7 to 11 % on wheels, as drawn |
 | L-34 | Stall gives a warning at least 5 kt before it happens and drops a wing by less than 15 degrees | Must | Model, then flight test |
 | L-35 | A landing with the tail wheel up damages only the skid | Must | Taxi test |
@@ -63,6 +63,10 @@ Version 4, 22 December 2026, for version B2. This is the list the aircraft is ju
 | L-64 | Propeller balanced on the engine to 0.07 inch per second or less | Must | Balancing meter |
 | L-65 | Written approval of the parachute maker for the full weight, the top speed and the strap points | Must | Letter on file |
 | L-66 | Every part in the drawing has a named fastening, and every control cable runs over wheels large enough for it. Aileron cables: at least 32 mm in the groove, own proposal | Must | List checked part by part before building. Engineer confirms the wheel size |
+| L-67 | The propeller stays at least 10 cm above the ground in a 5.5 m/s landing with the nose 4° up or more, on all ten kinds of rough ground in the [study](../landing-controls-turbo.md) | Must | Drop test and slow landings on rough grass. Estimate: 16 cm |
+| L-68 | The power lever stays where it is put, moves freely with the button pressed, and can be pushed forward without the button | Must | Bench test with gloves |
+| L-69 | The flap handle needs at most 20 kg of pull for the last step at 50 kt, and holds 1.5 times the load in every notch | Must | Bench test. Estimate: 18 kg |
+| L-70 | Both sticks reach their full travel with the tall and the short pilot, and with the right seat folded and its stick out | Must | Mock-up |
 
 ## Money and rules
 

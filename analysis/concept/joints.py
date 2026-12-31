@@ -190,7 +190,7 @@ def ends_of(model, sizes) -> list:
 
 
 PLATES = [f.STRUT_FOOT, f.DAMPER_TOP, (1150, 275, 757), (1150, 565, 757), f.TAIL_HINGE, f.FRONT_LUG, f.REAR_LUG, f.TAIL_BAR]      # here the tubes end on thick steel plates or blocks, not on each other
-TIRED = (2.742, 0.470, 2.250)            # m, foot of the rear wing brace on its post, both sides
+TIRED = [((2.742, 0.470, 2.250), False), ((1.118, 0.478, 0.938), True)]            # m, both sides: foot of the rear wing brace on its post; the tube of the wheel arm on the lowest front post, which gets a plate only for this reason
 SADDLES = (0.0, 1.2, 1.6, 2.0, 2.5, 3.2, 4.0, 4.8)                                  # mm, curved plates between the carrying tube and the tubes that stand on it
 
 
@@ -256,8 +256,8 @@ def saddles(sizes=None) -> dict:
         if not go.any():
             break
         step[go] += 1
-    for k in range(len(step)):                                                 # fatigue.py: this corner would crack first after many flights, so its plates are one size thicker than one hard load asks for
-        if extra[k] > 0 and np.linalg.norm(np.abs(model.p[v["node"][k]]) - TIRED) < 0.003:
+    for k in range(len(step)):                                                 # fatigue.py: these corners would crack first after many flights, so their plates are one size thicker than one hard load asks for
+        if any((extra[k] > 0 or bare) and np.linalg.norm(np.abs(model.p[v["node"][k]]) - np.array(q)) < 0.003 for q, bare in TIRED):
             step[k] += 1
     extra = np.array(SADDLES)[step]
     w = worst(extra)
@@ -318,7 +318,7 @@ def seam_legs(v, e) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- engine mount: eight tubes from the four corners of the frame to the four rubber mounts
-MOUNT = (0.75, 0.049)                                       # inches: outside, wall
+MOUNT = (0.75, 0.058)                                       # inches: outside, wall
 MOUNT_OLD = [((955, s * a, za), (1090, s * b, zb)) for s in (1, -1) for a, za, b, zb in ((169.1, 1444.5, 361.5, 1590.7), (161.6, 1209.0, 361.3, 849.2), (158.3, 1407.5, 364.4, 850.6), (162.5, 1250.5, 367.5, 1585.2))]
 # best of 210 layouts: from the upper rubber mounts one tube to each upper corner (they cross and are welded there), from the lower mounts one up and one down
 MOUNT_ENDS = [((955, s * 150, za), (1101, s * k * b, zb)) for s in (1, -1) for za, k, b, zb in ((1430, 1, 379, 1604), (1430, -1, 379, 1604), (1230, 1, 379, 1604), (1230, 1, 372, 830))]
@@ -355,13 +355,13 @@ def engine_mount(size=None, ends=None) -> dict:
 
 
 # ---------------------------------------------------------------- the big wheel arm
-ARM = {"main tube": (2.5, 0.095), "sleeve": (2.75, 0.120), "brace": (1.75, 0.049), "hinge tube": (2.0, 0.095), "axle": (1.75, 0.219)}      # inches: outside, wall. The sleeve is cut lengthwise into two shells, welded on top and below the main tube, SHELL degrees wide each
-SHELL = 110
+ARM = {"main tube": (2.5, 0.120), "sleeve": (2.75, 0.120), "brace": (1.75, 0.049), "hinge tube": (2.0, 0.095), "axle": (1.75, 0.219)}      # inches: outside, wall. The sleeve is cut lengthwise into two shells, welded on top and below the main tube, SHELL degrees wide each
+SHELL = 120
 SLEEVE = (1260, 1600)                   # from here to there, x in mm
 # The axle is a part of its own: it slides into a collar on the arm, and a bolt across its inner end holds it. No seam where it bends most, and it can be changed after a hard hit
 AXLE = dict(ends=(800, 1100), collar=((800, 828, 54.0), (828, 884, 64.0)), bolt=(812, 7.94), step=(985, 38.1, 19.05))       # y in mm: ends of the axle; from, to and outside diameter of the two steps of the collar; place and diameter of the bolt; from here on thinner for the bearings of the wheel, outside and bore
 A_AXLE, MEET = (1680, 838, 370), 1580   # from MEET on the two tubes have grown together
-HARD, HARD_YIELD = 862e6, 710e6         # hardened steel, 125,000 psi: the axle
+HARD, HARD_YIELD = 1034e6, 910e6        # hardened steel, 150,000 psi: the axle. 125,000 until the harder landings of D-125
 ARM_STRONG, ARM_YIELD = 750e6, 620e6    # the whole arm hardened to the same strength after welding, with 13 % taken off for the seams: own cautious value
 
 
@@ -392,19 +392,27 @@ def arm_model() -> list:
             ("", main[5], (1468, 768, 585)), ("brace", b0, brace), ("", brace, knot), ("", main[-1], knot), ("outer end", knot, far), ("", far, A_AXLE), ("axle", A_AXLE, (1680, 1050, 370))]
 
 
+def to_arm(p, rise=0.0, force=False) -> np.ndarray:
+    """A point (mm) or a force on the aircraft, seen in the drawing of the arm, which hangs lower than drawn."""
+    a, o = f.t.arm_turn(rise), np.zeros(3) if force else np.array([1150.0, 0, 720.0])
+    x, y, z = np.array(p, float) - o
+    return np.array([x * math.cos(a) - z * math.sin(a), y, x * math.sin(a) + z * math.cos(a)]) + o
+
+
 def arm_cases() -> dict:
-    """Wheel force on the right arm, N: name -> (force, point, factor against lasting bend), taken from the landing cases of the frame."""
-    p, out = f.leg_peak(3.2) * f.LEG, {}
-    hard = f.leg_peak(4.5) / f.leg_peak(3.2)
-    def add(name, up, aft, side, axle=False, tilt=0.0, first=1.0):
+    """Wheel force on the right arm, N, seen in the drawing of the arm: name -> (force, point, factor against lasting bend, wheel above parked), taken from the landing cases of the frame."""
+    p, out = f.leg_peak(f.t.SINK) * f.LEG, {}
+    hard = f.leg_peak() / f.leg_peak(f.t.SINK)
+    def add(name, up, aft, side, axle=False, tilt=0.0, first=1.0, rise=f.PRESSED / 2):
         c, s = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
-        out[name] = (np.array([aft * c - up * s, side, up * c + aft * s]), (1680, 1050, 370) if axle else (1680, 1050, f.GROUND * 1000), first)
-    add("hard landing", p, 0, 0, first=hard)
-    add("hard landing, wheel spins up", p, 0.25 * p, 0, first=hard)
-    add("hard landing, tail low, spin up", p, 0.25 * p, 0, tilt=12, first=hard)
+        hub = f.leg_points(rise)[0]
+        out[name] = (to_arm((aft * c - up * s, side, up * c + aft * s), rise, True), tuple(to_arm((hub[0], 1050, hub[2] - (0 if axle else 1000 * f.t.ARM_HUB[1])), rise)), first, rise)
+    add("hard landing", p, 0, 0, first=hard, rise=f.PRESSED)
+    add("hard landing, wheel spins up", p, 0.25 * p, 0, first=hard, rise=f.PRESSED)
+    add("hard landing, tail low, spin up", p, 0.25 * p, 0, tilt=12, first=hard, rise=f.PRESSED)
     for n, s in (("pushed in", -1.0), ("pushed out", 1.0)):
         add("drifting, " + n, 0.65 * p, 0, s * f.LEG)
-    add("wheel hits a rock", 3.0 * f.LEG, 1.5 * f.LEG, 0, True)
+    add("wheel hits a rock", 3.0 * f.LEG, 1.5 * f.LEG, 0, True, rise=0.0)
     add("sideways slide", 1.33 * f.LEG, 0, f.LEG)
     add("sideways slide, other way", 1.33 * f.LEG, 0, -0.66 * f.LEG)
     add("full brakes", 1.33 * f.LEG, 0.8 * 1.33 * f.LEG, 0)
@@ -438,10 +446,11 @@ def arm_ends(sizes=None, cases=None) -> tuple:
     ha, hb, eye, hub = node((1150, 281, 720)), node((1150, 559, 720)), node((1468, 768, 585)), node((1680, 1050, 370))
     fixed = [6 * i + j for i in (ha, hb) for j in (0, 2)] + [6 * ha + 1]
     free = np.setdiff1d(np.arange(n), fixed)
-    top, low = np.array(f.DAMPER_TOP, float), np.array(f.DAMPER_LOW, float)
-    u = (top - low) / np.linalg.norm(top - low)
     load = np.zeros((n, len(cases)))
-    for c, (w, p, *_) in enumerate(cases.values()):
+    for c, (w, p, *more) in enumerate(cases.values()):
+        top, low = to_arm(f.DAMPER_TOP, more[1] if len(more) > 1 else 0.0), np.array(nodes[eye], float)
+        top[1] = low[1]
+        u = (top - low) / np.linalg.norm(top - low)
         load[6 * hub:6 * hub + 3, c] += w
         load[6 * hub + 3:6 * hub + 6, c] += np.cross((np.array(p, float) - nodes[hub]) / 1000, w)
         turn = lambda at, force: np.cross((np.array(at, float) - nodes[ha]) / 1000, force)[1]
@@ -458,7 +467,7 @@ def arm(sizes=None) -> dict:
     out, legs, worst, kg = {}, 0.0, {}, 0.0
     for (g, a, b, s, axes), part in zip(tubes, forces):
         kg += s["a"] * math.dist(a, b) / 1000 * 7850 * (0.7 if g == "outer end" else 1)       # the outer end is partly cut away where tubes meet
-        for c, (name, (_, _, first)) in enumerate(cases.items()):
+        for c, (name, (_, _, first, *_)) in enumerate(cases.items()):
             for side, z in enumerate((part[:6, c], part[6:, c])):
                 m, shear = math.hypot(z[4], z[5]), math.hypot(z[1], z[2])
                 pull = abs(z[0]) / s["a"] + m / s["z"] / f.PLASTIC
@@ -484,7 +493,7 @@ def axle(ends=None) -> dict:
     face, inner = last[1] / 1000, (ends or first[0]) / 1000
     length, d = face - inner, s["d"]
     press, side = 0.0, 0.0
-    for w, p, _ in arm_cases().values():
+    for w, p, *_ in arm_cases().values():
         m = np.cross(np.array(p, float) / 1000 - (1.680, face, 0.370), w)
         press = max(press, (4 * math.hypot(w[0], w[2]) * length + 6 * math.hypot(m[0], m[2])) / length**2 / d)
         side = max(side, abs(w[1]))

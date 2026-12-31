@@ -66,7 +66,7 @@ def loaded(crew, bags, fuel, changed=True, plus=False) -> dict:
     m = sum(i[0] for i in items)
     x, z = (sum(i[0] * i[k] for i in items) / m for k in (1, 2))
     h = (x - b2.WING_LE) / b2.CHORD
-    return dict(kg=m, x=x, z=z, h=h, margin=neutral_point(changed) - h, behind_wheels=math.degrees(math.atan2(x - b2.MAIN_X, z)))
+    return dict(kg=m, x=x, z=z, h=h, margin=neutral_point(changed) - h, behind_wheels=math.degrees(math.atan2(x - t.MAIN_X, z - t.GROUND)))
 
 
 RIGHT_SEAT_X = 2.35
@@ -191,7 +191,7 @@ def roll_by_hand(v_kt, tab=True, works=1.0) -> dict:
 
 # ---------------------------------------------------------------- pitch
 S_TAIL, TAIL_AC, ELEVATOR_PART = 3.58, 6.313 + 0.25 * 0.946, 0.38
-PARKED = 11.9                                    # degrees nose up on three wheels
+PARKED = 12.6                                    # degrees nose up on three wheels
 
 
 def round_out(load, flaps=True) -> dict:
