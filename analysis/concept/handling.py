@@ -20,6 +20,7 @@ CHANGES = [                                      # kg, x, y, z, what. Weighed on
     (2.0, 2.56, 5.91, 2.23, "Aileron weights on arms at the wing tips"),
     (1.3, 1.95, 4.20, 2.24, "Nose of the outer wing closed back to the front spar"),
     (1.05, 2.25, 0.80, 1.40, "Large cable wheels under the floor and at the ailerons"),
+    (0.45, 2.74, 0.45, 2.18, "Larger cable wheels at the wing root, with plates and bolts"),
     (-1.7, 1.17, 0.22, 1.46, "Lighter battery"),
     (-1.05, 1.87, 0.0, 1.00, "Stick and cross tube of thinner steel"),
     (1.7, 6.48, 1.87, 1.70, "Elevator weights in horns at the tailplane tips"),

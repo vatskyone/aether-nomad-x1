@@ -50,8 +50,8 @@ A slat is a small extra wing along the front edge. It lets the wing fly slower w
 
 | | Weight | Stall, full weight | Take-off, full | Two people, no bags | Fast cruise | Range, full bags |
 |---|---|---|---|---|---|---|
-| No slats | +0 kg | 36.8 kt | 430 ft | 315 ft | 112 kt | 516 nm |
-| Fixed slats | +10 kg | 35.0 kt | 399 ft | 302 ft | 104 kt | 451 nm |
+| No slats | +0 kg | 36.8 kt | 430 ft | 318 ft | 112 kt | 515 nm |
+| Fixed slats | +10 kg | 35.0 kt | 399 ft | 302 ft | 104 kt | 450 nm |
 | Fixed slats and longer legs | +14 kg | 35.0 kt | 370 ft | 281 ft | 104 kt | 450 nm |
 | Slats that slide out by themselves | +15 kg | 35.0 kt | 395 ft | 301 ft | 110 kt | 502 nm |
 
@@ -68,9 +68,9 @@ Runs on short grass at sea level, in feet. **The earlier table was too hopeful a
 | Load | Today | Turbo, 190 hp | Today, 10 kt wind | Slats, no wind | Turbo, slats, 10 kt wind, expert pilot |
 |---|---|---|---|---|---|
 | Full weight, 980 kg | 430 | 375 | 278 | 399 | 172 |
-| Two people, no bags, 60 L | 315 | 297 | 198 | 302 | 136 |
+| Two people, no bags, 60 L | 318 | 297 | 198 | 302 | 136 |
 | Tall pilot alone, 40 L | 268 | 255 | 165 | 257 | 115 |
-| Light pilot alone, 25 L | 237 | 225 | 142 | 226 | 103 |
+| Light pilot alone, 25 L | 237 | 225 | 142 | 226 | 102 |
 
 ## Where else weight can go
 
