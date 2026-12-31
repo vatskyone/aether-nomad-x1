@@ -28,6 +28,7 @@ const SINGERS = {
   coyote: {clips: ['coyotes'], gap: [60, 160], far: [350, 1300], loud: 120, at: 'any', when: [.45, .15, 0, .35], snow: .7, high: [0, 1800]},
   elk: {clips: ['elk1', 'elk2'], gap: [30, 90], far: [250, 1000], loud: 110, at: 'edge', when: [.12, .5, .02, .45], snow: .1, high: [0, 1900]},
 };
+const DRY = new Set(['raven', 'coyote', 'jay', 'flicker', 'nuthatch', 'owl', 'solitaire', 'osprey']);          // those that live around Moab too, at any height there
 /* each ground: which recordings, how loud, how bright. rough: how much of the low rumble */
 const GROUND = {
   'paved': {road: .60, rough: .25, bright: 1.0}, 'short grass': {snow: .20, road: .28, rough: .50, bright: .32}, 'long grass': {snow: .34, road: .22, rough: .60, bright: .42}, 'gravel': {gravel: .85, road: .25, rough: .75, bright: 1},
@@ -150,7 +151,7 @@ class Sound {
     for (const e of o.heard || []) { if (!low) continue; if (e.kind === 'plop') this.play('plop', {gain: .5, rate: between(.95, 1.5), at: e.at, loud: 12}); else { this.play(e.kind === 'loon' ? 'loon2' : e.kind === 'geese' ? 'geese1' : 'duck', {gain: .9, at: e.at, loud: e.kind === 'ducks' ? 32 : 60, hush}); if (e.flee) for (let i = 0; i < 6; i++) this.play('plop', {gain: .5, rate: between(1.1, 1.7), at: e.at, loud: 24, wait: .15 + i * between(.13, .2)}); } }
   }
   settle(L, W, white) {
-    const N = this.near, eye = this.ear.eye, list = []; let sum = 0; for (const [name, k] of Object.entries(SINGERS)) { if (N.ground < k.high[0] || N.ground > k.high[1] || this.singers.some(s => s.name === name && Math.random() < .75)) continue; const p = k.when.reduce((s, v, i) => s + v * W[i], 0) * mix(1, k.snow, white); if (p > .01) { sum += p; list.push([sum, name, k]); } }
+    const N = this.near, eye = this.ear.eye, list = []; let sum = 0; for (const [name, k] of Object.entries(SINGERS)) { if (L.map.desert && !DRY.has(name)) continue; if (!L.map.desert && (N.ground < k.high[0] || N.ground > k.high[1]) || this.singers.some(s => s.name === name && Math.random() < .75)) continue; const p = k.when.reduce((s, v, i) => s + v * W[i], 0) * mix(1, k.snow, white); if (p > .01) { sum += p; list.push([sum, name, k]); } }
     if (!list.length) return; const r = Math.random() * sum, [, name, k] = list.find(q => q[0] >= r); for (let n = 0; n < 9; n++) { const a = Math.random() * 6.283, d = between(...k.far), x = eye[0] + d * Math.cos(a), z = eye[2] + d * Math.sin(a), wood = this.woodAt(x, z), deep = L.deepAt(x, z), y = L.heightAt(x, z), ok = k.at === 'lake' ? deep < -.4 && Math.hypot(...L.flowAt(x, z)) < .3 : deep > -.05 && (k.at === 'wood' ? wood > .25 : k.at === 'open' ? wood < .2 : k.at === 'edge' ? wood > .06 : true); if (!ok) continue;
       this.singers.push({name, kind: k, at: [x, y + (k.at === 'lake' ? .3 : k.at === 'air' ? 45 : k.at === 'wood' || k.at === 'edge' ? 11 : 1), z], life: between(60, 260), wait: between(.5, 6), voice: between(.65, 1.05), pitch: between(.965, 1.035), last: 0}); return; }
   }

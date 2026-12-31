@@ -1,7 +1,8 @@
 /* Shapes and pictures for the landscape: houses, trees, grass, markers, clouds, and the simple B2 aircraft. World: x north, y up, z east, in metres. */
 (function (root) {
 'use strict';
-const L = root.X1Land, {D, N, HALF, CELL, OX, OZ, STRIPS, HOUSES, ROADS, heightAt, world, hash, noise, clamp, mix, smooth} = L;
+const L = root.X1Land, {D, OX, OZ, STRIPS, HOUSES, ROADS, heightAt, world, hash, noise, clamp, mix, smooth} = L;
+let N, HALF, CELL; const grid = () => { ({N, HALF, CELL} = L); }; grid();          // set again for each place
 /* lists of flat triangles: place, direction, colour as seen on a screen, shine */
 class Shape {
   constructor(shine = 0) { this.d = []; this.shine = shine; this.at = null; }
@@ -71,16 +72,16 @@ function things() {
 }
 /* ---- pictures as numbers for the graphics chip */
 function maps() {
-  const wet = (i, j) => { let m = 255; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) m = Math.min(m, L.now.deep[clamp(i * 3 - 1 + a, 0, 3071) * 3072 + clamp(j * 3 - 1 + b, 0, 3071)]); return m; };          // the wettest of the fine points around
+  grid(); const F3 = 3072 / (N - 1), wet = (i, j) => { let m = 255; i = Math.round(i * F3); j = Math.round(j * F3); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) m = Math.min(m, L.now.deep[clamp(i - 1 + a, 0, 3071) * 3072 + clamp(j - 1 + b, 0, 3071)]); return m; };          // the wettest of the fine points around
   const {G, wood} = L, n = N * N, A = new Uint8Array(n * 4), B = new Uint8Array(n * 4), half = new Float32Array(257 * 257);
   // how much sky a place sees: compare it with the mean height around it
-  const mean = new Float32Array(n), t = new Float32Array(n), r = 5; for (let i = 0; i < N; i++) { let s = 0; for (let j = -r; j < N; j++) { if (j + r < N) s += G[i * N + j + r]; if (j - r - 1 >= 0) s -= G[i * N + j - r - 1]; if (j >= 0) t[i * N + j] = s / (Math.min(N - 1, j + r) - Math.max(0, j - r) + 1); } } for (let j = 0; j < N; j++) { let s = 0; for (let i = -r; i < N; i++) { if (i + r < N) s += t[(i + r) * N + j]; if (i - r - 1 >= 0) s -= t[(i - r - 1) * N + j]; if (i >= 0) mean[i * N + j] = s / (Math.min(N - 1, i + r) - Math.max(0, i - r) + 1); } }
+  const mean = new Float32Array(n), t = new Float32Array(n), r = Math.round(160 / CELL); for (let i = 0; i < N; i++) { let s = 0; for (let j = -r; j < N; j++) { if (j + r < N) s += G[i * N + j + r]; if (j - r - 1 >= 0) s -= G[i * N + j - r - 1]; if (j >= 0) t[i * N + j] = s / (Math.min(N - 1, j + r) - Math.max(0, j - r) + 1); } } for (let j = 0; j < N; j++) { let s = 0; for (let i = -r; i < N; i++) { if (i + r < N) s += t[(i + r) * N + j]; if (i - r - 1 >= 0) s -= t[(i - r - 1) * N + j]; if (i >= 0) mean[i * N + j] = s / (Math.min(N - 1, i + r) - Math.max(0, i - r) + 1); } }
   for (let i = 0, k = 0; i < N; i++) for (let j = 0; j < N; j++, k++) {
-    const a = G[Math.max(0, i - 1) * N + j], b = G[Math.min(N - 1, i + 1) * N + j], c = G[i * N + Math.max(0, j - 1)], d = G[i * N + Math.min(N - 1, j + 1)], gx = (b - a) / 64, gz = (d - c) / 64, u = 1 / Math.sqrt(1 + gx * gx + gz * gz), q = k * 4;
+    const a = G[Math.max(0, i - 1) * N + j], b = G[Math.min(N - 1, i + 1) * N + j], c = G[i * N + Math.max(0, j - 1)], d = G[i * N + Math.min(N - 1, j + 1)], gx = (b - a) / 2 / CELL, gz = (d - c) / 2 / CELL, u = 1 / Math.sqrt(1 + gx * gx + gz * gz), q = k * 4;
     A[q] = 128 - gx * u * 127; A[q + 1] = 128 - gz * u * 127; A[q + 2] = wet(i, j); A[q + 3] = 255 * clamp(1 - (mean[k] - G[k]) / 90, .35, 1); B[q] = 255 * wood[k]; B[q + 2] = L.now.lush[k]; B[q + 3] = L.now.damp[k];
   }
   const mark = (x, z, reach) => { const i = Math.round((x - OX) / CELL + HALF), j = Math.round((z - OZ) / CELL + HALF); for (let p = -reach; p <= reach; p++) for (let q = -reach; q <= reach; q++) { const e = (i + p) * N + j + q; if (e >= 0 && e < n) B[e * 4 + 1] = 255; } };
-  for (const s of STRIPS) for (let a = -s.len / 2 - 60; a <= s.len / 2 + 60; a += 25) mark(...world(s, a, 0), 2); for (const [a, b] of ROADS) { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = 0; d <= l; d += 25) mark(mix(a[0], b[0], d / l), mix(a[1], b[1], d / l), 1); }
+  for (const s of STRIPS) for (let a = -s.len / 2 - 60; a <= s.len / 2 + 60; a += 25) mark(...world(s, a, 0), 64 / CELL); for (const [a, b] of ROADS) { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let d = 0; d <= l; d += 25) mark(mix(a[0], b[0], d / l), mix(a[1], b[1], d / l), 1); }
   return {A, B};
 }
 function noisePicture() {                                       // soft noise that repeats without a seam, four different ones in the colour channels
@@ -92,8 +93,8 @@ function noisePicture() {                                       // soft noise th
 /* height below which a place lies in the shadow of a mountain: 513 x 513 points, 64 m apart, x first */
 function hillShade(sun, out) { const g = hillWork(sun, out); let r; do r = g.next(); while (!r.done); return r.value; }
 function* hillWork(sun, out) {
-  const n = 513, G = L.G, S = out || new Float32Array(n * n), flat = Math.hypot(sun[0], sun[2]) || 1e-6, ux = sun[0] / flat, uz = sun[2] / flat, long = Math.abs(ux) > Math.abs(uz), major = long ? ux : uz, minor = (long ? uz : ux) / Math.abs(major), drop = 64 / Math.abs(major) * sun[1] / flat, dir = major > 0 ? 1 : -1;
-  const idx = (a, b) => long ? b * n + a : a * n + b, high = (a, b) => long ? G[(a * 2) * N + b * 2] : G[(b * 2) * N + a * 2];
+  const n = 513, G = L.G, N = L.N, H2 = (N - 1) / 512, S = out || new Float32Array(n * n), flat = Math.hypot(sun[0], sun[2]) || 1e-6, ux = sun[0] / flat, uz = sun[2] / flat, long = Math.abs(ux) > Math.abs(uz), major = long ? ux : uz, minor = (long ? uz : ux) / Math.abs(major), drop = 64 / Math.abs(major) * sun[1] / flat, dir = major > 0 ? 1 : -1;
+  const idx = (a, b) => long ? b * n + a : a * n + b, high = (a, b) => long ? G[(a * H2) * N + b * H2] : G[(b * H2) * N + a * H2];
   for (let q = 0; q < n; q++) { if (q % 48 === 47) yield; const a = dir > 0 ? n - 1 - q : q, p = a + dir; for (let b = 0; b < n; b++) { if (p < 0 || p >= n) { S[idx(a, b)] = -1e3; continue; } const t = b + minor, i = Math.floor(t), f = t - i, i0 = clamp(i, 0, n - 1), i1 = clamp(i + 1, 0, n - 1), s = S[idx(p, i0)] * (1 - f) + S[idx(p, i1)] * f, h = high(p, i0) * (1 - f) + high(p, i1) * f; S[idx(a, b)] = Math.max(s, h) - drop; } }
   return S;
 }

@@ -51,7 +51,13 @@ If a number changes, the tests name the sentences in the plan that are out of da
 
 ## The flight simulator
 
-Open `simulator/index.html` in a browser. Take off, fly and land on 13 strips, one of them beside a village at 1,930 m, or on two lakes with the float version B3-S, by day or night, in the weather you choose. The land is a real place of 20 by 20 miles in the Coast Mountains of British Columbia: heights, lakes, rivers, forest, farms and colours come from satellites (Copernicus DEM GLO-30, Copernicus Sentinel-2, ESA WorldCover 2021). The strips, the village, the lake cabins and the life in the water are invented. The ground and sky photos and the scanned plants come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Its tests are `node simulator/test.js`, `node simulator/test-water.js` and `node simulator/test-land.js`. Not for flight training.
+Open `simulator/index.html` in a browser. Choose one of two maps in the menu, each a real place of 20 by 20 miles. Fly by day or night, in the weather you choose.
+
+**British Columbia**, in the Coast Mountains: 13 strips, one of them beside a village at 1,930 m, and two lakes for the float version B3-S. The heights, lakes, rivers, forest, farms and colours come from satellites (Copernicus DEM GLO-30, Copernicus Sentinel-2, ESA WorldCover 2021). The strips, the village, the lake cabins and the life in the water are invented.
+
+**Moab, Utah**: 20 by 20 miles around 38.6305 N, 109.5977 W, with the town, the Colorado River, the well-known arches and Canyonlands Field, the real airport. 13 runways and strips and two stretches of river for B3-S. Canyonlands Field and Sky Ranch are real, the other landing places are invented. Heights come from the USGS 3D Elevation Program, colours and plant cover from Copernicus Sentinel-2 and ESA WorldCover 2021, and buildings, roads, bridges and power lines from Overture Maps (© OpenStreetMap contributors, Microsoft, Esri, Google and others, ODbL). The trees and small plants are drawn for this map by `make_desert_trees.py` and `make_desert_plants.py`: the kinds are those of the region, each single plant is invented. The arches are modelled from published sizes. `make_moab.py` builds the map data.
+
+The ground and sky photos, and the scanned plants of British Columbia, come from [Poly Haven](https://polyhaven.com) and are public domain (CC0). It uses the model's figures for every version. Its tests are `node simulator/test.js`, `node simulator/test-water.js` and `node simulator/test-land.js`. Not for flight training.
 
 ## How to work on it
 
