@@ -1,9 +1,10 @@
 """Makes moab.js: a real place of 20 x 20 miles around 38.6305 N, 109.5977 W, Moab in Utah, for the simulator.
 
-python3 make_moab.py WORKFOLDER        needs numpy, scipy, Pillow, rasterio, pyarrow, shapely and access to the hosts below. Downloads about 700 MB the first time.
+python3 make_moab.py WORKFOLDER        needs numpy, scipy, Pillow, rasterio, pyarrow, shapely and access to the hosts below. Downloads about 1 GB the first time.
 
 Sources, all free to use, some with credit:
 - heights: USGS 3D Elevation Program, 1/3 arc-second (about 10 m), public domain. This is the ground itself, without trees and houses
+- fine shapes: USGS 3D Elevation Program, laser surveys with a point every metre (projects in SURVEYS), used every 4 m, public domain. Moab Valley itself is not in them: there the 10 m heights are used
 - colours, plants and water: Copernicus Sentinel-2 L2A, seven clear days in June and July 2024 to 2026; contains modified Copernicus Sentinel data 2024-2026
 - trees and shrubs: ESA WorldCover 10 m 2021 v200, CC BY 4.0, (c) ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium
 - river, lakes, roads, bridges, power lines, buildings, airstrips: Overture Maps Foundation, release 2026-12-16.0, ODbL; (c) OpenStreetMap contributors, Microsoft, Esri, Google and others
@@ -205,5 +206,34 @@ def pack():
     print({k: round(len(s) / 1e6, 2) for k, s in P.items()}, 'things', (WORK / 'things.json').stat().st_size / 1e6)
     OUT.write_text("/* A real place: 20 x 20 miles around 38.6305 N, 109.5977 W, Moab in Utah. Made by make_moab.py. See there for the sources and their licences. */\nwindow.X1MOAB = {" + ',\n'.join(f"{k}: '{s}'" for k, s in P.items()) + ',\nthings: ' + (WORK / 'things.json').read_text() + "};\nif (typeof module !== 'undefined') module.exports = window.X1MOAB;\n"); print(OUT.stat().st_size / 1e6, 'MB')
 
+# ---- the fine shape of the ground: what the laser surveys show between the points of the 16 m grid. Writes moab-fine.js; needs node, to read the strips from terrain.js
+SURVEYS = ['UT_FEMA_FS_FlamingGorge_2020_B20', 'UT_WestEast_B22', 'UT_COUTAML_D24']; TILE1 = '/vsicurl/https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/%s/TIFF/USGS_1M_12_x%dy%d_%s.tif'
+def survey(q):
+    x, y, p = q; f = WORK / f'lidar_{x}_{y}_{SURVEYS.index(p)}.npz'
+    if not f.exists():
+        try:
+            with rasterio.open(TILE1 % (p, x, y, p)) as d: np.savez(f, a=d.read(1, out_shape=(d.height // 4, d.width // 4)), b=list(d.bounds))
+        except rasterio.errors.RasterioIOError: return None          # not every survey has every square
+    return f
+def fine():
+    import subprocess
+    K = 8192; m = (np.arange(K) + .5) * 4 - 16384; x0, y1 = 599994, 4300006; S = np.full((10030, 10030), np.nan, 'f4')
+    with cf.ThreadPoolExecutor(12) as t: files = list(t.map(survey, [(x, y, p) for p in SURVEYS[::-1] for x in range(60, 64) for y in range(427, 431)]))
+    for f in filter(None, files): z = np.load(f); a, b = z['a'], z['b']; r, c = round((y1 - b[3]) / 4), round((b[0] - x0) / 4); part = S[r:r + a.shape[0], c:c + a.shape[1]]; a = a[:part.shape[0], :part.shape[1]]; part[a > -1e5] = a[a > -1e5]
+    H = np.load(WORK / 'H2.npy').astype('f8'); W = np.load(WORK / 'water.npz')['W']; wet = W > -999; G = np.round((np.where(wet, W, H) - FLOOR) * 4) / 4 + FLOOR; far = nd.distance_transform_edt(~wet).astype('f4') * 16; dem = np.load(WORK / 'dem.npz'); T = dem['t']; low = dem['a'].astype('f4')
+    g = np.linspace(-16500, 16500, 34); A, B = np.meshgrid(g, g, indexing='ij'); la, lo = tm.inv(A + N0, B, LON); n, e = tm.fwd(la, lo, -111, .9996); R = np.empty((K, K), 'f4'); shore = np.empty((K, K), 'f4')
+    for i in range(0, K, 512):
+        x = m[i:i + 512]; at = lambda v, order=3: nd.map_coordinates(v, np.meshgrid((x + 16500) / 1000, (m + 16500) / 1000, indexing='ij'), order=order); L = nd.map_coordinates(S, [(y1 - at(n)) / 4 - .5, (at(e) + 500000 - x0) / 4 - .5], order=1); gap = nd.map_coordinates(low, [(at(la) - T[5]) / T[4] - .5, (at(lo) - T[2]) / T[0] - .5], order=1); L = np.where(np.isnan(L), gap, L)
+        X, Y = x[:, None] - 6118, m[None] - 5652; r = np.clip(1.6 - np.sqrt(((X * -.89 + Y * .45) / 13) ** 2 + ((X * .45 + Y * .89) / 17) ** 2) * 1.0, 0, .6) / .6; L = np.minimum(L, L * (1 - r) + 1608 * r)          # the survey saw the North Window from above and closed its hole
+        p, q = (x + 16384) / 16, (m + 16384) / 16; a, b = np.floor(p).astype(int), np.floor(q).astype(int); u, v = (p - a)[:, None], (q - b)[None]; h = lambda x, y: G[np.ix_(a + x, b + y)]; R[i:i + 512] = L - np.where(u + v < 1, h(0, 0) * (1 - u - v) + h(1, 0) * u + h(0, 1) * v, h(1, 1) * (u + v - 1) + h(0, 1) * (1 - u) + h(1, 0) * (1 - v)); shore[i:i + 512] = nd.map_coordinates(far, np.meshgrid(p, q, indexing='ij'), order=1)
+    e = np.minimum(m + 16384, 16384 - m); e = np.minimum(e[:, None], e[None]); R -= np.clip((2600 - e) / 900, 0, 1) * nd.zoom(nd.gaussian_filter(R[::4, ::4], 2.5), 4, order=1); R *= np.clip(e / 60, 0, 1) * np.clip((shore - 14) / 26, 0, 1)          # at the border the map bends towards its mirror image, so only the small shapes stay. Water stays level
+    strips = json.loads(subprocess.run(['node', '-e', "const L = require('./terrain.js'); L.use('moab'); console.log(JSON.stringify(L.STRIPS.map(s => [s.x - L.OX, s.z - L.OZ, s.c, s.s, s.len, s.wide])))"], cwd=OUT.parent, capture_output=True, check=True).stdout)
+    for x, z, c, s, l, w in strips:          # the strips stay as they are laid out
+        r = l / 2 + 240; i0, i1 = np.searchsorted(m, [x - r, x + r]); j0, j1 = np.searchsorted(m, [z - r, z + r]); X, Y = np.meshgrid(m[i0:i1] - x, m[j0:j1] - z, indexing='ij'); k = np.clip((np.hypot(np.maximum(0, np.abs(X * c + Y * s) - l / 2 - 25), np.maximum(0, np.abs(Y * c - X * s) - w / 2 - 12)) - 16) / 70, 0, 1); R[i0:i1, j0:j1] *= k * k * (3 - 2 * k)
+    R = np.clip(R, -60, 60); v = (128 + np.sign(R) * (np.abs(R) / 60) ** .62 * 127).round().clip(0, 255).astype('u1'); part = 2048
+    def picture(i): b = io.BytesIO(); r, c = i // 4 * part, i % 4 * part; Image.fromarray(v[r:r + part, c:c + part]).convert('RGB').save(b, 'WEBP', quality=91, method=5); return base64.b64encode(b.getvalue()).decode()
+    with cf.ThreadPoolExecutor(4) as t: tiles = list(t.map(picture, range(16)))
+    out = OUT.with_name('moab-fine.js'); out.write_text('/* The fine shape of the ground around Moab: what laser surveys found between the points of moab.js, every 4 m. Made by make_moab.py from the 3D Elevation Program of the US Geological Survey, public domain. */\nwindow.X1MOABFINE = ' + json.dumps({'n': K, 'part': part, 'most': 60, 'bend': .62, 'tiles': tiles}) + ';\n'); print('fine: half of the points differ by more than', np.median(np.abs(R)).round(2), 'm, one in a hundred by', np.percentile(np.abs(R), 99).round(1), 'm;', out.stat().st_size / 1e6, 'MB')
+
 if __name__ == '__main__':
-    for step in sys.argv[2:] or ['resample', 'water', 'plants', 'things', 'pack']: print('----', step); globals()[step]()
+    for step in sys.argv[2:] or ['resample', 'water', 'plants', 'things', 'pack', 'fine']: print('----', step); globals()[step]()

@@ -62,7 +62,15 @@ float ground(vec2 p){vec2 q=(p-MID)/CELL_+HF,f=fract(q);ivec2 i=ivec2(floor(q));
 float level(float q){float b=q*255.,s=max(0.,96.-b);return (b-128.)/16.-.00355*s*s;}          // how high the ground lies above the water, or below it. See coded() in make_bc.py
 vec2 muv(vec2 p){return ((p-MID)/CELL_+HF+.5).yx/(2.*HF+1.);}
 // rock that stands out of steep ground; the same sum as in terrain.js, so that the wheels touch what you see
-float crag(vec2 p,float c){vec2 n=(textureLod(matA,muv(p),0.).xy*255.-128.)/127.;float m=smoothstep(.10,.30,1.-sqrt(max(.05,1.-dot(n,n))));if(m<=0.)return 0.;m*=smoothstep(.55,.90,textureLod(mapT,(p-MID).yx/32768.+.5,2.).a);float l=log2(c);return CRAG_*m*(44.*(textureLod(rockT,p.yx/620.,max(3.,l-.28)).b-.5)+11.*(textureLod(rockT,p.yx/170.,max(5.,l+1.59)).b-.5));}
+#ifdef DESERT
+uniform sampler2D fineT;          // what the laser survey found between the points of the grid
+float real_(float t){float v=(t*255.-128.)/127.;return sign(v)*pow(abs(v),1.6129)*60.;}
+float real(vec2 p,float lod){return real_(textureLod(fineT,(p-MID).yx/32768.+.5,lod).r);}
+#define REAL_(p,c) real(p,log2((c)*.25))
+#else
+#define REAL_(p,c) 0.
+#endif
+float crag(vec2 p,float c){float fine_=REAL_(p,c);vec2 n=(textureLod(matA,muv(p),0.).xy*255.-128.)/127.;float m=smoothstep(.10,.30,1.-sqrt(max(.05,1.-dot(n,n))));if(m<=0.)return fine_;m*=smoothstep(.55,.90,textureLod(mapT,(p-MID).yx/32768.+.5,2.).a);float l=log2(c);return fine_+CRAG_*m*(44.*(textureLod(rockT,p.yx/620.,max(3.,l-.28)).b-.5)+11.*(textureLod(rockT,p.yx/170.,max(5.,l+1.59)).b-.5));}
 `;
 const STRIPS = `
 layout(std140) uniform Places{vec4 sa[8],sb[8],sc[8],ra[28],rb[28];};   // strips: place, direction | half length, half width, kind, - | colour. roads: ends | half width
@@ -108,7 +116,7 @@ vec3 floor_(vec2 p,float dep,float run,vec2 px,vec2 pz,float pick,float d,out fl
  {float a=texture(noiseT,p/8.7+.4).g*.55+u2.r*.45,e=smoothstep(.655,.675,a);if(a>.60){vec2 g=normalize(sun.xz+.01)*.55;float b=texture(noiseT,(p+g)/8.7+.4).g*.55+u2.r*.45;vec3 r=vec3(.115,.112,.102)*mix(vec3(1.),pics(0.,p,5.,px,pz,pick),f)*clamp(1.+(a-b)*11.,.45,1.6);r=mix(r,vec3(.060,.068,.030),.55*smoothstep(.45,.7,u3.a));c*=1.-.55*smoothstep(.605,.655,a)*(1.-e);c=mix(c,r,e);}}
  c=mix(c,c*vec3(.62,.70,.42),.6*smoothstep(.48,.68,u3.r*.5+u2.a*.5)*(1.-.7*run));          // a film of algae
  weed=smoothstep(.50,.66,u2.a*.55+u3.r*.25+u1.a*.25)*smoothstep(.35,1.1,dep)*smoothstep(6.5,3.,dep)*calm;c=mix(c,vec3(.036,.060,.018)*(.55+.9*texture(noiseT,p/2.6).g),.78*weed);return c;}
-#ifndef NEAR
+#if !defined(NEAR) && !defined(DESERT)
 // far water without a mirror picture: a few steps along the line to find the mountain that stands in the reflection
 vec4 march(vec3 w,vec3 q){float t=26.;for(int i=0;i<9;i++){vec3 x=w+q*t;float h=node(ivec2((x.xz-MID)/CELL_+HF+.5));if(h>x.y+2.){vec3 c=textureLod(mapT,(x.xz-MID).yx/32768.+.5,2.).rgb;c=c*c*.356;return vec4(mix(haze(q),c*(amb.rgb+sunC.rgb*.42*step(texture(hillShade,(x.xz-vec2(3520.,4512.))/32832.+.5).r,x.y+30.)),exp(-fog.x*t*.8)),smoothstep(0.,14.+t*.03,h-x.y));}t*=1.85;}return vec4(0.);}
 #endif
@@ -139,7 +147,7 @@ vec3 water(vec3 v,vec3 w,float flat_,float deep,vec3 space,vec4 n0,vec4 n1,vec4 
  float on=mirr.y*(1.-smoothstep(.35,.9,abs(flat_-mirr.x)))*step(-.5,mirr.x-0.);
  {vec2 z=S;vec2 eh=normalize(e.xz+1e-5),rh=vec2(-eh.y,eh.x);vec4 r=vec4(0.);
   if(on>.01){vec3 D=vec3(rh.x,0.,rh.y)*(-2.*dot(z,rh)*max(.12,abs(e.y)))+vec3(0.,1.,0.)*min(-2.*dot(z,eh),-e.y*.85);D*=1./(1.+1.2*length(D));float room=max(0.,-e.y*.92-D.y)*.5*length(up_);vec2 uv=clamp(gl_FragCoord.xy*mirr.zw+vec2(dot(D,side_),dot(D,up_))*.5,vec2(.002),vec2(.998));float sm=sqrt(sig)*1.5*length(up_),lod=clamp(log2(1.+sm*.30/mirr.w*.5),0.,4.);vec2 o_=vec2(0.,sm*.5),o2=vec2(0.,min(sm*.5,room));r=.44*textureLod(mirrorT,uv*mirr2.xy,lod)+.28*(textureLod(mirrorT,clamp(uv+o2,.002,.998)*mirr2.xy,lod)+textureLod(mirrorT,clamp(uv-o_,.002,.998)*mirr2.xy,lod));r.a*=on;}          // rough water smears the picture upright
-#ifndef NEAR
+#if !defined(NEAR) && !defined(DESERT)
   if(on<.99&&d<9000.&&F>.05){vec4 a=march(w,q);a.a*=smoothstep(9000.,6000.,d);r=mix(a,r,on);}
 #endif
   back=mix(back,r.rgb/max(r.a,.001),clamp(r.a,0.,1.));}
@@ -184,8 +192,11 @@ vec4 lane(vec2 p,vec4 a,float l,float foot){vec2 q=(p-a.xy)/a.z;float m=max(abs(
 vec3 lanes(vec2 p,float foot){vec4 a=foot<3.?lane(p,way_a,15.,foot):vec4(0.),b=a.w<1.?lane(p,way_b,16.,foot):vec4(0.),c=mix(a.w,1.,b.w)<1.?lane(p,way_c,17.,foot):vec4(0.);return mix(mix(c.rgb*c.w,b.rgb,b.w),a.rgb,a.w);}
 #endif
 void main(){
- float d=length(v);vec2 p=w.xz;vec4 A=texture(matA,muv(p)),B=texture(matB,muv(p));vec3 n;n.xz=(A.xy*255.-128.)/127.*(1.-2.*mod(floor(muv(p).yx),2.));n.y=sqrt(max(.05,1.-dot(n.xz,n.xz)));float steep=1.-n.y;
- vec2 px=dFdx(p),pz=dFdy(p);vec4 Q=tap(mapT,(p-MID).yx/32768.+.5,px.yx/32768.,pz.yx/32768.,11.585);vec3 space=Q.rgb*Q.rgb*.356;
+ float d=length(v);vec2 p=w.xz;vec4 A=texture(matA,muv(p)),B=texture(matB,muv(p));vec3 n;n.xz=(A.xy*255.-128.)/127.*(1.-2.*mod(floor(muv(p).yx),2.));n.y=sqrt(max(.05,1.-dot(n.xz,n.xz)));vec2 px=dFdx(p),pz=dFdy(p);
+#ifdef DESERT
+ float hollow=0.;{float s=max(4.,.7*max(length(px),length(pz))),l=log2(s*.25),c=real(p,l);vec2 g=vec2(real(p+vec2(s,0.),l)-real(p-vec2(s,0.),l),real(p+vec2(0.,s),l)-real(p-vec2(0.,s),l))/(2.*s);n=normalize(vec3(n.x/n.y-g.x,1.,n.z/n.y-g.y));hollow=clamp((c-real(p,l+2.6))/(.7+s*.22),-1.,1.);}
+#endif
+ float steep=1.-n.y;vec4 Q=tap(mapT,(p-MID).yx/32768.+.5,px.yx/32768.,pz.yx/32768.,11.585);vec3 space=Q.rgb*Q.rgb*.356;
 #ifndef DESERT
  {float l=dot(space,vec3(.333)),t=smoothstep(.03,.17,l);space*=mix(vec3(.58,.58,.47),vec3(1.06,1.04,.95),t);}
 #else
@@ -207,13 +218,16 @@ vec4 n1=texture(noiseT,p/47.),n2=vec4(.5),n3=vec4(.5),n0=texture(noiseT,p/190.);
   o=vec4(screen(fogged(water(v,w,w.y,deep,space,n0,n1,n2,n3,px,pz),v)),1.);return;}
 #ifdef DESERT
  // red rock, sand and dry shrubs. The colour is what the satellites saw; the rest is what they are too far away to see
- vec4 R1=vec4(.5),R2=R1;vec2 en=n.xz/n.y;{float m=smoothstep(.06,.30,steep);if(m>.01){R1=tap(rockT,p.yx/620.,px.yx/620.,pz.yx/620.,9.);R2=tap(rockT,p.yx/170.,px.yx/170.,pz.yx/170.,9.);vec2 e=-en+m*((R1.xy-.5)*1.3+(R2.xy-.5)*1.5);n=normalize(vec3(-e.x,1.,-e.y));}}
+ vec4 R1=vec4(.5),R2=R1;vec2 en=n.xz/n.y;{float m=smoothstep(.06,.30,steep);if(m>.01){R1=tap(rockT,p.yx/620.,px.yx/620.,pz.yx/620.,9.);R2=tap(rockT,p.yx/170.,px.yx/170.,pz.yx/170.,9.);vec2 e=-en+m*((R1.xy-.5)*.7+(R2.xy-.5)*1.4);n=normalize(vec3(-e.x,1.,-e.y));}}
  float wood=B.x,soft_=(n1.r-.5)*.26*mid+(n2.g-.5)*.26*exp(-d/170.)+(n3.g-.5)*.45*exp(-d/38.),grain=soft_,grit=soft_+(n3.r-.5)*.12*near,steep2=1.-n.y,farm=smoothstep(.42,.70,B.z)*smoothstep(-.10,.06,(space.g-space.r)/max(space.g,.01));
  float bare=1.-smoothstep(.05,.22,B.z),rock=clamp(max(smoothstep(.07,.22,steep+.05*(n0.g-.5)+.05*(n1.g-.5)+.03*(R2.b-.5)),bare*smoothstep(.012,.05,steep+.05*(n1.b-.5))*smoothstep(.40,.56,n0.r*.6+n1.g*.4)),0.,1.)*(1.-farm);
  vec3 k;{float f=exp(-d/260.);vec3 q=vec3(1.);if(f>.02){float s=smoothstep(.42,.60,n1.g*.6+n0.b*.4);if(s<.99)q=pics(6.,p,5.3,px,pz,pick);if(s>.01)q=mix(q,pics(5.,p,3.6,px,pz,pick),s);q=mix(q,pebble,smoothstep(.55,.70,n1.b*.6+n2.b*.4)*.8);q=mix(q,lawn,farm);}
   float z=clamp(dot(q,vec3(.333)),.3,1.8);k=space*1.10*mix(1.,z,.85*f)*(1.+soft_)*(.93+.14*n0.b);
+  // what a camera sees between the points of the satellite, 10 m apart: patches of darker crust, blown sand, and ripples close by
+  {float y1=tap(noiseT,p/23.+.4,px/23.,pz/23.,8.).g,y2=tap(noiseT,p/97.+.7,px/97.,pz/97.,8.).r,crust=smoothstep(.42,.64,y1*.6+y2*.4),f2=exp(-d/2600.)*(1.-farm);k*=mix(1.,mix(1.07,.80,crust),f2*(1.-.5*rock));k=mix(k,k*vec3(1.05,.97,.90),f2*smoothstep(.5,.65,y2));
+   if(d<90.){vec2 g=normalize(vec2(.8,.6)+.5*vec2(n0.r-.5,n0.g-.5));float a=dot(p,g)*26.+9.*n1.g+5.*n2.r,z=(1.-crust)*(1.-smoothstep(.02,.08,steep))*(1.-farm)*smoothstep(.50,.62,n0.a*.5+n1.b*.5)*exp(-d/22.);k*=1.+.16*z*sin(a);}}
   // each shrub is a dark dot on pale ground; from high up the dots melt into the colour of the satellite
-  float want=smoothstep(.0,.24,B.z)*(1.-farm)*(1.-.6*rock),dot_=smoothstep(.60-.16*want,.68-.16*want,n1.a*.5+n2.a*.5)*want,a=.62*exp(-d/900.)*smoothstep(8.,45.,d);k*=1.+.30*want*a;k=mix(k,vec3(.082,.080,.052)*(.8+.4*n2.r),dot_*a);k*=mix(1.,.80,smoothstep(.2,.7,wood)*(1.-farm));}
+  float want=smoothstep(.0,.24,B.z)*(1.-farm)*(1.-.6*rock),dot_=smoothstep(.60-.16*want,.68-.16*want,n1.a*.5+n2.a*.5)*want,a=.66*exp(-d/2200.)*smoothstep(12.,90.,d);k*=1.+.30*want*a;k=mix(k,vec3(.082,.080,.052)*(.8+.4*n2.r),dot_*a);k*=mix(1.,.80,smoothstep(.2,.7,wood)*(1.-farm));}
  if(rock>.004){vec3 a=pow(abs(n),vec3(6.));a/=a.x+a.y+a.z;vec3 vx=dFdx(w),vz=dFdy(w),face=vec3(0.),big=vec3(0.);float sum=0.,close_=exp(-d/420.);
   for(int i=0;i<3;i++){float z=i==0?a.x:i==1?a.y:a.z;if(z<.22)continue;sum+=z;vec2 q=i==0?w.zy:i==1?w.xz:w.xy,gx=i==0?vx.zy:i==1?vx.xz:vx.xy,gy=i==0?vz.zy:i==1?vz.xz:vz.xy;big+=z*pics(1.,q,130.,gx,gy,n0.r);if(close_>.05)face+=z*pics(0.,q,21.,gx,gy,n0.b);}
   float lb=dot(big/sum,vec3(.333)),lf=close_>.05?mix(1.,dot(face/sum,vec3(.333)),close_):1.;
@@ -221,9 +235,12 @@ vec4 n1=texture(noiseT,p/47.),n2=vec4(.5),n3=vec4(.5),n0=texture(noiseT,p/190.);
   // sand laid down in layers: bands of the same height all over the country, some hard and some soft
   float y=w.y+5.*(n0.r-.5)+2.*(n1.g-.5),wall=smoothstep(.10,.34,steep2),s1=texture(noiseT,vec2(y/210.,p.x/26000.)).r,s2=texture(noiseT,vec2(y/47.+.3,p.y/9000.)).g,s3=texture(noiseT,vec2(y/11.+.6,p.x/2600.)).b;float band=(s1-.5)*.55+(s2-.5)*.55+(s3-.5)*.50*exp(-d/900.);
   vec3 stone=wide*1.12*(1.+wall*band*1.3)*mix(1.,lb,.55)*mix(1.,lf,.80)*mix(1.,.62+.76*R2.a,.6)*(1.+soft_*.6);stone=mix(stone,stone*vec3(1.12,.94,.82),wall*(.35+.5*s1));
+  // bare rock that is not steep: the thin layers come out as lines that follow the height, with pale edges
+  {float y3=w.y+1.2*(n1.r-.5)+.5*(n2.g-.5),ff=exp(-d/800.),q=fract(y3*.55),r=fract(y3*.19+.3),l=smoothstep(.0,.10,q)*smoothstep(1.,.55,q),l2=smoothstep(.0,.08,r)*smoothstep(1.,.5,r),on=smoothstep(.006,.03,steep)*(1.-.6*wall)*ff*(1.-smoothstep(.25,.8,fwidth(y3)*.55));stone*=1.+on*(.30*(l-.55)+.26*(l2-.55));}
   float st=a.x/(a.x+a.z+1e-4),dark=mix(texture(noiseT,vec2(w.x/13.,w.y/230.)).g*.6+texture(noiseT,vec2(w.x/3.7,w.y/90.)).r*.4,texture(noiseT,vec2(w.z/13.,w.y/230.)).g*.6+texture(noiseT,vec2(w.z/3.7,w.y/90.)).r*.4,st);
   stone=mix(stone,vec3(.075,.044,.034),.55*smoothstep(.54,.70,dark)*smoothstep(.38,.62,steep2)*mix(.45,1.,exp(-d/2500.)));          // desert varnish: dark streaks where water runs down the walls
   k=mix(k,stone,rock);}
+ k*=1.+.34*hollow*(hollow>0.?.6:1.);          // ledges stand out pale, cracks and the foot of a wall lie in the shade
  float snow=0.,gloss=0.,ploughed=0.,loose=.30*(1.-rock)*(1.-farm),shoreH=0.,shoreW=0.;{float wet=smoothstep(.55,.05,deep+.2*(n2.g-.5));k*=1.-.42*wet;gloss=wet*.35;}
  vec3 bump=vec3(n2.r-.5,0.,n2.b-.5)*.40*exp(-d/170.)+vec3(n1.b-.5,0.,n1.r-.5)*.30*mid*(.4+rock*.8);
  {vec3 m=lanes(p,max(length(px),length(pz))*.8+.0*d);if(max(m.r,m.g)>.02){float e=(n2.r-.5)*.30*exp(-d/200.),g=smoothstep(.28,.68,m.g+e)*(1.-m.r),r=smoothstep(.36,.60,m.r+e*.12);
@@ -339,14 +356,19 @@ precision highp float;in vec3 uv;uniform mediump sampler2DArray firT;void main()
 /* First every plant decides once where it stands, how large it is and its colours (PLACE_V, one point per plant, kept in a list). Then its corners only read that list (BLADE_V). size 0 = does not grow here */
 const PLACE_V = HEAD + GROUND + STRIPS + 'uniform sampler2D noiseT;' + GRASS + `
 #ifdef DESERT
+#define STEP_ max(4.,d/28.)
 #define SPACE_ red(Q.rgb*Q.rgb*.356)
 uniform mediump sampler2DArray photoT;uniform vec4 way_a;
 #else
+#define STEP_ 2.
 #define SPACE_ Q.rgb*Q.rgb*.30
 #endif
 layout(location=3) in vec4 i;uniform vec4 rng;uniform vec3 size[24];out vec4 P1,P2,P3,P4;          // P3 of a plant: which picture, width, how dry, how much it takes the colour of the photo
 void main(){gl_Position=vec4(0.,0.,2.,1.);float R=rng.y,kind=rng.x,h=i.w,r1=fract(i.z*57.31+h*3.7),r2=fract(i.z*13.17+h*91.7);vec2 p=mod(i.xy-eye.xz,2.*R)-R+eye.xz;float d=length(p-eye.xz),s=0.,k=0.,w=0.;P1=P2=P3=vec4(0.);P4=vec4(i.zw,0.,0.);if(d>R)return;
  vec4 A=textureLod(matA,muv(p),0.),B=textureLod(matB,muv(p),0.),Q=textureLod(mapT,(p-MID).yx/32768.+.5,0.);vec3 space=SPACE_;vec2 nxz=(A.xy*255.-128.)/127.;
+#ifdef DESERT
+ {vec2 g=vec2(real(p+vec2(4.,0.),0.)-real(p-vec2(4.,0.),0.),real(p+vec2(0.,4.),0.)-real(p-vec2(0.,4.),0.))/8.;vec3 m=normalize(vec3(nxz.x/sqrt(max(.05,1.-dot(nxz,nxz)))-g.x,1.,nxz.y/sqrt(max(.05,1.-dot(nxz,nxz)))-g.y));nxz=m.xz;}          // nothing hangs on the walls that the laser survey shows
+#endif
  float deep=level(Q.a),steep=1.-sqrt(max(.05,1.-dot(nxz,nxz))),green=clamp((space.g-max(space.r,space.b)*1.01)/max(space.g,.01)*7.,0.,1.),lum=dot(space,vec3(.333)),wood=B.x,fade=1.-smoothstep(R*.62,R,d),snow=1.-smoothstep(.1,.6,amb.w),strip=1.,edge=0.,ice=smoothstep(.20,.27,min(space.r,min(space.g,space.b)));
  if(B.y>.01)for(int g=0;g<8;g++){vec2 e=p-sa[g].xy;e=abs(vec2(dot(e,sa[g].zw),dot(e,vec2(-sa[g].w,sa[g].z))))-sb[g].xy;float m=max(e.x,e.y);if(m<0.)strip=sb[g].z>.9&&sb[g].z<1.2?.22:sb[g].z>1.2&&sb[g].z<2.5?.42:0.;else if(m<9.)strip=min(strip,.5);if(m<9.)edge=1.;}
  if(B.y>.02&&d<320.)for(int g=0;g<28;g++){float hw=rb[g].x;if(hw<=0.)break;vec2 a=p-ra[g].xy,b=ra[g].zw-ra[g].xy;a-=b*clamp(dot(a,b)/dot(b,b),0.,1.);if(dot(a,a)<(hw-.1)*(hw-.1))return;}          // nothing grows on a track
@@ -364,7 +386,7 @@ void main(){gl_Position=vec4(0.,0.,2.,1.);float R=rng.y,kind=rng.x,h=i.w,r1=frac
   else if(kind>6.5)k=stony?(clump<.40?13.:clump<.62?12.:clump<.85?16.:17.):clump<.45?16.:clump<.60?13.:clump<.75?8.:17.;          // small ones: snakeweed, prickly pear, yucca, dead twigs
   else k=pale>.55?(clump<.70?11.:clump<.85?16.:17.):stony?(clump<.45?8.:clump<.68?9.:clump<.82?12.:11.):high_>r1*.9||clump>.60?(clump<.5?7.:6.):clump<.30?8.:clump<.42?9.:clump<.52?10.:11.;          // sagebrush on deep soil and high up, blackbrush and Mormon tea on thin soil, saltbush on grey clay
   s=(kind>6.5&&k<14.?.55+.45*h:.62+.50*h*h)*fade*mix(1.,snow,.5);w=size[int(k)].x*s*(.95+.3*r2);s*=size[int(k)].y;P3.w=.12;}
- else{if(edge>.5)return;want=(.10+.8*smoothstep(.05,.2,steep)+.25*(1.-smoothstep(.02,.2,grow)))*smoothstep(.36,.66,patch_)*(1.-farm);if(r1>want)return;s=rng.w*(.06+1.1*pow(h,7.))*(1.-smoothstep(R*.75,R,d));P3=vec4(0.,want,deep,0.);}
+ else{if(edge>.5||steep>.28)return;want=(.10+.8*smoothstep(.05,.2,steep)+.25*(1.-smoothstep(.02,.2,grow)))*smoothstep(.36,.66,patch_)*(1.-farm);if(r1>want)return;s=rng.w*(.06+1.1*pow(h,7.))*(1.-smoothstep(R*.75,R,d));P3=vec4(0.,want,deep,0.);}
 #else
  if(kind<.5||kind>5.5&&kind<6.5){                            // grass
   bool far=kind>5.5;float shade=smoothstep(.2,.6,wood),arid=(1.-green)*smoothstep(.17,.09,lum)*(1.-shade);float reed=smoothstep(.50,.62,texture(noiseT,p/67.+.44).g*.7+texture(noiseT,p/19.).r*.3)*smoothstep(1.3,.5,deep)*step(steep,.14)*(1.-shade)*smoothstep(.08,.35,grow+.3*green);if(deep<mix(.30,-.30,reed)||open_&&reed<.3&&h>.05||steep>.36||h*.9>green*1.25+grow*.4-.42*shade+.34*arid+1.2*reed)return;float dry=max(smoothstep(.50,.80,r2*.45+.55*T)*(1.-.6*B.w),arid),wild=T*(.45+.75*grow);
@@ -382,7 +404,7 @@ void main(){gl_Position=vec4(0.,0.,2.,1.);float R=rng.y,kind=rng.x,h=i.w,r1=frac
  else{                                                       // fallen trunks in the forest: the ground under both ends
   float drift=smoothstep(1.5,.7,deep)*smoothstep(.52,.62,texture(noiseT,p/83.+.9).r)*step(steep,.2);if(edge>.5||deep<.12||deep<.6&&drift<.3||wood<.22&&r1>.85*drift||r1>.75)return;float t=i.z*6.283,len=1.4+3.2*h*h+1.2*r2;vec2 e=vec2(cos(t),-sin(t))*len;float g=ground(p);P3=vec4(ground(p-e)-g,ground(p+e)-g,0.,0.);s=1.-smoothstep(R*.75,R,d);}
 #endif
- if(kind<3.5||kind>5.5)P3.xy=vec2(k,w);P1=vec4(p.x,ground(p)+crag(p,2.),p.y,s);P2=vec4(space,B.w);}`;
+ if(kind<3.5||kind>5.5)P3.xy=vec2(k,w);P1=vec4(p.x,ground(p)+crag(p,STEP_),p.y,s);P2=vec4(space,B.w);}`;
 const PLACE_F = `#version 300 es
 precision highp float;out vec4 o;void main(){o=vec4(0.);}`;
 const BLADE_V = HEAD + `

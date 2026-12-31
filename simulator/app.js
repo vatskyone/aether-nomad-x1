@@ -194,14 +194,14 @@ addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCas
 const wait = t => { $('wait').lastElementChild.textContent = t; }, soon = () => new Promise(r => setTimeout(r, 40));
 const fetched = (file, has) => new Promise((done, fail) => { if (window[has]) return done(); const e = document.createElement('script'); e.src = file; e.onload = () => window[has] ? done() : fail(new Error(file)); e.onerror = () => { e.remove(); fail(new Error(file)); }; document.head.append(e); });
 async function settle(id) {
-  const m = MAPS[id]; await Promise.all([fetched(m.file, m.data), ...(m.desert ? [fetched('desert-trees.js', 'X1DESERT'), fetched('desert-plants.js', 'X1DESERTPLANTS')] : [])]).catch(e => { throw Object.assign(e, {missing: true}); });
+  const m = MAPS[id]; await Promise.all([fetched(m.file, m.data), ...(m.more || []).map(q => fetched(...q))]).catch(e => { throw Object.assign(e, {missing: true}); });
   Land.use(id); const [d, firs] = await Promise.all([Land.unpack(window[m.data]), View.firs()]); Land.lay(d); await soon(); view = new View($('view'), await View.photo(), firs); applyQuality(); hold();
 }
 /* to another place: the old picture is given back to the graphics chip first */
 async function travel(id) {
   const from = st.map, spot = st.strip; busy = true; $('wait').hidden = false; wait('Travelling to ' + MAPS[id].name + '. This takes a few seconds.'); await soon();
   const leave = () => { view.gl.getExtension('WEBGL_lose_context')?.loseContext(); const old = $('view'), c = old.cloneNode(false); old.replaceWith(c); };
-  try { await Promise.all([fetched(MAPS[id].file, MAPS[id].data), ...(MAPS[id].desert ? [fetched('desert-trees.js', 'X1DESERT'), fetched('desert-plants.js', 'X1DESERTPLANTS')] : [])]); }          // nothing is changed before the new place has arrived
+  try { await Promise.all([fetched(MAPS[id].file, MAPS[id].data), ...(MAPS[id].more || []).map(q => fetched(...q))]); }          // nothing is changed before the new place has arrived
   catch (e) { busy = false; $('wait').hidden = true; return say('That map did not arrive. Please check the connection and try again.', 9); }
   try { leave(); st.map = id; st.strip = 0; await settle(id); }
   catch (e) { console.error(e); leave(); st.map = from; st.strip = spot; await settle(from); say('This device could not open that map.', 9); }
