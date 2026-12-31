@@ -1,0 +1,31 @@
+part,piece,pieces_per_aircraft,material,outside_inch,wall_inch,outside_mm,wall_mm,centre_length_mm,start_end,finish_end,weight_g_each_drawn,size_from,note
+wing strut,front strut,2,6061-T6,2,0.065,50.8,1.65,2852,"square cut, steel end inside","square cut, steel end inside",1953,calculation,light.py STRUTS
+wing strut,rear strut,2,6061-T6,1.5,0.065,38.1,1.65,2967,"square cut, steel end inside","square cut, steel end inside",1508,calculation,light.py STRUTS
+wing strut,"steel end of the front strut, below and above",4,4130,-,-,47.6,0.94,132,5 mm steel disc,"open, past the fifth bolt",195,ASSUMPTION,"wall, length of 122 mm in the tube and disc are my choice"
+wing strut,"steel end of the rear strut, below and above",4,4130,-,-,34.9,0.94,88,5 mm steel disc,"open, past the third bolt",94,ASSUMPTION,"wall, length of 78 mm in the tube and disc are my choice"
+wheel arm,main tube,2,4130,2.5,0.095,63.5,2.413,704,cut to fit the hinge tube,3 mm cap,2225,calculation,joints.py ARM. The caps are my choice
+wheel arm,"shell, 110 degrees of a 69.85 mm tube, top",2,4130,2.75,0.12,69.85,3.048,481,square cut,square cut,872,calculation,joints.py ARM. Drawn 3.6 mm thick to reach into the tube wall
+wheel arm,"shell, 110 degrees of a 69.85 mm tube, below",2,4130,2.75,0.12,69.85,3.048,481,square cut,square cut,872,calculation,joints.py ARM. Drawn 3.6 mm thick to reach into the tube wall
+wheel arm,brace,2,4130,1.75,0.049,44.45,1.245,795,cut to fit the hinge tube,"cut to fit the main tube, 3 mm cap",901,calculation,joints.py ARM. The cap is my choice
+wheel arm,hinge tube,2,4130,2,0.095,50.8,2.413,262,steel ring for the bush,steel ring for the bush,754,calculation,joints.py ARM
+wheel arm,"steel ring that holds the bush, two per arm",4,4130,-,-,45.974,-,12,in the hinge tube,-,101,ASSUMPTION,12 mm long is my choice. The bush of 40 mm is smaller than the bore of 46 mm
+wheel arm,short tube between main tube and collar,2,4130,-,-,54,2.413,48,in the main tube,cut to fit the collar,70,ASSUMPTION,wall taken from the main tube
+engine mount,tube 1,1,4130,0.75,0.049,19.05,1.245,264,"cut to fit the cup, closed",cut to fit the foot,162,calculation,joints.py MOUNT
+engine mount,tube 2,1,4130,0.75,0.049,19.05,1.245,526,"cut to fit the cup, closed",cut to fit the foot,283,calculation,"joints.py MOUNT, crosses the other long tube and is welded there"
+engine mount,tube 3,1,4130,0.75,0.049,19.05,1.245,436,"cut to fit the cup, closed",cut to fit the foot,235,calculation,joints.py MOUNT
+engine mount,tube 4,1,4130,0.75,0.049,19.05,1.245,411,"cut to fit the cup, closed",cut to fit the foot,231,calculation,joints.py MOUNT
+engine mount,tube 5,1,4130,0.75,0.049,19.05,1.245,264,"cut to fit the cup, closed",cut to fit the foot,162,calculation,joints.py MOUNT
+engine mount,tube 6,1,4130,0.75,0.049,19.05,1.245,526,"cut to fit the cup, closed",cut to fit the foot,271,calculation,"joints.py MOUNT, crosses the other long tube and is welded there"
+engine mount,tube 7,1,4130,0.75,0.049,19.05,1.245,436,"cut to fit the cup, closed",cut to fit the foot,235,calculation,joints.py MOUNT
+engine mount,tube 8,1,4130,0.75,0.049,19.05,1.245,411,"cut to fit the cup, closed",cut to fit the foot,231,calculation,joints.py MOUNT
+engine mount,"ring, top",1,4130,0.75,0.049,19.05,1.245,275,"cut to fit the cup, closed","cut to fit the cup, closed",156,calculation,"same tube as MOUNT, two bends"
+engine mount,"ring, below",1,4130,0.75,0.049,19.05,1.245,281,"cut to fit the cup, closed","cut to fit the cup, closed",158,calculation,"same tube as MOUNT, two bends"
+engine mount,"ring, right",1,4130,0.75,0.049,19.05,1.245,200,"cut to fit the cup, closed","cut to fit the cup, closed",114,calculation,same tube as MOUNT
+engine mount,"ring, left",1,4130,0.75,0.049,19.05,1.245,200,"cut to fit the cup, closed","cut to fit the cup, closed",114,calculation,same tube as MOUNT
+engine mount,"ring around the bolt head, one at each foot",4,4130,-,-,27.6,1.8,21,open for the wrench,on the foot,27,ASSUMPTION,new. It closes the tube ends that the room for the bolt head cuts open
+helper struts,front helper strut,2,4130,0.748,0.035,19,0.89,571,eye block,cut to fit the collar,212,calculation,vibration.py
+helper struts,rear helper strut,2,4130,0.748,0.035,19,0.89,700,eye block,cut to fit the collar,268,calculation,vibration.py
+helper struts,tie between the collars,2,4130,-,-,16,0.89,337,cut to fit the collar,cut to fit the collar,93,ASSUMPTION,wall taken from the helper struts
+helper struts,liner in the rear collar,2,6061-T6,-,-,44.5,3.2,48,-,-,54,ASSUMPTION,new. The rear strut became thinner and left a gap of 3.2 mm
+tail braces,"tail strut, right",1,4130,1,0.028,25.4,0.71,814,"1 mm cap, pad",foot,354,calculation,vibration.py. The cap is my choice
+tail braces,"tail strut, left",1,4130,1,0.028,25.4,0.71,814,"1 mm cap, pad",foot,354,calculation,vibration.py. The cap is my choice
