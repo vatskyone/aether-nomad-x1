@@ -13,5 +13,5 @@ def test_large_flap_angles_brake_but_do_not_lift():
 
 def test_package_is_better_where_it_should_be():
     old, new = u.row(t.BASE, t.BASE_EMPTY), u.row(u.AIRCRAFT, u.EMPTY)
-    assert new["stall"] < old["stall"] - 1.5 and new["run"] < old["run"] and new["ceiling"] > old["ceiling"] and new["nm"] > 500
+    assert new["stall"] < old["stall"] - 1.5 and new["run"] < old["run"] and new["ceiling"] > old["ceiling"] + 400 and new["nm"] > 500
     assert u.NEW_G * 940 / u.NEW_FULL > 1.2 * t.FULL_G

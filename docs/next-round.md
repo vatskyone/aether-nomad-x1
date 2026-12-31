@@ -6,21 +6,21 @@ Portage, 31 December 2026. **Nothing on this page is drawn yet.** All numbers ar
 
 | | B3 today | With the package |
 |---|---|---|
-| Highest load at full weight | 4.2 G | 5.2 G |
+| Highest load at full weight | 4.2 G | 5.1 G |
 | Hard landing without damage | 4.5 m/s | 5.5 m/s |
-| Empty weight | 662 kg | about 695 kg |
-| Full weight | 980 kg | 1,000 kg |
-| Load for people, bags and fuel | 318 kg | 305 kg |
-| Stall, flaps down, full weight | 36.8 kt | 35.0 kt |
-| Stall, two people, 60 L, no bags | 34.2 kt | 32.8 kt |
-| Take-off run, full weight | 430 ft | 413 ft |
-| Take-off run, two people, 60 L, no bags | 315 ft | 315 ft |
-| Landing run, full weight | 479 ft | 424 ft |
-| Highest altitude, full weight | 20,900 ft | 21,700 ft |
-| Range, two people and 40 kg of bags | 516 nm | 516 nm |
-| Cases that meet all limits | 99 of 100 | 96 of 100 |
+| Empty weight, with the 2.6 kg [found in the struts and wheel arms](audit-b3.md) | 665 kg | about 698 kg |
+| Full weight | 980 kg | 1,010 kg |
+| Load for people, bags and fuel | 315 kg | 312 kg |
+| Stall, flaps down, full weight | 36.8 kt | 35.2 kt |
+| Stall, two people, 60 L, no bags | 34.2 kt | 32.9 kt |
+| Take-off run, full weight | 430 ft | 421 ft |
+| Take-off run, two people, 60 L, no bags | 318 ft | 318 ft |
+| Landing run, full weight | 479 ft | 428 ft |
+| Highest altitude, full weight | 20,900 ft | 21,500 ft |
+| Range, two people and 40 kg of bags | 515 nm | 516 nm |
+| Cases that meet all limits | 98 of 100 | 98 of 100 |
 
-**At today's full weight of 980 kg the package would meet the limits in only 82 of 100 cases,** because the extra weight takes the place of fuel. The higher full weight is part of the package, and it keeps the rule of 95 of 100. If the parts come out 8 kg lighter, the result is about 98.
+**At today's full weight of 980 kg the package would meet the limits in only 78 of 100 cases,** because the extra weight takes the place of fuel. The higher full weight is part of the package, and it keeps the rule of 95 of 100. At 1,000 kg it would be about 93 of 100, so there is not much room to choose a lower weight.
 
 B3 Plus gets the same parts. At 1,045 kg it would hold about 4.9 G instead of 3.9 and meet the limits in about 92 of 100 cases instead of 39.
 
@@ -95,7 +95,7 @@ The altitudes are calculated with 100 ft per minute of climb left and are on the
 
 ## Reliability, repair and spare parts
 
-1. First the open point from [the big check](audit-b3.md): larger cable wheels for the ailerons.
+1. First the open points from [the big check](audit-b3.md): the lower ends of the wing struts need more room for their bolts, and the new cable wheels need a wear test.
 2. The same part left and right wherever possible: struts, wheel arms, dampers, wing tips, flaps.
 3. Few bolt sizes, all standard aircraft bolts, and a list of spares to carry.
 4. Dampers, wheels, brakes and cables from at least two makers.

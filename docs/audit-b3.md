@@ -8,7 +8,7 @@ Portage, 26 December 2026. Every tube of the frame and every part of the drawing
 - **Many parts only touched their neighbour,** with no bolt or screw. They have them now.
 - **A few parts were missing:** the speed probe, the parking brake, the starter relay with main fuse, a breather hose for the engine and a ground strap.
 - **One tube was too weak** once its crossings were counted correctly: the floor brace behind the seats was at 105 % of its limit. It has a thicker wall now.
-- **Five things stay open,** see the end of this page. The most important one: the cable wheels at the wing root are too small.
+- **Seven things stay open,** see the end of this page. The cable wheels at the wing root, first on that list, are redrawn. They still need a check by an engineer and a wear test.
 
 B3 still weighs 662 kg empty. B3 Plus now rounds to 673 kg instead of 672.
 
@@ -35,6 +35,36 @@ The frame is now 237 tubes, 123 m in all. A workshop can start from two lists:
 
 **Do not cut steel from these lists yet.** The lengths after the cut are estimates, good to a few millimetres. The usual way is to fit each tube by hand in a jig.
 
+## Struts, wheel arms and engine mount
+
+Added on 31 December 2026. These parts were still drawn as solid bars, although the calculation treats them as tubes. Now they are hollow too, in B3 and in B3 Plus, with the walls from the calculation. Each hollow stops at the wall of the tube it is welded to, or just before an open end, where a small cap closes it.
+
+| Part | If built as it was drawn | Listed before | Drawn and listed now |
+|---|---|---|---|
+| Wing struts, each side | 26.7 kg | 5.05 kg | 5.32 kg |
+| Wheel arm, each side, without the brake caliper | 32.2 kg | 7.52 kg | 8.28 kg |
+| Engine mount | 10.7 kg | 5.00 kg | 4.07 kg |
+| Helper struts, each side | 4.3 kg | 1.20 kg | 1.79 kg |
+| Tail braces, both sides | 7.2 kg | 1.60 kg | 1.48 kg |
+
+- **[Parts list of these tubes](data/b3-strut-arm-mount-tubes.csv):** size, wall, length, ends and weight of every piece, and where each size comes from.
+- **The hollow drawing showed three faults that the solid one had hidden:**
+  - The steel ends of the wing struts reached only the first of the five bolts. They are now thin steel sleeves that reach past the last bolt.
+  - The main tube of the wheel arm hardly touched the hinge tube, and the brace only on one side. Both now run up to it, with new weld seams.
+  - The collar on the rear strut was 6 mm too wide, left over from an older, thicker strut. An aluminium liner fills the gap.
+- **The weld seams on these parts** were listed too light as well. Together, all these changes add about 2.6 kg to the listed parts.
+
+**These sizes are my assumptions, because the calculation does not give them:**
+
+1. Steel sleeves in the strut ends: wall 0.94 mm, 122 mm deep in front and 78 mm behind, closed by a steel disc of 5 mm. The way of the load from the plates through the disc into the sleeve is not calculated.
+2. Steel rings of 12 mm in the ends of the hinge tube. They hold the bronze bushes, which are 6 mm smaller than the tube inside.
+3. The short tube between the main tube and the axle collar: wall 2.4 mm, as in the main tube.
+4. Rings around the four bolt heads of the engine mount: wall 1.8 mm. They close the tube ends that the room for the bolt head cuts open.
+5. The tie between the two helper struts: wall 0.9 mm, as in the helper struts.
+6. The aluminium liner in the rear collar, and the end caps of 1 to 3 mm.
+
+**This is a drawing for an engineer to review. Do not cut metal from it.**
+
 ## What holds what
 
 | Part | Held by | Was it missing? |
@@ -49,6 +79,7 @@ The frame is now 237 tubes, 123 m in all. A workshop can start from two lists:
 | Propeller nose cone | Eight screws | Yes |
 | Body shell, floor, firewall, windscreen, tail box | Screws every 10 to 25 cm into the frame | Partly |
 | Pedal bearings | Were aluminium, glued to nothing. Now steel, welded to the frame | Yes |
+| Cable wheels at the wing root | Two steel plates each, welded to the frame, and one bolt of 6 mm with nut and split pin | Too small, held on one side only |
 | Cables of the rudder | Forks with pins at the rudder | Yes |
 | Catch of the open door | A plywood board inside the wing. It was screwed to thin fabric before | Yes |
 | Dials | Four screws each | Yes |
@@ -67,12 +98,60 @@ These small things exist in the list of weights, but not in the 3D model. The bu
 - the metal plate with the name and number of the aircraft
 - glue lines and rivets of wing ribs, skins and fabric
 
-Some other parts are drawn as solid blocks although they are hollow: wing struts, wheel arms, engine mount and tail braces. Their weight is counted as tubes.
-
 ## Still open
 
-1. **The cable wheels at the wing root are too small.** The aileron cables turn by 70 to 90 degrees over wheels of only 19 to 24 mm. That wears a cable out from the inside. Larger wheels do not fit beside the wing post today. My proposal: a thinner, more flexible cable on wheels of at least 32 mm, and a new path around the post. It is risk H-52, and it has to be solved before anyone builds the controls.
+1. **The cable wheels at the wing root are redrawn, but not tested.** They were 19 to 24 mm and are now 36 mm, see [below](#the-cable-wheels-at-the-wing-root). An engineer has to confirm the wheel size and the brackets, and a cable has to run on a test bench before anyone builds the controls. It is risk H-52.
 2. **When joints move, a few parts still touch in the 3D model.** The flap rods meet their bolts by 2 mm at full flaps, and the rudder cables do not swing with the rudder. The model moves these parts more simply than the real ones would. The passenger figure also touches the folded seat, but nobody sits there then.
 3. **With the stick pulled all the way back, its grip reaches 2 cm into the seated figure of the tall pilot.** A real belly gives way a little, but full stick is needed for the shortest landings. Try it in the cabin mock-up, and bend the arm of the stick if it is tight.
 4. **Shaking looks worse than before.** With the crossing tubes joined, the first estimate for the bar under the parachute falls from 1,055 to 98 hours in flight, with a factor of 8 on top. Thicker bars only moved the problem to the next one. The answer can only come from [measuring the frame with the engine running](vibration.md).
 5. **Weights are partly from makers and partly our own estimates.** Every bought part should go on a scale when it arrives.
+6. **The lower ends of the two wing struts sit too close together.** The first bolt of the front strut just touches the rear strut, so its nut or head has no room. The struts have to stand further apart there, or the bolts have to point another way. This was already so in the solid drawing.
+7. **The 2.6 kg of the struts, arms and mount are not yet in the 662 kg.** With them B3 would weigh about 665 kg empty. I did not change it here, because range, take-off and the simulator all follow from that number.
+
+## The cable wheels at the wing root
+
+Added on 31 December 2026, for B3 and B3 Plus, which share these parts. **This is a check of the drawing only. Nothing is built or tested, and an aircraft engineer still has to review it.**
+
+Each aileron has two cables. They come up the cabin wall behind the door, turn forward past the wing post, and turn again out into the wing. That takes four wheels per side. One more wheel in each wing leads the cable around the fuel tank.
+
+| Wheel, measured in the groove | Before | Now |
+|---|---|---|
+| Inner wheels at the wing root, 4 | 24 mm | 36 mm |
+| Outer wheels at the wing root, 4 | 19 mm | 36 mm |
+| Wheel in the wing beside the tank, 2 | 31 mm | 36 mm |
+
+**Where the 32 mm come from:** from this page, as my own proposal. I found no rule that names this number. One maker's list has a wheel for this cable with a groove of 31.9 mm, which is close. An engineer has to say which size is enough. 36 mm is 12 times the cable.
+
+![The new wheels on the right side, seen from four sides, with the wing post and roof braces](figures/b3-wing-root-cable-wheels.png)
+
+**What changed:**
+
+- **The cable stays 3 mm.** The first idea was a thinner cable. One of 2.4 mm would stretch about 1.6 times as far, and the ailerons need a stiff cable. The larger wheels fit without it.
+- **New path:** the balance cable leans back by 27 mm on its way up, so the two inner wheels stand one behind the other. The two outer wheels sit on one bolt in front of the wing post.
+- **New brackets:** steel plates on both sides of every wheel at the wing root, where one arm held it on one side before. A pin beside each groove keeps a slack cable in place.
+- **The tensioners in the wing moved 4 cm outward.** At full stick, one of them would have reached the wheel beside the tank.
+
+**Room around the parts, measured in the 3D model:**
+
+| From | To | Smallest gap |
+|---|---|---|
+| Wheels and their bolts | Fuel line | 5.9 mm |
+| Wheels and their bolts | Skin under the wing | 8.0 mm |
+| Wheels | Frame tubes | 14 mm |
+| One pair of wheels | The next pair | about 5 mm |
+| Brackets | Fuel line | 7.0 mm |
+| Cables at the wing root | Frame tubes | 4.1 mm |
+| Cables at the cabin wall | Seat belt | 1.5 mm. Tight, but more than before |
+| Cables and tensioners in the wing, whole travel | Cross tube of the wing | 4.8 mm |
+| Cables and tensioners in the wing, whole travel | Ribs | 5.1 mm |
+| Foot of the wheel in the wing | Skin under the wing | 3.2 mm, as before |
+
+**No new part contact** appears in either aircraft. The five small overlaps that the program still lists are weld seams at the exhaust, the tail and the wheel arms, and have nothing to do with this change. I also moved every joint of both aircraft through its range at 13 or 14 positions. That gives 57 contacts, the same 57 for B3 as before this change. One of them is at the aileron wheel in the wing: it slides 9 mm with the flaps, but the drawn cable stays still, so they overlap by 2.6 mm on the screen.
+
+The cables move 74 mm each way at full stick. The cables only slide along their own line, so I checked the whole path of the thick tensioners, not only the middle position, with flaps up and down.
+
+**First strength estimate:** for a hard push of 300 N on the stick, 200 N of tension already in the cable (my guess) and 1.5 times on top, one wheel carries about 1,100 N. The highest stress in bolts, bars and plates is then up to about 350 MPa, against 655 MPa where this steel breaks away from the welds. This is a hand formula, and wear, shaking and the weld seams are not in it.
+
+**Lists:** [every wheel of the aileron cables](data/b3-aileron-cable-wheels.csv) and [the new parts](data/b3-wing-root-cable-parts.csv). The change adds about 0.45 kg.
+
+**Not changed, but seen:** a few wheels of the rudder and elevator cables are smaller than 32 mm too: four of 18 mm and two of 8 mm. They turn their cables much less. An engineer should look at them as well.

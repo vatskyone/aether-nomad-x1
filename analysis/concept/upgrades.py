@@ -9,11 +9,12 @@ import math
 from . import land as b2, tough as t
 from .core import FT, G, KT, RHO0, climb_rate, drag, landing, replace, stall_speed, takeoff, thrust
 
-NEW_G, NEW_FULL = 5.5, 1000.0            # G at 940 kg, and the full weight that goes with it
+NEW_G, NEW_FULL = 5.5, 1010.0            # G at 940 kg, and the full weight that goes with it
 KG = {"Steel frame, 5.5 G and harder landings": 12.0, "Wing beams with 11 rods and thicker webs, 40 cm longer": 5.4, "Skin, ribs and rounded ends for the longer wing": 5.0,
       "Front struts with a thicker wall, bolts and wooden blocks at the struts": 1.9, "Longer dampers and their mounts": 3.5, "Tail wheel damper with 114 mm of stroke": 0.6, "Engine mount": 0.5,
       "Fixed vane in front of the flap": 2.0, "Two sticks, joined under the floor": 1.2, "Lever console between the seats": 0.6, "Foam that crushes under the seats": 0.5}
-EMPTY = t.BASE_EMPTY + sum(KG.values())
+FOUND = 2.6                              # kg, struts, wheel arms and engine mount as weighed on the hollow drawing, not yet in BASE_EMPTY (docs/audit-b3.md)
+EMPTY = t.BASE_EMPTY + FOUND + sum(KG.values())
 GEAR = dict(up=0.20, down=0.15, spring=22e3, preload=940 / 2 * G - 22e3 * 0.15, damp=5e3, blow=17e3, stop_len=0.09, stop_k=150e3)
 TIPS = dict(b=12.6, s=19.1, f0=t.BASE.f0 + 0.0095)
 AIRCRAFT = replace(t.BASE, mtow=NEW_FULL, cl_ld=t.BASE.cl_ld + 0.15, cl_to=t.BASE.cl_to + 0.04, dcd_ld=0.12, **TIPS)
