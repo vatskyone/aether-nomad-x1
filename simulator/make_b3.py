@@ -2,6 +2,8 @@
 
 MESH.npz: v (triangles in mm, x aft from the nose, y right, z up), I (part number of each triangle), u (part names).
 SEEN.npy: 0 for triangles nobody can see from outside or from the seats. Those are left out, the rest is reduced by reduce.c.
+The mesh must be in the position of the drawing: level (tail_low 0), the tail wheel down with its spring at full length
+(tail_lock 0, tail_bump 0) and its two doors shut (cover 0). The simulator turns the parts from there. check() stops if they are not.
 Only a picture of the concept. Not a drawing to build from. B3 and B3 Plus look the same from outside and inside, so they share it.
 """
 import base64
@@ -28,7 +30,7 @@ LOOK = [
     (r"body_low|cowl_low|door_sill|wing_bottom_dark|wing_top_dark|tail_cover|rudder_low|rudder_cap|side_mark_dark|step_fairing", DARK, PAINT, 1.0),
     (r"body_line|fin_red_line|prop_tip|side_mark$|wing_band|rudder$|extinguisher|first_aid|beacon|floor_drain|door_catch", RED, PAINT, .8), (r"spring", RED, PAINT, 1.4),
     (r"body$|body_rear|cowl$|fin$|tailplane$|door_lower|door_upper|flap_[lr]|aileron_[lr]|aileron_tab_[lr]|elevator_[lr]|wing_top|wing_bottom|wing_seam|trim_tab|chine|belly_panel|starlink|radio_window", WHITE, PAINT, 1.0),
-    (r"tyre|tail_wheel", "2c2d2e", MATT, 2.6), (r"tail_spring", RED, PAINT, 3), (r"tail_link|tail_pin$|tail_pin_lever", "d9a514", PAINT, .6), (r"tail_damper|tail_door_bar|tail_axle|tail_knee|tail_leg_fit", STEEL, METAL, .6), (r"tail_(winch|hook|cable|pin)", TUBE, METAL, .6), (r"rim", "333436", METAL, 1.6), (r"hub", "a9adb0", METAL, 1.6),
+    (r"tyre", "2c2d2e", MATT, 2.6), (r"tail_wheel", "2c2d2e", MATT, 1.2), (r"tail_spring", RED, PAINT, 3), (r"tail_link|tail_pin$|tail_pin_lever", "d9a514", PAINT, .6), (r"tail_damper|tail_door_bar|tail_axle|tail_knee|tail_leg_fit", STEEL, METAL, .6), (r"tail_(winch|hook|cable|pin)", TUBE, METAL, .6), (r"rim", "333436", METAL, 1.6), (r"hub", "a9adb0", METAL, 1.6),
     (r"float_bottom|float_bow|float_fin|float_side_fin", DARK, PAINT, 1.2), (r"float_line", RED, PAINT, .8), (r"float_deck|front_legs|rear_legs|float_cross|water_rudder", WHITE, PAINT, 1.0), (r"float_", ALU, METAL, 1.2),
     (r"prop_blades", BLACK, PAINT, 1.2), (r"spinner", BLACK, GLOSSY, 1.2), (r"prop_hub", "8f9498", METAL, 1.4),
     (r"pilot", "5f7f96", CLOTH, 5), (r"passenger", "b98d62", CLOTH, 5),
@@ -47,7 +49,7 @@ GROUPS = {
     "damper": (r"damper_r", (1450, 764, 1010), (1370, 1500, 700, 810, 750, 1040), 2), "rod": (r"damper_rod_r", (1468, 764, 585), (1420, 1512, 700, 810, 560, 880), 2), "spring": (r"spring_r.*", (1450, 764, 1010), (0, N, 0, N, 0, N), 2),
     "flap": (r"flap_r", (2879.3, 0, 2145.6), (2800, 3300, 560, 3425, 2100, 2400), 2), "aileron": (r"aileron_r|aileron_tip_r|aileron_tab_r", (2883, 0, 2232), (2800, 3300, 3420, 5900, 2200, 2500), 2),
     "elevator": (r"elevator_r|elevator_tip_r", (6900, 0, 1702), (6890, 7300, 70, 1850, 1600, 1800), 2), "tab": (r"trim_tab_r", (7184, 0, 1702), (7150, 7300, 290, 905, 1600, 1800), 2), "rudder": (r"rudder|rudder_low|rudder_cap|rudder_forks|rudder_horn", (6830, 0, 2400), (6780, 7340, -80, 80, 1390, 3100), 1),
-    "tail_leg": (r"tail_leg|tail_leg_fittings|tail_pin|tail_pin_cable", (5880, 0, 1478), (5800, 6500, -99, 99, 1100, 1520), 1), "tail_fork": (r"tail_fork|tail_axle", (6340, 0, 1217), (6200, 6600, -99, 99, 1000, 1350), 1), "tail_wheel": (r"tail_wheel", (6420, 0, 1084), (6200, 6600, -99, 99, 900, 1350), 1),
+    "tail_leg": (r"tail_leg|tail_leg_fittings|tail_pin|tail_pin_cable|tail_switches|tail_lamp_lead", (5880, 0, 1478), (5800, 6500, -99, 99, 1100, 1520), 1), "tail_fork": (r"tail_fork|tail_axle", (6340, 0, 1217), (6200, 6600, -99, 99, 1000, 1350), 1), "tail_wheel": (r"tail_wheel", (6420, 0, 1084), (6200, 6600, -99, 99, 900, 1350), 1),
     "tail_link": (r"tail_link|tail_hook|tail_knee_bolt", (6290, 0, 1255), (6100, 6400, -99, 99, 1100, 1500), 1), "tail_damper": (r"tail_damper|tail_damper_bolt", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1), "tail_rod": (r"tail_damper_rod", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1),
     "tail_spring": (r"tail_spring.*", (6120, 0, 1600), (6000, 6400, -99, 99, 1200, 1700), 1), "cover": (r"tail_cover_r", (6100, 60, 1310), (0, N, 0, N, 0, N), 2),
     "floats": (r"float_(bottom|line|deck|bow|fittings|side_fin)_r|(front|rear)_legs_r", (2475, 0, 0), (-N, N, -N, N, -N, N), 2), "float_mid": (r"float_(cross_tubes|wires|fin)", (2475, 0, 0), (-N, N, -N, N, -N, N), 1), "water_rudder": (r"water_rudder_r", (4700, 1050, 160), (-N, N, -N, N, -N, N), 2),
@@ -113,6 +115,22 @@ def tint(name, centre, normal, base):
     if name.startswith("prop_blades"):
         colour[np.hypot(y, z - 1330) > 905] = RED
     return colour
+
+
+def halves(name, tri):
+    """The tail wheel is one part in the drawing: its rubber and its rim are painted apart. The rim is the metal of the main hubs."""
+    if name != "tail_wheel":
+        return [(tri, *look(name)[:2])]
+    zero = GROUPS["tail_wheel"][1]
+    rim = np.hypot(tri[..., 0] - zero[0], tri[..., 2] - zero[2]).max(1) < 59.2
+    return [(tri[~rim], *look(name)[:2]), (tri[rim], "a9adb0", METAL)]
+
+
+def check(groups):
+    """What turns must sit on its axle, or it swings round it. groups: points of each group, in mm from its zero point."""
+    for group, flat in {"wheel": (0, 2), "tail_wheel": (0, 2), "spinner": (1, 2), "propeller": (1, 2)}.items():
+        off = np.abs((groups[group].min(0) + groups[group].max(0)) / 2)[list(flat)].max()
+        assert off < 2, f"{group} is {off:.0f} mm off its axle: is the mesh in the position of the drawing?"
 
 
 def one(job):
@@ -191,13 +209,13 @@ def main(mesh, seen):
                 m = rest & (mid[:, 0] > b[0]) & (mid[:, 0] < b[1]) & (mid[:, 1] > b[2]) & (mid[:, 1] < b[3]) & (mid[:, 2] > b[4]) & (mid[:, 2] < b[5])
                 rest &= ~m
                 if m.any():
-                    jobs.append(dict(lib=lib, group=group, name=name, tri=t[m], colour=colour, shine=shine, tol=tol))
+                    jobs += [dict(lib=lib, group=group, name=name, tri=q, colour=c, shine=s, tol=tol) for q, c, s in halves(name, t[m])]
         if rest.any():
             jobs.append(dict(lib=lib, group="cabin" if inner else "body", name=name, tri=t[rest], colour=colour, shine=shine, tol=tol))
     jobs.sort(key=lambda j: -len(j["tri"]))
     with ProcessPoolExecutor(4) as pool:
         done = [r for r in pool.map(one, jobs) if r]
-    palette, out, count = [], {}, {}
+    palette, out, count, points = [], {}, {}, {}
     for group in ["body", "cabin", *GROUPS]:
         zero = GROUPS[group][1] if group in GROUPS else (0, 0, 0)
         pos, nor, col, index = [], [], [], []
@@ -214,11 +232,13 @@ def main(mesh, seen):
                 nor.append(r[3:6])
                 col.append(palette.index(key))
         assert pos, group
-        p = np.round((np.array(pos) - zero) * 4)
+        points[group] = np.array(pos) - zero
+        p = np.round(points[group] * 4)
         assert np.abs(p).max() < 32767, group
         pack = lambda a, t: base64.b64encode(np.asarray(a).astype(t).tobytes()).decode()
         out[group] = dict(sides=GROUPS[group][3] if group in GROUPS else 1, zero=zero, p=pack(p, "<i2"), n=pack(nor, "i1"), c=pack(col, "u1"), i=pack(index, "<u4" if len(pos) > 65535 else "<u2"), wide=len(pos) > 65535)
         print(f"{group:11s}{len(index) // 3:7d} triangles {len(pos):7d} points")
+    check(points)
     target = HERE / "model.js"
     target.write_text("/* Made by make_b3.py from the detailed 3D model of B3 and B3-S. Positions in quarter millimetres. */\nwindow.X1Model = " + json.dumps(dict(palette=[[c, s] for c, s in palette], groups=out), separators=(",", ":")) + ";\n")
     print(sum(count.values()), "triangles,", target.stat().st_size // 1024, "KB")

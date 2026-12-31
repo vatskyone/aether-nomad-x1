@@ -215,3 +215,12 @@ Every joint of B3 and of B3 Plus was moved through its full travel in small step
 - **The rudder may not reach its full travel.** The levers on the pedals move the cables only 20 to 24 mm. The arm on the rudder needs about 29 mm for 28 degrees. As drawn, the rudder would turn only about 18 degrees. An engineer has to match the lengths of the levers.
 - An engineer also has to check the parts that became thinner: the rod at the stick, the holes in the two rear wing beams, the damper neck, the damper seat, the pedal pads, the slots in the tail skin and the propeller root.
 - The picture in the simulator still shows the older shapes. It cannot be built again from this repository alone.
+
+## The wheels in the 3D models
+
+The owner saw a tail wheel beside its axle, and wheels in different colors. Both are corrected. These are pictures only: no size, weight or strength changed.
+
+- **Simulator.** The tail wheel sat 12 cm from its axle and swung round it when rolling. The aircraft had been copied into the simulator standing on the ground, tilted 0.84 degrees and with its tail spring pressed. The simulator then moved those parts a second time. Now the aircraft is level, and the tail wheel, its fork, leg, damper and doors come from the drawing again. The propeller, 22 mm off its shaft, and the dashboard, 13 to 17 mm behind its live dials, are also in place.
+- **Colors.** In B3, B3 Plus and the simulator, the tail wheel now has the dark rubber of the main wheels and the silver of their hubs.
+- `simulator/test.js` checks that the wheels and the propeller sit on their axles.
+- Not changed: the other parts in the simulator still show the older shapes.
