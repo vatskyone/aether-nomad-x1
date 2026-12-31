@@ -79,33 +79,37 @@ Some other parts are drawn as solid blocks although they are hollow: wing struts
 
 ## Moving parts that touched
 
-Every joint was moved through its full travel in small steps, also flaps with stick, stick with pedals, and the tail wheel turned and pressed. At each step the depth or gap between all moving parts was measured. Half of the contacts came from motion that was drawn too simply, the other half from the shape of a part. No check was made looser. **Nothing here has been physically tested.**
+Every joint of B3 and of B3 Plus was moved through its full travel in small steps, also flaps with stick, stick with pedals, and the tail wheel turned and pressed. At each step the depth or gap between all moving parts was measured. Some contacts came from motion that was drawn too simply, most came from the shape of a part. No check was made looser. All fixes are in both 3D models. **Nothing here has been physically tested.**
 
-"Before" is the deepest cut found over the whole travel. "After" is the smallest gap.
+"Before" is the deepest cut found over the whole travel. "After" is the smallest gap over the whole travel. Curved parts are measured on a fine net of flat faces, so a gap can be off by a few tenths of a millimetre.
 
 | Parts | When | Before | After | What was wrong | What changed |
 |---|---|---|---|---|---|
-| Flap rods and their bolts | Full flaps | 2 mm cut | 0.02 mm clear, as a bolt in its hole | Motion | The rod could spin freely around its own length. Now it only swings |
-| Stick and the rod to the cable wheel | Stick forward and to the side | 4.8 mm cut | Ball in its cup, nothing else touches | Both | The rod now really turns the wheel. It is thinner and bent below the wheel |
+| Flap rods and their bolts | Full flaps | 2 mm cut in the last audit | About 0.05 mm clear, as a bolt in its hole | Motion | The rod could spin freely around its own length. Now it only swings |
+| Stick and the rod to the cable wheel | Full stick into a corner | 4.8 mm cut | Ball in its cup, nothing else touches | Both | The rod now really turns the wheel. It is thinner and bent below the wheel |
 | Rudder arm and the forks of its cables | Full pedals | 4.0 mm cut | 0.09 mm clear, as a pin in its fork | Motion | The cables now swing with the rudder. That showed that the slack cable rubs a frame tube, so there is a plastic guide on each side, and the skin has longer slots |
 | Rudder arm and tail skin | Full pedals | 0.95 mm cut | 7.0 mm clear | Part | Larger opening |
-| Propeller blades and engine cover | Cruise pitch | 5 to 6 mm cut | 20 mm clear | Part | The blade root is slimmer. A bought propeller needs at least 13 mm of room here |
+| Propeller blades and engine cover | Cruise pitch | 5 to 6 mm cut | 13.6 mm clear | Part | The blade root is slimmer. A bought propeller has to keep this gap |
 | Aileron balance weights and wing tip skin | Full stick to the side | 2.5 mm cut | 2.5 mm clear | Part | The skin ends 5 mm earlier |
-| Aileron push rod and aileron | Full travel | 0.5 mm cut | 0.6 mm clear | Both | The rod is now a real link between two pins. Its end is thinner, and the hole in the wing beam is 27 mm instead of 20 mm |
+| Aileron push rod and aileron | Full travel | 0.5 mm cut | 0.6 mm clear | Both | The rod is now a real link between two pins. Its end is thinner, and the hole in the rear wing beam is 27 mm instead of 20 mm (0.9 mm clear) |
 | Aileron push rod and wing wire | Flaps and stick | Touched | 4.7 mm clear | Part | The wire sits 7 mm higher |
-| Aileron tab rod and its bracket | Full travel | 0.15 mm cut | 0.2 mm clear | Motion | New ratios, taken from the real linkage |
+| Aileron push rod and the small beam behind | Full flaps and stick | Touched once the rod moved truly | 2.5 mm clear | Part | The hole is 27 mm instead of 22 mm |
+| Aileron tab rod and its bracket | Full travel | 0.15 mm cut | 0.2 mm clear | Motion | New ratios, taken from the real linkage. See the note below |
 | Right pedals and frame | Full pedals | 0.8 mm cut | 1.5 mm clear | Part | Pads are 5 mm thick |
-| Left pedals and brake hose | Full pedals | 0.4 mm cut | 8.9 mm clear | Part | The hose is moved |
-| Pin of the aileron cable wheel and frame | Full stick to the side | 0.8 mm cut | 5.5 mm clear | Part | Shorter pin |
-| Elevator arm and tailplane plate | Stick forward | 1.3 mm cut | 2.7 mm clear | Part | A notch in the plate |
-| Rudder and its lower screws | Full pedals | 0.04 mm clear | 3.8 mm clear | Part | Deeper pockets |
-| Wheel arm and damper | Wheel hanging | 0.6 mm cut | 2.0 mm clear | Part | Slimmer damper seat |
+| Left pedals and brake hose | Full pedals | 0.4 mm cut | 3.3 mm clear | Part | The hose is moved |
+| Pin of the aileron cable wheel and frame | Full stick to the side | 0.9 mm cut | 2.5 mm clear | Part | Shorter pin |
+| Elevator arm and tailplane plate | Stick fully back | 1.3 mm cut | 2.7 mm clear | Part | A notch in the plate |
+| Rudder and its lower screws | Full pedals | 0.04 mm clear | 2.5 mm clear | Part | Deeper pockets |
+| Wheel arm and damper | Wheel hanging | 0.6 mm cut | 1.9 mm clear | Part | Thinner damper seat |
+| Damper neck and its upper mount | Always | 1.9 mm cut | 0.6 mm clear | Part | The neck is 36 mm instead of 42 mm |
 | Tail damper and tail box | Hard bump | 0.2 mm cut | 3.4 mm clear | Part | The hole is moved |
 | Tail wheel fork and its lock pin | Tail wheel turned | 6.5 mm cut | 0.2 mm clear | Motion | The lock pin now pulls out before the wheel turns |
-| Tail wheel and door bar | Folding | 5.8 mm cut | Clear | Motion | The doors open and close a little earlier |
-| Winch knob and seat belt | Winding | 3.0 mm cut | 19 mm clear | Part | Shorter knob |
+| Tail wheel and door bar | Folding | 5.8 mm cut | 0.8 mm clear | Motion | The doors open and close a little earlier |
+| Winch knob and seat belt | Winding | 3.0 mm cut | 4.0 mm clear | Part | Smaller knob |
+| Half wheel of the tail doors and the belly hinge | Always | 2.5 mm cut | Turns freely, as a pin in its hinge | Part | A round opening for the hinge |
+| Cable wheel of the ailerons and weld seams | Always | 1.8 mm cut | 9 mm clear | Part | Two seams were drawn around the axle, inside the wheel. Nothing is welded there |
 | Upper doors and body | Opening | 1.3 mm cut | 0.3 mm clear | Part | More room at the hinge eyes |
-| Right seat back and stick | Folding the seat | 14 mm cut | 58 mm clear | Motion | Push the stick fully forward, and take the right grip off, before folding the seat back |
+| Right seat back and stick | Folding the seat | 14 mm cut | 24 mm clear | Motion | Push the stick fully forward, and take the right grip off, before folding the seat back |
 
 ### Still touching, with the reason
 
@@ -119,9 +123,15 @@ Every joint was moved through its full travel in small steps, also flaps with st
 | Wheel arm, damper and tail hook with weld seams | 0.5 mm or less | The seams are drawn as rough beads. They touch as much at rest |
 | Seat lock pins, door cables, door pins, door cords | 0.2 mm or less | They are held by, or slide in, the part they touch |
 | Pilot figures and stick or grips | 4 to 11 mm | See point 3 above. The passenger also touches the folded seat, but nobody sits there then |
+| Hinge pins of doors, trim tabs, ailerons and tail doors in their holes | 0.5 mm or less | The holes are drawn 0.1 to 0.2 mm wider than the pins. The depth comes from the flat faces of the measuring net |
+
+### What is still drawn more simply than real
+
+- **Aileron tab rods.** The 3D tool cannot move one more closed linkage at the same time. So the tab and its rod follow the stick and the flaps with fixed ratios. The end of the rod drifts up to 1.1 mm from its pin. On a real rod it stays on the pin.
+- **Aileron cables** are drawn stiff, as said above.
 
 ### Found on the way
 
 - **The rudder may not reach its full travel.** The levers on the pedals move the cables only 20 to 24 mm. The arm on the rudder needs about 29 mm for 28 degrees. As drawn, the rudder would turn only about 18 degrees. An engineer has to match the lengths of the levers.
-- An engineer also has to check the parts that became thinner: the rod at the stick, the hole in the rear wing beam, the damper seat, the pedal pads, the slots in the tail skin and the propeller root.
+- An engineer also has to check the parts that became thinner: the rod at the stick, the holes in the two rear wing beams, the damper neck, the damper seat, the pedal pads, the slots in the tail skin and the propeller root.
 - The picture in the simulator still shows the older shapes. It cannot be built again from this repository alone.
